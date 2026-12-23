@@ -482,7 +482,48 @@ The first convergence opened IFC in the browser. The second opened **Revit's own
 2. **RvtIO** — its first release (v0.1.0) is dated **31 Oct 2026**. The version we pinned (v0.9.0) was released on **15 Dec 2026, one day before we adopted it** as our write engine (16 Dec 2026). On **17 Dec 2026** Revit 2026.1 opened a file it had edited for us and the edited Marks read back: **47 days** from RvtIO's first release to a Revit-accepted write-back. For comparison, the IFC parser of the first convergence (web-ifc v0.0.72) was released in the same month the project started.
 3. **NwcIO** (10 Nov 2026, same main author) — the Navisworks side, read the same way.
 
+**Years, months, then days.** Read the dates in the table above as lead times, from the release we depend on to the day we first leaned on it:
+
+| What we leaned on | Its release | The day we first stood on it | Lead time |
+|---|---|---|---|
+| Three.js instancing (r128) | 23 Apr 2021 | 20 Apr 2026, the first browser viewer | 5 years |
+| The R-tree in the browser (rtree-sql.js v1.7.0) | 3 Jun 2022 | 20 Apr 2026 at the earliest | at least 3 years 10 months |
+| SQLite in the browser, stable for large files (sql.js v1.12.0) | 29 Oct 2024 | 20 Apr 2026, the first browser viewer | about 18 months |
+| The IFC parser (web-ifc v0.0.72) | 2 Oct 2025 | 24 Apr 2026, IFC opened in the browser | about 6½ months |
+| The Revit reader (rvt-rs v0.29.0) | 9 Dec 2026 | 15 Dec 2026, the proof of concept | **6 days** |
+| The Revit writer (RvtIO v0.9.0) | 15 Dec 2026 | 16 Dec 2026, adopted as the write engine | **1 day** |
+
+The first-convergence days are this project's own dated milestones (see [Project Chronology](PROJECT_CHRONOLOGY.md)); the work began in Oct 2025 inside Bonsai, and reached the browser in Apr 2026.
+
+The first convergence stood on tools that had been ripening for years and months. The second stood on tools that were days old, which makes it the most uncanny of the four jumps. And it took a different road, in the owner's words (23 Dec 2026): it *"scales the steep wall from the other side, bypassing the front moat"*. The front moat is matching Revit's authoring feature for feature, the long march the film was about. The other side is the user's own file, opened where it lies.
+
 What this enabled: a licensed Revit user's own file read, edited and handed back as a `.rvt`, proven without Revit by two independent readers (rvt-rs and RvtIO) judging every write. The legal basis is interoperability (the RVT lane's decision 6). Credit for the format work is theirs. Our part is the change file, the control table that decides what may be written, the witnesses, and the writers for move / retype / delete built on RvtIO's public writer.
+
+#### How it was found — turning points at a glance (12 to 23 Dec 2026)
+
+**The four jumps, by the owner's count** (sketched off the cuff, 23 Dec 2026). Each has a subtext, the quieter idea that made the jump hold:
+
+| # | The jump | Its subtext | When |
+|---|---|---|---|
+| 1 | IFC becomes a queryable SQLite database, while the work still lived inside Bonsai | The R-tree: space itself becomes something you query | Oct 2025; the R-tree federation Apr 2026 |
+| 2 | The whole viewer in a browser tab: WebAssembly, an installable app that works offline | No server | Apr 2026 |
+| 3 | Convergence with ERP: one kernel under the model and the books | Parity with the legacy system, the bridge across a moat: a twin has to match what it replaces before anyone will cross. The BOM compiler and the Rosetta Stone gates were the same idea earlier, output judged against a reference | from May 2026; the parity rule Oct 2026 |
+| 4 | Native Revit files | Parity again: every element of ours against Revit's own export | Dec 2026 |
+
+The fourth did not begin as a plan to read Revit files. It began as an old itch, the Modeller closing the authoring gap with Revit, and as a side chat during a film build.
+
+| When | What happened |
+|---|---|
+| 12 to 14 Dec | The film series "Revit — The Long March" starts. Its own scoring table (14 Dec) is kept honest: the row "exchange with Revit" says *no .rvt*, and `.rvt` and family depth stand under "Revit ahead". |
+| 14 Dec, 4 am | While two film parts build, the owner asks from the side: *"What it means rvt read? Why can't we have our own version or features rvt is?"* The answer then: the format is closed, and what it holds beyond an IFC is supporting data, the families with their parameters and rules. "The vault" becomes the name for those rules, and a study weighs three ways to reach them. None of the three reads the `.rvt` file. The owner names the next film after a heist story: the insider who is already inside the bank. |
+| 15 Dec, 3 am | The owner pastes an outside AI review that names an open-source, clean-room reader, **rvt-rs**, and asks: *"can we make the RVT bridge as the main story in The Vault?"* One search confirms the project is real, and finds the review overstated it: the reader's own page said "not yet a full Revit model reader", its version numbers disagreed between sites, and the accuracy figures quoted could not be confirmed, so they were not repeated. It is framed as the vault's outer door (exchange, real type and family names), not the inner box (family rules). The same search turns up a second project beside it, **RvtIO**, noted that night only as an alternative to compare. |
+| 15 Dec, same day | Proof of concept on public files only: the reader's output against Revit's own IFC export of the same model, class by class, shapes included (drawn exactly, or as a box). Its go / no-go table leads to a trial the same day: "Open .rvt" in the Viewer, with a local helper for large files. This is where the work turns from supporting data to shapes. |
+| 16 to 17 Dec | The work gets its own lane. RvtIO is adopted as the write engine, and Revit opens a file we edited. |
+| 22 to 23 Dec | Revit's own export of 19 models (7 of a real project, 12 public Autodesk samples) becomes the referee: every element of ours against Revit's, one row each. The first score counts 13,125 of the project's 14,286 elements right within 50 mm. Judged again at each part's own scale and by volume, it is 9,571, and 8,100 by both measures: one cause, 3,432 round bars drawn as square boxes, had hidden inside the 50 mm bar. |
+
+**Chance, and timing.** Nobody here was looking for a reader. The step itself was the audacious part: a film that dared to walk into Revit's moat, with a study that weighed three ways in and found none that opened the file. The reader's name arrived by chance, in a pasted review, in the same hour. And it could not have arrived much earlier: the rvt-rs release we pinned was six days old on the day of the proof of concept (its repository dates from April 2026), and RvtIO's first release was six weeks old. One find led to the next: RvtIO was not looked for either. It surfaced in the single search made to check rvt-rs, and a day later it became the engine that writes back into the file. A few weeks sooner, the same daring step would have met a closed door, and no way back out of it.
+
+**What this chain teaches that the first one does not.** The first Discovery Chain (below) is the AI finding what a search engine could not. This one ran the other way round: the lead came from the owner and from another AI's review, and the work here was to check it before repeating it, to say plainly which door it opened, and then to keep measuring until our own first score was corrected by a harder one.
 
 ### Giving Back — How We Talk to Upstream (Dec 2026)
 
@@ -494,15 +535,17 @@ Pinning someone's library means their bugs become ours, and so do our fixes. The
 4. **Link the fix.** Point to our public patch, or offer a pull request in their format.
 5. **Answer every reply.** A maintainer who fixes something the same day deserves a test result, not silence.
 6. **Write like a person.** Short and plain, in the owner's voice. The owner reads the full text before anything is posted.
+7. **Be sure and sharp (owner, 23 Dec 2026).** One point per message, shown on public files. Every number re-run on the maintainer's build of that day. Two measures that do not share a tool agree before anything is called right or wrong, and the message says what it does not show. Until a point has had those checks, nothing is posted and nothing is drafted.
+8. **Open with an abstract any maintainer can grasp (owner, 23 Dec 2026).** Two or three plain sentences first, in nobody's private vocabulary; the detail after.
 
 **What happened so far:**
 
 | Thread | What we reported | Their answer | Our follow-up |
 |---|---|---|---|
 | [RvtIO #452](https://github.com/IOExtend/RvtIO/issues/452) (16 Dec) | The parameter writer refuses elements whose record is stored in several save increments: most windows, doors and walls of a project saved many times | Same day: reproduced, fixed in draft [PR #453](https://github.com/IOExtend/RvtIO/pull/453), tested in Revit 2022, asked us to run their steps on our Revit 2025 model | 21 Dec (5 days late, because nothing was watching the thread): 18 edits refused before the fix, 18 of 18 accepted with it; every check passes (theirs, the one-change diff, the source checksum and our own page check) |
-| [rvt-rs #2373](https://github.com/DrunkOnJava/rvt-rs/issues/2373) (20 Dec) | A door's one-way flip grip (`GFlipControl`) makes the reader throw away the door's whole saved shape, so it draws as a box. Skipping it like its two-way twin: doors drawn as boxes 73 → 4, and 76 of 80 doors within 5 cm of Revit's own export | None yet (their usual first reply to an outsider takes a few days) | 21 Dec: precedent checked (none), reproduction steps, link to our one-line patch, PR offered |
+| [rvt-rs #2373](https://github.com/DrunkOnJava/rvt-rs/issues/2373) (20 Dec) | A door's one-way flip grip (`GFlipControl`) makes the reader throw away the door's whole saved shape, so it draws as a box. Skipping it like its two-way twin: doors drawn as boxes 73 → 4, and 76 of 80 doors within 5 cm of Revit's own export | First reply 1.2 days after the report. The fault is fixed upstream, so our patch for it was dropped (22 Dec). The maintainer also took our two other reader patches into his own change (#2410, with co-author credit) and asked for our list of refused shapes | 22 Dec: the list sent, his switch run on his build as he asked, the result reported; thread closed. Our door figures were later re-measured against Revit's export of the very same save: the same, digit for digit |
 
-**Lesson:** the slow reply on #452 was ours, not theirs. Every thread we open now goes into a weekly watch that reports only what changed.
+**Lesson:** the slow reply on #452 was ours, not theirs. Every thread we open now goes into a watch that reports only what changed: daily while a message of ours is unanswered (the maintainer's usual reply time plus two days), weekly after that, until the thread closes. It only reads; nothing is ever posted by it.
 
 ### The Discovery Chain — How AI Found What Google Could Not
 
