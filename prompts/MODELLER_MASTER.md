@@ -511,6 +511,38 @@ Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floo
 
 **NEXT (replaces the list of the CLOSE block): 1 count what a plan draws on both models (walls, doors, stairs, tags, rooms available), then put "rooms on a plan" to the owner · 2 M2D-FLOOR-REDRAW and the 'Unknown' plan · 3 M2D-GRID-2 (the author's bubbles on the Structure model's plans) · 4 M2D-TURN · 5 the file's own view list in the page and the Modeller's "Views" group · 6 M2D-CARDS (only on a main that has the JASAD lane's R1).**
 
+### ▶ SESSION 2026-12-23 (fifth) — M2D-ROSETTA (SPEC written before code; the result is below it)
+**The owner's words (verbatim, 2026-12-23):** *"Just realised a RosettaStone is right in front of our noses. Use Jebel STR to compare between its rvt 2D layout info and also its IFC version's 2Ds! Ensure IFC's version achieve same readability. Judge it as users' eyes would. Launch an Opus5.6 agent to handle it. With parity achieve then it acts as a baseline others ie Hospital IFC 2D can stand on."*
+
+**The two sides (by kind; every file is private).**
+- **The author's side:** the issued DXF sheets of the Structures set (14 sheets, 8 of them plans; written by Revit itself, one layer per meaning), and the `.rvt`'s own view list (651 views).
+- **The side under test:** Revit 2026's own IFC4 Reference View export of the same model (a re-save; 4,020 elements with a shape, 11 storeys, 20 grids, 285 axes), opened by the Viewer's normal import route. No `.rvt` help: what Hospital is.
+- **Found before any code: the two are in ONE frame.** The DXF is in model millimetres and the IFC's opened DB in metres, same origin, same axes: a grid axis on a sheet and the same axis in `ifc_grid_axis` have the same two ends. So every item below is judged by POSITION, not by name only. No alignment step exists to hide an error.
+
+**How a sheet finds our plan.** Our plan row whose section contours cover the largest share of the sheet's cut linework (50 % or more); else the storey whose name shares most words with the view's title; else not matched, and said so.
+
+**The readability items. N is always the author's; X is read from what is DRAWN (scene objects, the text put on a canvas), never from a DB row.**
+| item | what the reader sees | N, the author's side | X, ours |
+|---|---|---|---|
+| RS1 axes | the grid lines, each in its place under its own label | `S-GRID` lines, each with the label text at its end | a drawn grid line with that label, both ends within 5 cm |
+| RS2 bubbles | the label can be read when the plan opens | the same axes | at least one bubble of that axis shown (not hidden by the density rule) at the opening zoom |
+| RS3 grid dimensions | the distance between two axes | DIMENSION entities whose two points lie on two axes, once per pair | a drawn dimension with that value (1 mm) between those two axes, shown |
+| RS4 cut lines | what the plan cuts | metres of linework on the `-MCUT` layers | the share with one of our cut outlines within 5 cm |
+| RS5 cut fill | cut material told from what lies beyond | our own cut walls and columns (the author uses a heavier pen, no fill) | the fill lies on its own outline (1 cm) |
+| RS6 marks | which column, beam, slab this is | tag texts on the `-IDEN` layers whose words are in the type name of a model element within 3 m | a drawn mark with that type name within 3 m, shown |
+| RS7 caption | which plan this is | one per sheet: title, scale | the view's name, level and cut height on the screen; the scale when the file's length unit is known |
+- Counted on the author's side and NOT closable from an IFC (named, never invented): notes, dimensions that are not axis to axis, section and detail references, tag texts the model does not hold.
+
+**The fixes (generic: any model opened from IFC; nothing per model, no name table).**
+- **F1 M2D-GRID-2.** New pure module `common/grid_axes.js`: `ifc_grid_axis` rows → distinct lines (same tag and same line within 1 cm fold to one, the storeys that state it kept; same tag on another line stays a second line) → SYSTEMS: lines that cross belong together, so each wing with its own grid is its own system → in a system, families of parallel lines, and the chain of neighbours in each family. A skew axis is drawn as it is stated, not dropped and not straightened. The overlay draws the stated lines at their stated ends; inferred lines (`detectGrids`) only when the file states none. An axis along a model axis is also handed on as the X / Y line it is, so the drag and the panel keep working; a skew one cannot be dragged. On a plan only the axes its storey states are shown (all, when the storey states none), storey level lines are not shown (seen end on), and the lines lie over the model, not under its slabs. `§GRID_DETECT source=stated|inferred`.
+- **F2 the density rules** hide a bubble or a dimension only when its circle or its text would really overlap one already shown.
+- **F3 the cut fill** (found on reading `viewer/grid_contours.js`: the fill's plane turn flips it north to south about the model's centre): same place as its outline.
+- **F4 a plan whose whole storey lies above its cut** (a foundation storey stated well below its footings): the cut is taken from the storey's lowest element instead. `§MODEL_VIEWS` says for which.
+- **F5 marks** for cut or lower columns, beams, slabs and footings of the storey, from the type part of the element's own name (`family:type:id`); one shared picture per text; a name of another shape gives no mark and is counted.
+- **F6 caption** on the canvas for the view in place, read from its row.
+
+**Witness W-2D-ROSETTA** (`viewer/tests/witness_2d_rosetta.js`). Issue: *does the 2D of a model opened from IFC show a reader what its author's own finished plans show, in the same place?* It draws each matched plan with the SHIPPED files and reads the scene. Two engines, one reading function: `node` (the shipped scripts over the real three.js, a stand-in page) and `page` (the real Viewer). **A node verdict says so and does not close the step: the page run does.** INCONCLUSIVE: the private files are absent (CI, every other machine). VACUOUS: no sheet matched, or N = 0 for an item. Break `RS_BREAK=nogrid` (the stated table hidden) must fail RS1 to RS3; `RS_BREAK=mirror` (fills flipped) must fail RS5.
+
 ## ▶ START HERE — "resume modeller" (the ONE entry point; consolidated 2026-12-12 evening)
 
 ### ▶ SWEEP 2026-12-20 — the roadmap against bim-ootb main `259146a28` (owner: *"check on resume Modeller as the other side of Revit killer, if its roadmap is in synch with latest dev"*)
