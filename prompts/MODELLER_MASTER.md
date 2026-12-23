@@ -707,6 +707,8 @@ Probes and logs (node, no page): `~/.cache/rvt_bridge/runs/modeller_2d/step_floo
 
 **Hospital, part 1's code, the coordinating session's page run** (W-MODEL-VIEWS on the building as served, log `verify/mv_hospital_live.log`): 8 of 21 storeys take the room routine's floor, 214 rooms; after it answers ONE plan has a raised cut ('Unknown', 166.48 → 177.56), and V9 judges it by its doors: 6 of 7 cut, under the 90 % bar: FAIL 1 of 13, by name, as before (20 of 21 plans pass); after a reload the stale test fires (214 stamped, 142 present) and all 21 plans cut where they did. **V9 as that session changed it (commit `e4739d66b`):** a plan with a raised cut is judged by its storey's doors, since the raise makes the 10 % share true by itself.
 
+**Lines, part 2, product code: +362 / −22** (`common/plan_outline.js` new, 139). **bim-ootb PR #4321, DRAFT, pushed again with part 2; local CI on the pushed commit: `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 skipped=4 verdict=PASS`** (`ci_local_6.log`; the run before it failed W-RATCHET-GATE by two redraw calls, taken out). The page run was made before that last change and the merge of main; the node engine was run after both, same counts.
+
 **NEXT (replaces the list above): 1 M2D-TURN · 2 M2D-FLOOR-REDRAW and the 'Unknown' plan · 3 a Hospital page run of part 2 (time and heap of the outlines) · 4 the file's own view list in the page · 5 M2D-CARDS.** Owner questions 4 and 5 are closed by "Follow parity rule".
 
 **RESULT, PART 3 (measured in node, nothing built; logs `p3_dims.log`, `p3_refs.log`, `p3_tags.log`): the author's 2D is mostly NOT free drawing.** "Chance" is the same test with the annotation (or the view) moved aside.
