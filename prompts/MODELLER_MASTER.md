@@ -155,7 +155,7 @@ Private outputs and logs: `~/.cache/rvt_bridge/runs/modeller_2d/` (`NOTE.txt`, `
 - So B3 is closest to existing (grids and measures are already 3D scene objects); B2's flat end state exists as presets, and the turn-then-flatten motion does not exist; B1 does not exist.
 
 ### Not decided: the owner's to settle, ONE at a time (never decide these alone; ask the first, build nothing that depends on the rest)
-1. **What is "a side" that is clicked?** A face of the whole model (front, back, left, right, top), a grid line, a wall face, or a view's row in the chooser. It fixes what B2 can turn to.
+1. ✅ ANSWERED 2026-12-23 (the LATER block below, "OWNER QUESTION 1 ANSWERED"). **What is "a side" that is clicked?** A face of the whole model (front, back, left, right, top), a grid line, a wall face, or a view's row in the chooser. It fixes what B2 can turn to.
 2. Viewer, Modeller, or both: the pieces are in the Viewer, the outliner in the Modeller.
 3. On a `.rvt`-opened model: show the author's views beside ours, instead of ours, or not at all.
 4. What "flatten" must show: O16 already demands ALL geometry on the view plane, no empty spaces, stairs read from every side. Does the flat view cut at the view's own plane and depth (as Revit's sections do) or show the whole model?
@@ -248,7 +248,13 @@ Logs (private folder, counts only here): `~/.cache/rvt_bridge/runs/modeller_2d/s
 2. **M2D-GRID-2** (above): the bubbles and chains from `ifc_grid_axis` when the file states a grid.
 3. **Prove the frame of the file's rows, then lift YELLOW:** a section drawn on a grid line must contain that grid axis in the DB's frame (285 axes now exist in the DB to test against). Count: sections whose plane holds an axis within 5 cm and 0.1°. And the lead for a plan's level (a guess to test, from the rvt session): cut height = a storey's elevation + about 1.2 m, against Revit's own IFC of the same model.
 4. **M2D-TURN** (spec above), to any row, a file's section included once item 3 holds.
-5. Owner question 1 ("what is a side that is clicked"), then the chooser (B1).
+5. The chooser (B1), on the answer below. The next detail to ask the owner, ONE question: how a face of the whole model is clicked (not decided; never decide it alone).
+
+**OWNER QUESTION 1 ANSWERED (2026-12-23).** Asked for advice (*"What do you advice?"*), the advice given was: a "side" is always a ROW of the view list, and there is more than one way to pick a row, brought in this order:
+(1) a face of the whole model (front, back, left, right, top), and the same rows in the chooser; (2) a grid line, by clicking its bubble: the model turns to the section along that line (needs M2D-GRID-2 first); (3) a wall face: not now (a click on a wall already selects the element, and a wall face is only a section parallel to it).
+His answer, verbatim: *"Agree and also can be chosen on the outlined detail line for 2D"*.
+- **Decided by that:** the row is the one mechanism behind the chooser, the click and the 3D marks; picking by model face and by chooser row first, by grid bubble second, no wall face now.
+- **His addition, as read (the reading is this session's, not his words):** a 2D view is also chosen on its own line in the outliner, as Revit's left panel lists each view on a line; that is B1 and is already a row. The other possible reading, the section or detail line drawn ON a 2D view (click it and go to that view, as Revit's section marks do), is also a row being picked and fits the same mechanism; it was put to him to say which he meant. Build nothing that depends on the second reading until he says.
 
 **⛔ Standing limits:** the Modeller is not an authoring tool (§STRATEGY-ASSEMBLE-HANDOFF); professional sheet output is the 2D lane's business, not this block's; one bounded task per session; a `.rvt` over 500 MB is read only in a capped scope
 (`systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0`, bim-ootb `prompts/RVT_LANE.md`); the team's view names and sheet names never enter the repo.
