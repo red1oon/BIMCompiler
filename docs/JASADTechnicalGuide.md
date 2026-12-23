@@ -158,7 +158,9 @@ A coded value is written by the generator, never by hand. This table covers stat
 **The principle: two readers that must agree.** A small tokenizer names the tables of a statement from its text. SQLite itself is then asked the same
 question. A row is `EXACT` only when both say the same.
 
-1. **Which files.** Every tracked `.js` / `.mjs` file of the three apps, without tests, bundled libraries, locales and `*.min.js`.
+1. **Which files.** Every tracked `.js` / `.mjs` file of the three apps and of `common/` (the fourth app, since bim-ootb #4316), without tests, bundled
+   libraries, locales and `*.min.js`. A file in a `lib/` folder is bundled code unless its entry in `<app>/modules.json` names an **owner**: then it is ours and
+   is read (`viewer/lib/room_walker.js`, `level_deriver.js`, `mp4_mux.js`; bim-ootb #4328). The owner is taken from the file's own header, never typed into the list.
 2. **Parse.** The parser `espree` reads each file. Comments are not code, and a table name inside a quoted value is not read as a table.
 3. **Find the statements.** Each string, template or `+` chain that starts like an SQL statement. A part filled in at run time (`${…}`) is marked as such.
 4. **Name the tables.** The tokenizer gives each table and its mode, `R`, `W` or `DDL`. When the table's own name is a run-time part, the row is `DYNAMIC` and
@@ -187,6 +189,12 @@ The number of `UNKNOWN` statements depends on which building databases your mach
 
 **Fields, tags, modules, steps.** The same parse gives the rest. The shared object's fields come from the field index, one implementation for the editor and the
 dictionary, and each site is judged by the declaration it stands under. A step holds a touch when it is the smallest step around that place.
+
+**How a module's local name is tied** (`CF_GlobalUse.Via`). A file often gives a module a short name (`var P = Dxf2Prep`). The use `P.x` is tied to that module
+only by the **declaration** of `P`: every value it is given must be that one module (its name, `<root>.NAME`, a `require` of the file that publishes it, or one of
+those behind `&&`, `||` or `?:` with an empty other side). A name the parse cannot tie stays untied; it is never matched by a same name elsewhere in the file. Before
+this rule (bim-ootb #4328) a file-wide name match made more than a thousand wrong rows, and the editor offered members a module does not have: `CF_GlobalUse`
+went from 4,387 rows to 2,785, with 0 wrong of the 1,617 tied through a local name (`scripts/tests/witness_code_dict_globals.js`).
 
 **Names of property sets** (`CF_DataName`). A name counts only when it stands as a literal in one of these forms: SQL (`pset = '…'`, `pset IN (…)`), a comparison with a
 variable that looks like a set or property name, a list of such names, or an `IFCPROPERTYSET` literal.
@@ -325,6 +333,43 @@ directly, so they need no built dictionary.*
 - **The cut.** Whole statements are removed and the file is parsed again; one that no longer parses is left as it was and counted as `refused`.
 
 The witness is `devtools/code-facts/tests/witness_broken.js` (W-BROKEN).
+
+### 7.2 The Application Dictionary, asked live
+
+*Arrives with bim-ootb #4324: `devtools/code-facts/ad_ref.js`, the verb `ad`, seven saved questions. How to use them:
+[JASAD Developer Guide §4.5](JASADDeveloperGuide.md#45-ask-the-business-dictionary).*
+
+The Code Dictionary describes the CODE. The ERP's own Application Dictionary describes the BUSINESS: what a column is called, what its
+reference holds, which rule narrows its picker, which callout or process is named on it, which windows show it. The tools join the two,
+by one rule: **the Application Dictionary is asked, never copied.**
+
+| Part | What it does |
+|---|---|
+| `ad_ref.js` `open()` | starts the headless kernel (`erp/ws_kernel.js` `load()`): the seed, its patch file and the boot overlays, the same database the page loads. About 2 to 5 seconds, once per process. `--ad <file>` asks another dictionary (a saved tenant) with the same code |
+| `devtools/hover/erp_hover.js` `stackFor` | the ONE reader of what a column IS: its dictionary row, what its reference holds, and every layer of code registered on it, in the order it fires. The ERP page's hover and every answer here call it |
+| `devtools/hover/erp_sites.js` | the registration lines (models, validators, callouts, processes), parsed fresh at each ask |
+| `q` on the Code Dictionary | a `Query` on a table that is not a `CF_` table goes to the Application Dictionary; `AD.<name>(…)` are the questions that need both sides |
+
+No `CF_` table and no generated file holds a row of the Application Dictionary. So a table, a column, a list value or a window staged later
+answers at the next ask with no tool code and nothing rebuilt: the witness stages such rows into a scratch copy and asks.
+
+**What a reference holds** is read as legacy reads it: a List or Button with a reference value gives the list's active values; a Table or
+Search with a reference value gives the reference's table; a Table Direct, or a Search with no reference value, gives the column's name
+without `_ID` (`MLookupFactory.java:812-823`), and only when the dictionary has a table of that name. Otherwise no target is named.
+
+**Limits.**
+
+| Limit | What you see instead |
+|---|---|
+| The two databases cannot be joined in one SQL statement (the repo's sql.js has no file system, so no `ATTACH`) | a question that needs both sides is one small function in `ad_ref.js`; a typed expression may still hold one `Query` on each |
+| Rows a plugin stages in a browser session | not in the app's own answer: save the tenant and ask it with `--ad <file>` |
+| `@unported` counts against the dictionary alone | a class that legacy's own jars lack is counted too (legacy refuses it as well); the summary row says "the dictionary names" |
+| `@code-of-window`'s Reads and Writes are statements that NAME the table | the ERP's generic engine writes most tables by a name built at run time: those are `DYNAMIC` rows, not counted on a table |
+| Inside VS Code | not yet: a saved question that names `AD` says "ask it in a terminal" (roadmap V2 brings the hover and the completion) |
+| `devtools/code-facts/tests/witness_cf_query.js` run with `CODE_FACTS_DICT` set | its `dict --app viewer` case writes that file: run it without the variable (it keeps its own temporary folder) |
+
+The witness is `devtools/code-facts/tests/witness_ad_ref.js` (W-AD-REF): every list, table, table-direct and search column against hand
+SQL; the staged rows; `@unported` against the engine's own count (`erp/ad_callout.js` `coverageScan`); two red controls.
 
 ---
 
