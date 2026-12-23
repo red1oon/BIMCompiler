@@ -327,6 +327,15 @@ His answer, verbatim: *"Agree and also can be chosen on the outlined detail line
 5. **The Modeller, second** (as in the LATER block, item 6).
 6. The rest of "Not decided" (3 to 6), one at a time, as each is reached.
 
+**OWNER QUESTION, 2026-12-23 (third session), verbatim:** *"Does the Jebel 2D rvt info help train our system to provide 2D capability to those non rvt based?"*
+**Answer given (measured where it says so; nothing built on it):** yes for WHICH views a model gets and at what scale, no for what is drawn inside them.
+- **Already true since #4306:** a view is a row whatever its source, so a model opened from IFC gets the same panel (a plan per storey, the view from above, four elevations). Nothing in it needs a `.rvt`.
+- **What the file's view list can teach, as rules mined from it (counts only; the Structure model, 651 views):** the scales an author uses by kind of view: plans 62 of 79 at 1:100; sections 85 of 192 at 1:100, 43 at 1:25, 34 at 1:50; drafting details mostly 1:10 to 1:20.
+  Where sections are cut: 151 of 192 look horizontally, 74 of them along one of the file's own axes. How a sheet is filled: 46 of 48 sheets hold 2 to 16 views, median 5. These are the same kind of fact the walkers already borrow from a reference model, and they could become the default rows of ANY model (a section along each main grid line, at the scale its kind usually takes, grouped on sheets).
+- **What it cannot teach:** dimension strings, tags, text and detail lines. The reader decodes none of them (step 2 above), so the look of an annotated drawing cannot be learned from the `.rvt`. The same project's issued drawing set (119 DWG and 119 DXF on this machine, never used for this) does hold them, and the drawings-IN lane already reads DXF.
+- **Not yet measured, so not claimed:** whether those sections sit ON grid lines in the model's frame (NEXT item 3 proves the frame first), and whether one project's habits hold for another (one office, one project: the public samples would be the second and third witness).
+- **Proposed, not decided (the owner's call):** a step M2D-MINE after NEXT item 3: mine scale by kind, section placement against the grid, and views per sheet from the seven models and the two public samples into a small rules table, and let the computed rows of a non-`.rvt` model follow it. Client view names never enter the repo; only counts and rules do.
+
 **⛔ Standing limits:** the Modeller is not an authoring tool (§STRATEGY-ASSEMBLE-HANDOFF); professional sheet output is the 2D lane's business, not this block's; one bounded task per session; a `.rvt` over 500 MB is read only in a capped scope
 (`systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0`, bim-ootb `prompts/RVT_LANE.md`); the team's view names and sheet names never enter the repo.
 
