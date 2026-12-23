@@ -7,6 +7,8 @@
 # TWIN CARDINAL RULE (CLAUDE.md): SQLite == legacy iDempiere, incl. look & feel. No accepted divergence; never ask the user to approve one.
 # AD-LAYER LAW (CLAUDE.md): port the iDempiere MECHANISM (cite Java file:line), generic layer, delete what you supersede — never a per-window patch.
 
+# ▶ 2026-12-23 PURCHASE CYCLE (P2P) in depth - read `§P2P-DEPTH SPEC / RESULT` and `§FILM-P2P` at the END of this file.
+
 # ▶ 2026-10-20 (end of session) WS LANE WORKED TO ZERO - read `prompts/ERP_WS_API.md` §13 (PRs #2204 #2209 #2211 #2212 #2213 #2215 #2218 #2219)
 Open WS items now: only the named twin gaps there (true Posted=E over the API = Average-PO cost state, pilot "Current Qty=0.0" cause unknown; IsCreateAsset product = plugin territory; Env.ZERO `0.0` scale; MYR seed rates) and the JSON door for the new methods. Pilot left running with `USER_PASSWORD_HASH=N`; no worktree except `/tmp/wt-ws-posted` (prune when #2219 is merged).
 # ▶ 2026-10-20 (later still) WS on-behalf-of DONE - bim-ootb #2211 (auto-merge set; VERIFY merged)
@@ -756,4 +758,35 @@ Owner: the top-bar `Draft | Complete | Prepare | Void` (the twin's `buildDocActi
 - windows are paired by id AND name (instance-local ids from 1000000 up: id 1000000 is a different window on bimdoc).
 
 Result: **PASS A 324/324 · B 62/62** with `UDP4_PG_DB=idempiere_bimdoc`.
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+## §P2P-DEPTH SPEC (2026-12-23, written BEFORE code) - purchase cycle keyed in through the windows on both systems
+**Ask (owner):** "Have a Sonnet agent make a successful parity cycle that has not been filmed yet." **Cycle:** Purchase Order -> Material Receipt ->
+Vendor Invoice (matched to receipt and order) -> Payment to the vendor. The bridge already passes it (§G6-j, 4/4) with the documents fed by a harness.
+**Not yet proven:** the same cycle typed into the windows, legacy web UI and twin UI, with the books compared.
+
+**Fixture (chosen so both sides can start equal):** GardenAdmin, org HQ, warehouse HQ, vendor Seed Farm Inc. (BP 120), product Mulch 10# (137),
+quantity 10 at the purchase price list price. The pilot holds Average PO cost 2.70 for Mulch; a purchase at the list price leaves the average unchanged.
+Legacy = pilot (:8088, client 11). Twin = `erp/idempiere.html` on the browser seed. Both runs start from their own data; only the cycle's own
+documents and deltas are compared (on-hand delta, not on-hand).
+
+**UI path, same on both sides:** Purchase Order window 181 (header, line, Document Action = Complete) -> Material Receipt window 184 (header, the line
+that names the order line, Complete) -> Purchase Invoice window 183 (header, the lines from the receipt, Complete) -> Payment window 195
+(AP Payment, the invoice, Complete).
+
+**Rows (each names the issue it proves or disproves).** Compared by value; document numbers, ids and dates are instance data and are not compared.
+| Row | Issue: does the twin UI give legacy's ... | Compared |
+|---|---|---|
+| P1 | purchase order | DocStatus, GrandTotal, line qty/price/net/tax, facts (orders post nothing unless commitments are on) |
+| P2 | receipt | DocStatus, line qty, MatchPO rows (qty, receipt linked), on-hand delta, Fact_Acct lines per schema 101 and 200000 |
+| P3 | vendor invoice and matching | DocStatus, GrandTotal, lines, tax rows, MatchInv qty, MatchPO now linked to the invoice line, Fact_Acct of the invoice and of the MatchInv |
+| P4 | payment and allocation | DocStatus, PayAmt, allocation amounts, invoice IsPaid, payment IsAllocated, Fact_Acct of the payment and of the allocation |
+| P5 | order after the cycle | QtyReserved / QtyDelivered / QtyInvoiced on the order line |
+| P6 | Average PO cost | CurrentCostPrice before and after; current quantity delta, per schema |
+Fact_Acct is compared as the multiset of (account value, DR, CR) per document per schema (101, 200000). The pilot also has schemas made by another lane
+(ids >= 1000000); the seed has none of them, so they are left out and named in the log.
+**Verdict:** `§P2P_UI_VERDICT PASS rows=X/Y` only when every row is equal; `FAIL` with the differing keys; `INCONCLUSIVE` when a step did not complete on a
+side or a compared set is empty on both sides (nothing judged). **Negative control:** `P2P_BREAK=cent` moves one twin amount by 0.01 and the verdict must be FAIL.
+**Method:** legacy values read by read-only psql from the ids of the documents the UI run made; twin values read from the page's tip-shadowed reader.
+Any difference is fixed on the twin side in the generic layer (Java file:line cited). Then the film (split screen, legacy beside twin).
 
