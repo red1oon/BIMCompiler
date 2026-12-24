@@ -5,6 +5,7 @@
 //   coral box drawn AFTER the capture; checks L H R P numeric). Output: out/stills/<shot>.png + .hl.png + plan.json, out/page.json (every fact the voice may say, as the page printed it), out/shoot.log.
 //   READ THE LOG after every run. Usage: OOTB=<pinned tree> node shoot_v3.js
 'use strict';
+const TABS = require('../erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http'), cp = require('child_process');
 const OOTB = process.env.OOTB || path.join(os.homedir(), '.cache', 'film_sql_doctor', 'ootb_v3'), PHASE = 'v3', OUT = path.join(__dirname, 'out'), ST = process.env.SHOOT_ST || path.join(OUT, 'stills'), BRK = process.env.SHOOT_BREAK || '';   // SHOOT_BREAK = RED CONTROLS (shoot_controls.js): offbox | wide | tiny, each plants ONE defect the checks must catch fs.mkdirSync(ST, { recursive: true });
 fs.mkdirSync(ST, { recursive: true });   // (in v1 this call sat inside the comment above and never ran)
@@ -72,7 +73,7 @@ async function shoot(p, spec) {
     .then(() => R(p, (c) => { const e = [].find.call(document.querySelectorAll('#idmp-inline-mount [data-col="' + c + '"]'), (x) => x.offsetParent); if (!e) return null; const row = e.closest('.cfrow') || e; return window.__R.rc(row.getBoundingClientRect()); }, col));
   const newRow = async () => { await p.click('#idmp-toolbar [data-tb="new"]'); await p.waitForSelector('#idmp-inline-mount .cfrow', { timeout: 15000 }); await W(1200); };
   const save = async () => { await p.click('#idmp-toolbar [data-tb="save"]'); await W(3000); return status(); };
-  const lineForm = async () => { await p.click('#idmp-tabstrip >> text=Order Line', { timeout: 10000 }); await W(1500); await newRow(); await p.selectOption('#idmp-inline-mount [data-col="m_product_id"]', String(PRODUCT)); await W(1500);
+  const lineForm = async () => { await TABS.openTab(p, 'Order Line'); await W(1500); await newRow(); await p.selectOption('#idmp-inline-mount [data-col="m_product_id"]', String(PRODUCT)); await W(1500);
     const q = await p.$('#idmp-inline-mount [data-col="qtyentered"]'); await q.fill('1'); await q.evaluate((e) => e.dispatchEvent(new Event('change', { bubbles: true }))); await W(800); };
   // 1. the order and its line: refused
   await newRow(); await p.selectOption('#idmp-inline-mount [data-col="c_bpartner_id"]', BP); await W(1500); FACTS.header = await save();
@@ -116,7 +117,7 @@ async function shoot(p, spec) {
   L('panel ' + JSON.stringify(FACTS.panel).slice(0, 600));
   // 6. the fix: the product's price, in its own window (Product > Price), the prices copied from Fertilizer #50's row
   FACTS.zoomProduct = await R(p, (id) => window.IdmpHost.zoom(140, 'M_Product_ID', id), PRODUCT); await W(2500);
-  await p.click('#idmp-tabstrip >> text=/^Price$/', { timeout: 10000 }); await W(1500); await newRow();
+  await TABS.openTab(p, /^Price$/); await W(1500); await newRow();
   await p.selectOption('#idmp-inline-mount [data-col="m_pricelist_version_id"]', VERSION); await W(800);
   for (const [c, v] of [['pricelist', FACTS.like.pricelist], ['pricestd', FACTS.like.pricestd], ['pricelimit', FACTS.like.pricelimit]]) { const q = await p.$('#idmp-inline-mount [data-col="' + c + '"]:visible'); await q.fill(String(v)); await q.evaluate((e) => e.dispatchEvent(new Event('change', { bubbles: true }))); }
   await W(600); await R(p, INST);

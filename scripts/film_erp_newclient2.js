@@ -6,6 +6,7 @@
 // §-log first — READ <out>/erp_film.log (beats + facts) and <out>/erp_film.page.log before any conclusion. Exit code is not evidence.
 // Run:  [ERP_REPO=<worktree>] [BEAT_MIN='{"n1":9.1,…}'] node scripts/film_erp_newclient2.js <outDir>   → <outDir>/erp_film_nc2.mp4 (24 fps, 1920×1080)
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const { chromium } = require(require('os').homedir() + '/bim-ootb/tests/node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 
@@ -101,7 +102,6 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await page.mouse.down(); await hold(60); await page.mouse.up(); await hold(280);
   }
   const NEWB = '#idmp-toolbar [data-tb="new"]';
-  const TAB = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
   const NEXT = '#idmp-toolbar button:text-is("▶")';
   async function openMenuById(menuId) {
     const chain = await page.evaluate(id => {
@@ -195,7 +195,6 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     };
     if (ONLY) { await castOn(page); await page.mouse.move(720, 400); await beat('s0', ONLY, 'login card in ' + ONLY); await hold(2500); }
     else { await doLogin(); await castOn(page); await page.mouse.move(720, 400); await hold(600); }
-    const TABT = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
     const ensureGrid = async () => { if (!(await page.locator('.idmp-grid tbody tr').count())) { await hclick('#idmp-toolbar [data-tb="toggle"]'); await hold(700); } };
     const pickText = async (col, re) => { const o = await optBy(col, re); await hselect(F(col, 'select'), o.v); return o.t; };
 
@@ -252,8 +251,8 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     const acc = { window: await cnt('ad_window_access'), process: await cnt('ad_process_access'), form: await cnt('ad_form_access'), docaction: await cnt('ad_document_action_access') };
     fact('roleAccess', JSON.stringify(acc));
     await beat('s3c', 'en', 'Window Access tab');
-    await hclick(TABT('AD_Window_Access')); await hold(1600); await ensureGrid(); await glide('.idmp-grid tbody tr >> nth=0').catch(() => {}); await hold(2200);
-    await hclick(TABT('AD_Process_Access')); await hold(1500); await ensureGrid(); await hold(1800);
+    await TABS.openTab(page, { table: 'AD_Window_Access' }, { click: hclick }); await hold(1600); await ensureGrid(); await glide('.idmp-grid tbody tr >> nth=0').catch(() => {}); await hold(2200);
+    await TABS.openTab(page, { table: 'AD_Process_Access' }, { click: hclick }); await hold(1500); await ensureGrid(); await hold(1800);
     await beat('s4', 'en', 'closing'); await hold(3200);
     await beat('end', 'en', '');
     say('§ERP_FILM_CURSOR clicks=' + clicks + ' cursorOnTarget=' + cursorOk + (clicks === cursorOk ? ' OK' : ' WRONG'));

@@ -9,6 +9,7 @@
 //   Cosmetic only: a red pointer dot (Playwright recordings have no cursor) and a CSS blur on the two invite-link inputs (film rule: never show an invite link).
 // usage: ERP_ROOT=/tmp/wt-film-erp FILM_DIR=<out dir> node film_server_dead_desktop_rec.js 2>&1 | tee <out dir>/rec.log
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 var path = require('path'), http = require('http'), fs = require('fs'), os = require('os');
 var ROOT = process.env.ERP_ROOT || '/tmp/wt-film-erp', OUT = process.env.FILM_DIR; if (!OUT) { console.log('FILM_DIR missing'); process.exit(2); }
 fs.mkdirSync(OUT, { recursive: true });
@@ -73,6 +74,7 @@ function walk(d, rel, out) { if (!fs.existsSync(d)) return out; fs.readdirSync(d
       var x = b.x + b.width / 2, y = b.y + Math.min(b.height / 2, 14);
       await p.mouse.move(x, y, { steps: 14 }); mouse[w] = { x: x, y: y }; await sleep((opt && opt.pre) || 450); await p.mouse.click(x, y); await sleep((opt && opt.post) || 350);
     }
+    function toTab(w, spec) { return TABS.openTab(pg[w], spec, { click: function (s) { return hclick(w, s); } }); }
     async function waitLog(w, re, from, ms) { var t0 = Date.now(); while (Date.now() - t0 < ms) { var l = L[w].slice(from).find(function (x) { return re.test(x); }); if (l) return l; await sleep(150); } return null; }
     async function loadErp(w, url) { await pg[w].goto(url, { waitUntil: 'load' }); await pg[w].waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 90000 }); await sleep(1500); }
     async function pillClick(w) { if (!(await pg[w].isVisible('#pill-team'))) { await hclick(w, '#idmp-pill-trigger'); await sleep(700); } await hclick(w, '#pill-team'); await pg[w].waitForSelector('#team-panel', { timeout: 10000 }); await sleep(600); }
@@ -80,11 +82,11 @@ function walk(d, rel, out) { if (!fs.existsSync(d)) return out; fs.readdirSync(d
     async function chip(w) { return pg[w].evaluate(function () { var c = document.getElementById('team-chip'); return c ? { text: c.textContent.replace(/\s+/g, ' ').trim(), conflicts: Number(c.getAttribute('data-conflicts')) } : null; }); }
     var sel = function (c) { return '#idmp-inline-mount select[data-col="' + c + '"]'; };
     var inp = function (c) { return '#idmp-inline-mount input[data-col="' + c + '"]'; };
-    async function toHeaderGrid(w) { var p = pg[w]; await hclick(w, '#idmp-tabstrip .idmp-adtab >> nth=0'); await sleep(700); await legacy.showAllRows(p, { settle: 300 }); await sleep(500); }
+    async function toHeaderGrid(w) { var p = pg[w]; await toTab(w, 0); await sleep(700); await legacy.showAllRows(p, { settle: 300 }); await sleep(500); }
     async function gridRows(w) { return pg[w].evaluate(function () { return Array.prototype.map.call(document.querySelectorAll('.idmp-grid tbody tr[data-ad-record]'), function (tr) { return { pk: Number(tr.getAttribute('data-ad-record')), text: tr.textContent.replace(/\s+/g, ' ').trim() }; }); }); }
     async function newOrder(w, desc) {
       var p = pg[w], n0 = L[w].length;
-      await hclick(w, '#idmp-tabstrip .idmp-adtab >> nth=0'); await sleep(500);
+      await toTab(w, 0); await sleep(500);
       await hclick(w, '#idmp-toolbar [data-tb="new"]'); await p.waitForSelector('#idmp-inline-mount .cfrow'); await sleep(900);
       await p.selectOption(sel('ad_org_id'), '11').catch(function () {}); await sleep(400);
       await p.selectOption(sel('m_warehouse_id'), '103').catch(function () {}); await sleep(300);
@@ -99,7 +101,7 @@ function walk(d, rel, out) { if (!fs.existsSync(d)) return out; fs.readdirSync(d
     }
     async function addLine(w) {
       var p = pg[w];
-      await hclick(w, '#idmp-tabstrip >> text=Order Line'); await sleep(900);
+      await toTab(w, 'Order Line'); await sleep(900);
       await hclick(w, '#idmp-toolbar [data-tb="new"]'); await p.waitForSelector('#idmp-inline-mount .cfrow'); await sleep(900);
       await p.selectOption(sel('m_product_id'), '123'); await sleep(500);
       var qi = p.locator(inp('qtyentered')).first(); await qi.fill('2'); await qi.blur(); await sleep(400);
@@ -198,8 +200,8 @@ function walk(d, rel, out) { if (!fs.existsSync(d)) return out; fs.readdirSync(d
     var pbPost = await plog('B', 'after-visit-2', 'Film order 1'), barB1 = await barText('B');
     check(pbPost.tip === 'CO' && pbPost.col === 'CO' && pbPost.tax >= 1 && pbPost.tax === pa.tax && pbPost.linesProcessed === pbPost.lines, 'B: status Completed AND the same consequences as A (tax rows ' + pa.tax + ', lines processed ' + pbPost.linesProcessed + '/' + pbPost.lines + ')', 'tip=' + pbPost.tip + ' col=' + pbPost.col + ' bar=' + barB1);
     // show a consequence on B's screen: the Order Tax tab
-    var taxTab = await pg.B.locator('#idmp-tabstrip >> text=/Order Tax|Tax/').count();
-    if (taxTab) { await hclick('B', '#idmp-tabstrip >> text=/Order Tax/'); await sleep(1200); await pg.B.evaluate(function () { console.log('§FILM_TAXTAB shown'); }); cue('b_tax_tab', 'B'); await sleep(3500); }
+    var taxTab = (await TABS.tabNames(pg.B)).some(function (n) { return /Order Tax/.test(n); });
+    if (taxTab) { await toTab('B', /Order Tax/); await sleep(1200); await pg.B.evaluate(function () { console.log('§FILM_TAXTAB shown'); }); cue('b_tax_tab', 'B'); await sleep(3500); }
     else console.log('   ⚪ no Order Tax tab on the strip — consequences shown by the status chip + processed lines only');
 
     // ═══ BEAT 7 — the clash: both Complete the SAME order before visiting ═══

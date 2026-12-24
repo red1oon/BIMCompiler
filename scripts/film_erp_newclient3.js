@@ -102,7 +102,6 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await page.mouse.down(); await hold(60); await page.mouse.up(); await hold(280);
   }
   const NEWB = '#idmp-toolbar [data-tb="new"]';
-  const TAB = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
   const NEXT = '#idmp-toolbar button:text-is("▶")';
   async function openMenuById(menuId) {
     const chain = await page.evaluate(id => {

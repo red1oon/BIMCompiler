@@ -15,6 +15,7 @@
 // READ build/erp/witness_so_child_bind.log before any conclusion (Log Mandate). ONE tab only (avoids the
 // known cross-tab blob-clobber confound). Real clicks only — no page.evaluate() fakes the create/selection.
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 var path = require('path'), http = require('http'), fs = require('fs');
 // Points at the FIXED worktree (fix/so-child-bind), NOT the live /home/red1/bim-ootb checkout — the fix
 // under test lives only in the worktree until the user decides to push/merge it.
@@ -66,8 +67,8 @@ async function fillField(page, col, value) {
   else await page.fill(sel, String(value));
   return true;
 }
-async function clickToolbarBtn(page, titlePrefix) {
-  var btn = await page.$('#idmp-toolbar button[title^="' + titlePrefix + '"]');
+async function clickToolbarBtn(page, tb) {
+  var btn = await page.$('#idmp-toolbar [data-tb="' + tb + '"]');
   if (!btn) return false;
   await btn.click();
   return true;
@@ -107,8 +108,8 @@ function deepUrl(port, params) {
   try {
     console.log('\n═══ W-SO-CHILD-BIND — Sales Order child-tab parent binding ═══\n');
     await page.goto(deepUrl(port, { login: 'GardenAdmin', window: 143 }), { waitUntil: 'load' });
-    await page.waitForSelector('#idmp-toolbar button[title^="New record"]', { timeout: 20000 });
-    await clickToolbarBtn(page, 'New record');
+    await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 20000 });
+    await clickToolbarBtn(page, 'new');
     await page.waitForSelector('#idmp-inline-mount [data-col="c_bpartner_id"]', { timeout: 10000 });
     await fillField(page, 'documentno', uniqDoc);
     await fillField(page, 'c_bpartner_id', '112');
@@ -116,7 +117,7 @@ function deepUrl(port, params) {
     await fillField(page, 'grandtotal', '30.00');
     await fillField(page, 'm_pricelist_id', '101');
     await fillField(page, 'bill_bpartner_id', '112');
-    await clickToolbarBtn(page, 'Save');
+    await clickToolbarBtn(page, 'save');
     var p1 = await waitForCrudPersist(w, 'c_order', 15000);
     log('§E2E-SAVE table=c_order committed=' + p1.committed + (p1.reason ? ' reason=' + p1.reason : ''));
     if (!p1.committed) throw new Error('c_order header create did not persist: ' + p1.reason);
@@ -142,7 +143,7 @@ function deepUrl(port, params) {
     // The actual regression check — drill into the child tab and read the master-detail filter it emits.
     await found1.handle.click({ timeout: 8000 });
     await page.waitForTimeout(400);
-    await page.click('#idmp-tabstrip >> text=Order Line', { timeout: 8000 });
+    await TABS.openTab(page, 'Order Line');
     var mdLine = await w.wait([/§IDEMPIERE-MD tab=Order Line/], 8000).catch(function () { return null; });
     log('§E2E-MD-CHECK ' + (mdLine ? mdLine.line : 'no §IDEMPIERE-MD line captured'));
     if (!mdLine) throw new Error('no §IDEMPIERE-MD line captured for the Order Line tab');

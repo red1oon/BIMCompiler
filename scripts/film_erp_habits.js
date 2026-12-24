@@ -7,6 +7,7 @@
 // §-log first — READ <out>/erp_film.log (beats + facts) and <out>/erp_film.page.log before any conclusion. Exit code is not evidence.
 // Run:  ERP_REPO=<worktree> [BEAT_MIN='{"h0":9.1,…}'] node scripts/film_erp_habits.js <outDir>   → <outDir>/erp_film_habits.mp4 (24 fps, 1920×1080)
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const { chromium } = require(require('os').homedir() + '/bim-ootb/tests/node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 
@@ -102,7 +103,6 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await page.mouse.down(); await hold(60); await page.mouse.up(); await hold(280);
   }
   const NEWB = '#idmp-toolbar [data-tb="new"]';
-  const TAB = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
   const NEXT = '#idmp-toolbar button:text-is("▶")';
   async function openMenuById(menuId) {
     const chain = await page.evaluate(id => {
@@ -319,7 +319,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     else { await hclick('#idmp-toolbar button[title^="First record"]'); await hold(400); for (let i = 0; i < sidx; i++) { await hclick(NEXT); await hold(300); } }
     fact('session.at', await page.evaluate(() => window.IdmpGridTab.snapshot().currentKey));
     fact('session.current', sessNow);
-    await hclick(TAB('AD_ChangeLog')).catch(async () => { await page.evaluate(() => window.IdmpHost.openTab(null, 'Change Audit')); }); await hold(1200);
+    await TABS.openTab(page, { table: 'AD_ChangeLog' }, { click: hclick }).catch(async () => { await page.evaluate(() => window.IdmpHost.openTab(null, 'Change Audit')); }); await hold(1200);
     fact('session.changes', await page.evaluate(() => { const s = window.IdmpGridTab.snapshot(); return s.tab + ' rows=' + s.rows.length + ' link=' + s.linkValue; }));
     await liveFor(3000);
 

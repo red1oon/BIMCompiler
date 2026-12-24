@@ -15,6 +15,7 @@
 //
 // Run: WITNESS_ROOT=/tmp/wt-p2p-invoice-match bash build/erp/run_witness.sh scripts/witness_p2p_invoice_match.js
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 var path = require('path'), http = require('http'), fs = require('fs');
 var ROOT = process.env.WITNESS_ROOT || '/tmp/wt-p2p-invoice-match';
 var MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
@@ -111,8 +112,8 @@ async function fillField(page, col, value, kind) {
   else await page.fill(sel, String(value));
   return true;
 }
-async function clickToolbarBtn(page, titlePrefix) {
-  var btn = await page.$('#idmp-toolbar button[title^="' + titlePrefix + '"]');
+async function clickToolbarBtn(page, tb) {
+  var btn = await page.$('#idmp-toolbar [data-tb="' + tb + '"]');
   if (!btn) return false;
   await btn.click();
   return true;
@@ -173,8 +174,8 @@ function deepUrl(port, params) {
     var uniqPoDoc = String(Date.now());
     try {
       await page.goto(deepUrl(port, { login: 'GardenAdmin', window: 181 }), { waitUntil: 'load' });
-      await page.waitForSelector('#idmp-toolbar button[title^="New record"]', { timeout: 20000 });
-      await clickToolbarBtn(page, 'New record');
+      await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 20000 });
+      await clickToolbarBtn(page, 'new');
       await page.waitForSelector('#idmp-inline-mount [data-col="c_bpartner_id"]', { timeout: 10000 });
       await fillField(page, 'documentno', uniqPoDoc);
       await fillField(page, 'c_bpartner_id', '120');
@@ -182,7 +183,7 @@ function deepUrl(port, params) {
       await fillField(page, 'grandtotal', '45.00');
       await fillField(page, 'm_pricelist_id', '101');
       await fillField(page, 'bill_bpartner_id', '120');
-      await clickToolbarBtn(page, 'Save');
+      await clickToolbarBtn(page, 'save');
       var p1 = await waitForCrudPersist(w, 'c_order', 15000);
       log('§P2P-SAVE table=c_order(PO) committed=' + p1.committed + (p1.reason ? ' reason=' + p1.reason : ''));
       if (!p1.committed) throw new Error('PO header create did not persist: ' + p1.reason);
@@ -194,9 +195,9 @@ function deepUrl(port, params) {
 
       await clickRowOpen(found1.handle, { timeout: 8000 });
       await page.waitForTimeout(400);
-      await page.click('#idmp-tabstrip >> text=PO Line', { timeout: 8000 });
-      await page.waitForSelector('#idmp-toolbar button[title^="New record"]', { timeout: 10000 });
-      await clickToolbarBtn(page, 'New record');
+      await TABS.openTab(page, 'PO Line');
+      await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 10000 });
+      await clickToolbarBtn(page, 'new');
       await page.waitForSelector('#idmp-inline-mount [data-col="m_product_id"]', { timeout: 10000 });
       await fillField(page, 'c_order_id', String(newPoId));
       await fillField(page, 'c_bpartner_id', '120');
@@ -210,12 +211,12 @@ function deepUrl(port, params) {
       await fillField(page, 'priceentered', '9.00');
       await fillField(page, 'priceactual', '9.00');
       await fillField(page, 'c_tax_id', '104');
-      await clickToolbarBtn(page, 'Save');
+      await clickToolbarBtn(page, 'save');
       var p1b = await waitForCrudPersist(w, 'c_orderline', 15000);
       log('§P2P-SAVE table=c_orderline(PO) committed=' + p1b.committed + (p1b.reason ? ' reason=' + p1b.reason : ''));
       if (!p1b.committed) throw new Error('PO line create did not persist: ' + p1b.reason);
 
-      await page.click('#idmp-tabstrip >> text=Purchase Order', { timeout: 8000 }).catch(function () { return page.click('#idmp-tabstrip >> text=Order'); });
+      await TABS.openTab(page, ['Purchase Order', 'Order']);
       await page.waitForTimeout(500);
       var found1b = await rowIdByText(page, uniqPoDoc);
       if (!found1b) throw new Error('PO row not found on returning to header tab');
@@ -240,8 +241,8 @@ function deepUrl(port, params) {
     var uniqRcptDoc = String(Date.now() + 1);
     try {
       await page.goto(deepUrl(port, { login: 'GardenAdmin', window: 184 }), { waitUntil: 'load' });
-      await page.waitForSelector('#idmp-toolbar button[title^="New record"]', { timeout: 20000 });
-      await clickToolbarBtn(page, 'New record');
+      await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 20000 });
+      await clickToolbarBtn(page, 'new');
       await page.waitForSelector('#idmp-inline-mount [data-col="documentno"]', { timeout: 10000 });
       var rcptFields = await page.$$eval('#idmp-inline-mount [data-col]', function (els) { return Array.from(new Set(els.map(function (e) { return e.getAttribute('data-col'); }))); });
       log('§P2P-FORM m_inout header fields shown: ' + rcptFields.join(','));
@@ -264,7 +265,7 @@ function deepUrl(port, params) {
       //   c_bpartner_location_id 114 = bpartner 120's only C_BPartner_Location ("Small Village").
       await fillField(page, 'c_doctype_id', '122');
       await fillField(page, 'c_bpartner_location_id', '114');
-      await clickToolbarBtn(page, 'Save');
+      await clickToolbarBtn(page, 'save');
       var p2 = await waitForCrudPersist(w, 'm_inout', 15000);
       log('§P2P-SAVE table=m_inout committed=' + p2.committed + (p2.reason ? ' reason=' + p2.reason : ''));
       if (!p2.committed) throw new Error('m_inout header create did not persist: ' + p2.reason);
@@ -278,9 +279,9 @@ function deepUrl(port, params) {
 
       await clickRowOpen(found2.handle, { timeout: 8000 });
       await page.waitForTimeout(400);
-      await page.click('#idmp-tabstrip >> text=Receipt Line', { timeout: 8000 }).catch(function () { return page.click('#idmp-tabstrip >> text=Line'); });
-      await page.waitForSelector('#idmp-toolbar button[title^="New record"]', { timeout: 10000 });
-      await clickToolbarBtn(page, 'New record');
+      await TABS.openTab(page, ['Receipt Line', 'Line']);
+      await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 10000 });
+      await clickToolbarBtn(page, 'new');
       await page.waitForSelector('#idmp-inline-mount [data-col="m_product_id"]', { timeout: 10000 });
       var lineFields2 = await page.$$eval('#idmp-inline-mount [data-col]', function (els) { return Array.from(new Set(els.map(function (e) { return e.getAttribute('data-col'); }))); });
       log('§P2P-FORM m_inoutline fields shown: ' + lineFields2.join(','));
@@ -311,12 +312,12 @@ function deepUrl(port, params) {
       await fillField(page, 'c_uom_id', '100');
       await fillField(page, 'qtyentered', '2');
       await fillField(page, 'm_locator_id', '101');
-      await clickToolbarBtn(page, 'Save');
+      await clickToolbarBtn(page, 'save');
       var p2b = await waitForCrudPersist(w, 'm_inoutline', 15000);
       log('§P2P-SAVE table=m_inoutline committed=' + p2b.committed + (p2b.reason ? ' reason=' + p2b.reason : ''));
       if (!p2b.committed) throw new Error('m_inoutline create did not persist: ' + p2b.reason);
 
-      await page.click('#idmp-tabstrip >> text=Material Receipt', { timeout: 8000 }).catch(function () {});
+      await TABS.openTab(page, 'Material Receipt').catch(function () {});
       await page.waitForTimeout(500);
       var found2b = await rowIdByText(page, uniqRcptDoc);
       if (found2b) { await clickRowOpen(found2b.handle, { timeout: 8000 }); await page.waitForTimeout(500); }
@@ -343,8 +344,8 @@ function deepUrl(port, params) {
     var uniqInvDoc = String(Date.now() + 2);
     try {
       await page.goto(deepUrl(port, { login: 'GardenAdmin', window: 183 }), { waitUntil: 'load' });
-      await page.waitForSelector('#idmp-toolbar button[title^="New record"]', { timeout: 20000 });
-      await clickToolbarBtn(page, 'New record');
+      await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 20000 });
+      await clickToolbarBtn(page, 'new');
       var newAttempt3 = await w.wait([/§INPLACE-NEW table=c_invoice|§AD-MODELVAL-LIVE table=c_invoice/], 6000).catch(function () { return null; });
       var mount3 = await page.$('#idmp-inline-mount [data-col]');
       log('§P2P-NEW-ATTEMPT c_invoice: ' + (newAttempt3 ? newAttempt3.line : 'none captured') + ' mountPresent=' + !!mount3);
@@ -364,7 +365,7 @@ function deepUrl(port, params) {
       await fillField(page, 'c_doctypetarget_id', '123');
       await fillField(page, 'c_bpartner_location_id', '114');
       await fillField(page, 'm_pricelist_id', '102');
-      await clickToolbarBtn(page, 'Save');
+      await clickToolbarBtn(page, 'save');
       var p3 = await waitForCrudPersist(w, 'c_invoice', 15000);
       log('§P2P-SAVE table=c_invoice committed=' + p3.committed + (p3.reason ? ' reason=' + p3.reason : ''));
       if (!p3.committed) throw new Error('c_invoice header create did not persist: ' + p3.reason);
@@ -419,7 +420,7 @@ function deepUrl(port, params) {
       await page.waitForSelector('#idmp-toolbar', { timeout: 20000 });
       await page.waitForTimeout(600);
 
-      await page.click('#idmp-tabstrip >> text=Invoice', { timeout: 8000 }).catch(function () {});
+      await TABS.openTab(page, 'Invoice').catch(function () {});
       await page.waitForTimeout(500);
       var found3b = await rowIdByText(page, uniqInvDoc);
       if (found3b) { await clickRowOpen(found3b.handle, { timeout: 8000 }); await page.waitForTimeout(500); }

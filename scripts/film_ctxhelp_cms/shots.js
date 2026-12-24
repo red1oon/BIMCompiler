@@ -3,6 +3,7 @@
 //   viewport 1280x720 at device scale 1.5 (1920x1080 pixels). Every value the film shows or says comes from the page's own § log, its DOM, or the real red1 door. READ out/shots.log.
 // Usage: node shots.js <bim-ootb main tree>
 'use strict';
+const TABS = require('../erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const fs = require('fs'), path = require('path'), os = require('os'), http = require('http'), { spawnSync } = require('child_process');
 const TREE = path.resolve(process.argv[2]), OUT = path.join(__dirname, process.env.OUTD || 'out'), PAGES = path.join(OUT, 'pages');
 const Q1 = process.env.Q1 || 'How do I close a Sales Order?', LANGS = (process.env.LANGS || 'zh_CN,de_DE,es_ES').split(',');
@@ -45,12 +46,12 @@ async function openMenu(page, con, id, re) { const n = con.length; await page.ev
   // beat 2: Sales Order, the header tab, then Order Line, then a tab with no topic
   n = await openMenu(page, con, 129, /^§HELP_CTX .* type=T id=186 /); F.so = { line: await waitLine(page, con, /^§HELP_CTX .* type=T id=186 /, n), panel: await panelText(page) };
   await shot(page, 'so_header', F.so);
-  n = con.length; await page.evaluate(() => Array.from(document.querySelectorAll('#idmp-tabstrip .idmp-adtab')).find((t) => t.textContent.trim() === 'Order Line').click());
+  n = con.length; await TABS.openTab(page, 'Order Line');
   F.line = { line: await waitLine(page, con, /^§HELP_CTX .* type=T id=187 /, n), panel: await panelText(page) }; await shot(page, 'so_line', F.line);
-  n = con.length; await page.evaluate(() => Array.from(document.querySelectorAll('#idmp-tabstrip .idmp-adtab')).find((t) => t.textContent.trim() === 'Order Tax').click());
+  n = con.length; await TABS.openTab(page, 'Order Tax');
   F.tax = { line: await waitLine(page, con, /^§HELP_CTX .* type=T /, n), panel: await panelText(page) }; await shot(page, 'so_tax', F.tax);
   // beat 3: back on the header; the topic's last line is the link to the guide section where the text stops (F7); the guide itself, its own page
-  n = con.length; await page.evaluate(() => document.querySelectorAll('#idmp-tabstrip .idmp-adtab')[0].click()); await waitLine(page, con, /^§HELP_CTX .* type=T id=186 /, n);
+  n = con.length; await TABS.openTab(page, 0); await waitLine(page, con, /^§HELP_CTX .* type=T id=186 /, n);
   F.more = await page.evaluate(() => { const a = Array.from(document.querySelectorAll('#idmp-howto-ctx a[target="_blank"]')).filter((x) => / …$/.test(x.textContent)).pop(); if (!a) return null; a.scrollIntoView({ block: 'center' }); return { text: a.textContent, href: a.getAttribute('href') }; });
   await shot(page, 'so_more', { more: F.more });
   if (F.more) { const g = await ctx.newPage(); try { await g.goto(F.more.href, { waitUntil: 'networkidle', timeout: 60000 }); await g.waitForTimeout(800);
@@ -72,7 +73,7 @@ async function openMenu(page, con, id, re) { const n = con.length; await page.ev
   await openMenu(page, con, 200038, null); await page.waitForTimeout(1500);   // the window is already open from beat 1: no Find window then
   if (await page.evaluate(() => !!document.querySelector('#idmp-content #idmp-form, #idmp-content .idmp-form'))) { await page.click('#idmp-toolbar [data-tb="toggle"]'); await page.waitForTimeout(900); }
   await page.evaluate(() => { const tr = [...document.querySelectorAll('.idmp-grid tbody tr[data-ad-record]')].find((x) => x.getAttribute('data-ad-record') === '1000000'); if (tr) tr.click(); });
-  await page.waitForTimeout(800); await page.click('#idmp-tabstrip >> text=Message'); await page.waitForTimeout(1500);
+  await page.waitForTimeout(800); await TABS.openTab(page, 'Message'); await page.waitForTimeout(1500);
   await page.click('#idmp-toolbar [data-tb="new"]'); await page.waitForSelector('#idmp-inline-mount [data-col="msgtext"]', { timeout: 10000 }); await page.waitForTimeout(700);
   const ta = page.locator('#idmp-inline-mount [data-col="msgtext"]').first(); await ta.fill(TEXT); await ta.blur().catch(() => {}); await shot(page, 'tenant_typed');
   n = con.length; await page.click('#idmp-toolbar [data-tb="save"]'); await page.waitForTimeout(2500);

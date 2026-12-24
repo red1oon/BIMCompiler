@@ -102,7 +102,6 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await page.mouse.down(); await hold(60); await page.mouse.up(); await hold(280);
   }
   const NEWB = '#idmp-toolbar [data-tb="new"]';
-  const TAB = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
   const NEXT = '#idmp-toolbar button:text-is("▶")';
   async function openMenuById(menuId) {
     const chain = await page.evaluate(id => {
@@ -356,7 +355,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     srv.close();
 
     say('§ERP_FILM_CURSOR clicks=' + clicks + ' cursorOnTarget=' + cursorOk + (clicks === cursorOk ? ' OK' : ' WRONG'));
-  } catch (e) { say('§ERP_FILM_ERROR ' + e.message.split('\n').slice(0, 4).join(' | ')); try { say('§ERP_FILM_DEBUG ' + JSON.stringify(await page.evaluate(() => ({ win: (document.querySelector('.idmp-wintab.active .lbl') || {}).textContent, status: (document.getElementById('idmp-status') || {}).innerText, tb: [...document.querySelectorAll('#idmp-toolbar [data-tb]')].map(b => b.getAttribute('data-tb') + (b.disabled ? '(dis)' : '')), tabs: [...document.querySelectorAll('#idmp-tabstrip .idmp-adtab')].map(t => t.title), ov: !!document.getElementById('__ledger'), form: !!document.getElementById('idmp-form'), inline: !!document.getElementById('idmp-inline-mount') })))); } catch (e2) {} }
+  } catch (e) { say('§ERP_FILM_ERROR ' + e.message.split('\n').slice(0, 4).join(' | ')); try { say('§ERP_FILM_DEBUG ' + JSON.stringify(await page.evaluate(() => ({ win: (document.querySelector('.idmp-wintab.active .lbl') || {}).textContent, status: (document.getElementById('idmp-status') || {}).innerText, tb: [...document.querySelectorAll('#idmp-toolbar [data-tb]')].map(b => b.getAttribute('data-tb') + (b.disabled ? '(dis)' : '')), tabs: window.IdmpGridTab.tabs().map(t => 'TabLevel ' + t.level + ' · ' + t.table), ov: !!document.getElementById('__ledger'), form: !!document.getElementById('idmp-form'), inline: !!document.getElementById('idmp-inline-mount') })))); } catch (e2) {} }
   if (cdp) await cdp.send('Page.stopScreencast').catch(() => {}); await page.waitForTimeout(300).catch(() => {});
   const endTs = Date.now() / 1000;
   fs.writeFileSync(path.join(OUT, 'erp_film.page.log'), PAGELOG.join('\n') + '\n');

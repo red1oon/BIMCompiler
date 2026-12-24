@@ -5,6 +5,7 @@
 // §-log first — READ <out>/erp_film.log (beats + facts) and <out>/erp_film.page.log before any conclusion. Exit code is not evidence.
 // Run:  [ERP_REPO=<worktree>] [BEAT_MIN='{"n1":9.1,…}'] node scripts/film_erp_newclient.js <outDir>   → <outDir>/erp_film_nc.mp4 (24 fps, 1920×1080)
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const { chromium } = require(require('os').homedir() + '/bim-ootb/tests/node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 
@@ -100,7 +101,6 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await page.mouse.down(); await hold(60); await page.mouse.up(); await hold(280);
   }
   const NEWB = '#idmp-toolbar [data-tb="new"]';
-  const TAB = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
   const NEXT = '#idmp-toolbar button:text-is("▶")';
   async function openMenuById(menuId) {
     const chain = await page.evaluate(id => {
@@ -194,7 +194,6 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     };
     if (ONLY) { await castOn(page); await page.mouse.move(720, 400); await beat('n0', ONLY, 'login card in ' + ONLY); await hold(2500); }
     else { await doLogin(); await castOn(page); await page.mouse.move(720, 400); await hold(600); }
-    const TABT = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
     const ensureForm = async () => { if (!(await page.locator('#idmp-inline-mount [data-col]').count())) { await hclick('#idmp-toolbar [data-tb="toggle"]'); await hold(700); } };
     const ensureGrid = async () => { if (!(await page.locator('.idmp-grid tbody tr').count())) { await hclick('#idmp-toolbar [data-tb="toggle"]'); await hold(700); } };
     const dlgMsg = () => page.evaluate(() => [...document.querySelectorAll('#idmp-procdlg .msg')].map(x => x.textContent).join(' || '));
@@ -209,13 +208,13 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     } else {
       await beat('n1', 'en', 'Calendar Year and Period window'); await openWinById(117); await hold(900);
     }
-    const tabNames = await page.$$eval('#idmp-tabstrip .idmp-adtab', e => e.map(x => x.textContent.trim()));
+    const tabNames = await TABS.tabNames(page);
     fact('tabs', tabNames.length + ' ' + JSON.stringify(tabNames));
-    for (let i = 0; i < tabNames.length; i++) { await glide('#idmp-tabstrip .idmp-adtab >> nth=' + i); await hold(650); }
+    for (const i of await page.$$eval('#idmp-detail [data-tab-idx]', e => e.map(x => x.getAttribute('data-tab-idx')))) { await glide('#idmp-detail [data-tab-idx="' + i + '"]'); await hold(650); }   // the child tabs stand in the pane under the form
 
     // n2 a new year, Create Periods
     await beat('n2', 'en', 'New fiscal year');
-    await hclick(TABT('C_Year')); await hold(900);
+    await TABS.openTab(page, { table: 'C_Year' }, { click: hclick }); await hold(900);
     await hclick(NEWB); await page.waitForSelector('#idmp-inline-mount .cfrow', { timeout: 10000 }); await hold(500);
     await htype(F('fiscalyear'), '2031'); await hclick(SAVEB); await page.waitForTimeout(1600);
     const yr = (await tip("SELECT c_year_id AS id FROM c_year WHERE fiscalyear='2031'"))[0]; if (!yr) throw new Error('year 2031 not created');
@@ -234,16 +233,16 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
 
     // n3 the periods and their control rows
     await beat('n3a', 'en', 'Twelve periods');
-    await hclick(TABT('C_Period')); await hold(1200);
+    await TABS.openTab(page, { table: 'C_Period' }, { click: hclick }); await hold(1200);
     await ensureGrid(); await hold(500);
     await glide('.idmp-grid tbody tr >> nth=0'); await hold(1200); await glide('.idmp-grid tbody tr >> nth=-1').catch(() => {}); await hold(1500);
     await beat('n3b', 'en', 'Period Control rows');
-    await hclick(TABT('C_PeriodControl')); await hold(1400); await ensureGrid();
+    await TABS.openTab(page, { table: 'C_PeriodControl' }, { click: hclick }); await hold(1400); await ensureGrid();
     fact('controlRows', (await page.$$eval('.idmp-grid tbody tr', e => e.length)) + ' rows for the first period');
     await glide('.idmp-grid tbody tr >> nth=0'); await hold(2200);
 
     // n4 open the period
-    await hclick(TABT('C_Period')); await hold(1000); await ensureForm(); await hold(500);
+    await TABS.openTab(page, { table: 'C_Period' }, { click: hclick }); await hold(1000); await ensureForm(); await hold(500);
     const p1 = per.length ? (await tip("SELECT c_period_id AS id FROM c_period WHERE c_year_id=" + yr.id + " AND periodno=1"))[0].id : null;
     async function openCloseAll(act, tag, bid, note) {
       if (bid) await beat(bid, 'en', note);
@@ -256,10 +255,10 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     }
     await openCloseAll('O', 'open', 'n4', 'Open/Close All = Open');
     await beat('n4b', 'en', 'rows now open');
-    await hclick(TABT('C_PeriodControl')); await hold(1500); await ensureGrid(); await glide('.idmp-grid tbody tr >> nth=0'); await hold(2000);
+    await TABS.openTab(page, { table: 'C_PeriodControl' }, { click: hclick }); await hold(1500); await ensureGrid(); await glide('.idmp-grid tbody tr >> nth=0'); await hold(2000);
 
     // n5 close, permanently close, try to reopen
-    await hclick(TABT('C_Period')); await hold(1000); await ensureForm(); await hold(400);
+    await TABS.openTab(page, { table: 'C_Period' }, { click: hclick }); await hold(1000); await ensureForm(); await hold(400);
     await openCloseAll('C', 'close', 'n5a', 'Close');
     await openCloseAll('P', 'permanent', 'n5b', 'Permanently close');
     await openCloseAll('O', 'reopen', 'n5c', 'Reopen refused');

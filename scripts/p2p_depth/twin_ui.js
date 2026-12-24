@@ -1,6 +1,7 @@
 // ⚠ DO NOT REMOVE — TWIN side of W-P2P-UI (prompts/ERP_DEPTH_FILM.md §P2P-DEPTH SPEC): the same purchase cycle keyed into the shipped erp/idempiere.html (windows 181/184/183/195), headless,
 // no GPU. READ the log (§P2P_UI twin lines); exit code is not evidence.
 'use strict';
+const TABS = require('../erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const http = require('http'), fs = require('fs'), path = require('path');
 const VENDOR = /^Seed Farm/, PRODUCT = /Mulch/, QTY = '10';
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.css': 'text/css', '.png': 'image/png', '.db': 'application/octet-stream', '.sql': 'text/plain', '.svg': 'image/svg+xml' };
@@ -18,7 +19,7 @@ function make(page, U, say, logs) {
   const pick = async (c, re) => { let o; for (let i = 0; i < 20 && !o; i++) { o = (await opts(c)).find((x) => x.v && re.test(x.t)); if (!o) await w(300); } if (!o) throw new Error('no option ' + c + ' ' + re + ' ' + JSON.stringify((await opts(c)).slice(0, 8))); await U.select(L(F(c, 'select')), o.v); await w(900); return o; };
   const q = (sql) => page.evaluate((s) => window.__crud.withModelTrx((x) => x(s)), sql);
   const save = async () => { const n = logs.length; await click('#idmp-toolbar [data-tb="save"]', 2000); const bad = logs.slice(n).filter((l) => /§CRUD validate .*REJECT|DIALOG/.test(l)); if (bad.length) throw new Error('save refused: ' + bad.join(' | ').slice(0, 300)); };
-  const tab = async (t) => { await click('#idmp-tabstrip .idmp-adtab[title="' + t + '"]', 1200); };
+  const tab = async (t) => { await TABS.openTab(page, t, { click: (s) => click(s) }); await w(1200); };
   const header = async (t) => { await tab(t); if (!(await page.$('#idmp-inline-mount [data-col]'))) await click('#idmp-toolbar [data-tb="toggle"]', 900); };
   const newRec = async () => { await click('#idmp-toolbar [data-tb="new"]', 1200); };
   // §LF-SHELL (bim-ootb #4323): a window is opened from the one search box (Alt+G, tab Menu), as on legacy - the name is typed, the row of that menu entry is picked.

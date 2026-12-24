@@ -11,6 +11,7 @@
 //       FirstCo owner login → customer → vendor → product tax category → payment term → sales order → order line,
 //       ending at the first step the build cannot do yet (a GAP is filmed as a gap, with its measured cause).
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const { chromium } = require(require('os').homedir() + '/bim-ootb/tests/node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 
@@ -159,13 +160,13 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await createBP(CID, HQ, 'iscustomer', 'C-001', 'Acme Retail Sdn Bhd', 'customer');
     // the customer's address: Location tab → New → the Address field (AD_Reference 21) — measured, not assumed
     await beat('address', "the customer's address: Location tab");
-    await hclick('#idmp-tabstrip >> text=Location'); await page.waitForTimeout(900); await newRecord();
+    await TABS.openTab(page, 'Location', { click: hclick }); await page.waitForTimeout(900); await newRecord();
     const loc = await page.$eval(F('c_location_id'), e => ({ tag: e.tagName, type: e.type, value: e.value })).catch(() => null);
     fact('addressControl', JSON.stringify(loc) + ' ref=' + await one("SELECT c.AD_Reference_ID FROM AD_Column c JOIN AD_Table t ON t.AD_Table_ID=c.AD_Table_ID WHERE t.TableName='C_BPartner_Location' AND c.ColumnName='C_Location_ID'"));
     fact('addressRef', await one('SELECT Name FROM AD_Reference WHERE AD_Reference_ID=21'));
     await glide(F('c_location_id')); await hold(2500);
     await hclick('#idmp-toolbar button[title^="Ignore"]'); await page.waitForTimeout(600);
-    await hclick('#idmp-tabstrip >> text=Business Partner'); await page.waitForTimeout(900);
+    await TABS.openTab(page, 'Business Partner', { click: hclick }); await page.waitForTimeout(900);
     await beat('vendor', 'new vendor Kedai Bekalan');
     await createBP(CID, HQ, 'isvendor', 'V-001', 'Kedai Bekalan Sdn Bhd', 'vendor');
 

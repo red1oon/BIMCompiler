@@ -88,7 +88,7 @@ const SCALE = 2;
         return { names: rows.map(r => r.querySelector('.nm').innerText.trim()), rowsY: bx.map(b => b[1] - y0), clip: [x0, y0, x1 - x0, y1 - y0] }; }, s.menuIds);   // rowsY: each row's top inside the crop (cards.js splits a long list at a row boundary)
       if (s.path.length) dom.children = dom.names.slice(1); else dom.children = dom.names;
     } else if (s.kind === 'win') {
-      dom = await pg.evaluate(() => { const m = document.querySelector('#idmp-main').getBoundingClientRect(), c = document.querySelector('#idmp-content').getBoundingClientRect(), tabs = Array.from(document.querySelectorAll('#idmp-main .idmp-adtab')).filter(e => e.offsetParent).map(e => e.innerText.trim());   // the window's own tab elements (any language)
+      dom = await pg.evaluate(() => { const m = document.querySelector('#idmp-main').getBoundingClientRect(), c = document.querySelector('#idmp-content').getBoundingClientRect(), tabs = window.IdmpGridTab.tabs().map(t => t.name.trim());   // the window's own tabs (any language)
         return { tabs: [...new Set(tabs)], clip: [m.x, m.y, m.width, c.y - m.y] }; });
     } else {
       dom = await pg.evaluate(() => { const fsm = document.querySelector('.idmp-docfsm'), b0 = fsm.getBoundingClientRect(), chip = fsm.querySelector('.chip'), btns = Array.from(fsm.querySelectorAll('button')).filter(e => e.offsetParent).map(e => e.innerText.trim());

@@ -16,6 +16,7 @@
 //       FirstCo owner login → customer → vendor → product tax category → payment term → sales order → order line,
 //       ending at the first step the build cannot do yet (a GAP is filmed as a gap, with its measured cause).
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const { chromium } = require(require('os').homedir() + '/bim-ootb/tests/node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 
@@ -115,7 +116,6 @@ const LANGS = ['en_US', 'fr_FR', 'es_ES', 'de_DE', 'ar', 'zh_CN', 'ja_JP', 'ms_M
   const status = () => page.$eval('#idmp-status', e => e.innerText).catch(() => '');
   const opts = (col) => page.$$eval('#idmp-inline-mount select[data-col="' + col + '"] option', o => o.map(x => ({ v: x.value, t: x.text }))).catch(() => []);
   const F = (col, tag) => '#idmp-inline-mount ' + (tag || 'input') + '[data-col="' + col + '"]';
-  const TAB = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
   async function newRecord() { await hclick(NEWB); await page.waitForSelector('#idmp-inline-mount .cfrow', { timeout: 10000 }); await hold(500); }
   async function saveRec() { await hclick(SAVEB); await page.waitForTimeout(1300); }   // FS-19 (§FS2q) made the toggle path enable Save
   async function openMenuById(menuId) {   // folders by data-menu-id (language-proof), opened by hand
@@ -185,7 +185,7 @@ const LANGS = ['en_US', 'fr_FR', 'es_ES', 'de_DE', 'ar', 'zh_CN', 'ja_JP', 'ms_M
     n1 = PAGELOG.length; await saveRec(); fact('customer', last(n1, /§CRUD validate key=c_bpartner /) + ' persist=' + (last(n1, /§CRUD-PERSIST key=c_bpartner /) ? 'yes' : 'NO'));
     // 8 address via the Location editor
     L = nextLang(); await beat('s08', L, 'address: Location editor'); await setLang(L, 'session');
-    await hclick(TAB('C_BPartner_Location')); await page.waitForTimeout(700); await newRecord();
+    await TABS.openTab(page, { table: 'C_BPartner_Location' }, { click: hclick }); await page.waitForTimeout(700); await newRecord();
     await hclick('#idmp-inline-mount [data-loc-edit="c_location_id"]'); await hold(400);
     for (const [k, v] of [['address1', 'Jalan Ampang 1'], ['city', 'Kuala Lumpur'], ['postal', '50450']]) await htype('#idmp-inline-mount [data-loc="' + k + '"]', v);
     const MY = Number(await one("SELECT C_Country_ID FROM C_Country WHERE CountryCode='MY'")); await hselect('#idmp-inline-mount [data-loc="c_country_id"]', MY);
@@ -194,7 +194,7 @@ const LANGS = ['en_US', 'fr_FR', 'es_ES', 'de_DE', 'ar', 'zh_CN', 'ja_JP', 'ms_M
     fact('bpLocation', last(n1, /§CRUD validate key=c_bpartner_location /) + ' persist=' + (last(n1, /§CRUD-PERSIST key=c_bpartner_location /) ? 'yes' : 'NO'));
     // 9 vendor
     L = nextLang(); await beat('s09', L, 'vendor Kedai Bekalan'); await setLang(L, 'session');
-    await hclick(TAB('C_BPartner')); await page.waitForTimeout(700); await newRecord();
+    await TABS.openTab(page, { table: 'C_BPartner' }, { click: hclick }); await page.waitForTimeout(700); await newRecord();
     if (own) await hselect(F('ad_org_id', 'select'), own.v); if (grp) await hselect(F('c_bp_group_id', 'select'), grp.v);
     await htype(F('value'), 'V-001'); await htype(F('name'), 'Kedai Bekalan Sdn Bhd');
     if (!(await page.locator(F('isvendor')).first().isChecked())) await hclick(F('isvendor'));
@@ -224,7 +224,7 @@ const LANGS = ['en_US', 'fr_FR', 'es_ES', 'de_DE', 'ar', 'zh_CN', 'ja_JP', 'ms_M
     const ORD = Number((/§CRUD-CREATE-SEL table=c_order id=(-?\d+)/.exec(last(n1, /§CRUD-CREATE-SEL table=c_order /)) || [])[1]); fact('orderId', ORD);
     // 12 order line: product → price derived
     L = nextLang(); await beat('s12', L, 'order line: price derived'); await setLang(L, 'session');
-    await hclick(TAB('C_OrderLine')); await page.waitForTimeout(700); await newRecord();
+    await TABS.openTab(page, { table: 'C_OrderLine' }, { click: hclick }); await page.waitForTimeout(700); await newRecord();
     const prod = await one('SELECT M_Product_ID FROM M_Product WHERE AD_Client_ID=' + CID + ' ORDER BY M_Product_ID LIMIT 1');
     n1 = PAGELOG.length; await hselect(F('m_product_id', 'select'), prod); await page.waitForTimeout(500);
     fact('fs6', (PAGELOG.slice(n1).filter(l => /§FS6-(PRICE|TAX)/.test(l)).join(' | ')).slice(0, 280));
@@ -233,7 +233,7 @@ const LANGS = ['en_US', 'fr_FR', 'es_ES', 'de_DE', 'ar', 'zh_CN', 'ja_JP', 'ms_M
     fact('line', last(n1, /§CRUD validate key=c_orderline/) + ' persist=' + (last(n1, /§CRUD-PERSIST key=c_orderline/) ? 'yes' : 'NO'));
     // 13 complete
     L = nextLang(); await beat('s13', L, 'Complete'); await setLang(L, 'session');
-    await hclick(TAB('C_Order')); await page.waitForTimeout(700); fact('orderGrid', JSON.stringify(await page.$$eval('tr[data-ad-record]', e => e.map(x => x.getAttribute('data-ad-record'))))); await toForm();
+    await TABS.openTab(page, { table: 'C_Order' }, { click: hclick }); await page.waitForTimeout(700); fact('orderGrid', JSON.stringify(await page.$$eval('tr[data-ad-record]', e => e.map(x => x.getAttribute('data-ad-record'))))); await toForm();
     n1 = PAGELOG.length; await hclick('[data-doc-action="CO"]'); await page.waitForTimeout(2200);
     fact('complete', last(n1, /§CRUD process committed key=c_order/) || 'NONE'); fact('docStatus', await page.evaluate(id => { const c = window.__crud; try { return c.readTip('c_order', id); } catch (e) { return 'ERR'; } }, ORD));
     // 14 backup — signed, through the Help (show me) panel

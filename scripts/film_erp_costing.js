@@ -6,6 +6,7 @@
 // §-log first — READ <out>/erp_film.log (beats + facts) and <out>/erp_film.page.log before any conclusion. Exit code is not evidence.
 // Run:  ERP_REPO=<worktree> [BEAT_MIN='{"h0":9.1,…}'] node scripts/film_erp_costing.js <outDir>   → <outDir>/erp_film_costing.mp4 (24 fps, 1920×1080)
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const { chromium } = require(require('os').homedir() + '/bim-ootb/tests/node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 
@@ -101,7 +102,6 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await page.mouse.down(); await hold(60); await page.mouse.up(); await hold(280);
   }
   const NEWB = '#idmp-toolbar [data-tb="new"]';
-  const TAB = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
   const NEXT = '#idmp-toolbar button:text-is("▶")';
   async function openMenuById(menuId) {
     const chain = await page.evaluate(id => {
@@ -273,12 +273,12 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
       await sel(F('c_bpartner_id', 'select'), (await optBy('c_bpartner_id', /Joe Block/)).v);
       await sel(F('ad_org_id', 'select'), (await optBy('ad_org_id', /^HQ/)).v); await w(900);
       await click(SAVEB); await page.waitForTimeout(1600);
-      await click('#idmp-tabstrip .idmp-adtab[title="TabLevel 1 · C_OrderLine"]'); await w(1000);
+      await TABS.openTab(page, 'TabLevel 1 · C_OrderLine', { click: click }); await w(1000);
       await click(NEWB); await w(900);
       await sel(F('m_product_id', 'select'), (await optBy('m_product_id', prod || /Mulch/)).v); await w(700);
       await typ(F('qtyentered'), '1'); await w(700);
       await click(SAVEB); await page.waitForTimeout(1800);
-      await click('#idmp-tabstrip .idmp-adtab[title="TabLevel 0 · C_Order"]'); await w(900);
+      await TABS.openTab(page, 'TabLevel 0 · C_Order', { click: click }); await w(900);
       if (!(await page.evaluate(() => !!document.querySelector('#idmp-content #idmp-form, #idmp-content .idmp-form')))) { await click('#idmp-toolbar [data-tb="toggle"]'); await w(900); }
       n1 = PAGELOG.length; await click('[data-doc-action="CO"]'); await page.waitForTimeout(4200);
       fact('sale.' + label + '.post', PAGELOG.slice(n1).filter(l => /§MODEL-POST table=(m_inout|c_invoice)/.test(l)).map(l => l.slice(0, 200)).join(' ; ')); await w(1200);
@@ -334,7 +334,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await hold(3500); await liveFor(6000);
     await beat('end', 'en', 'closing'); await hold(6500); await beat('fin', 'en', '');
     say('§ERP_FILM_CURSOR clicks=' + clicks + ' cursorOnTarget=' + cursorOk + (clicks === cursorOk ? ' OK' : ' WRONG'));
-  } catch (e) { say('§ERP_FILM_ERROR ' + e.message.split('\n').slice(0, 4).join(' | ')); try { say('§ERP_FILM_DEBUG ' + JSON.stringify(await page.evaluate(() => ({ win: (document.querySelector('.idmp-wintab.active .lbl') || {}).textContent, status: (document.getElementById('idmp-status') || {}).innerText, tb: [...document.querySelectorAll('#idmp-toolbar [data-tb]')].map(b => b.getAttribute('data-tb') + (b.disabled ? '(dis)' : '')), tabs: [...document.querySelectorAll('#idmp-tabstrip .idmp-adtab')].map(t => t.title), ov: !!document.getElementById('__ledger'), form: !!document.getElementById('idmp-form'), inline: !!document.getElementById('idmp-inline-mount') })))); } catch (e2) {} }
+  } catch (e) { say('§ERP_FILM_ERROR ' + e.message.split('\n').slice(0, 4).join(' | ')); try { say('§ERP_FILM_DEBUG ' + JSON.stringify(await page.evaluate(() => ({ win: (document.querySelector('.idmp-wintab.active .lbl') || {}).textContent, status: (document.getElementById('idmp-status') || {}).innerText, tb: [...document.querySelectorAll('#idmp-toolbar [data-tb]')].map(b => b.getAttribute('data-tb') + (b.disabled ? '(dis)' : '')), tabs: window.IdmpGridTab.tabs().map(t => 'TabLevel ' + t.level + ' · ' + t.table), ov: !!document.getElementById('__ledger'), form: !!document.getElementById('idmp-form'), inline: !!document.getElementById('idmp-inline-mount') })))); } catch (e2) {} }
   if (cdp) await cdp.send('Page.stopScreencast').catch(() => {}); await page.waitForTimeout(300).catch(() => {});
   const endTs = Date.now() / 1000;
   fs.writeFileSync(path.join(OUT, 'erp_film.page.log'), PAGELOG.join('\n') + '\n');
