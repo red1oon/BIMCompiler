@@ -114,7 +114,7 @@ const short = k => k.split(' ').filter(x => !/=-$/.test(x)).join(' ').replace(/c
     }
   }
   // ---- a sale whose shipment is made while the order completes (POS order): the release is read outside that transaction, so there is none (Doc_Order.java:655). Twin: the kernel's composite.
-  const day = pg("SELECT to_char(now(),'YYYY-MM-DD') AS d")[0].d, f = { AD_Org_ID: 11, IsSOTrx: 'Y', C_DocTypeTarget_ID: 135, C_DocType_ID: 135, C_BPartner_ID: 112, C_BPartner_Location_ID: 108, Bill_BPartner_ID: 112, Bill_Location_ID: 108, M_Warehouse_ID: 103, M_PriceList_ID: 101, C_Currency_ID: 100, C_PaymentTerm_ID: 105, SalesRep_ID: 101, PaymentRule: 'P', DeliveryRule: 'A', InvoiceRule: 'I', DateOrdered: day, DateAcct: day, DatePromised: day };
+  const day = pg("SELECT to_char(now(),'YYYY-MM-DD') AS d")[0].d, f = { AD_Org_ID: 11, IsSOTrx: 'Y', C_DocTypeTarget_ID: 135, C_DocType_ID: 135, C_BPartner_ID: 112, C_BPartner_Location_ID: 108, Bill_BPartner_ID: 112, Bill_Location_ID: 108, M_Warehouse_ID: 103, M_PriceList_ID: 101, C_Currency_ID: 100, C_PaymentTerm_ID: 105, SalesRep_ID: 101, PaymentRule: 'P', DeliveryRule: 'A', InvoiceRule: 'I', DocStatus: 'DR', DocAction: 'CO', DateOrdered: day, DateAcct: day, DatePromised: day };
   const E = rows => rows.filter(isC).map(x => [x.c_acctschema_id, x.postingtype, x.account_id, Number(x.amtsourcedr), Number(x.amtsourcecr), Number(x.amtacctdr), Number(x.amtacctcr), Number(x.qty), norm('m', x.m_product_id)].join(':')).sort();
   let intrx = 'INCONCLUSIVE', intrxWhy = '';
   try {
