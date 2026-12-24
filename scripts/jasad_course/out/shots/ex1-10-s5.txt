@@ -1,0 +1,35 @@
+$ cf ad C_Invoice.DocStatus
+Step     Kind             Name                                              Owner     At                        Legacy             Note
+field    dictionary       C_Invoice.DocStatus                               entity D                                               List · mandatory · default DR · values ??,AP,CL,CO,DR,IN,IP…
+field    name             Document Status                                                                                          The Document Status indicates the status of a document at t…
+field    value            ??                                                                                                       Unknown
+field    value            AP                                                                                                       Approved
+field    value            CL                                                                                                       Closed
+field    value            CO                                                                                                       Completed
+field    value            DR                                                                                                       Drafted
+field    value            IN                                                                                                       Invalid
+field    value            IP                                                                                                       In Progress
+field    value            NA                                                                                                       Not Approved
+field    value            RE                                                                                                       Reversed
+field    value            VO                                                                                                       Voided
+field    value            WC                                                                                                       Waiting Confirmation
+field    value            WP                                                                                                       Waiting Payment
+field    shown on         Business Partner Info > Partner Invoices
+field    shown on         Invoice Payment Schedule > Invoice
+field    shown on         Purchase Invoice and Credit/Debit Note > Invoice
+field    shown on         Sales Invoice and Credit/Debit Note > Invoice
+field    shown on         Sales Rep Info > Invoices
+on save  model            initialDefaults                                   core@0    erp/model_invoice.js:591  MInvoice.java:438
+on save  model            beforeSave                                        core@0    erp/model_invoice.js:595
+on save  doc action       C_Invoice                                         core@0    erp/model_invoice.js:647
+on save  model validator  MInvoice.issotrxFromWindow (BEFORE_SAVE)          base      erp/ad_modelval.js:531
+on save  model validator  MInvoice.bpDefaults (BEFORE_SAVE)                 base      erp/ad_modelval.js:544
+on save  model validator  MInvoice.priceListDefault (BEFORE_SAVE)           base      erp/ad_modelval.js:565
+on save  model validator  MInvoice.currencyFromPriceList (BEFORE_SAVE)      base      erp/ad_modelval.js:576
+on save  model validator  MInvoice.salesRepFromCtx (BEFORE_SAVE)            base      erp/ad_modelval.js:585
+on save  model validator  MInvoice.docTypeTargetDefault (BEFORE_SAVE)       base      erp/ad_modelval.js:590
+on save  model validator  MInvoice.paymentTermDefault (BEFORE_SAVE)         base      erp/ad_modelval.js:600
+on save  model validator  MInvoice.priceListImmutable (BEFORE_SAVE)         base      erp/ad_modelval.js:608
+on save  model validator  MInvoice.currencyRateOverride (BEFORE_SAVE)       base      erp/ad_modelval.js:614
+31 row(s)
+§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=3138 tables=1004 columns=26161 list_values=1546 windows=375 sites=331

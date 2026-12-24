@@ -1,83 +1,87 @@
 $ cf impact modeller/lod/lod_ui.js syncTables --limit 100
-Level  Kind              Name                                            File                                  Line  Function         Certainty  Why                           LastVerdict
-0      function          syncTables                                      modeller/lod/lod_ui.js                50    syncTables       EXACT
-1      writes table      element_parts                                   modeller/lod/lod_ui.js                55    syncTables       EXACT      creates / alters
-1      writes table      upgrade_changes                                 modeller/lod/lod_ui.js                56    syncTables       EXACT      creates / alters
-1      writes table      element_parts                                   modeller/lod/lod_ui.js                57    syncTables       EXACT
-1      writes table      upgrade_changes                                 modeller/lod/lod_ui.js                57    syncTables       EXACT
-1      writes table      element_parts                                   modeller/lod/lod_ui.js                59    syncTables       EXACT
-1      writes table      upgrade_changes                                 modeller/lod/lod_ui.js                63    syncTables       EXACT
-2      reads that table  element_parts                                   modeller/arc_editable.js              285   buildSeedOps     EXACT      element_parts
-2      reads that table  element_parts                                   modeller/arc_editable.js              475   buildSeedOps     EXACT      element_parts
-2      reads that table  element_parts                                   modeller/dxf2bim/ifc_extract_core.js  1316  mergeElements    EXACT      element_parts
-2      reads that table  element_parts                                   modeller/dxf2bim/std2d.js             85    loadModel        EXACT      element_parts
-2      reads that table  element_parts                                   viewer/ifc_export_shared.js           81    collect          EXACT      element_parts
-2      reads that table  element_parts                                   viewer/main.js                        1422  initViewer       EXACT      element_parts
-2      reads that table  element_parts                                   viewer/parts_view.js                  59    A.partsView      EXACT      element_parts
-2      reads that table  element_parts                                   viewer/parts_view.js                  69    A.partsViewRows  EXACT      element_parts
-2      reads that table  upgrade_changes                                 modeller/lod/lod_ui.js                121   changeListText   EXACT      upgrade_changes
-2      reads that table  upgrade_changes                                 modeller/lod/lod_ui.js                194   exportIfc        EXACT      upgrade_changes
-2      reads that table  upgrade_changes                                 viewer/ifc_export_shared.js           79    collect          UNKNOWN    upgrade_changes
-2      called by         syncTables                                      modeller/lod/lod_ui.js                27    boot             EXACT      calls syncTables (same file)
-2      called by         syncTables                                      modeller/lod/lod_ui.js                107   runPack          EXACT      calls syncTables (same file)
-2      called by         syncTables                                      modeller/lod/lod_ui.js                120   changeListText   EXACT      calls syncTables (same file)
-2      called by         syncTables                                      modeller/lod/lod_ui.js                194   exportIfc        EXACT      calls syncTables (same file)
-3      proved by         modeller/tests/witness_arc_editable.js          modeller/arc_editable.js                                     PROVES     element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_lodup_beambars.js        modeller/lod/lod_ui.js                                       NAMES      syncTables                    no run recorded
-3      proved by         modeller/tests/witness_lodup_gussets.js         modeller/lod/lod_ui.js                                       NAMES      syncTables                    no run recorded
-3      proved by         modeller/tests/witness_lodup_joints.js          modeller/lod/lod_ui.js                                       NAMES      syncTables                    no run recorded
-3      proved by         modeller/tests/witness_lodup_layers.js          modeller/lod/lod_ui.js                                       NAMES      syncTables                    no run recorded
-3      proved by         modeller/tests/witness_lodup_welds.js           modeller/lod/lod_ui.js                                       NAMES      syncTables                    no run recorded
-3      proved by         geomapping/tests/witness_wire.js                modeller/arc_editable.js                                     NAMES      element_parts                 no run recorded
-3      proved by         modeller/tests/witness_dagevu_engine.js         modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_e2e_layers_residents.js  modeller/arc_editable.js                                     NAMES      element_parts                 no run recorded
-3      proved by         modeller/tests/witness_edit_report_coverage.js  modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_insert_opening.js        modeller/arc_editable.js                                     NAMES      element_parts                 no run recorded
-3      proved by         modeller/tests/witness_item_drag_gate.js        modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_mod_parts.js             modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_opening_slide.js         modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_room_move.js             modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_room_move_roundtrip.js   modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_sdg_cascade.js           modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_sdg_gate.js              modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_seed_no_substrate.js     modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_slide_real_wall.js       modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_stretch_ride.js          modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
-3      proved by         scripts/tests/witness_setup.js                  modeller/arc_editable.js                                     NAMES      element_parts                 no run recorded
-3      proved by         modeller/tests/witness_building_type_export.js  modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 no run recorded
-3      proved by         modeller/tests/witness_ifc_grid.js              modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 no run recorded
-3      proved by         modeller/tests/witness_native_circuits.js       modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 no run recorded
-3      proved by         modeller/tests/witness_one_frame.js             modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 no run recorded
-3      proved by         modeller/tests/witness_pset_native.js           modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 no run recorded
-3      proved by         modeller/tests/witness_reg_report_ui.js         modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_dxf_door_swings.js       modeller/dxf2bim/std2d.js                                    NAMES      element_parts                 PASS (from exit code)
-3      proved by         modeller/tests/witness_dxf_section_cut.js       modeller/dxf2bim/std2d.js                                    NAMES      element_parts                 PASS (from exit code)
-3      proved by         viewer/tests/witness_ifc_export_sel.js          viewer/ifc_export_shared.js                                  NAMES      element_parts                 no run recorded
-3      proved by         nl/tests/witness_controls.js                    viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         scripts/tests/witness_bump.js                   viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         tests/test_s282b_panel_nav.js                   viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         tests/whitebox_regression.js                    viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/_split_families.js                 viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/probe_sim_readers.js               viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_clash_open_request.js      viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_clash_reply.js             viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_desk_hints.js              viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_go_there.js                viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_lazy_rows.js               viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_phone_axe.js               viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_prov_totals.js             viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_seam_w3_badge_clash.js     viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_sim_readers.js             viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_talk_default.js            viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_vacuous_tag_guards.js      viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_zoom_linkback_node.js      viewer/main.js                                               NAMES      element_parts                 no run recorded
-3      proved by         viewer/tests/witness_parts_view.js              viewer/parts_view.js                                         NAMES      element_parts                 no run recorded
-3      reaches users as  lazy                                            modeller/lod/lod_ui.js                                                  syncTables
-3      reaches users as  boot                                            modeller/arc_editable.js                                                element_parts
-3      reaches users as  lazy                                            modeller/dxf2bim/ifc_extract_core.js                                    element_parts
-3      reaches users as  not in modules.json                             modeller/dxf2bim/std2d.js                                               element_parts
-3      reaches users as  boot                                            viewer/ifc_export_shared.js                                             element_parts
-3      reaches users as  boot                                            viewer/main.js                                                          element_parts
-3      reaches users as  lazy                                            viewer/parts_view.js                                                    element_parts
-79 row(s)
-§IMPACT file=modeller/lod/lod_ui.js function=syncTables line=50 writes=6 readers=9 summarised=0 callers=4 proves=1 names=49
+Level  Kind              Name                                               File                                  Line  Function         Certainty  Why                           LastVerdict
+0      function          syncTables                                         modeller/lod/lod_ui.js                50    syncTables       EXACT
+1      writes table      element_parts                                      modeller/lod/lod_ui.js                55    syncTables       EXACT      creates / alters
+1      writes table      upgrade_changes                                    modeller/lod/lod_ui.js                56    syncTables       EXACT      creates / alters
+1      writes table      element_parts                                      modeller/lod/lod_ui.js                57    syncTables       EXACT
+1      writes table      upgrade_changes                                    modeller/lod/lod_ui.js                57    syncTables       EXACT
+1      writes table      element_parts                                      modeller/lod/lod_ui.js                59    syncTables       EXACT
+1      writes table      upgrade_changes                                    modeller/lod/lod_ui.js                63    syncTables       EXACT
+2      reads that table  element_parts                                      modeller/arc_editable.js              297   buildSeedOps     EXACT      element_parts
+2      reads that table  element_parts                                      modeller/arc_editable.js              494   buildSeedOps     EXACT      element_parts
+2      reads that table  element_parts                                      modeller/dxf2bim/ifc_extract_core.js  1319  mergeElements    EXACT      element_parts
+2      reads that table  element_parts                                      modeller/dxf2bim/std2d.js             85    loadModel        EXACT      element_parts
+2      reads that table  element_parts                                      viewer/ifc_export_shared.js           81    collect          EXACT      element_parts
+2      reads that table  element_parts                                      viewer/main.js                        1422  initViewer       EXACT      element_parts
+2      reads that table  element_parts                                      viewer/parts_view.js                  59    A.partsView      EXACT      element_parts
+2      reads that table  element_parts                                      viewer/parts_view.js                  69    A.partsViewRows  EXACT      element_parts
+2      reads that table  upgrade_changes                                    modeller/lod/lod_ui.js                121   changeListText   EXACT      upgrade_changes
+2      reads that table  upgrade_changes                                    modeller/lod/lod_ui.js                194   exportIfc        EXACT      upgrade_changes
+2      reads that table  upgrade_changes                                    viewer/ifc_export_shared.js           79    collect          UNKNOWN    upgrade_changes
+2      called by         syncTables                                         modeller/lod/lod_ui.js                27    boot             EXACT      calls syncTables (same file)
+2      called by         syncTables                                         modeller/lod/lod_ui.js                107   runPack          EXACT      calls syncTables (same file)
+2      called by         syncTables                                         modeller/lod/lod_ui.js                120   changeListText   EXACT      calls syncTables (same file)
+2      called by         syncTables                                         modeller/lod/lod_ui.js                194   exportIfc        EXACT      calls syncTables (same file)
+3      proved by         common/tests/witness_dict_save.js                  modeller/lod/lod_ui.js                                       PROVES     syncTables                    no run recorded
+3      proved by         modeller/tests/witness_arc_editable.js             modeller/arc_editable.js                                     PROVES     element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_lodup_beambars.js           modeller/lod/lod_ui.js                                       NAMES      syncTables                    no run recorded
+3      proved by         modeller/tests/witness_lodup_gussets.js            modeller/lod/lod_ui.js                                       NAMES      syncTables                    no run recorded
+3      proved by         modeller/tests/witness_lodup_joints.js             modeller/lod/lod_ui.js                                       NAMES      syncTables                    no run recorded
+3      proved by         modeller/tests/witness_lodup_layers.js             modeller/lod/lod_ui.js                                       NAMES      syncTables                    no run recorded
+3      proved by         modeller/tests/witness_lodup_welds.js              modeller/lod/lod_ui.js                                       NAMES      syncTables                    no run recorded
+3      proved by         devtools/code-facts/tests/witness_cf_pset_flow.js  modeller/arc_editable.js                                     NAMES      element_parts                 no run recorded
+3      proved by         geomapping/tests/witness_wire.js                   modeller/arc_editable.js                                     NAMES      element_parts                 no run recorded
+3      proved by         modeller/tests/node_page.js                        modeller/arc_editable.js                                     NAMES      element_parts                 no run recorded
+3      proved by         modeller/tests/witness_dagevu_engine.js            modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_e2e_layers_residents.js     modeller/arc_editable.js                                     NAMES      element_parts                 no run recorded
+3      proved by         modeller/tests/witness_edit_report_coverage.js     modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_insert_opening.js           modeller/arc_editable.js                                     NAMES      element_parts                 no run recorded
+3      proved by         modeller/tests/witness_item_drag_gate.js           modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_mod_parts.js                modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_opening_slide.js            modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_room_move.js                modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_room_move_roundtrip.js      modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_sdg_cascade.js              modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_sdg_gate.js                 modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_seed_no_substrate.js        modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_slide_real_wall.js          modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_stretch_ride.js             modeller/arc_editable.js                                     NAMES      element_parts                 PASS (from exit code)
+3      proved by         scripts/tests/witness_setup.js                     modeller/arc_editable.js                                     NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_rvt_refuse_standin.js         modeller/arc_editable.js                                     NAMES      element_parts                 no run recorded
+3      proved by         modeller/tests/witness_building_type_export.js     modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 no run recorded
+3      proved by         modeller/tests/witness_ifc_grid.js                 modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 no run recorded
+3      proved by         modeller/tests/witness_native_circuits.js          modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 no run recorded
+3      proved by         modeller/tests/witness_one_frame.js                modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 no run recorded
+3      proved by         modeller/tests/witness_pset_native.js              modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 no run recorded
+3      proved by         modeller/tests/witness_reg_report_ui.js            modeller/dxf2bim/ifc_extract_core.js                         NAMES      element_parts                 FAIL (from exit code)
+3      proved by         modeller/tests/witness_dxf_door_swings.js          modeller/dxf2bim/std2d.js                                    NAMES      element_parts                 PASS (from exit code)
+3      proved by         modeller/tests/witness_dxf_section_cut.js          modeller/dxf2bim/std2d.js                                    NAMES      element_parts                 PASS (from exit code)
+3      proved by         viewer/tests/witness_ifc_export_sel.js             viewer/ifc_export_shared.js                                  NAMES      element_parts                 no run recorded
+3      proved by         nl/tests/witness_controls.js                       viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         scripts/tests/witness_bump.js                      viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         tests/test_s282b_panel_nav.js                      viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         tests/whitebox_regression.js                       viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/_split_families.js                    viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/probe_sim_readers.js                  viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_clash_open_request.js         viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_clash_reply.js                viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_desk_hints.js                 viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_go_there.js                   viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_lazy_rows.js                  viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_phone_axe.js                  viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_prov_totals.js                viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_seam_w3_badge_clash.js        viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_sim_readers.js                viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_talk_default.js               viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_vacuous_tag_guards.js         viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_zoom_linkback_node.js         viewer/main.js                                               NAMES      element_parts                 no run recorded
+3      proved by         viewer/tests/witness_parts_view.js                 viewer/parts_view.js                                         NAMES      element_parts                 no run recorded
+3      reaches users as  lazy                                               modeller/lod/lod_ui.js                                                  syncTables
+3      reaches users as  boot                                               modeller/arc_editable.js                                                element_parts
+3      reaches users as  lazy                                               modeller/dxf2bim/ifc_extract_core.js                                    element_parts
+3      reaches users as  not in modules.json                                modeller/dxf2bim/std2d.js                                               element_parts
+3      reaches users as  boot                                               viewer/ifc_export_shared.js                                             element_parts
+3      reaches users as  boot                                               viewer/main.js                                                          element_parts
+3      reaches users as  lazy                                               viewer/parts_view.js                                                    element_parts
+83 row(s)
+§IMPACT file=modeller/lod/lod_ui.js function=syncTables line=50 writes=6 readers=9 summarised=0 callers=4 proves=2 names=52

@@ -1,0 +1,16 @@
+$ cf q @window-of erp/ad_modelval.js --limit 12
+Table      Mode     Places  Window                                  Tab
+c_order    on save  15      Business Partner Info                   Partner Orders
+c_order    on save  15      Purchase Order                          Purchase Order
+c_order    on save  15      Sales Opportunity                       Quote/Order
+c_order    on save  15      Sales Order                             Order
+c_order    on save  15      Sales Rep Info                          Orders
+c_payment  on save  11      Bank/Cash Transfer                      Payments
+c_payment  on save  11      Business Partner Info                   Partner Payments
+c_payment  on save  11      Payment Batch                           Payment
+c_payment  on save  11      Payment and Receipt                     Payment
+c_invoice  on save  9       Business Partner Info                   Partner Invoices
+c_invoice  on save  9       Invoice Payment Schedule                Invoice
+c_invoice  on save  9       Purchase Invoice and Credit/Debit Note  Invoice
+87 row(s), 75 more not shown (--limit 87, or --json)
+§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=2821 tables=1004 columns=26161 list_values=1546 windows=375 sites=331

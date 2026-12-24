@@ -1,0 +1,27 @@
+$ cf ad C_Invoice --limit 12
+Column                  Name                  Reference     Holds                   Mandatory  OnChange                 Rule                                             Button
+AD_Client_ID            Tenant                Table Direct  -> AD_Client            Y                                   AD_Client Trx Security validation
+AD_Org_ID               Organization          Table Direct  -> AD_Org               Y                                   AD_Org Trx Security validation
+AD_User_ID              User/Contact          Table Direct  -> AD_User                                                  AD_User BPartner
+C_Activity_ID           Activity              Table Direct  -> C_Activity                                               C_Activity (Trx)
+C_BPartner_ID           Business Partner      Search        -> C_BPartner           Y          CalloutInvoice.bPartner  C_BPartner (Trx)
+C_BPartner_Location_ID  Partner Location      Table Direct  -> C_BPartner_Location  Y                                   C_BPartner_Loc BillTo
+C_Campaign_ID           Campaign              Table Direct  -> C_Campaign                                               C_Campaign (Trx)
+C_CashLine_ID           Cash Journal Line     Search        -> C_CashLine
+C_Charge_ID             Charge                Table         -> C_Charge
+C_Currency_ID           Currency              Table Direct  -> C_Currency           Y
+C_DocTypeTarget_ID      Target Document Type  Table         -> C_DocType            Y          CalloutInvoice.docType   C_DocTypeTarget AR/AP Invoices and Credit Memos
+C_DocType_ID            Document Type         Table Direct  -> C_DocType            Y                                   C_DocType AR/AP Invoices and Credit Memos
+76 row(s), 64 more not shown (--limit 76, or --json)
+
+where a user meets it:
+Menu                                    Window                                  Tab               Level  ReadOnly
+Business Partner Info                   Business Partner Info                   Partner Invoices  1      Y
+Invoice Payment Schedule                Invoice Payment Schedule                Invoice           0      N
+Purchase Invoice and Credit/Debit Note  Purchase Invoice and Credit/Debit Note  Invoice           0      N
+Sales Invoice and Credit/Debit Note     Sales Invoice and Credit/Debit Note     Invoice           0      N
+Sales Rep Info                          Sales Rep Info                          Invoices          1      Y
+5 row(s)
+
+the code on it: code-facts q @writers c_invoice · q @readers c_invoice · one column: code-facts ad C_Invoice.<Column>
+§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=2922 tables=1004 columns=26161 list_values=1546 windows=375 sites=331

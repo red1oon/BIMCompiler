@@ -1,7 +1,8 @@
 $ cf check
 §SHIP_SYNTAX files=1 verdict=PASS vs=HEAD
-§SHIP_AUDIT verdict=PASS §SW_AUDIT_SUMMARY 341 found, 0 missing, 0 known-missing, 341 total
-§SHIP_BUMP app=erp verdict=PASS precached_files_changed=0 cache_version=v1249
-§SHIP_BUMP app=modeller verdict=PASS precached_files_changed=0 cache_version=v479
-§SHIP_BUMP app=viewer verdict=FAIL precached_files_changed=1 cache_version=v2048 (unchanged) first=viewer/vo_approve.js  → bump CACHE_VERSION in viewer/sw.js (node scripts/bump.js)
+§SHIP_SW verdict=PASS apps=3 written=3 fails=0
+§SHIP_AUDIT verdict=PASS §SW_AUDIT_SUMMARY 344 found, 0 missing, 0 known-missing, 344 total
+§SHIP_BUMP app=erp verdict=PASS stale_codes=0 cache_version=v7bec4271 (derived from the files: nothing to raise)
+§SHIP_BUMP app=modeller verdict=PASS stale_codes=0 cache_version=v9fd74e64 (derived from the files: nothing to raise)
+§SHIP_BUMP app=viewer verdict=FAIL stale_codes=1 first: viewer/vo_approve.js changed but viewer/viewer.html:1147 still says ?v=bceb3b57; run: node scripts/bump.js viewer/vo_approve.js --write
 §SHIP_CHECK verdict=FAIL stopped_at=bump
