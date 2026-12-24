@@ -1,0 +1,38 @@
+§CHK_HAND_VERDICT PASS shown=634 in_the_take=634 red(a key left out)=caught
+§CHK_NUMBER beat=second said=Four source=cmd_keep2.log there=4
+§CHK_NUMBER beat=diff said=Two source=cmd_diff.log there=2
+§CHK_NUMBER beat=gate said=Two source=cmd_gate.log there=2
+§CHK_NUMBER beat=second said=ninety-one source=cmd_keep2.log there=4
+§CHK_NUMBERS_VERDICT PASS numbers_said=3 wrong=[] red(ninety-one)=caught
+§CHK_SCREEN_VERDICT PASS texts=21 not_in_the_logs=[] red(a changed row)=caught
+§CHK_MEANS_VERDICT PASS close_ups=17 of 17 text_past_its_box=0
+§CHK_GUIDE_VERDICT PASS §FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/JASADDeveloperGuide/#6-saving-through-the-dictionary-a-pilot http=200 anchor=Y
+§K2 OK   run 5.54-14.22 keys=101 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.4 dB (gap 162.6) | film peak -8.7 dBFS
+§K2 OK   run 37.62-40.89 keys=35 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.4 dB (gap 162.6) | film peak -8.4 dBFS
+§K2 OK   run 49.88-60.93 keys=84 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.4 dB (gap 162.6) | film peak -8.4 dBFS
+§K2 OK   run 71.42-83.02 keys=129 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.4 dB (gap 162.6) | film peak -8.1 dBFS
+§K2 OK   run 92.62-99.89 keys=50 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.4 dB (gap 162.6) | film peak -8.0 dBFS
+§K2 OK   run 109.88-119.52 keys=107 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.4 dB (gap 162.6) | film peak -8.7 dBFS
+§K2 OK   run 138.71-142.14 keys=24 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.4 dB (gap 162.6) | film peak -8.5 dBFS
+§K2 OK   run 161.46-175.60 keys=104 returns=3 | voice over it: none | voice-only track there -180.0 dB vs voice -17.4 dB (gap 162.6) | film peak -8.0 dBFS
+§K2_VERDICT PASS runs=8 bad=0 mean_key_peak=-8.3 dBFS
+§CHK_K2_VERDICT PASS §K2_VERDICT PASS runs=8 bad=0 mean_key_peak=-8.3 dBFS
+§CHK_DECODE_VERDICT PASS errors=0
+§CHK_FRAMES_VERDICT PASS 5234 of 5234
+§CHK_BLACK_VERDICT PASS []
+§CHK_LOUD_VERDICT PASS I=-17.1 LUFS
+§CHK_SILENCE_VERDICT PASS runs over 2 s=[(202.1, 204.1), (206.5, 218.1)] over 5 s in the story=[]
+§CHK_ASR beat=cover words_heard=1.00 | I changed the way one save is written. How do I know that it still saves the same thing?
+§CHK_ASR beat=fail words_heard=1.00 | We ask its witness.  A witness is our JUnit test, a script that says pass or fail.  It says fail.  Read why before you worry.  There is one more save in this file that is still written by hand.  It gives the file and the line.  The rule is, a file moves all its saves or says why one stays.
+§CHK_ASR beat=second words_heard=1.00 | Here it is. This one saves the dates of a phase.  Four question marks. Which value goes where? I have to count.
+§CHK_ASR beat=keep2 words_heard=0.95 | The same steps as before, first keep the old statement.  That means, as it was in the last commit, the file has been edited since.
+§CHK_ASR beat=move words_heard=1.00 | Then write the new one by name.  Start finish, duration.  Each one beside its value.  Now I do not have to count.  value. Now I do not have to count.
+§CHK_ASR beat=diff words_heard=0.95 | Before the proof, read the whole change.  Minus is the old line, plus is the new one.  New saves have changed, and nothing else.
+§CHK_ASR beat=pass words_heard=0.97 | And now I ask the witness again.  Pass.  It ran the old statement, the one we kept, and the new call on the same rose.  And it compared the SQL that Dick Save writes with the old SQL.  The same.  So nobody who reads that table will notice.
+§CHK_ASR beat=gate words_heard=0.98 | One last question. The gate. It holds a few counts that may only get better. This one  counts the saves still written by hand, too fewer than before.  So nobody can add a new one unseen. If the count goes up, the gate says worse,  and the change is stopped.
+§CHK_ASR beat=back words_heard=1.00 | This was practice so we put both files back.  Status prints nothing.  The tree is clean.
+§CHK_ASR beat=answer words_heard=1.00 | So, how do I know I asked who depends on it?  I kept the old statement before I changed it.  The witness ran both and found no difference.  And the count of old saves went down.  That is change it and prove it.  One limit it proves what is saved.  It does not look at the screen.
+§CHK_ASR beat=trial words_heard=1.00 | Still on trial, testers are welcome.
+§CHK_ASR_VERDICT PASS under 0.70: []
+§CHK_PRIVACY_VERDICT PASS frames_read=218 on_screen_hits=[] in_the_takes_text=[]
+§FILM_CHECKS ep=C2 PASS not_passed=0

@@ -172,10 +172,10 @@ Short films show the same tools at work, one topic each. Where a film shows what
 | Tutorial 07 | [The touch panel: the ERP picture](https://www.youtube.com/watch?v=i50-5o0h2Ls&list=PLBhFUndvc2q4) | What a function would touch, drawn on the trade cycle | 1:16 |  |
 | Tutorial 08 | [The writers contract: the safety net](https://www.youtube.com/watch?v=LFW6kDgjl44&list=PLBhFUndvc2q4) | How a second writer of a table is stopped | 1:23 | exercise [3.2](#ex-3-2); Case study 01, part 2: a check that refuses, and says why |
 | Tutorial 09 | Ask the business dictionary | From a window, a table or a column you know to the line of code behind it | 2:53 | exercise [1.10](#ex-1-10) |
-| Tutorial 10 | What did my change break? | One column renamed, and every statement that still uses the old name | 2:21 | exercise [3.7](#ex-3-7); Case study 01, part 1: a wrong column name, caught |
+| Tutorial 10 | What did my change break? | One column renamed, and every statement that still uses the old name | 2:18 | exercise [3.7](#ex-3-7); Case study 01, part 1: a wrong column name, caught |
 | Tutorials 01 to 08 | The complete series in one film | The eight tutorials above, joined | 7:13 |  |
 | Case study 01, part 1 | Change it | One save, moved from places to names | 3:13 | exercise [2.1](#ex-2-1) |
-| Case study 01, part 2 | Prove it | The same save before and after, proved on the same rows | 3:30 |  |
+| Case study 01, part 2 | Prove it | The same save before and after, proved on the same rows | 3:38 |  |
 
 ## How to read this book {#how-to-read}
 
@@ -796,7 +796,7 @@ Tick *Done* when you have finished the exercise, write the date, and tick the la
 
 <p class="lab-strip"><strong>Time</strong> 14 min · <strong>You need</strong> your own worktree and the dictionary (<code>cf dict</code>) · <strong>Outcome</strong> You can change a table and get the list of statements that no longer fit it, each with its file and line.</p>
 
-<p class="lab-watch"><strong>Watch first:</strong> Tutorial 10, What did my change break? (2:21)</p>
+<p class="lab-watch"><strong>Watch first:</strong> Tutorial 10, What did my change break? (2:18)</p>
 
 <p class="lab-why"><strong>Why this matters.</strong> You rename a column in the line that creates a table. Every statement that still uses the old name is wrong from that moment, and nothing turns red: to JavaScript an SQL statement is only text. This question gives you the list before a user finds it.</p>
 

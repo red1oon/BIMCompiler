@@ -1,0 +1,22 @@
+§CUT beat=cover kind=cover start=0.000 D=5.583 take_s=0.00 held_s=5.58 voice_at=0.40 voice_s=4.58
+§LOOK beat=line line=0 at=9.07 zoom=1.80 text=["CREATE TABLE IF NOT EXISTS documents"]
+§LOOK beat=line line=1 at=13.80 zoom=1.80 text=["doc_status TEXT DEFAULT \\'DR\\'"]
+§CUT beat=line kind=shot start=5.583 D=19.458 take_s=3.62 held_s=15.83 voice_at=9.32 voice_s=15.12
+§LOOK beat=rename line=0 at=28.37 zoom=1.80 text=["docstatus TEXT"]
+§CUT beat=rename kind=shot start=25.042 D=21.417 take_s=3.46 held_s=17.96 voice_at=28.62 voice_s=17.26
+§LOOK beat=ask line=0 at=49.74 zoom=1.90 text=["8 SQL statement(s) SQLite refuses now"]
+§CUT beat=ask kind=shot start=46.458 D=12.583 take_s=3.42 held_s=9.17 voice_at=49.99 voice_s=8.44
+§LOOK beat=list line=1 at=68.05 zoom=2.20 text=["no such column: doc_status"]
+§LOOK beat=list line=2 at=71.67 zoom=2.00 text=["erp/kanban_host.js"]
+§CUT beat=list kind=shot start=59.042 D=18.083 take_s=0.62 held_s=17.46 voice_at=59.78 voice_s=16.74
+§LOOK beat=jump line=1 at=81.35 zoom=1.90 text=["SELECT id, doc_status FROM documents"]
+§CUT beat=jump kind=shot start=77.125 D=11.750 take_s=1.29 held_s=10.46 voice_at=78.62 voice_s=9.68
+§CUT beat=choose kind=shot start=88.875 D=4.750 take_s=0.04 held_s=4.71 voice_at=89.28 voice_s=3.76
+§LOOK beat=back line=1 at=101.48 zoom=1.90 text=["nothing broken"]
+§CUT beat=back kind=shot start=93.625 D=11.208 take_s=5.42 held_s=5.79 voice_at=99.16 voice_s=5.07
+§CUT beat=recap kind=table start=104.833 D=18.417 take_s=0.00 held_s=18.42 voice_at=105.33 voice_s=17.32
+§CUT beat=trial kind=trial start=123.250 D=3.375 take_s=0.00 held_s=3.38 voice_at=123.65 voice_s=2.38
+§CUT beat=last kind=last start=126.625 D=11.000 take_s=0.00 held_s=11.00 voice_at=127.03 voice_s=0.00
+§KEYS typed=72 of 72 returns=3 of 3 track_s=137.625 film_s=137.625 peak_before_scale=1.433
+§KEYS_VERDICT PASS
+§COMPOSE_DONE film=137.62s frames=3303 beats=11 keys=75 clicks=3 hand_events=78 text_overflow=0

@@ -1,0 +1,32 @@
+§CUT beat=cover kind=cover start=0.000 D=5.500 take_s=0.00 held_s=5.50 voice_at=0.40 voice_s=4.49
+§LOOK beat=fail line=1 at=21.41 zoom=1.90 text=["verdict=FAIL"]
+§LOOK beat=fail line=2 at=23.07 zoom=1.60 text=["a hand-written row save is left beside a moved one"]
+§LOOK beat=fail line=3 at=29.51 zoom=1.90 text=["viewer/schedule_author_ui.js:180"]
+§CUT beat=fail kind=shot start=5.500 D=32.083 take_s=9.21 held_s=22.88 voice_at=14.82 voice_s=21.76
+§LOOK beat=second line=0 at=41.24 zoom=2.00 text=["function applyDates()"]
+§LOOK beat=second line=1 at=44.90 zoom=1.52 text=["UPDATE tasks SET schedule_start=?, schedule_finish=?, schedule_duration=? WHERE task_id=?", "[s, f, 'P' + dur + 'D', tid]"]
+§CUT beat=second kind=shot start=37.583 D=12.250 take_s=3.79 held_s=8.46 voice_at=41.49 voice_s=7.33
+§LOOK beat=keep2 line=0 at=61.28 zoom=1.90 text=["FROZEN viewer/schedule_author_ui.js:180"]
+§LOOK beat=keep2 line=1 at=65.49 zoom=1.90 text=["--rev HEAD"]
+§CUT beat=keep2 kind=shot start=49.833 D=21.542 take_s=11.58 held_s=9.96 voice_at=61.53 voice_s=8.85
+§LOOK beat=move line=0 at=83.37 zoom=1.50 text=["DictSave.update(d, 'tasks'"]
+§LOOK beat=move line=1 at=85.79 zoom=1.80 text=["schedule_start: s, schedule_finish: f, schedule_duration: 'P' + dur + 'D'"]
+§CUT beat=move kind=shot start=71.375 D=21.208 take_s=11.96 held_s=9.25 voice_at=83.62 voice_s=7.97
+§LOOK beat=diff line=0 at=100.24 zoom=1.70 text=["-    d.run(\"UPDATE tasks SET name=? WHERE task_id=?\", [name, tid]);", "+    DictSave.update(d, 'tasks', { name: name }, { task_id: tid });"]
+§LOOK beat=diff line=1 at=106.30 zoom=1.28 text=["@@ -180,2 +180 @@", "+    DictSave.update(d, 'tasks', { name: name }, { task_id: tid });"]
+§CUT beat=diff kind=shot start=92.583 D=17.250 take_s=7.79 held_s=9.46 voice_at=100.49 voice_s=8.16
+§LOOK beat=pass line=1 at=122.32 zoom=1.90 text=["verdict=PASS"]
+§LOOK beat=pass line=2 at=128.47 zoom=1.90 text=["text_same=119/119"]
+§CUT beat=pass kind=shot start=109.833 D=28.833 take_s=10.17 held_s=18.67 voice_at=120.12 voice_s=17.34
+§LOOK beat=gate line=0 at=142.49 zoom=1.70 text=["Name                       Baseline  Now    Verdict", "table_contract_undeclared  0         0      SAME"]
+§LOOK beat=gate line=1 at=148.19 zoom=1.90 text=["hand_written_row_saves     102       100    BETTER"]
+§LOOK beat=gate line=3 at=156.01 zoom=1.90 text=["worse=0"]
+§CUT beat=gate kind=shot start=138.667 D=22.750 take_s=3.96 held_s=18.79 voice_at=142.74 voice_s=17.49
+§LOOK beat=back line=0 at=175.95 zoom=1.90 text=["git status --short"]
+§CUT beat=back kind=shot start=161.417 D=21.500 take_s=14.67 held_s=6.83 voice_at=176.20 voice_s=5.70
+§CUT beat=answer kind=table start=182.917 D=20.792 take_s=0.00 held_s=20.79 voice_at=183.52 voice_s=18.61
+§CUT beat=trial kind=trial start=203.708 D=3.375 take_s=0.00 held_s=3.38 voice_at=204.11 voice_s=2.38
+§CUT beat=last kind=last start=207.083 D=11.000 take_s=0.00 held_s=11.00 voice_at=207.48 voice_s=0.00
+§KEYS typed=621 of 621 returns=13 of 13 track_s=218.083 film_s=218.083 peak_before_scale=1.522
+§KEYS_VERDICT PASS
+§COMPOSE_DONE film=218.08s frames=5234 beats=12 keys=634 clicks=0 hand_events=634 text_overflow=0

@@ -960,4 +960,77 @@ K2 (no voice over a key, keys heard) · DECODE · FRAMES = the cut list · BLACK
 **Two parts,** each ending on a result the viewer can name. **Part 1 "Change it":** the line as it is; why by name; who reads the table (impact); keep the old statement (freeze); write the new line; the slip, the warning, the repair. Result: the save now names its columns. **Part 2 "Prove it":** the witness fails and says why; the second save of the file, moved the same way; the whole change read (diff); the witness passes; the gate counts fewer hand-written saves; the practice is put back. Result: the same save, proved.
 **Shot again, not cut from v2.** The v2 take typed through the editor's API and kept stills with no key times, so no truthful hand can be drawn from it. New take: `scripts/film_jasad_tutorial_2/takeC1.js` (one session, two parts cut from it).
 **Left out of v2's story, for the pace** (each is still true and still in v2): the touch panel before and after and the index rebuild; the count of readers per file; the refusal that leads to `--rev HEAD` (the flag is explained instead); line 188 and its refusal; the page's version code (said on part 2's last card); the tour of the course book.
-**Which lesson each step stands on** (owner: *"the lessons and case study may corelate each other in their footnotes/last card"*; read from the episodes' build status and from this cut's own beats, not from v2's): *Who depends on it* = Tutorial 03 (who writes a table) and 05 (who calls a function): the impact answer holds both kinds of row · *the witness fails* and *the gate* = the idea of Tutorial 08 (a check that refuses, and says why). *Keep the old* and *Write the new* = no lesson. Not named, because this cut does not show them: Tutorial 04 (no outline is asked) and 06 (the touch panel is left out). Shown as a small footnote on the step and once on the last card; the other way round, the "Used in" column of the course's films table.
+**Which lesson each step stands on** (owner: *"the lessons and case study may corelate each other in their footnotes/last card"*; read from the episodes' build status and from this cut's own beats, not from v2's): *Who depends on it* = Tutorial 03 (who writes a table) and 05 (who calls a function): the impact answer holds both kinds of row · *the witness fails* and *the gate* = the idea of Tutorial 08 (a check that refuses, and says why). *the wrong column caught* = Tutorial 10 (SQLite asked about every name). *the wrong column caught* = Tutorial 10 (SQLite asked about every name). *Keep the old* and *Write the new* = no lesson. Not named, because this cut does not show them: Tutorial 04 (no outline is asked) and 06 (the touch panel is left out). Shown as a small footnote on the step and once on the last card; the other way round, the "Used in" column of the course's films table.
+
+
+## JASAD TUTORIAL 09, 10 AND CASE STUDY 1 v3 — BUILD STATUS (2026-12-24): all four BUILT, English, CPU only, never committed. Not reviewed by the owner.
+Filmed on bim-ootb `5b39c805e`, in the real VS Code 1.151 on a private display. Rebuild: the header of `scripts/film_jasad_tutorial_2/build.sh`.
+
+**Tutorial 09, Ask the business dictionary:** `~/Videos/JASAD_Tutorial_09_Ask_The_Business_Dictionary_EN_AFTER_2026-12-24_v1.mp4`, 2 min 53.0 s, 27.7 MB (`_mobile` 9.7 MB). §FILM_CHECKS ep=09 PASS not_passed=0
+- `HAND PASS shown=92 in_the_take=92 red(a key left out)=caught`
+- `NUMBERS PASS numbers_said=5 wrong=[] red(ninety-one)=caught`
+- `SCREEN PASS texts=28 not_in_the_logs=[] red(a changed row)=caught`
+- `MEANS PASS close_ups=18 of 18 text_past_its_box=0`
+- `GUIDE PASS §FILM_GUIDE url=…/JASADDeveloperGuide/#45-ask-the-business-dictionary http=200 anchor=Y`
+- `K2 PASS runs=4 bad=0 mean_key_peak=-10.0 dBFS`
+- `DECODE PASS errors=0`
+- `FRAMES PASS 4152 of 4152`
+- `BLACK PASS []`
+- `LOUD PASS I=-17.0 LUFS`
+- `SILENCE PASS runs over 2 s=[(101.0, 103.4), (161.4, 173.0)] over 5 s in the story=[]`
+- `ASR PASS under 0.70: []`
+- `PRIVACY PASS frames_read=173 on_screen_hits=[] in_the_takes_text=[]`
+
+**Tutorial 10, What did my change break?:** `~/Videos/JASAD_Tutorial_10_What_Did_My_Change_Break_EN_AFTER_2026-12-24_v2.mp4`, 2 min 17.6 s, 24.1 MB (`_mobile` 8.2 MB). §FILM_CHECKS ep=10 PASS not_passed=0
+- `HAND PASS shown=78 in_the_take=78 red(a key left out)=caught`
+- `NUMBERS PASS numbers_said=2 wrong=[] red(ninety-one)=caught`
+- `SCREEN PASS texts=8 not_in_the_logs=[] red(a changed row)=caught`
+- `MEANS PASS close_ups=8 of 8 text_past_its_box=0`
+- `GUIDE PASS §FILM_GUIDE url=…/JASADDeveloperGuide/#55-what-did-my-change-break http=200 anchor=Y`
+- `K2 PASS runs=5 bad=0 mean_key_peak=-9.6 dBFS`
+- `DECODE PASS errors=0`
+- `FRAMES PASS 3303 of 3303`
+- `BLACK PASS []`
+- `LOUD PASS I=-17.1 LUFS`
+- `SILENCE PASS runs over 2 s=[(126.0, 137.6)] over 5 s in the story=[]`
+- `ASR PASS under 0.70: []`
+- `PRIVACY PASS frames_read=138 on_screen_hits=[] in_the_takes_text=[]`
+
+**Case study 1, part 1, Change it:** `~/Videos/JASAD_Case_Study_01_Part_1_Change_It_EN_AFTER_2026-12-24_v3.mp4`, 3 min 13.1 s, 20.2 MB (`_mobile` 8.0 MB). §FILM_CHECKS ep=C1 PASS not_passed=0
+- `HAND PASS shown=228 in_the_take=228 red(a key left out)=caught`
+- `NUMBERS PASS numbers_said=3 wrong=[] red(ninety-one)=caught`
+- `SCREEN PASS texts=20 not_in_the_logs=[] red(a changed row)=caught`
+- `MEANS PASS close_ups=16 of 16 text_past_its_box=0`
+- `GUIDE PASS §FILM_GUIDE url=…/JASADDeveloperGuide/#6-saving-through-the-dictionary-a-pilot http=200 anchor=Y`
+- `K2 PASS runs=8 bad=0 mean_key_peak=-10.7 dBFS`
+- `DECODE PASS errors=0`
+- `FRAMES PASS 4634 of 4634`
+- `BLACK PASS []`
+- `LOUD PASS I=-17.2 LUFS`
+- `SILENCE PASS runs over 2 s=[(182.5, 193.1)] over 5 s in the story=[]`
+- `ASR PASS under 0.70: []`
+- `PRIVACY PASS frames_read=193 on_screen_hits=[] in_the_takes_text=[]`
+
+**Case study 1, part 2, Prove it:** `~/Videos/JASAD_Case_Study_01_Part_2_Prove_It_EN_AFTER_2026-12-24_v4.mp4`, 3 min 38.1 s, 24.6 MB (`_mobile` 9.7 MB). §FILM_CHECKS ep=C2 PASS not_passed=0
+- `HAND PASS shown=634 in_the_take=634 red(a key left out)=caught`
+- `NUMBERS PASS numbers_said=3 wrong=[] red(ninety-one)=caught`
+- `SCREEN PASS texts=21 not_in_the_logs=[] red(a changed row)=caught`
+- `MEANS PASS close_ups=17 of 17 text_past_its_box=0`
+- `GUIDE PASS §FILM_GUIDE url=…/JASADDeveloperGuide/#6-saving-through-the-dictionary-a-pilot http=200 anchor=Y`
+- `K2 PASS runs=8 bad=0 mean_key_peak=-8.3 dBFS`
+- `DECODE PASS errors=0`
+- `FRAMES PASS 5234 of 5234`
+- `BLACK PASS []`
+- `LOUD PASS I=-17.1 LUFS`
+- `SILENCE PASS runs over 2 s=[(202.1, 204.1), (206.5, 218.1)] over 5 s in the story=[]`
+- `ASR PASS under 0.70: []`
+- `PRIVACY PASS frames_read=218 on_screen_hits=[] in_the_takes_text=[]`
+
+**What reading my own frames found, and what was changed.** (1) A command typed in a window-wide terminal is unreadable: the camera now stays near the hand until the answer comes. (2) A close-up that cut the thing it explained (the question marks beside the list that fills them; the rule beside its file; the word FROZEN beside its statement): each now shows both ends. (3) Boxes cut the longest of several rows: they take the longest. (4) Java asks "is it empty", the JavaScript asks "is it set": the drawn pair no longer says they are the same test, only that both ask for the warehouse. (5) Lesson 10 said "now choose" over a picture where the choice was made: its own held beat before it. (6) A second warning in the Problems list, and the usual notes under lesson 10's red lines, went unexplained: each has its line now. (7) In part 1, two number words had no source (found by NUMBERS): one reworded, one given its source. (8) Read again as finished films: lesson 10 claimed "every other file still says doc_status" (only the lines that use the table do) and its undo was too small to read; part 2 typed its long new line in a window-wide view (the camera now goes along the line as it is typed). So the films to use are **lesson 10 v2** and **part 2 v4**; the earlier cuts (lesson 10 v1, part 2 v3) also passed their checks, are superseded, and were left in `~/Videos`.
+**Findings (reported, not patched).**
+1. `code-facts broken --tables` judges a file that carries its OWN copy of a table (`erp/odoo_agent/erp_kernel.js` has its own CREATE of `documents`) against the changed CREATE of the other file, so three of the eight lines it names in lesson 10 would probably still run (inferred from that CREATE, not run). Said on that lesson's last card.
+2. The saved file now DOES get the version-code warning in the Problems list (v2's finding 2, that it never appears, no longer holds).
+3. On this loaded machine `ratchet --gate` took 605 s in the take (3.6 min on 2026-12-23).
+4. Course exercise 3.5 told the student to read `precached_files_changed=1`; the check has said `stale_codes=1` since the workers are generated: corrected. Its picture script found it, the generator's own checks did not (that step has no `check`).
+5. `gen_course.js` and its witness handed `--db` to every `cf q`; a question to the Application Dictionary is refused then. Both now set `CODE_FACTS_DICT` only.
+**Not checked:** nobody has watched the films on a phone, nor listened to them: the voice was judged by a speech recogniser, line by line. **Open with the owner:** review of the four; the YouTube addresses for `scripts/jasad_course/films.json`; whether part 2 is slow enough, and lesson 11 (keep the old statement, move the save, see old equal new), the one step of the case study that no lesson prepares.
