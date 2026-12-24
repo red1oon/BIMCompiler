@@ -1,0 +1,11 @@
+diff --git a/viewer/schedule_author_ui.js b/viewer/schedule_author_ui.js
+index 344df5688..91f22476e 100644
+--- a/viewer/schedule_author_ui.js
++++ b/viewer/schedule_author_ui.js
+@@ -180,2 +180 @@
+-      d.run("UPDATE tasks SET schedule_start=?, schedule_finish=?, schedule_duration=? WHERE task_id=?",
+-        [s, f, 'P' + dur + 'D', tid]);
++      DictSave.update(d, 'tasks', { schedule_start: s, schedule_finish: f, schedule_duration: 'P' + dur + 'D' }, { task_id: tid });
+@@ -211 +210 @@
+-    d.run("UPDATE tasks SET name=? WHERE task_id=?", [name, tid]);
++    DictSave.update(d, 'tasks', { name: name }, { task_id: tid });

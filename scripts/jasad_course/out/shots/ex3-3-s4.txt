@@ -34,6 +34,7 @@ $ cf pure
   §CORE_PURE_INFO file=erp/model_asi.js storage=0 document=0 console=0
   §CORE_PURE_INFO file=erp/model_bankstatement.js storage=0 document=0 console=0
   §CORE_PURE_INFO file=erp/model_banktransfer.js storage=0 document=0 console=0
+  §CORE_PURE_INFO file=erp/model_cash.js storage=0 document=0 console=0
   §CORE_PURE_INFO file=erp/model_cost.js storage=0 document=0 console=0
   §CORE_PURE_INFO file=erp/model_ctor.js storage=0 document=0 console=0
   §CORE_PURE_INFO file=erp/model_dd.js storage=0 document=0 console=0
@@ -131,16 +132,16 @@ $ cf pure
   §CORE_PURE_INFO file=viewer/schedule_inject.js storage=0 document=7 console=10
   §CORE_PURE_INFO file=viewer/schedule_read_4d.js storage=0 document=0 console=17
   §CORE_PURE_INFO file=viewer/schedule_sync.js storage=0 document=0 console=4
-  §CORE_PURE_INFO_TOTAL files=131 storage=3 document=26 console=272
+  §CORE_PURE_INFO_TOTAL files=132 storage=3 document=26 console=272
   §CORE_PURE_RED case="planted Date.now()" file=erp/processes/InvoiceGenerate.js extra_hits=1 expected=1 ok=Y
   §CORE_PURE_RED case="planted performance.now()" file=erp/processes/InvoiceGenerate.js extra_hits=1 expected=1 ok=Y
   §CORE_PURE_RED case="the same text in a comment" file=erp/processes/InvoiceGenerate.js extra_hits=0 expected=0 ok=Y
   §CORE_PURE_RED case="a method named like Object.prototype is not a hit" file=erp/processes/InvoiceGenerate.js extra_hits=0 expected=0 ok=Y
   §CORE_PURE_RED case="the same text in a string" file=erp/processes/InvoiceGenerate.js extra_hits=0 expected=0 ok=Y
-  PASS population-nonempty (131 rows)
-  PASS schema-valid (all 131 rows)
+  PASS population-nonempty (132 rows)
+  PASS schema-valid (all 132 rows)
   FAIL no core file calls a clock, random numbers or the network itself
   PASS the scanner finds a planted call and ignores comments and strings
   PASS redControl-detected (witness can fail)
-§WITNESS_CORE_PURE pass=4 fail=1 ran=131
-§CORE_PURE files=131 parse_fail=0 forbidden=1 red_control=detected verdict=FAIL
+§WITNESS_CORE_PURE pass=4 fail=1 ran=132
+§CORE_PURE files=132 parse_fail=0 forbidden=1 red_control=detected verdict=FAIL

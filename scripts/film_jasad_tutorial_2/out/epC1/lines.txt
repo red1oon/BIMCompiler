@@ -1,0 +1,11 @@
+  function applyDates() {
+    var d = db(); if (!d || !_state) return;
+    var cursor = 0, totalDays = 0, start = _state.start || '2026-01-01', lagByTid = {};
+    _state.order.forEach(function (tid) {
+      var dur = _state.dur[tid] || 30;
+      var s = addDays(start, cursor), f = addDays(start, cursor + dur);
+      d.run("UPDATE tasks SET schedule_start=?, schedule_finish=?, schedule_duration=? WHERE task_id=?",
+        [s, f, 'P' + dur + 'D', tid]);
+  function renamePhase(tid, name) {
+    var d = db(); if (!d) return;
+    d.run("UPDATE tasks SET name=? WHERE task_id=?", [name, tid]);

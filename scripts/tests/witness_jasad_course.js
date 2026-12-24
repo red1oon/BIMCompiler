@@ -74,7 +74,7 @@ function buildingsDir(name) {
 function run(cmd, cwd, dict, extra, bdir) {
   let c = cmd.replace(/^cf(?=\s)/, CF);
   const verb = (/^node devtools\/code-facts\/code-facts\.js (\S+)/.exec(c) || [])[1];
-  if (verb === 'q' && !/--db\b/.test(c)) c += " --db '" + dict + "'";
+  // `q` reads the private dictionary from CODE_FACTS_DICT (runCmd sets it): with --db the questions that also ask the Application Dictionary (1.10) are refused by the tool
   if (verb === 'dict' && !/--out\b/.test(c)) c += " --out '" + dict + "'";
   if (verb === 'check' && !/ HEAD\b/.test(c)) c += ' HEAD';
   if (verb === 'impact' && /--changed/.test(c) && !/--base\b/.test(c)) c += ' --base HEAD';

@@ -1,0 +1,1 @@
+$ sed -i '/CREATE TABLE IF NOT EXISTS documents/s/doc_status TEXT/docstatus TEXT/' erp/erp_kernel.js

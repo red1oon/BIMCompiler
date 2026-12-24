@@ -35,6 +35,10 @@ const head = root => { try { return cp.execFileSync('git', ['-C', root, 'rev-par
 const dirty = root => { try { return cp.execFileSync('git', ['-C', root, 'status', '--porcelain', '--untracked-files=no'], { encoding: 'utf8' }).trim().length > 0; } catch (e) { return false; } };
 
 // ---- the shape --------------------------------------------------------------------------------------------------------------------------------------
+/** The films of the course: rows of films.json (its `address` stays empty until the owner gives it; an empty address prints plain text, never a guessed link). */
+const FILMROWS = () => JSON.parse(fs.readFileSync(path.join(HERE, 'films.json'), 'utf8')), FILMS = () => FILMROWS().films;
+const filmName = f => f.kind + ' ' + f.id + ', ' + f.title;
+const watch = (key, id) => { const l = FILMS().filter(f => f[key].includes(id)); return l.length ? '<p class="lab-watch"><strong>Watch first:</strong> ' + l.map(f => (f.address ? '<a href="' + esc(f.address) + '">' + esc(filmName(f)) + '</a>' : esc(filmName(f))) + ' (' + esc(f.length) + ')').join(' · ') + '</p>' : ''; };
 /** The picture id of step i (0-based) of an exercise: the same rule everywhere (page, shots, witness). */
 const sid = (ex, i) => 'ex' + String(ex.id).replace(/\./g, '-') + '-s' + (i + 1);
 /** The step whose measured values a step's {n} / {last0} tokens read: itself when it has checks, else the nearest earlier typed step that has. */
@@ -47,7 +51,7 @@ const isVsc = ex => ex.needs === 'vscode';
 function expand(cmd, ctx) {
   let c = cmd.replace(/^cf(?=\s)/, CF);
   const verb = (/^node devtools\/code-facts\/code-facts\.js (\S+)/.exec(c) || [])[1];
-  if (verb === 'q' && !/--db\b/.test(c)) c += " --db '" + ctx.dict + "'";
+  // `q` reads the private dictionary from CODE_FACTS_DICT (runCmd sets it): with --db the questions that also ask the Application Dictionary (1.10) are refused by the tool
   if (verb === 'dict' && !/--out\b/.test(c)) c += " --out '" + ctx.dict + "'";
   if (verb === 'check' && !/ HEAD\b/.test(c)) c += ' HEAD';
   if (verb === 'impact' && /--changed/.test(c) && !/--base\b/.test(c)) c += ' --base HEAD';
@@ -113,7 +117,7 @@ function stepRow(ex, st, i, example) {
 function exercisePage(ex, J) {
   const L = [], u = J.units.find(x => x.id === ex.unit);
   L.push('### Exercise ' + ex.id + ' — ' + ex.title + ' {#ex-' + ex.id.replace(/\./g, '-') + '}', '');
-  L.push('<p class="lab-strip"><strong>Time</strong> ' + ex.minutes + ' min · <strong>You need</strong> ' + md(needsText(ex.needs)) + ' · <strong>Outcome</strong> ' + md(ex.outcome) + '</p>', '');
+  L.push('<p class="lab-strip"><strong>Time</strong> ' + ex.minutes + ' min · <strong>You need</strong> ' + md(needsText(ex.needs)) + ' · <strong>Outcome</strong> ' + md(ex.outcome) + '</p>', '', ...[watch('shows', ex.id)].filter(Boolean), '');
   L.push('<p class="lab-why"><strong>Why this matters.</strong> ' + md(ex.why) + '</p>', '');
   L.push('<table class="lab-steps"><tbody>', ...ex.steps.map((st, i) => stepRow(ex, st, i)), '</tbody></table>', '');
   const foot = ['<div class="lab-foot">', '<div class="lab-check"><strong>Checkpoint.</strong> ' + md(ex.checkpoint) + '</div>'];
@@ -130,15 +134,17 @@ function render(J) {
   const T = fs.readFileSync(path.join(HERE, 'book_template.md'), 'utf8'), M = J.meta;
   const unitMin = u => J.exercises.filter(e => e.unit === u.id).reduce((a, e) => a + e.minutes, 0), total = J.units.reduce((a, u) => a + unitMin(u), 0);
   const hm = m => m >= 90 ? (Math.round(m / 6) / 10) + ' hours' : m + ' minutes';
-  const toc = ['- [About this course](#about)', '- [How to read this book](#how-to-read)', '- [Progress sheet](#progress)'];
+  const toc = ['- [About this course](#about)', '- [The films of this course](#films)', '- [How to read this book](#how-to-read)', '- [Progress sheet](#progress)'];
   J.units.forEach(u => { toc.push('- [Unit ' + u.id + '. ' + u.title + '](#u' + u.id + ')'); J.exercises.filter(e => e.unit === u.id).forEach(e => toc.push('    - [Exercise ' + e.id + ' — ' + e.title + '](#ex-' + e.id.replace(/\./g, '-') + ')')); toc.push('    - [Unit ' + u.id + ' summary](#u' + u.id + '-summary)'); });
   toc.push('- [Appendix A. Answer key](#appx-a)', '- [Appendix B. Command reference](#appx-b)', '- [Appendix C. Troubleshooting](#appx-c)', '- [Appendix D. Glossary](#appx-d)');
   const path_ = ['| Unit | You start able to | You finish able to | Time | Then go to |', '|---|---|---|---|---|'].concat(J.units.map(u => '| ' + u.id + '. ' + u.title + ' | ' + u.start_able + ' | ' + u.finish_able + ' | ' + hm(unitMin(u)) + ' | ' + u.then + ' |'));
   const sheet = ['| Unit | Exercise | Time | Done ☐ | Date | Without the answer key ☐ |', '|---|---|---|---|---|---|'].concat(J.exercises.map(e => '| ' + e.unit + ' | ' + e.id + ' ' + e.title + ' | ' + e.minutes + ' min | ☐ | | ☐ |'));
+  const inBook = f => [...f.shows_units.map(u => 'unit ' + u), ...f.shows.map(e => 'exercise [' + e + '](#ex-' + e.replace(/\./g, '-') + ')'), ...(f.used_in ? [f.used_in] : [])].join('; ');   // where the film helps: the units and exercises of this book, and the case study step that stands on it
+  const films = ['| Film | Title | What it shows | Length | Used in |', '|---|---|---|---|---|'].concat(FILMS().map(f => '| ' + f.kind + ' ' + f.id + ' | ' + (f.address ? '[' + f.title + '](' + f.address + ')' : f.title) + ' | ' + f.topic + ' | ' + f.length + ' | ' + inBook(f) + ' |'));
   const units = [];
   for (const u of J.units) {
     units.push('## Unit ' + u.id + '. ' + u.title + ' {#u' + u.id + '}', '');
-    units.push('<p class="lab-strip"><strong>Time</strong> ' + hm(unitMin(u)) + ' · <strong>You need</strong> ' + md(u.needs.join(', ')) + '</p>', '');
+    units.push('<p class="lab-strip"><strong>Time</strong> ' + hm(unitMin(u)) + ' · <strong>You need</strong> ' + md(u.needs.join(', ')) + '</p>', '', ...[watch('shows_units', u.id)].filter(Boolean), '');
     units.push('**After this unit you can:**', '', ...u.objectives.map(o => '- ' + o), '', '**Where this sits on the path.** ' + u.path_note, '');
     for (const e of J.exercises.filter(x => x.unit === u.id)) units.push(...exercisePage(e, J));
     units.push('### Unit ' + u.id + ' summary {#u' + u.id + '-summary}', '', '**What you can now do.**', '', ...u.did.map(o => '- ' + o), '', '**Three mistakes people make.**', '', ...u.mistakes.map((m, i) => (i + 1) + '. ' + m), '');
@@ -158,7 +164,7 @@ function render(J) {
   const revs = (M.revisions || []).map(r => '| ' + r[0] + ' | ' + r[1] + ' |').join('\n');
   const out = T.replace('{{REVISION}}', M.revision).replace('{{COMMIT}}', M.commit || 'not yet measured').replace('{{DATE}}', M.date || '').replace('{{REVISIONS}}', revs).replace('{{TOC}}', toc.join('\n'))
     .replace('{{TOTAL_TIME}}', hm(total)).replace('{{UNIT_TIMES}}', J.units.map(u => 'unit ' + u.id + ' ' + hm(unitMin(u))).join(', ')).replace('{{LEARNING_PATH}}', path_.join('\n'))
-    .replace('{{EXAMPLE_STEP}}', exStep).replace('{{SHEET}}', sheet.join('\n')).replace('{{UNITS}}', units.join('\n')).replace('{{APPX_A}}', appxA.join('\n')).replace('{{APPX_B}}', appxB.join('\n')).replace('{{APPX_C}}', appxC.join('\n'));
+    .replace('{{EXAMPLE_STEP}}', exStep).replace('{{PLAYLIST}}', (p => p && p.address ? 'All the tutorials that are out are in one playlist: [' + p.title + '](' + p.address + ').' : '')(FILMROWS().playlist)).replace('{{FILMS}}', films.join('\n')).replace('{{SHEET}}', sheet.join('\n')).replace('{{UNITS}}', units.join('\n')).replace('{{APPX_A}}', appxA.join('\n')).replace('{{APPX_B}}', appxB.join('\n')).replace('{{APPX_C}}', appxC.join('\n'));
   return out.replace(/\n{3,}/g, '\n\n').replace(/\s+$/, '') + '\n';
 }
 

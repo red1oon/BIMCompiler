@@ -1,0 +1,35 @@
+beat	line	spoken	means
+cover	0	F: I know the Sales Order window. I know its Document Status. But where is the code behind it?	
+ask	0	M: CF is the tool. AD is the Application Dictionary. Then the table, a dot, and the column.	cf ad Table.Column = what does the dictionary know about this one column?
+ask	1	F: Just as I would look it up in Table and Column.	
+ask	2	M: It is that dictionary. The app's own, read at the moment you ask.	the app's own = the same dictionary the ERP page loads; no copy is kept
+what	0	M: The first row is the column's own record. A list. Mandatory. It starts as DR.	List · mandatory · default DR = what you would read on the Column record
+what	1	F: And this is the list. CO, Completed. I know these.	value  CO  Completed = one entry of its Reference List: the code, then the name
+what	2	M: All twelve. One row for each value.	value = one entry of its Reference List: the code, then the name
+what	3	M: Then, where a user meets it. Five places. Sales Order is one.	shown on = window > tab: the places where this field is on the screen
+save	0	F: And further down? Those are not dictionary rows.	
+save	1	M: That is the code. On save means: when a user saves the order, every one of these runs.	on save = runs when the record is saved. One row is one rule
+save	2	F: MOrder... warehouse mandatory. I know that rule from the Java!	MOrder.warehouseMandatory = iDempiere's own rule, moved to JavaScript
+save	3	M: And at the end of the row, where it is written: the file, and the line.	erp/ad_modelval.js:301 = the file, then the line number
+open	0	M: Control and a click on it, and the editor opens that file, on that line.	
+open	1	F: The same name. And those numbers?	MOrder.warehouseMandatory = the name from the answer: you are in the right place
+open	2	M: The place in MOrder.java that it was taken from.	:1206-1215 = the lines of MOrder.java this rule was taken from
+twin	0	F: So I can read it against the Java.	
+twin	1	M: First, both ask the same: is there a warehouse on the order?	
+twin	2	M: If not, take the one from the login.	
+twin	3	M: None there either? Refuse the save. Fill mandatory.	
+twin	4	F: The same three steps. I can read this.	
+table	0	M: Leave the column off, and you get the whole table. One row for each column.	
+table	1	F: Business Partner. And this arrow?	C_BPartner_ID = one row: the column, its name on screen, its reference
+table	2	M: The table it points to.	-> C_BPartner = Holds: the table this column points to
+table	3	M: And beside it, the callout that runs when you pick a partner.	CalloutOrder.bPartner = OnChange: the callout that runs when the field changes
+window	0	F: But what if all I know is the window's name?	@code-of-window = a saved question: from a window to the code behind it
+window	1	M: Then ask with the name. Each row is a tab, and the table under it.	Tab · Table = each tab of the window, and the table it stands on
+window	2	M: On the Order tab, seventeen rules run on save.	OnSave = how many rules run when a record of this tab is saved
+window	3	F: The ones we just saw.	
+window	4	M: Reads and Writes count only code that names the table. The engine's own saves are not in them.	Reads · Writes = statements in the code that name this table; not a count of saves
+recap	0	F: So: from a column, from a table, or from a window, to the code.	
+recap	1	M: And back, from a file to its windows.	
+recap	2	M: It is not yet in the editor's hover. That is the next step.	
+recap	3	M: Your turn: exercise 1.10 in the course.	Exercise 1.10 = JASAD course, unit 1: the same questions, about an invoice
+trial	0	M: Still on trial. Testers are welcome.	

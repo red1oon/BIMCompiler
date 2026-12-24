@@ -1,0 +1,33 @@
+§CHK_HAND_VERDICT PASS shown=78 in_the_take=78 red(a key left out)=caught
+§CHK_NUMBER beat=ask said=eight source=cmd_broken.log there=8
+§CHK_NUMBER beat=recap said=3.7 source=exercise there=3.7
+§CHK_NUMBER beat=ask said=ninety-one source=cmd_broken.log there=8
+§CHK_NUMBERS_VERDICT PASS numbers_said=2 wrong=[] red(ninety-one)=caught
+§CHK_SCREEN_VERDICT PASS texts=8 not_in_the_logs=[] red(a changed row)=caught
+§CHK_MEANS_VERDICT PASS close_ups=8 of 8 text_past_its_box=0
+§CHK_GUIDE_VERDICT PASS §FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/JASADDeveloperGuide/#55-what-did-my-change-break http=200 anchor=Y
+§K2 OK   run 5.62-8.72 keys=22 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -8.3 dBFS
+§K2 OK   run 26.25-28.02 keys=10 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -11.4 dBFS
+§K2 OK   run 46.50-49.39 keys=20 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -8.5 dBFS
+§K2 OK   run 59.08-59.18 keys=1 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -11.1 dBFS
+§K2 OK   run 94.75-98.56 keys=22 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -8.9 dBFS
+§K2_VERDICT PASS runs=5 bad=0 mean_key_peak=-9.6 dBFS
+§CHK_K2_VERDICT PASS §K2_VERDICT PASS runs=5 bad=0 mean_key_peak=-9.6 dBFS
+§CHK_DECODE_VERDICT PASS errors=0
+§CHK_FRAMES_VERDICT PASS 3303 of 3303
+§CHK_BLACK_VERDICT PASS []
+§CHK_LOUD_VERDICT PASS I=-17.1 LUFS
+§CHK_SILENCE_VERDICT PASS runs over 2 s=[(126.0, 137.6)] over 5 s in the story=[]
+§CHK_ASR beat=cover words_heard=1.00 | I rename one column in a table, which lines of code still use the old name.
+§CHK_ASR beat=line words_heard=0.92 | This line makes a table in the ERP.  It's documents.  And there is the status.  It starts as DR.  In iDempierre, that name has no underscore.  So take it out.  It is a practice copy.  We put it back at the end.
+§CHK_ASR beat=rename words_heard=0.98 | Renamed and saved, nothing is read.  The tool looks at the file you save, but who else uses this table?  To JavaScript, an SQL statement is only text.  It would fail later in front of a user, so we ask first, what did my change break?
+§CHK_ASR beat=ask words_heard=0.86 | It gave every statement to SQ light twice, with the table as it was and as it is now.  And eight of them are refused now.
+§CHK_ASR beat=list words_heard=0.94 | The red lines are the answer, as a compiler would give it.  The ones below them are the usual notes on the file you saved.  No such column, doc status, the old name.  Those are SQ Light's own words, and beside them the file and the line.
+§CHK_ASR beat=jump words_heard=0.96 | Canbin Host, I never touched that file.  One click and I am on the line. It reads the status for the Canbin board.  I would never have looked there.
+§CHK_ASR beat=choose words_heard=1.00 | Now you choose, correct each line or put the column back.
+§CHK_ASR beat=back words_heard=1.00 | I put it back and I asked again.  Nothing broken and the list is empty.
+§CHK_ASR beat=recap words_heard=1.00 | It sees every statement written out in the code.  It does not see a table name that is put together while the program runs.  And it proves that the statement fits the table, not that your idea is right.  Your turn.  Exercise 3.7 in the course.
+§CHK_ASR beat=trial words_heard=1.00 | Still on trial, testers are welcome.
+§CHK_ASR_VERDICT PASS under 0.70: []
+§CHK_PRIVACY_VERDICT PASS frames_read=138 on_screen_hits=[] in_the_takes_text=[]
+§FILM_CHECKS ep=10 PASS not_passed=0

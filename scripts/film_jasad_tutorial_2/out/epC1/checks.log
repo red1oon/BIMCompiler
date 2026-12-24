@@ -1,0 +1,38 @@
+§CHK_HAND_VERDICT PASS shown=228 in_the_take=228 red(a key left out)=caught
+§CHK_NUMBER beat=impact said=sixty-three source=cmd_impact.log there=63
+§CHK_NUMBER beat=keep said=two source=cmd_keep.log there=2
+§CHK_NUMBER beat=result said=two source=exercise there=2
+§CHK_NUMBER beat=impact said=ninety-one source=cmd_impact.log there=63
+§CHK_NUMBERS_VERDICT PASS numbers_said=3 wrong=[] red(ninety-one)=caught
+§CHK_SCREEN_VERDICT PASS texts=20 not_in_the_logs=[] red(a changed row)=caught
+§CHK_MEANS_VERDICT PASS close_ups=16 of 16 text_past_its_box=0
+§CHK_GUIDE_VERDICT PASS §FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/JASADDeveloperGuide/#6-saving-through-the-dictionary-a-pilot http=200 anchor=Y
+§K2 OK   run 8.17-11.18 keys=34 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -8.5 dBFS
+§K2 OK   run 53.33-60.18 keys=52 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -8.7 dBFS
+§K2 OK   run 78.92-88.35 keys=72 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -8.5 dBFS
+§K2 OK   run 106.46-115.06 keys=64 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -8.0 dBFS
+§K2 OK   run 131.50-131.60 keys=1 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -15.2 dBFS
+§K2 OK   run 135.75-135.85 keys=1 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -11.7 dBFS
+§K2 OK   run 159.08-159.18 keys=1 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -9.0 dBFS
+§K2 OK   run 160.42-161.10 keys=2 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -15.8 dBFS
+§K2_VERDICT PASS runs=8 bad=0 mean_key_peak=-10.7 dBFS
+§CHK_K2_VERDICT PASS §K2_VERDICT PASS runs=8 bad=0 mean_key_peak=-10.7 dBFS
+§CHK_DECODE_VERDICT PASS errors=0
+§CHK_FRAMES_VERDICT PASS 4634 of 4634
+§CHK_BLACK_VERDICT PASS []
+§CHK_LOUD_VERDICT PASS I=-17.2 LUFS
+§CHK_SILENCE_VERDICT PASS runs over 2 s=[(182.5, 193.1)] over 5 s in the story=[]
+§CHK_ASR beat=cover words_heard=1.00 | One line of code saves the new name of a phase.  I want to write that save a safer way.  What must I do, in what order?
+§CHK_ASR beat=line words_heard=0.98 | Here it is, when a user renames a phase of the work this function runs.  And this is SQL, it changes the name in the tasks table.  Each question mark is an empty place, the list at the end fills them in that order.  And if somebody puts them in the wrong order.  complains, the key goes in as the name.
+§CHK_ASR beat=why words_heard=0.94 | In iDempierre, you would not type that SQL. You set a column by its name and save the record.  Yes, the model class writes the SQL for me.  Here, that is the job of dict save. You name the table and the columns. It writes the SQL.
+§CHK_ASR beat=impact words_heard=0.97 | But first, before I touch it, who depends on this?  Impact is our where used.  This function writes one table, tasks.  And 63 places read that table.  So what goes into the table must stay the same.  Only the way we ride it may change.
+§CHK_ASR beat=keep words_heard=0.91 | Second, keep the old statement while it is still there.  Frozen, the exact SQL in that it takes two values.  It is written to a file.  Like the old value in the changelog.  Yes, without it, there is nothing to compare with afterwards.
+§CHK_ASR beat=write words_heard=1.00 | Now the new line in place of the old one, first the table, then what to change, the  column a colon its value, and last which record the key.  No question marks, each value stands beside its column.
+§CHK_ASR beat=mark words_heard=1.00 | I save, and a little wave appears under one word.
+§CHK_ASR beat=warn words_heard=0.94 | So I opened the list. What is wrong with it?  The tool asked SQ Light about every name on the line.  The table tasks has no column of that name.  Oh, I left out the E.  And it says which name comes nearest.  The other line only says that the page must get the file's new version code.  That is for when you ship.
+§CHK_ASR beat=fix words_heard=1.00 | One letter, save again, and the wave is gone.
+§CHK_ASR beat=result words_heard=1.00 | So the change is made, before a value found its column by its place.  Now it stands beside its name.  But is it still the same save?  That is part two, prove it.
+§CHK_ASR beat=trial words_heard=1.00 | Still on trial, testers are welcome.
+§CHK_ASR_VERDICT PASS under 0.70: []
+§CHK_PRIVACY_VERDICT PASS frames_read=193 on_screen_hits=[] in_the_takes_text=[]
+§FILM_CHECKS ep=C1 PASS not_passed=0

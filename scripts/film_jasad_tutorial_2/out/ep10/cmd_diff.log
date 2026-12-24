@@ -1,0 +1,7 @@
+diff --git a/erp/erp_kernel.js b/erp/erp_kernel.js
+index e263a776a..953bf775a 100644
+--- a/erp/erp_kernel.js
++++ b/erp/erp_kernel.js
+@@ -36 +36 @@ var PROJECTION_SQL =
+-  'CREATE TABLE IF NOT EXISTS documents (id TEXT PRIMARY KEY, doc_type TEXT, doc_status TEXT DEFAULT \'DR\', source_id TEXT, parent_id TEXT, container_id TEXT, metadata TEXT DEFAULT \'{}\');' +
++  'CREATE TABLE IF NOT EXISTS documents (id TEXT PRIMARY KEY, doc_type TEXT, docstatus TEXT DEFAULT \'DR\', source_id TEXT, parent_id TEXT, container_id TEXT, metadata TEXT DEFAULT \'{}\');' +

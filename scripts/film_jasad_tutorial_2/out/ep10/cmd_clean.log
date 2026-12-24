@@ -1,0 +1,2 @@
+§BROKEN base=5b39c805e fields=2105->2105 gone=0 lost_writer=0 new_no_writer=0 read_sites=0 (app=0 tests=0) set_never_read=288->288 base_index=kept seconds=75.5 verdict=CLEAN
+§BROKEN_TABLES base=5b39c805e statements=5153->5153 prepared_at_base=4207 refused_now=0 (app=0 tests=0; edited=0 dict_save=0) already_unknown=524 new_unknown=0 ddl_changed=0 not_judged=0 parse_errors=0 tree=same_as_base base_dict=kept seconds=0.7 verdict=CLEAN
