@@ -3572,6 +3572,11 @@ code the same day). A session that explains our code as a new framework has drif
 <td><code>DictSave</code> (<code>common/dict_save.js</code>), read by the dictionary</td>
 <td><strong>DICTIONARY SAVE</strong></td>
 </tr>
+<tr>
+<td><em>Table and Column</em>, Zoom: the AD read through its own windows</td>
+<td><code>code-facts ad &lt;Table&gt;.&lt;Column&gt;</code>, <code>q @code-of-window</code>: the tools ASK the AD when asked, they keep no copy</td>
+<td><strong>AD ASKED, NEVER COPIED</strong></td>
+</tr>
 </tbody>
 </table>
 <p><strong>TWO REFLEXES THAT FIGHT THE CODE:</strong> CLOCK RULE · NEVER PER-WINDOW.
@@ -3584,7 +3589,7 @@ touched) · THE TOOLING NEVER GUESSES · MINIMALISM (nothing new reaches the bro
 without AI"</em> · <em>"JASAD = JS in AD"</em>. Its strengths, in his words: the tooling, the Developer documentation, a tutorial film series of real
 screencasts. Honest wording: it is our JavaScript described in an Application Dictionary (a dictionary + a checker + a query language), not a new
 language; it becomes a compiler the day a declaration generates the access code (roadmap ⛔ G2, his decision).</p>
-<p><strong>STATE, 2026-12-23 (twenty-fifth session: a review, the last bullet; the build state is the twenty-fourth's).</strong> Parts A, B done. Part F (<strong>Code Facts</strong>: the VS Code add-on + terminal command) and Part G (the
+<p><strong>STATE, 2026-12-24 CLOSE (twenty-sixth session: the two parked branches finished and merged, and roadmap letter V, the Application Dictionary asked live; the last bullet).</strong> Parts A, B done. Part F (<strong>Code Facts</strong>: the VS Code add-on + terminal command) and Part G (the
 <strong>Code Dictionary</strong>) built through G14. The guides are three pages: <code>docs/DeveloperGuide.md</code> (the codebase), <code>docs/JASADDeveloperGuide.md</code> (use
 the tools), <code>docs/JASADTechnicalGuide.md</code> (how they work). Films: CH 0 films 1 to 10, the eight-episode tutorial (<code>prompts/FILM_IMMERSIVE_SOFTWARE.md</code>).
 Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE table says which PR).
@@ -3633,18 +3638,48 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
   file-wide name match (well over a thousand of 3,196 such rows wrong by an independent probe; <code>complete</code> after <code>DictSave.</code> offers four
   members that are not the engine's).
   Nine tooling specs (R1 to R9), six lines proposed for the JASAD rule (S, the owner's), <strong>FILM 11</strong> specced and rehearsed
-  (<code>prompts/FILM_IMMERSIVE_SOFTWARE.md</code>, its last section: JASAD case study 1, <em>Change it, and prove it</em>).</p>
+  (<code>prompts/FILM_IMMERSIVE_SOFTWARE.md</code>, its last section: JASAD case study 1, <em>Change it, and prove it</em>).
+- <strong>THE BUILDS OF 2026-12-23 (roadmap STATUS — R and STATUS — T hold every line).</strong> Verified by the lead and put to merge at the
+  close: <strong>R1</strong> <code>common/</code> is the dictionary's fourth app, with the six lines of S in the JASAD rule and W-DICT-SAVE's pilot moved
+  to <code>issue_snags</code> (bim-ootb #4316) · <strong>R9a, R9d, R5</strong> the field index reads git's list, the editor warns on a stale version
+  code again, <code>code-facts broken --tables</code> (bim-ootb #4317). <strong>Parked at that close, finished and MERGED on 2026-12-24 (the next bullet):</strong>
+  <code>feat/jasad-dict-2</code> (R2 built and proved one edit before the close, R1b's rule built, R9c built; issue #4318) and
+  <code>feat/jasad-tools-2</code> (R8, R7, T3 built; issue #4319): each branch's head commit BODY is its hand-over. New specs: letter T
+  (T0 ask first, T1 <code>@answers</code>, T2, T3, T4: the five blind spots the Modeller 2D lane relayed; its five storey-floor tags are on
+  main), R1b, R5b, R7b, R9c, R9d, and two notes for later (U the rvt / IFC twin map, U2 lenses). <strong>FILM 11</strong> is built, v2
+  accepted by the owner (<em>"film is ok"</em>): <code>~/Videos/JASAD_Case_Study_01_Change_And_Prove_EN_AFTER_2026-12-23_v2.mp4</code>; its
+  learning points are in <code>prompts/FILM_NARRATION.md</code> ("THE DEVELOPER'S STEP-THROUGH, ILLUSTRATED").</p>
+<ul>
+<li><strong>THE BUILDS OF 2026-12-24 (roadmap STATUS — R, STATUS — V).</strong> The two parked branches are MERGED: <strong>R8, R7, T3</strong> (bim-ootb
+  #4325 → <code>601a1c8c0</code>: the Quick Start as the editor's walkthrough, <em>Run the witnesses of my change</em>, a witnessed building served
+  under its real name) and <strong>R1b, R2, R9c</strong> (bim-ootb #4328 → <code>7a17b8f19</code>: the room routine <code>viewer/lib/room_walker.js</code> is read,
+  58 functions / 11 § tags / 7 writes; a module's local name tied by its declaration, 0 wrong of 1,617; the freeze names
+  <code>--rev HEAD</code>). <strong>Letter V, the owner's idea of the day</strong> (<em>"using the AD metadata to be more useful in giving code assist and
+  functional insight … the power of having dynamic reference"</em>): the tools ASK the ERP's Application Dictionary at the moment of
+  the question and never copy it. <strong>V0 measured, V1 built and MERGED</strong> (bim-ootb #4327 → <code>6c85f7e43</code>): <code>code-facts ad C_Order.DocStatus</code> (the AD's row,
+  its list values, the windows that show it, every code layer on it with its line), <code>q @code-of-window</code>, <code>@window-of</code>,
+  <code>@unported</code>, <code>--ad &lt;saved tenant&gt;</code>; <code>§AD_REF_W … same_as_hand_sql=9971/9971 staged_seen=8/8 … copied_rows=0 … red=2/2 …
+  verdict=PASS</code>. Guides: JASAD Developer Guide §4.5, Technical Guide §7.2 and two lines of §4.</li>
+</ul>
 <p><strong>▶ NEXT SESSION, in order</strong> (each is a build spec in <code>prompts/JASAD_ROADMAP.md</code>; read that letter's STATUS first). <strong>Merges are bunched at the
 close</strong> (owner 2026-12-22; standing rule below): build and commit locally, merge together at the end.
-1. <strong>For the owner, still open:</strong> (a) the release ZIP: advice given, not answered (cut it after the "Write the service workers" step; the
-   release lane's file holds it). (b) after a pull: <code>node devtools/vscode/pack.js --install</code>, then <em>Developer: Reload Window</em> (O7 changed the
-   add-on's reader of the field index). (c) roadmap <strong>S</strong>: six lines proposed for the JASAD rule (how an AI-assisted session writes
-   here): yes, no, or which. (d) <strong>FILM 11</strong>: the go to build it (one Sonnet builder; the spec and its rehearsal are written).
-2. <strong>R1, then R2</strong> (roadmap letter R, 2026-12-23; each section is its builder's brief as written; ONE Opus builder; the Modeller 2D
-   and room-walker lanes told once before R1 merges): <code>common/</code> becomes the dictionary's fourth app · a module global's local name is
-   tied by its declaration. Until both are merged: <code>advise</code> answers "not a file of …" on a <code>common/</code> file, the contract cannot see a
-   writer there, and a module global's member list (<code>complete</code> after a global's name, <code>CF_GlobalUse</code>) is NOT to be trusted.
-3. <strong>R3, R4</strong> (the review of a branch as rows; the dictionary save in the editor), then R5 to R9 in any order.
+1. <strong>Check first what the close left:</strong> the three bim-ootb pull requests are MERGED (#4325, #4328, #4327; main <code>6c85f7e43</code>),
+   <code>~/bim-ootb</code> is fast-forwarded, the shared dictionary rebuilt and the add-on reinstalled for it (the owner reloads the window).
+   Open: the BIMCompiler pull request of branch <code>prompts/jasad-letter-v</code> (the roadmap, the guides, this block): if it is not
+   MERGED, read its run and merge it.
+2. <strong>For the owner, still open:</strong> (a) THE DOCS ARE NOT PUBLISHED since BIMCompiler #2135 (two sessions of guide text wait): it
+   needs his plain yes (<code>scripts/safe_gh_deploy.sh</code> from master; the <code>PUPPETEER_EXECUTABLE_PATH</code> trap below). (b) may the 4D
+   schedule files' saves be moved for real (G2b B4)? (c) FILM 11: other languages, where it is posted. (d) the release ZIP.
+3. <strong>V2, the AD in the editor</strong> (roadmap letter V; the owner's idea continued): hover on a column in a SQL string, a list's values
+   offered after <code>= '</code>, F12 to a reference's table. First V0c (where a column is named outside SQL). The kernel cannot start
+   inside the add-on: ask the verb as a child process and keep the answers for the session. Then V4 (<code>context</code> says which windows
+   a file serves; the touch panel asks the AD and the generated <code>erp_model.gen.json</code> is deleted); V3 only if V0c shows a wrong value.
+3b. <strong>The stack, dictionary lane</strong> (Opus builders for it, owner 2026-12-23; at most two; every heavy job under <code>flock
+   ~/.cache/jasad_heavy.lock nice -n 19 ionice -c3 taskset -c &lt;four cores&gt;</code>): T0 (<code>code-facts about</code>), T1 + T2 (<code>@answers</code>), R5b,
+   R6, T4. <strong>Tools lane:</strong> R7b. <strong>After both:</strong> R3 (<code>code-facts review</code>), R4 (the dictionary save in the editor). The course: unit
+   4's two exercises that cite FILM 11 (roadmap H5). <strong>Small, found this session (roadmap STATUS — R):</strong> the <code>check</code> verb's red in
+   W-CODEFACTS-CLI (red on main; its recorded cause is wrong) · W-MANIFEST-ROUNDTRIP's claim C9 run whole (it should skip a file
+   newer than the switch commit) · <code>gen_app_surface.js:53</code> and <code>sustain.js:14</code> still call every <code>lib/</code> path bundled.
 4. <strong>O3 next cuts, now on the true list (288):</strong> (a) a person reads the 39 functions nobody calls and marks the console helpers <code>// KEEP:
    &lt;why&gt;</code> · (c) the test-only bucket (105 + 81), per test · (d) the 6 functions defined twice, each with its lane told first · the two
    fields in <code>viewer/streaming.js</code> (the Revit lane's file: tell it first) · <code>__cease3DProbe</code>, set as <code>A2.</code> in <code>viewer/maxq_start.js</code> and
@@ -3658,7 +3693,7 @@ close</strong> (owner 2026-12-22; standing rule below): build and commit locally
 8. <strong>G2b, what is left:</strong> B4 is the owner's (the fenced files). 15 saves stay with a reason each (roadmap STATUS — G2b, B3b). Five moved
    saves have no tracked IFC that exercises them (a file that states a schedule; one with the DXF2BIM evidence set): W-EXTRACT-SAME names
    them; a small tracked file of each kind would close it.
-<strong>Open with the owner:</strong> item 1 (c) and (d) above. Standing: G1, G4, G5, J4 L1, K3 (roadmap ⛔ list) · N2 (phantom fields: offered as his own first job with the tools).
+<strong>Open with the owner:</strong> item 2 above. Standing: G1, G4, G5, J4 L1, K3 (roadmap ⛔ list) · N2 (phantom fields: offered as his own first job with the tools).
 <strong>The owner's three answers of 2026-12-22, done:</strong> (1) the test projects a builder's "before" run left on the local iDempiere pilot: <em>"if the
 test projects are in use by ops such as CapexUAT, then save as a formal project script. Else may remove."</em> Checked (no order, invoice,
 request, posting or note; no repo file names them) and REMOVED with their own rows: <code>C_Project</code> 1000033 to 1000035, then, on his "yes",
@@ -3710,6 +3745,19 @@ in two viewer files (4D lane) · Ninja staging shows key / UU / Created<em> / Up
 - "ERP" = the Kernel ERP JavaScript in <code>erp/</code>; legacy iDempiere Java is a read-only oracle (cite file:line, never copy).
 - Status goes in this file or the roadmap file, never in <code>MEMORY.md</code>. Films are never committed; their scripts and small logs are.</p>
 <p><strong>Traps this lane has paid for.</strong>
+- <em>2026-12-24.</em> <code>devtools/code-facts/tests/witness_cf_query.js</code> run with <code>CODE_FACTS_DICT</code> set OVERWRITES that dictionary with a
+  viewer-only one (its <code>dict --app viewer</code> case) and fails Q7 / Q12: run it without the variable. A lib that starts the headless
+  kernel starts it ONCE per process (a second <code>load()</code> registers the validators twice). A witness's hand side that joins values on
+  a character the data holds (<code>|</code>) reports wrong rows that are its own. A <code>timeout</code> around a job that waits on the shared lock
+  counts the wait: an empty log may be the queue, not the job. A session cut off by a usage limit: builders are told to commit, push
+  <code>[skip ci]</code> and report in six lines, then RESUMED (<code>SendMessage</code>), not spawned again.
+- <em>2026-12-23.</em> A builder that continues on a pull request's branch may commit there LOCALLY: before merging, compare
+  <code>git rev-parse origin/&lt;branch&gt;</code> with the head you reviewed (the lead nearly merged unreviewed commits from a local branch of
+  the same name). Work parked at a close goes to a NEW branch, its hand-over in the commit body, pushed with <code>[skip ci]</code>.
+  <code>devtools/code-facts/ratchets.json</code> is a conflict magnet between lanes: resolve by MEASURING the merged tree (<code>ratchet --accept
+  &lt;name&gt; --why …</code>), never by picking a side. The manifest's <code>owner</code> is extracted from the file's header, not typed. The film's
+  voice fit takes every core: cap and pin it. An independent reviewer that did not build a film finds what its numeric checks
+  pass (FILM 11: nine blocking faults). Under Remote Control, a film goes to the owner's phone with <code>SendUserFile</code>.
 - <em>Witnesses.</em> A witness that reads the tool's own output, or tries one case, is blind: give it an independent side (hand SQL, a plain text read),
   a planted case and a red control that FAILS on the old code. One that reads the database instead of what a ROLE sees is scope-blind (G2 passed
   with windows nobody could open). When a check fails, suspect the instrument first (it was the instrument about half the time).

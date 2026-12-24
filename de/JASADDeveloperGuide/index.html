@@ -2153,6 +2153,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#45-ask-the-business-dictionary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Ask the business dictionary
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3819,6 +3830,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#45-ask-the-business-dictionary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Ask the business dictionary
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4121,6 +4143,21 @@ loaded by a deployed page.</p>
 <td>which witnesses prove this file</td>
 <td>terminal</td>
 <td><code>code-facts q @proofs-of &lt;file&gt;</code> · <code>q @proves &lt;witness&gt;</code></td>
+</tr>
+<tr>
+<td>what the ERP's dictionary says of a column, and what code runs on it</td>
+<td>terminal</td>
+<td><code>code-facts ad &lt;Table&gt;.&lt;Column&gt;</code> (<a href="#45-ask-the-business-dictionary">§4.5</a>)</td>
+</tr>
+<tr>
+<td>which code is behind a window; which windows a file serves</td>
+<td>terminal</td>
+<td><code>code-facts q @code-of-window "&lt;Window&gt;"</code> · <code>q @window-of &lt;file&gt;</code></td>
+</tr>
+<tr>
+<td>what the dictionary names that nothing is registered for</td>
+<td>terminal</td>
+<td><code>code-facts q @unported</code></td>
 </tr>
 <tr>
 <td>are the numbers that may only fall still falling (phantom fields, parse errors, boot bytes …)</td>
@@ -4640,6 +4677,65 @@ files before and after: that is the control. The witness <code>W-CF-PSET-FLOW</c
 not followed, nor a helper call such as <code>pset(db, guid, name)</code>; a JS filter row is <code>PARTIAL</code> because its sense (keep or drop) is read from where the
 comparison stands, not proved.</p>
 <p><strong>See it in four minutes:</strong> the film <em>When the AI stops, ask the code</em> (CH 0) walks these steps slowly, on the real page and in the real VS Code.</p>
+<h3 id="45-ask-the-business-dictionary">4.5 Ask the business dictionary<a class="headerlink" href="#45-ask-the-business-dictionary" title="Permanent link">&para;</a></h3>
+<p><strong>The principle.</strong> The Code Dictionary describes the code. The ERP's own Application Dictionary describes the business: what a column is
+called, what its reference holds, which windows show it. The tools ask that dictionary <strong>at the moment of your question, and never keep a
+copy</strong>. So what you stage later (a table, a column, a list value, a window, through Ninja or a plugin) answers at the next ask, with no tool
+code written for it. For an iDempiere person this is the same reflex as opening <em>Table and Column</em>, with the code attached.</p>
+<p><strong>One column: its dictionary row, then the code that runs on it.</strong></p>
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js ad C_Order.DocStatus
+Step     Kind             Name                                     Owner     At                      Note
+field    dictionary       C_Order.DocStatus                        entity D                          List · mandatory · default DR · values ??,AP,CL,CO,DR,…
+field    name             Document Status                                                            The Document Status indicates the status of a document…
+field    value            CO                                                                         Completed
+field    value            DR                                                                         Drafted
+field    shown on         Sales Order &gt; Order
+field    shown on         Purchase Order &gt; Purchase Order
+on save  model            beforeSave,initialClock,initialDefaults  core@0    erp/model_order.js:57
+on save  doc action       C_Order                                  core@0    erp/model_order.js:789
+on save  model validator  MOrder.issotrxFromWindow (BEFORE_SAVE)   base      erp/ad_modelval.js:272
+36 row(s)
+</code></pre></div>
+<p>(Shortened here: the real answer lists all 12 values, the 5 windows and 16 layers, and has one more column, <code>Legacy</code>: the Java file a callout was ported from.)
+Read it top down, as the field lives: what it IS, where a user meets it, then what fires <strong>on change</strong> (callouts), in the <strong>picker</strong>
+(the validation rule), <strong>on save</strong> (model hooks, the document action, validators) and on its <strong>button</strong> (a process). Each code row
+carries its file and line. It is the answer the ERP page's own developer hover gives, from the terminal, for any column.</p>
+<p><strong>A whole table.</strong> <code>code-facts ad C_Order</code> lists every column with its name, its reference and what that reference HOLDS (a list's values,
+or <code>-&gt; C_BPartner</code> for the table it points at), then where a user meets the table:</p>
+<div class="highlight"><pre><span></span><code>Column                  Name                  Reference     Holds                   Mandatory  OnChange                   Rule
+C_BPartner_ID           Business Partner      Search        -&gt; C_BPartner           Y          CalloutOrder.bPartner      C_BPartner (Trx)
+C_DocTypeTarget_ID      Target Document Type  Table         -&gt; C_DocType            Y          CalloutOrder.docType       C_DocTypeTarget PO or SO
+…
+where a user meets it:
+Menu                   Window                 Tab             Level  ReadOnly
+Purchase Order         Purchase Order         Purchase Order  0      N
+Sales Order            Sales Order            Order           0      N
+</code></pre></div>
+<p><strong>From a window to the code.</strong> You know the screen, not the file:</p>
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @code-of-window &quot;Sales Order&quot;
+Tab               Level  Table               Reads  Writes  Files  TopWriter            OnChange  OnSave  Buttons
+Order             0      C_Order             37     9       24     viewer/blue_fold.js  8         17      3
+Order Line        1      C_OrderLine         14     4       14     viewer/blue_fold.js  7         1       2
+Order Tax         1      C_OrderTax          1      0       1                           0         0       0
+Payment Schedule  1      C_OrderPaySchedule  1      0       1                           0         0       0
+POS Payment       1      C_POSPayment        0      0       0                           1         0       0
+</code></pre></div>
+<p>Each tab, its table, how many statements of the code read and write that table and in how many files, and how much code is registered on
+its columns. Then <code>q @readers c_order</code>, <code>q @writers c_order</code> or <code>ad C_Order.&lt;Column&gt;</code> take you to the lines. (Reads and Writes count
+statements that NAME the table. The ERP's own generic engine saves a record by a table name it gets at run time, so its saves are not in
+that number: that is why the file with the most named writes here is a Viewer file.)</p>
+<p><strong>From a file to the business.</strong> <code>code-facts q @window-of &lt;file&gt;</code> is the same road backwards: the dictionary tables the file touches
+(by a statement, or by a model hook, a validator or a callout it registers) and the windows and tabs that show them.</p>
+<p><strong>More questions of the same kind.</strong> <code>q @list C_Order DocStatus</code> (a list's values, never typed from memory) · <code>q @columns &lt;Table&gt;</code> ·
+<code>q @windows-of &lt;Table&gt;</code> · <code>q @unported</code>: what the dictionary names and no JavaScript is registered for, counted against the dictionary
+(today: callouts 77 of 141 ported, button processes 49 of 166), then each missing name with a column that carries it.</p>
+<p><strong>Both dictionaries in one question.</strong> On the Code Dictionary, a <code>Query</code> on a table that is not a <code>CF_</code> table goes to the Application
+Dictionary:</p>
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q &#39;({ windows: new Query(&quot;AD_Window&quot;,&quot;Name LIKE ?&quot;).setParameters(&quot;Sales%&quot;).count(), code: new Query(&quot;CF_TableAccess&quot;,&quot;lower(TableName)=?&quot;).setParameters(&quot;c_order&quot;).count() })&#39;
+</code></pre></div>
+<p><strong>Another dictionary.</strong> <code>--ad &lt;file&gt;</code> asks a saved tenant instead of the app's own: that is how you ask about a module you staged.
+<strong>Limits:</strong> <a href="../JASADTechnicalGuide/#72-the-application-dictionary-asked-live">JASAD Technical Guide §7.2</a>. Not yet inside VS Code: the
+hover on a column and the list's values offered while you type are the next step.</p>
 <hr />
 <h2 id="5-check-a-change-write-a-change">5. Check a change, write a change<a class="headerlink" href="#5-check-a-change-write-a-change" title="Permanent link">&para;</a></h2>
 <p>The dictionary can only describe code written in shapes it reads. So look before you change, copy the shape the app already uses, and let

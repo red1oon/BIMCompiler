@@ -2131,6 +2131,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#72-the-application-dictionary-asked-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 The Application Dictionary, asked live
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3669,6 +3680,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#72-the-application-dictionary-asked-live" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 The Application Dictionary, asked live
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4251,7 +4273,9 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 <p><strong>The principle: two readers that must agree.</strong> A small tokenizer names the tables of a statement from its text. SQLite itself is then asked the same
 question. A row is <code>EXACT</code> only when both say the same.</p>
 <ol>
-<li><strong>Which files.</strong> Every tracked <code>.js</code> / <code>.mjs</code> file of the three apps, without tests, bundled libraries, locales and <code>*.min.js</code>.</li>
+<li><strong>Which files.</strong> Every tracked <code>.js</code> / <code>.mjs</code> file of the three apps and of <code>common/</code> (the fourth app, since bim-ootb #4316), without tests, bundled
+   libraries, locales and <code>*.min.js</code>. A file in a <code>lib/</code> folder is bundled code unless its entry in <code>&lt;app&gt;/modules.json</code> names an <strong>owner</strong>: then it is ours and
+   is read (<code>viewer/lib/room_walker.js</code>, <code>level_deriver.js</code>, <code>mp4_mux.js</code>; bim-ootb #4328). The owner is taken from the file's own header, never typed into the list.</li>
 <li><strong>Parse.</strong> The parser <code>espree</code> reads each file. Comments are not code, and a table name inside a quoted value is not read as a table.</li>
 <li><strong>Find the statements.</strong> Each string, template or <code>+</code> chain that starts like an SQL statement. A part filled in at run time (<code>${…}</code>) is marked as such.</li>
 <li><strong>Name the tables.</strong> The tokenizer gives each table and its mode, <code>R</code>, <code>W</code> or <code>DDL</code>. When the table's own name is a run-time part, the row is <code>DYNAMIC</code> and
@@ -4305,6 +4329,11 @@ question. A row is <code>EXACT</code> only when both say the same.</p>
 <p>The number of <code>UNKNOWN</code> statements depends on which building databases your machine holds. The writers contract does not: it uses the tokenizer's names.</p>
 <p><strong>Fields, tags, modules, steps.</strong> The same parse gives the rest. The shared object's fields come from the field index, one implementation for the editor and the
 dictionary, and each site is judged by the declaration it stands under. A step holds a touch when it is the smallest step around that place.</p>
+<p><strong>How a module's local name is tied</strong> (<code>CF_GlobalUse.Via</code>). A file often gives a module a short name (<code>var P = Dxf2Prep</code>). The use <code>P.x</code> is tied to that module
+only by the <strong>declaration</strong> of <code>P</code>: every value it is given must be that one module (its name, <code>&lt;root&gt;.NAME</code>, a <code>require</code> of the file that publishes it, or one of
+those behind <code>&amp;&amp;</code>, <code>||</code> or <code>?:</code> with an empty other side). A name the parse cannot tie stays untied; it is never matched by a same name elsewhere in the file. Before
+this rule (bim-ootb #4328) a file-wide name match made more than a thousand wrong rows, and the editor offered members a module does not have: <code>CF_GlobalUse</code>
+went from 4,387 rows to 2,785, with 0 wrong of the 1,617 tied through a local name (<code>scripts/tests/witness_code_dict_globals.js</code>).</p>
 <p><strong>Names of property sets</strong> (<code>CF_DataName</code>). A name counts only when it stands as a literal in one of these forms: SQL (<code>pset = '…'</code>, <code>pset IN (…)</code>), a comparison with a
 variable that looks like a set or property name, a list of such names, or an <code>IFCPROPERTYSET</code> literal.</p>
 <p><strong>The index looks after itself.</strong> The committed <code>internal/APP_SURFACE.md</code> is only a snapshot: about two merges in three move its line
@@ -4584,6 +4613,80 @@ directly, so they need no built dictionary.</em></p>
 <li><strong>The cut.</strong> Whole statements are removed and the file is parsed again; one that no longer parses is left as it was and counted as <code>refused</code>.</li>
 </ul>
 <p>The witness is <code>devtools/code-facts/tests/witness_broken.js</code> (W-BROKEN).</p>
+<h3 id="72-the-application-dictionary-asked-live">7.2 The Application Dictionary, asked live<a class="headerlink" href="#72-the-application-dictionary-asked-live" title="Permanent link">&para;</a></h3>
+<p><em>Arrives with bim-ootb #4324: <code>devtools/code-facts/ad_ref.js</code>, the verb <code>ad</code>, seven saved questions. How to use them:
+<a href="../JASADDeveloperGuide/#45-ask-the-business-dictionary">JASAD Developer Guide §4.5</a>.</em></p>
+<p>The Code Dictionary describes the CODE. The ERP's own Application Dictionary describes the BUSINESS: what a column is called, what its
+reference holds, which rule narrows its picker, which callout or process is named on it, which windows show it. The tools join the two,
+by one rule: <strong>the Application Dictionary is asked, never copied.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ad_ref.js</code> <code>open()</code></td>
+<td>starts the headless kernel (<code>erp/ws_kernel.js</code> <code>load()</code>): the seed, its patch file and the boot overlays, the same database the page loads. About 2 to 5 seconds, once per process. <code>--ad &lt;file&gt;</code> asks another dictionary (a saved tenant) with the same code</td>
+</tr>
+<tr>
+<td><code>devtools/hover/erp_hover.js</code> <code>stackFor</code></td>
+<td>the ONE reader of what a column IS: its dictionary row, what its reference holds, and every layer of code registered on it, in the order it fires. The ERP page's hover and every answer here call it</td>
+</tr>
+<tr>
+<td><code>devtools/hover/erp_sites.js</code></td>
+<td>the registration lines (models, validators, callouts, processes), parsed fresh at each ask</td>
+</tr>
+<tr>
+<td><code>q</code> on the Code Dictionary</td>
+<td>a <code>Query</code> on a table that is not a <code>CF_</code> table goes to the Application Dictionary; <code>AD.&lt;name&gt;(…)</code> are the questions that need both sides</td>
+</tr>
+</tbody>
+</table>
+<p>No <code>CF_</code> table and no generated file holds a row of the Application Dictionary. So a table, a column, a list value or a window staged later
+answers at the next ask with no tool code and nothing rebuilt: the witness stages such rows into a scratch copy and asks.</p>
+<p><strong>What a reference holds</strong> is read as legacy reads it: a List or Button with a reference value gives the list's active values; a Table or
+Search with a reference value gives the reference's table; a Table Direct, or a Search with no reference value, gives the column's name
+without <code>_ID</code> (<code>MLookupFactory.java:812-823</code>), and only when the dictionary has a table of that name. Otherwise no target is named.</p>
+<p><strong>Limits.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>What you see instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The two databases cannot be joined in one SQL statement (the repo's sql.js has no file system, so no <code>ATTACH</code>)</td>
+<td>a question that needs both sides is one small function in <code>ad_ref.js</code>; a typed expression may still hold one <code>Query</code> on each</td>
+</tr>
+<tr>
+<td>Rows a plugin stages in a browser session</td>
+<td>not in the app's own answer: save the tenant and ask it with <code>--ad &lt;file&gt;</code></td>
+</tr>
+<tr>
+<td><code>@unported</code> counts against the dictionary alone</td>
+<td>a class that legacy's own jars lack is counted too (legacy refuses it as well); the summary row says "the dictionary names"</td>
+</tr>
+<tr>
+<td><code>@code-of-window</code>'s Reads and Writes are statements that NAME the table</td>
+<td>the ERP's generic engine writes most tables by a name built at run time: those are <code>DYNAMIC</code> rows, not counted on a table</td>
+</tr>
+<tr>
+<td>Inside VS Code</td>
+<td>not yet: a saved question that names <code>AD</code> says "ask it in a terminal" (roadmap V2 brings the hover and the completion)</td>
+</tr>
+<tr>
+<td><code>devtools/code-facts/tests/witness_cf_query.js</code> run with <code>CODE_FACTS_DICT</code> set</td>
+<td>its <code>dict --app viewer</code> case writes that file: run it without the variable (it keeps its own temporary folder)</td>
+</tr>
+</tbody>
+</table>
+<p>The witness is <code>devtools/code-facts/tests/witness_ad_ref.js</code> (W-AD-REF): every list, table, table-direct and search column against hand
+SQL; the staged rows; <code>@unported</code> against the engine's own count (<code>erp/ad_callout.js</code> <code>coverageScan</code>); two red controls.</p>
 <hr />
 <h2 id="8-the-dictionary-saves-engine">8. The dictionary save's engine<a class="headerlink" href="#8-the-dictionary-saves-engine" title="Permanent link">&para;</a></h2>
 <p><strong>State, 2026-12-22: merged (bim-ootb pull requests #4262 and #4267); a pilot on five Viewer tables.</strong> How to call it:
