@@ -164,7 +164,15 @@ handed over (above). (3) The button: *"IF it makes life easy for devs"*: install
   The guides split made `DeveloperGuide/index.html` shrink on purpose: that one deploy named the page and its seven language copies with
   `ALLOW_SHRINK=1 paths=…`; later deploys need no such flag.
 
-The rule for every session is one link line in `CLAUDE.md` to bim-ootb `devtools/code-facts/README.md` §"The JASAD rule". CI: a `§LIVE_RETRY … FLAKY` warning on a `live-json-editor` run is the place to read why its 'ready' wait hangs (not yet known).
+**Who knows the rule (owner 2026-12-24: *"Are all prompts/# aware or how to make them aware of JASAD's role? … Or it be clutter?"*, then *"yes, again, if it is not noise"*).**
+The rule's TEXT is in one place, bim-ootb `devtools/code-facts/README.md` §"The JASAD rule". The POINTER to it is in three files a
+session loads, each scoped to "when changing bim-ootb app code": the owner's global instruction file (one bullet, added 2026-12-24) ·
+bim-ootb's own `CLAUDE.md` (twelve lines, bim-ootb #4334) · this repo's `CLAUDE.md` (since 2026-12-20). Measured the same day, the
+reason for the first two: the shared BIMCompiler checkout sat on a branch 1,839 commits behind master, whose `CLAUDE.md` has no JASAD
+line, and bim-ootb had no `CLAUDE.md`: a session could meet the rule nowhere. **Decided: NO JASAD line in the lanes' prompt files**
+(11 of 418 here and 3 of 134 in bim-ootb name it; most lanes never touch app code, and 550 copies would drift). A prompt file gets
+one only when it holds a JASAD fact of its own (its files are fenced, its tables' owners). The tool speaks at the moment instead:
+the gates on failure, and roadmap T0 / R3 before the mistake. CI: a `§LIVE_RETRY … FLAKY` warning on a `live-json-editor` run is the place to read why its 'ready' wait hangs (not yet known).
 
 **Open with the owner.** The ⛔ questions of the roadmap (G1 to G5, J4 L1 to L3) · his review of the eight tutorial episodes and of the combined cut · a tutorial episode for
 "On the app" after that · older, not re-checked: Film 4 v4c cut list, film 9 other languages, Part C's two decisions (C-1 part names and owners,
