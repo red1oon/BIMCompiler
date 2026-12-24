@@ -1,0 +1,12 @@
+Name                       Baseline  Now    Verdict
+app_surface_phantom        133       133    SAME
+app_surface_untied         0         0      SAME
+code_dict_parse_errors     0         0      SAME
+code_dict_dynamic          422       422    SAME
+code_dict_handles          257       257    SAME
+hand_written_row_saves     102       100    BETTER
+code_dict_calls_ambiguous  380       380    SAME
+functions_outlined_pct     95.78     95.87  SAME
+table_contract_undeclared  0         0      SAME
+9 row(s)
+§RATCHET_GATE ratchets=9 measured=9 not_measured=0 same=8 better=1 worse=0 failed=0 no_baseline=0 verdict=PASS

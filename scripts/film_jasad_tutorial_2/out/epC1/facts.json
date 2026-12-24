@@ -1,0 +1,174 @@
+{
+ "words": {
+  "readers": "sixty-three",
+  "line": ""
+ },
+ "last": [
+  [
+   "THE LESSONS IT BUILDS ON",
+   [
+    [
+     "Tutorial 03",
+     "Ask the code: who writes a table"
+    ],
+    [
+     "Tutorial 05",
+     "Who calls it, and what it calls"
+    ]
+   ]
+  ],
+  [
+   "LEARNED FROM",
+   [
+    [
+     "iDempiere",
+     "PO.java: a record is saved by its columns' names, never by a place in a list (GPL v2)"
+    ],
+    [
+     "SQLite",
+     "its own answer about a name it does not have (public domain)"
+    ]
+   ]
+  ],
+  [
+   "WHAT STANDS BEHIND IT",
+   [
+    [
+     "W-DICT-SAVE",
+     "after both changes: moved_proved=119/119 text_same=119/119, verdict PASS"
+    ],
+    [
+     "Built in",
+     "bim-ootb #4261, #4262, #4278; filmed on 5b39c805e"
+    ]
+   ]
+  ],
+  [
+   "NOT CLAIMED",
+   [
+    [
+     "This part",
+     "only the change; the proof is part 2"
+    ],
+    [
+     "The practice copy",
+     "nothing filmed here was kept: the files were put back"
+    ]
+   ]
+  ],
+  [
+   "HOW IT WAS FILMED",
+   [
+    [
+     "The screen",
+     "the real VS Code and its terminal: each key and click shown is one it received; the waiting is cut; a line longer than the window is cut at its edge; the close-ups are the film's camera on the same picture"
+    ],
+    [
+     "The keys",
+     "real recorded presses by eklee, cut by qubodup, OpenGameArt, CC BY 3.0"
+    ],
+    [
+     "The voices",
+     "AI-generated (Kokoro, on this machine)"
+    ]
+   ]
+  ],
+  [
+   "READ MORE",
+   [
+    [
+     "The guide",
+     "red1oon.github.io/BIMCompiler/JASADDeveloperGuide/#6-saving-through-the-dictionary-a-pilot"
+    ],
+    [
+     "Practise it",
+     "JASAD course, unit 2, exercise 2.1 (who depends on it); unit 3, exercise 3.2 (a check goes red, then green)"
+    ]
+   ]
+  ]
+ ],
+ "last2": [
+  [
+   "THE LESSONS IT BUILDS ON",
+   [
+    [
+     "Tutorial 08",
+     "The writers contract: a check that refuses, and says why"
+    ]
+   ]
+  ],
+  [
+   "LEARNED FROM",
+   [
+    [
+     "iDempiere",
+     "PO.java: a record is saved by its columns' names, never by a place in a list (GPL v2)"
+    ],
+    [
+     "SQLite",
+     "its own answer about a name it does not have (public domain)"
+    ]
+   ]
+  ],
+  [
+   "WHAT STANDS BEHIND IT",
+   [
+    [
+     "W-DICT-SAVE",
+     "after both changes: moved_proved=119/119 text_same=119/119, verdict PASS"
+    ],
+    [
+     "Built in",
+     "bim-ootb #4261, #4262, #4278; filmed on 5b39c805e"
+    ],
+    [
+     "The gate",
+     "hand-written saves 102 -> 100"
+    ]
+   ]
+  ],
+  [
+   "NOT CLAIMED",
+   [
+    [
+     "The screen",
+     "the proof covers the statement and its rows, not what the page shows"
+    ],
+    [
+     "Shipping",
+     "the page must still be given the new version code of the file before users get it"
+    ]
+   ]
+  ],
+  [
+   "HOW IT WAS FILMED",
+   [
+    [
+     "The screen",
+     "the real VS Code and its terminal: each key and click shown is one it received; the waiting is cut; a line longer than the window is cut at its edge; the close-ups are the film's camera on the same picture"
+    ],
+    [
+     "The keys",
+     "real recorded presses by eklee, cut by qubodup, OpenGameArt, CC BY 3.0"
+    ],
+    [
+     "The voices",
+     "AI-generated (Kokoro, on this machine)"
+    ]
+   ]
+  ],
+  [
+   "READ MORE",
+   [
+    [
+     "The guide",
+     "red1oon.github.io/BIMCompiler/JASADDeveloperGuide/#6-saving-through-the-dictionary-a-pilot"
+    ],
+    [
+     "Practise it",
+     "JASAD course, unit 2, exercise 2.1 (who depends on it); unit 3, exercise 3.2 (a check goes red, then green)"
+    ]
+   ]
+  ]
+ ]
+}

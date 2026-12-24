@@ -1,0 +1,53 @@
+Table                Mode     Places  Window                                  Tab
+c_order              on save  15      Business Partner Info                   Partner Orders
+c_order              on save  15      Purchase Order                          Purchase Order
+c_order              on save  15      Sales Opportunity                       Quote/Order
+c_order              on save  15      Sales Order                             Order
+c_order              on save  15      Sales Rep Info                          Orders
+c_payment            on save  11      Bank/Cash Transfer                      Payments
+c_payment            on save  11      Business Partner Info                   Partner Payments
+c_payment            on save  11      Payment Batch                           Payment
+c_payment            on save  11      Payment and Receipt                     Payment
+c_invoice            on save  9       Business Partner Info                   Partner Invoices
+c_invoice            on save  9       Invoice Payment Schedule                Invoice
+c_invoice            on save  9       Purchase Invoice and Credit/Debit Note  Invoice
+c_invoice            on save  9       Sales Invoice and Credit/Debit Note     Invoice
+c_invoice            on save  9       Sales Rep Info                          Invoices
+gl_journal           on save  8       GL Journal                              Journal
+gl_journal           on save  8       GL Journal Batch                        Journal
+m_inout              on save  6       Business Partner Info                   Partner Shipments
+m_inout              on save  6       Customer Return                         Customer Return
+m_inout              on save  6       Material Receipt                        Material Receipt
+m_inout              on save  6       Return to Vendor                        Return to Vendor
+m_inout              on save  6       Shipment (Customer)                     Shipment
+m_rma                on save  5       Customer RMA                            Customer RMA
+m_rma                on save  5       Vendor RMA                              Vendor RMA
+c_bankstatement      on save  3       Bank/Cash Statement                     Bank/Cash Statement
+gl_journalbatch      on save  3       GL Journal Batch                        Batch
+c_bpartner_location  on save  2       Business Partner                        Location
+c_bpartner_location  on save  2       Customer                                Locations
+c_cash               on save  2       (in the dictionary, on no window)
+c_allocationhdr      on save  1       View Allocation                         Allocation
+m_movement           on save  1       Inventory Move                          Move
+m_requisition        on save  1       Requisition                             Requisition
+c_doctype            R        5       Document Type                           Document Type
+c_bpartner_location  R        4       Business Partner                        Location
+c_bpartner_location  R        4       Customer                                Locations
+m_pricelist          R        4       Price List                              Price List
+ad_clientinfo        R        3       Tenant                                  Tenant Info
+c_order              R        3       Business Partner Info                   Partner Orders
+c_order              R        3       Purchase Order                          Purchase Order
+c_order              R        3       Sales Opportunity                       Quote/Order
+c_order              R        3       Sales Order                             Order
+c_order              R        3       Sales Rep Info                          Orders
+c_period             R        3       Calendar Year and Period                Period
+m_warehouse          R        3       Warehouse and Locators                  Warehouse
+c_bankaccount        R        2       Bank/Cash                               Account
+c_bpartner           R        2       Accounting Dimensions                   Business Partner Dimension
+c_bpartner           R        2       Business Partner                        Business Partner
+c_bpartner           R        2       Business Partner Group                  Assigned Partners
+c_bpartner           R        2       Business Partner Info                   Partner Selection
+c_bpartner           R        2       Customer                                Customer
+c_bpartner           R        2       Expenses (not reimbursed)               Employee, Vendor
+87 row(s), 37 more not shown (--limit 87, or --json)
+§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=2770 tables=1004 columns=26161 list_values=1546 windows=375 sites=331

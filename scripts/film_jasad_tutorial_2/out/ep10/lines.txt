@@ -1,0 +1,6 @@
+'CREATE TABLE IF NOT EXISTS documents (id TEXT PRIMARY KEY, doc_type TEXT, docstatus TEXT DEFAULT \'DR\', source_id TEXT, parent_id TEXT, container_id TEXT, metadata TEXT DEFAULT \'{}\');' +
+var prev = query(db, 'SELECT doc_status FROM documents WHERE id=?', [guid]);
+try { var r = projDb && projDb.exec("SELECT id, doc_status FROM documents"); if (r && r.length) r[0].values.forEach(function (row) { t[row[0]] = row[1]; }); }
+'CREATE TABLE IF NOT EXISTS documents (id TEXT PRIMARY KEY, doc_type TEXT, doc_status TEXT DEFAULT \'DR\', source_id TEXT, parent_id TEXT, container_id TEXT, metadata TEXT DEFAULT \'{}\');' +
+8 SQL statement(s) SQLite refuses now
+nothing broken

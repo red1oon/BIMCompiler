@@ -9,7 +9,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cards as C
 EP, W, OUT = sys.argv[1:4]; N = importlib.import_module('lesson' + EP); FPS = 24; TAIL = 0.6; HERE = os.path.dirname(os.path.abspath(__file__)); SH, PH, BAND = C.SH, C.PH, C.BAND; DRAFT = os.environ.get('DRAFT')
 if os.path.exists(OUT): sys.exit('§COMPOSE_FAIL the output exists: ' + OUT)
-VO = json.load(open(f'{W}/voice{EP}/voice_index.json')); TK = {}
+DRY = os.environ.get('DRY')   # DRY=1: only place the beats and the close-ups (lengths guessed from the words), nothing drawn
+def guess(say):
+    t, u = 0, []
+    for s in say: d = 0.38 * (len(s.split()) - 1) + 0.3; u.append(dict(spk=s[0], text=s[3:], start=t, end=t + d)); t += d + 0.8
+    return dict(dur=t - 0.8, turns=u, wav='')
+VO = {str(i): guess(b['say']) for i, b in enumerate(N.BEATS) if b['say']} if DRY else json.load(open(f'{W}/voice{EP}/voice_index.json')); TK = {}
 def take(n):
     if n not in TK: TK[n] = json.load(open(f'{W}/take_{n}/take.json'))
     return TK[n]
@@ -67,6 +72,7 @@ for bi, b in enumerate(N.BEATS):
             else: looks.append(dict(t=tm, boxes=[], view=FULL, band=L.get('band'), n=L.get('n')))
     plan.append(dict(b=b, seq=seq, evs=evs, nf=nf, t0=t0, looks=looks, until=last_hand + 0.6, near=[(max(0, q[0] - 0.2), q[1]) for q in typed(evs)] if t and b.get('near') else [])); print('§CUT beat=%s kind=%s start=%.3f D=%.3f take_s=%.2f held_s=%.2f voice_at=%.2f voice_s=%.2f' % (b['id'], b.get('card') or b.get('draw') or 'shot', t0, D, len(seq) / FPS, max(0, D - len(seq) / FPS), t0 + vs, vd)); t0 += D
 TOT = t0
+if DRY: print('§COMPOSE_DRY film=%.0fs fails=%s' % (TOT, fails)); sys.exit()
 if fails: sys.exit('§COMPOSE_FAIL looks not found: %s' % fails)
 def cursor(d, x, y): d.polygon([(x + a * 1.15, y + c * 1.15) for a, c in [(0, 0), (0, 25), (6, 19), (11, 29), (15, 27), (10, 17), (18, 17)]], fill=(255, 255, 255), outline=(0, 0, 0))
 def cap(d, x, y, s, hot):

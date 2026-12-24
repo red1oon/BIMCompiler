@@ -1,0 +1,8 @@
+Tab               Level  Table               Reads  Writes  Files  TopWriter            OnChange  OnSave  Buttons
+Order             0      C_Order             37     9       24     viewer/blue_fold.js  8         17      3
+Order Line        1      C_OrderLine         14     4       14     viewer/blue_fold.js  7         1       2
+Order Tax         1      C_OrderTax          1      0       1                           0         0       0
+Payment Schedule  1      C_OrderPaySchedule  1      0       1                           0         0       0
+POS Payment       1      C_POSPayment        0      0       0                           1         0       0
+5 row(s)
+§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=2845 tables=1004 columns=26161 list_values=1546 windows=375 sites=331

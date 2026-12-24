@@ -1,0 +1,64 @@
+Column                  Name                  Reference     Holds                                                         Mandatory  OnChange                        Rule                               Button
+AD_Client_ID            Tenant                Table Direct  -> AD_Client                                                  Y                                          AD_Client Trx Security validation
+AD_Org_ID               Organization          Table Direct  -> AD_Org                                                     Y          CalloutOrder.organization       AD_Org Trx Security validation
+AD_User_ID              User/Contact          Table Direct  -> AD_User                                                                                               AD_User BPartner
+C_Activity_ID           Activity              Table Direct  -> C_Activity                                                                                            C_Activity (Trx)
+C_BPartner_ID           Business Partner      Search        -> C_BPartner                                                 Y          CalloutOrder.bPartner           C_BPartner (Trx)
+C_BPartner_Location_ID  Partner Location      Table Direct  -> C_BPartner_Location                                        Y                                          C_BPartner_Loc Ship To
+C_Campaign_ID           Campaign              Table Direct  -> C_Campaign                                                                                            C_Campaign (Trx)
+C_CashLine_ID           Cash Journal Line     Search        -> C_CashLine
+C_Charge_ID             Charge                Table         -> C_Charge
+C_Currency_ID           Currency              Table Direct  -> C_Currency                                                 Y
+C_DocTypeTarget_ID      Target Document Type  Table         -> C_DocType                                                  Y          CalloutOrder.docType            C_DocTypeTarget PO or SO
+C_DocType_ID            Document Type         Table Direct  -> C_DocType                                                  Y                                          C_DocType PO or SO
+C_Opportunity_ID        Sales Opportunity     Search        -> C_Opportunity
+C_Order_ID              Order                 ID                                                                          Y          CalloutOrder.priceListReadOnly
+C_Order_UU              C_Order_UU            UUID
+C_PaymentTerm_ID        Payment Term          Table Direct  -> C_PaymentTerm                                              Y                                          Payment Term based on IsSOTrx
+C_Payment_ID            Payment               Search        -> C_Payment
+C_Project_ID            Project               Table Direct  -> C_Project                                                                                             C_Project of BPartner
+ChargeAmt               Charge amount         Amount
+Created                 Created               Date+Time                                                                   Y
+CreatedBy               Created By            Search        -> AD_User                                                    Y
+DateAcct                Account Date          Date                                                                        Y
+DatePrinted             Date Printed          Date
+DatePromised            Date Promised         Date                                                                        Y
+DeliveryRule            Delivery Rule         List          A=Availability, F=Force, L=Complete Line, M=Manual, O=Compl…  Y
+DeliveryViaRule         Delivery Via          List          D=Delivery, P=Pickup, S=Shipper                               Y
+Description             Description           Text
+DocAction               Document Action       Button        --=<None>, AP=Approve, CL=Close, CO=Complete, IN=Invalidate…  Y                                                                             C_Order Process
+DocStatus               Document Status       List          ??=Unknown, AP=Approved, CL=Closed, CO=Completed, DR=Drafte…  Y
+FreightAmt              Freight Amount        Amount                                                                      Y
+FreightCostRule         Freight Cost Rule     List          C=Calculated, F=Fix price, I=Freight included, U=Customer A…  Y
+GrandTotal              Grand Total           Amount                                                                      Y
+InvoiceRule             Invoice Rule          List          D=After Delivery, I=Immediate, O=After Order delivered, S=C…  Y
+IsActive                Active                Yes-No                                                                      Y
+IsApproved              Approved              Yes-No                                                                      Y
+IsCreditApproved        Credit Approved       Yes-No                                                                      Y
+IsDelivered             Delivered             Yes-No                                                                      Y
+IsDiscountPrinted       Discount Printed      Yes-No                                                                      Y
+IsInvoiced              Invoiced              Yes-No                                                                      Y
+IsPrinted               Printed               Yes-No                                                                      Y
+IsSOTrx                 Sales Transaction     Yes-No                                                                      Y
+IsSelected              Selected              Yes-No                                                                      Y
+IsTaxIncluded           Price includes Tax    Yes-No                                                                      Y
+IsTransferred           Transferred           Yes-No                                                                      Y
+M_PriceList_ID          Price List            Table Direct  -> M_PriceList                                                Y          CalloutOrder.priceList          M_PriceList is SO/PO
+M_Shipper_ID            Shipper               Table         -> M_Shipper
+M_Warehouse_ID          Warehouse             Table Direct  -> M_Warehouse                                                Y          CalloutOrder.warehouse          M_Warehouse Org
+POReference             Order Reference       String
+PaymentRule             Payment Rule          Payment                                                                     Y
+Posted                  Posted                Button        E=Posting Error, N=Not Posted, Y=Posted, b=Not Balanced, c=…  Y
+93 row(s), 43 more not shown (--limit 93, or --json)
+
+where a user meets it:
+Menu                   Window                 Tab             Level  ReadOnly
+Business Partner Info  Business Partner Info  Partner Orders  1      Y
+Purchase Order         Purchase Order         Purchase Order  0      N
+Sales Opportunity      Sales Opportunity      Quote/Order     1      Y
+Sales Order            Sales Order            Order           0      N
+Sales Rep Info         Sales Rep Info         Orders          1      Y
+5 row(s)
+
+the code on it: code-facts q @writers c_order · q @readers c_order · one column: code-facts ad C_Order.<Column>
+§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=3285 tables=1004 columns=26161 list_values=1546 windows=375 sites=331
