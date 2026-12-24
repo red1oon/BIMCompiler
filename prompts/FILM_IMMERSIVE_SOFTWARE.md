@@ -887,3 +887,74 @@ Planned total: kept stretches 417.042 s + series card 7 s + credits card 9 s = *
 **Take:** bim-ootb `origin/main` `b22f01fd8` (moved since v1's `335ae5921`; same numbers: 63 readers, FROZEN 2 and 4, FAIL on `:180`, 119/119, 95 → 93, `v=fd0e2d74` → `506992bb` dry). Line 188: `REFUSED … not a plain row save (a value or a condition is written in the SQL)`. Waits: check 37 s, counts 3.3 min, index 30 s. The shared dictionary was not written; the bim-ootb worktree was clean and is removed.
 **Notes.** (1) 6 min 16 s: a first v2 build ran 7 min 24 s; the tour (drill, sheet and PDF split, contents steps), holds and some lines were cut; no explanation of the change was dropped except b1's "later the new code is checked against this record". (2) Phone: the course book frames are the real page at its own type size (small on a phone); only the boxed labels are large. Nobody has watched it on a phone. (3) "rebuild it first" is spoken over the palette with the command typed, a beat after Enter. (4) The wrong-column warning is in the Problems list's proportional font, shown whole, so smaller than the other zooms. (5) Ruling 6 asked "two lines below": line 188 is seven lines below; the voice says "a few lines below". Ruling 8 asked "one stale page tag": the check names two places; the card says 2 places and the voice "an old version code". (6) Set for the take, not shown: completion list, auto-closing brackets and quotes off; terminal cleared before each command; text size 17. (7) The narration fit of this build was pinned to four cores while running; the later steps ran capped.
 **Open with the owner:** review of v2; other languages; whether the schedule files' saves may be moved for real (roadmap G2b B4).
+
+# JASAD TUTORIAL 09 AND 10 — SPEC (2026-12-24, written before the takes that are filmed)
+**Owner, verbatim:** *"Your last film is good work but i still not got up to it technically due to my lack of study. U noticed Modeller 2D just did a nice film with hand actions on top left of screen. Would appreciate if u can put an Opus agent to continue from our last playlist series and continue one of two more lessons but in that format? Again maintain good specific new topics and very user pov of what is done and appears and good blow up and explain further what each event or appearance means. That means agent has to review the course work to see if anything new needs to be added first and what among them is not in the series."* · and: *"courswork can provide links to respective series (if it hasn't)"*
+**Builder:** `scripts/film_jasad_tutorial_2/` (from `scripts/film_m2d_user_pov/`, see each file's header). Work files in `~/.cache/film_jasad_tutorial_2/`; films in `~/Videos/`, never committed.
+
+## The gap: the course and the tools against the series (T = tutorial, CS1 = case study 1)
+| Course exercise or tool | Shown in a film | In the course before today |
+|---|---|---|
+| 1.1 who writes a table | T03 | yes |
+| 1.2 who reads a table, where the apps meet (`@readers`, `@shared`) | **none** | yes |
+| 1.3 a file never opened (`@functions-of`, `@kinds`) | **none** (T03 shows its `@touches` only) | yes |
+| 1.4 the steps of a function, and the callers' limit | T04, T05 | yes |
+| 1.5 follow the calls; how a file loads (`loaded`) | T05 for the calls; `loaded` **none** | yes |
+| 1.6 the shared object; the § lines (`@who-prints`, `tag`) | T02 for the field; the § lines **none** | yes |
+| 1.7 write the question yourself | T03 | yes |
+| 1.8 the daily drill | **none** | yes (by hand; the verb `drill` is not used in it) |
+| 1.9 read it in the editor | T02 (the hover) | yes |
+| 2.1 what must I re-check (`impact`) | CS1 (its first step) | yes |
+| 2.2, 2.3, 2.4 which witness proves it; a function nobody is proven to call | **none** | yes |
+| 3.1, 3.3, 3.4, 3.5, 3.6 a § line; core purity; a witness from the stub; pre-ship; impact of an edit | **none** (CS1 shows a dry bump only) | yes |
+| 3.2 the writers contract | T08 | yes |
+| the touch panel | T06, T07 | **no** |
+| the dictionary save; `ratchet` | CS1 | **no** |
+| `ad`, `q @code-of-window`, `@window-of`, `@list`, `@unported` (new 2026-12-24) | **none** | **no** |
+| `broken --tables`, `unread` and their editor buttons | **none** | **no** |
+| `advise` (CS1 uses it once), `complete`, `pattern`, `new`, `impact --changed --run`, the Quick Start as a walkthrough | **none** | **no** |
+
+**Lesson 9** (decided by the lead): *Ask the business dictionary*. **Lesson 10, picked from the table:** *What did my change break?*, asked of a TABLE change. Reason: of the rows that are in neither the films nor the course it is the only one that answers a question everybody who changes code has, every day; it has a button in the editor, so it is seen and not only typed; and with a renamed COLUMN (`broken --tables`) it starts, like lesson 9, from what an iDempiere person knows: a table and its status column. `unread`, `pattern` and `new` come after it: they matter to somebody who already writes here.
+
+## What the course gains first
+1. Exercise **1.10 Ask the business dictionary** (needs the dictionary; the same three questions as lesson 9, on other names) and **3.7 What did my change break?** (needs a worktree; a column renamed, the list read, put back). Rows in `scripts/jasad_course/exercises.json`, each run by the generator, the answers filled from that run.
+2. **The films of this course**: `scripts/jasad_course/films.json`, one row per film (number, title, topic, length, address, the exercises it shows). The generator prints the table near the front, and "Watch first" on each exercise a film shows. **The `address` column is empty until the owner gives it: no address is guessed;** with an address the same places print a link.
+Not added now (it is the rest of the gap, for the course's own lane): the touch panel, the dictionary save, `advise`, `pattern`, `new`, the walkthrough.
+
+## The form (the Modeller 2D film's, for a terminal and an editor)
+Three bands. **Above, the user's hand:** each key and click on the frame the editor received it, real recorded key sounds, the voice only after them; the words spoken to its right. **Middle, large: the real VS Code, uncovered.** **Below: WHAT IT MEANS**, one term from the screen and its meaning in plain words while it is talked about; otherwise the lesson's steps with the present one lit. **The close-up** is the film's camera moving in on the take's own picture (taken three times larger than it is shown), the text talked about outlined, the rest dimmed; the place comes from the editor's own layout, never from an eye. Waiting is cut and the last card says so. A line longer than the terminal is cut at its edge.
+
+## Lesson 9 — beats (final words: `lesson09.py`)
+| Beat | The hand | What appears | The close-up | What it is said to mean | Number, from |
+|---|---|---|---|---|---|
+| cover | - | the question | - | I know the window; where is the code? | - |
+| ask | Ctrl+`, `cf ad C_Order.DocStatus`, return, wheel up | the answer, from its top | the typed line; `the app's own` | one column asked of the app's own dictionary, live | - |
+| what | - | the same | the dictionary row; CO Completed; all values; shown on | the Column record; its Reference List; where a user meets it | 12 values, 5 places: `cmd_col.log` |
+| save | wheel down | the "on save" rows | all of them; `MOrder.warehouseMandatory`; its file and line | what runs when the record is saved; the rule he knows from Java | - |
+| open | Ctrl + click on the line | the editor on that line | the name; `:1206-1215` | the same rule; the lines of `MOrder.java` it came from | read in the iDempiere source |
+| twin | - | DRAWN: the Java and the JavaScript of that rule | three pairs, one by one | the same three steps | `out/ep09/twin.json`, read from both files |
+| table | `cf ad C_Order`, return, wheel up | one row per column | `C_BPartner_ID`; `-> C_BPartner`; the callout | the table it points to; what runs on change | - |
+| window | `cf q @code-of-window "Sales Order"` | one row per tab | Tab and Table; OnSave; Reads and Writes | from the window's name to the code; what the counts leave out | 17: `cmd_win.log` |
+| recap | - | DRAWN: what you know, what you type | - | and back from a file; **not yet in the editor's hover** | exercise 1.10 |
+
+## Lesson 10 — beats (final words: `lesson10.py`)
+| Beat | The hand | What appears | The close-up | What it is said to mean | Number, from |
+|---|---|---|---|---|---|
+| cover | - | the question | - | I renamed one column; who still uses the old name? | - |
+| line | Ctrl+P, the file and the line, return | the CREATE of the ERP kernel's `documents` table | `doc_status TEXT DEFAULT 'DR'` | its status column | - |
+| rename | double click, the new name, Ctrl+S | the line changed; nothing is red | the new name | to JavaScript the SQL is only text: it would fail later, for a user | - |
+| ask | Ctrl+Shift+P, the command, return | the answer's notice, the Problems list | the notice; the list | every statement was given to SQLite before and after | the refused statements: `cmd_broken.log` |
+| read | - | one row | SQLite's own words; file and line | no such column; where | - |
+| jump | a click on a row | the file nobody thought of, on its line | the old name | here is one more place | - |
+| back | undo, Ctrl+S, the command again | nothing broken | the notice | correct each line, or put it back | - |
+| recap | - | DRAWN: what it sees and what it does not | - | honest limits | - |
+
+## Checks (each can say FAIL or INCONCLUSIVE; `checks.py`)
+K2 (no voice over a key, keys heard) · DECODE · FRAMES = the cut list · BLACK · LOUD · SILENCE · ASR (each line heard in its own slot) · HAND (the keys, clicks and wheels shown = the take's own record, in order) · **NUMBERS** (every number word in the voice has a source and equals it) · **SCREEN = LOG** (every row a close-up names stands, word for word, in the log of the same command run apart) · **MEANS** (each close-up's text was on the screen at that moment; none cut by the edge) · PRIVACY (OCR of every second: no machine path, no private name) · GUIDE (the link answers 200 and holds the anchor). Red controls: a wrong number, a row changed by one word, a key left out must each FAIL.
+
+# FILM 11 v3 — case study 1 recut, in two parts — SPEC (2026-12-24, before the take)
+**Owner, verbatim:** *"Change and prove it need to recut as I discussed - format and slow down for user comprehension if you agree."* The lead agrees. Same story and same real change as v2; v1 and v2 stay.
+**Form:** as JASAD tutorial 09 (above): the hand, the real screen uncovered, WHAT IT MEANS below, close-ups. **Viewer:** knows iDempiere, not JavaScript. One thing at a time; after each thing typed or shown, one line on what it means and why it was done; a new word gets its iDempiere twin the first time (KEYWORDS table of `prompts/CODE_ARCHITECTURE_DESIGN.md`): witness = our JUnit test · DictSave = the record's own save, by column name · impact = where used · the kept statement = the old value in the Change Log.
+**Two parts,** each ending on a result the viewer can name. **Part 1 "Change it":** the line as it is; why by name; who reads the table (impact); keep the old statement (freeze); write the new line; the slip, the warning, the repair. Result: the save now names its columns. **Part 2 "Prove it":** the witness fails and says why; the second save of the file, moved the same way; the whole change read (diff); the witness passes; the gate counts fewer hand-written saves; the practice is put back. Result: the same save, proved.
+**Shot again, not cut from v2.** The v2 take typed through the editor's API and kept stills with no key times, so no truthful hand can be drawn from it. New take: `scripts/film_jasad_tutorial_2/takeC1.js` (one session, two parts cut from it).
+**Left out of v2's story, for the pace** (each is still true and still in v2): the touch panel before and after and the index rebuild; the count of readers per file; the refusal that leads to `--rev HEAD` (the flag is explained instead); line 188 and its refusal; the page's version code (said on part 2's last card); the tour of the course book.

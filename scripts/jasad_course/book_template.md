@@ -46,6 +46,7 @@
 
 <style>
 .md-typeset .lab-strip { border-top: 3px solid #0f62fe; padding-top: .5em; color: #333; font-size: .85em; }
+.md-typeset .lab-watch { font-size: .85em; margin: .2em 0 .4em; }
 .md-typeset .lab-why { margin: .6em 0 1em; }
 .md-typeset table.lab-steps { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10pt; }
 .md-typeset table.lab-steps td { vertical-align: top; border: 0; border-top: 1px solid #c6c6c6; padding: 8pt 6pt; }
@@ -130,6 +131,12 @@ Every exercise is a table of single steps. The step is on the left, the picture 
 - **The pictures are real.** A terminal picture is a faithful drawing of the output this command really printed on the day of the measurement (the saved text is kept with the book); lines wider than the window are cut with "…". The editor pictures are of the real VS Code.
 - **Side notes** are grey boxes under the picture, in four kinds: **Note** (a fact), **Tip** (a shortcut), **Why** (the reason), **If it goes wrong** (the fix). A step reads correctly with every note covered.
 - **The tick box** before each step number is for you: tick it on paper when the step is done.
+
+## The films of this course {#films}
+
+Short films show the same tools at work, one topic each. Where a film shows what an exercise asks, the exercise says **Watch first**. The course does not need them: every step is in this book. {{PLAYLIST}}
+
+{{FILMS}}
 
 <div class="uat-sheet" markdown="1">
 

@@ -1,0 +1,16 @@
+{
+"about": "The films of the course, one row each. ADDRESS: empty until the owner gives it; never guess one. An empty address prints the title as plain text; with one, every place the page names the film is a link. After an edit: node scripts/jasad_course/gen_course.js --render",
+"playlist": {"title":"JASAD","address":"https://www.youtube.com/playlist?list=PLBhFUndvc2q4"},
+"films": [
+{"id":"01","kind":"Tutorial","title":"Install and open","topic":"Get the add-on, open the folder, build the dictionary","length":"1:27","address":"https://www.youtube.com/watch?v=8E6TDQD5vs0&list=PLBhFUndvc2q4","shows_units":["1"],"shows":[]},
+{"id":"02","kind":"Tutorial","title":"Hover and jump on a field","topic":"Where a field of the shared object is set, and who else uses it","length":"1:04","address":"https://www.youtube.com/watch?v=AGCcsFFSlnw&list=PLBhFUndvc2q4","shows_units":[],"shows":["1.6","1.9"]},
+{"id":"03","kind":"Tutorial","title":"Ask the code","topic":"Which functions write a table: a saved question, and your own Query","length":"1:13","address":"https://www.youtube.com/watch?v=RqqDMROh8Zo&list=PLBhFUndvc2q4","shows_units":[],"shows":["1.1","1.7"]},
+{"id":"04","kind":"Tutorial","title":"The outline of one function","topic":"What a function does, step by step","length":"1:03","address":"https://www.youtube.com/watch?v=X96gSNduMVM&list=PLBhFUndvc2q4","shows_units":[],"shows":["1.4"]},
+{"id":"05","kind":"Tutorial","title":"Who calls it, and what it calls","topic":"Callers, calls, and the honest empty answer","length":"1:12","address":"https://www.youtube.com/watch?v=4a6aCRMtxWE&list=PLBhFUndvc2q4","shows_units":[],"shows":["1.4","1.5"]},
+{"id":"06","kind":"Tutorial","title":"The touch panel: the building picture","topic":"What a function would touch, drawn on a building","length":"1:24","address":"https://www.youtube.com/watch?v=iJKCNmMsOuM&list=PLBhFUndvc2q4","shows_units":[],"shows":[]},
+{"id":"07","kind":"Tutorial","title":"The touch panel: the ERP picture","topic":"What a function would touch, drawn on the trade cycle","length":"1:16","address":"https://www.youtube.com/watch?v=i50-5o0h2Ls&list=PLBhFUndvc2q4","shows_units":[],"shows":[]},
+{"id":"08","kind":"Tutorial","title":"The writers contract: the safety net","topic":"How a second writer of a table is stopped","length":"1:23","address":"https://www.youtube.com/watch?v=LFW6kDgjl44&list=PLBhFUndvc2q4","shows_units":[],"shows":["3.2"]},
+{"id":"01 to 08","kind":"Tutorials","title":"The complete series in one film","topic":"The eight tutorials above, joined","length":"7:13","address":"","shows_units":[],"shows":[]},
+{"id":"01","kind":"Case study","title":"Change it, and prove it","topic":"One change to a save, from the question to the proof","length":"6:16","address":"","shows_units":[],"shows":["2.1"]}
+]
+}
