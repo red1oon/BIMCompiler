@@ -831,3 +831,99 @@ Take kept in `~/Videos/p2p_work/take4` (values, log, cards).
 **Run:** `flock ~/.cache/bim_bridge/pilot.lock env OOTB=<bim-ootb tree> BEAT_MIN='{...}' node scripts/film_erp_p2pcycle.js <takeDir>` then
 `python3 prompts/film_p2p_assemble.py <takeDir> prompts/film_narration_erp_p2pcycle_dialogue.tsv <out.mp4>`.
 **Open for this film:** English only; the guide page covers the purchase flow but not this two-system proof.
+
+## §FILM-P2P v2 (planned 2026-12-24, NOT recorded yet) - the purchase-cycle film made anew
+**Owner, 2026-12-24:** *"Like film to be anew."* v1 departed from the lane's film rules; v2 does not.
+| Rule | v1 | v2 |
+|---|---|---|
+| Takes | server waits cut out (377 s -> 180 s) | ONE take, nothing cut or spliced; legacy's waits stay as they happen |
+| Cover card | added | none |
+| Cards | laid over held panels; two re-rendered later | appended after the take (books, verdict, cost, black method card last), rendered from this take's own values; none re-rendered |
+| Silence | longest 6.7 s after cutting | judged against the real waits: the assembler prints every silence over 7 s with whether a step was running (`§P2PASM waits`) |
+| Twin shell | before §LF-SHELL | §LF-SHELL (#4323) plus the click-only side panels (not merged yet at planning time: record only on that shell) |
+Unchanged: split screen (legacy left, twin right, typed at the same time), real key sounds with the voice after the return key, English, claims about the core of iDempiere only.
+Output `~/Videos/ERP_DepthCycle_Purchase_P2P_LegacyBesideTwin_EN_v2_2026-12-24.mp4` and `..._phone.mp4`; v1 stays.
+**Adapted for the new shell:** `scripts/p2p_depth/twin_ui.js` opens each window from the one search box (type the name, pick the menu row), as the legacy driver does.
+The recorder ends the screencast after the payment beat, then reads the books and draws the cards. The assembler no longer cuts or adds a cover.
+**Take:** `flock ~/.cache/bim_bridge/pilot.lock env OOTB=<tree> FILM_PRS=... BEAT_MIN=<measured+0.7> node scripts/film_erp_p2pcycle.js ~/Videos/p2p_work/v2_take1`, then
+`python3 prompts/film_p2p_assemble.py ~/Videos/p2p_work/v2_take1 prompts/film_narration_erp_p2pcycle_dialogue.tsv <out>`.
+**Stage 1 check (2026-12-24, on bim-ootb main `b70642dc2`, both sides typed once):** `§P2P_UI_VERDICT PASS rows=7/7 values=656/656` (log `~/Videos/p2p_work/evidence/v2_check1.log`).
+The named amount-scale limit is unchanged. Speech durations are unchanged (same narration rows): p1..p5 9.0 / 5.0 / 4.4 / 4.7 / 5.3 s, so `BEAT_MIN={"p1":9.7,"p2":5.7,"p3":5.1,"p4":5.5,"p5":6.0}`;
+cards p6..p9 are held for speech + 1.2 s by the assembler. The adapted recorder and assembler have NOT been run yet.
+
+## §FILM-P2P v2 RESULT (2026-12-24) - one uncut take, on the click-only shell (bim-ootb main `323674080`)
+**Files (not in git):** `~/Videos/ERP_DepthCycle_Purchase_P2P_LegacyBesideTwin_EN_v2_2026-12-24.mp4` (1920x1080, 24 fps, 346.0 s) and `..._phone.mp4` (1280x720). v1 is kept.
+Take: `~/Videos/p2p_work/v2_take1` (run.out, erp_film.log, take_values.json, cards, load.txt, assemble.log). The first take succeeded; no retake.
+**Check run before the take:** `§P2P_UI_VERDICT PASS rows=7/7 values=656/656` (`~/Videos/p2p_work/evidence/v2_check2.log`). **The take judged itself:** `§ERP_FILM_FACT verdict=PASS values=656/656`.
+**Film numbers:** clicks on target 109 of 109 (legacy 57/57, twin 52/52); page errors 0; narration 23 of 23 DETAIL, 0 wrong tone, 14 of 14 step lines placed; frames = master (8304);
+-16.9 LUFS; 210 real key sounds, `K2 keys_under_voice=0`; guide link http=200, anchor found.
+**Load:** 1-minute load 3.3 to 8.2 during the take (sampled every 20 s); 6.2 at start, 5.1 at end.
+**Take 306.2 s** (steps: order 80.2 s, receipt 59.1 s, invoice 85.1 s, payment 43.7 s) + 39.8 s of cards. Nothing cut.
+**Silences over 7 s** (start of silence in the film, length): all inside a running step. A step's waits are the server's answers AND the UI drivers' fixed pauses; the two were not measured apart.
+| at s | length s | step |
+|---|---|---|
+| 15.9 | 8.1 | order |
+| 49.4 | 12.2 | order |
+| 69.3 | 21.5 | order |
+| 102.0 | 13.7 | receipt |
+| 120.2 | 15.3 | receipt |
+| 137.5 | 8.9 | receipt |
+| 147.8 | 9.6 | receipt |
+| 168.9 | 17.4 | invoice |
+| 195.0 | 22.6 | invoice |
+| 219.7 | 13.4 | invoice |
+| 234.9 | 13.7 | invoice |
+| 258.6 | 10.7 | payment |
+| 270.8 | 7.8 | payment |
+| 285.4 | 13.4 | payment |
+**One card re-rendered** (method card): its line said "the waits are the server's own", which is not accurate (the drivers also pause). It now says "every pause of the run is in it". Same take, same numbers.
+**On screen and not spoken of:** legacy's Home shows its Donate gadget (legacy left as it is, by the coordinator's order).
+**Open (unchanged):** "Name (id)" labels against legacy's identifiers (said in the last line); "27" against "27.0" inside an identifier.
+
+
+## §FILM-P2P v3 (2026-12-24) - opening card CH 0 and two closing cards around v2, no recut
+**Owner, verbatim:** *"Prepend a card before it CH 0 - iDempiere Is Now A Kernel - We migrating completely a bloated ERP to a lightweight serverless PWA. Append closing prior art/credentials. Need not recut the whole film"*
+**Files (not in git):** `~/Videos/ERP_DepthCycle_Purchase_P2P_LegacyBesideTwin_EN_v3_2026-12-24.mp4` (1920x1080, 24 fps, 371.583 s) and `..._phone.mp4` (1280x720). v2 is untouched (sha256 checked after the build).
+**Script:** `python3 prompts/film_p2p_v3_splice.py <v2> <v2_phone> <out> <out_phone> <workdir>`; log `~/Videos/p2p_work/v3/splice.log`.
+**Layout:** opening card 86 frames (3.58 s, silent, fade in and out) + v2 8304 frames (346.0 s; its black method card stays last) + "What this project stands on" 264 frames (11.0 s) + "Credentials" 264 frames (11.0 s).
+**Card style:** the house chapter card (FILM_NARRATION PLAYBOOK C and HOUSE STYLE 4): dark ground, coral and off-white, silent, 3.6 s as `scripts/film_cli_in_action` holds its cover. The closing cards are voiced (Kokoro, the film's fitter and subtitle style), as the Civil Works final card is (731159bc8).
+
+**Opening card lines** (source: the owner's words above; grammar fixed in the third): `CH 0` · `iDempiere Is Now A Kernel` · `We are migrating a bloated ERP completely to a lightweight serverless PWA`
+
+**Closing card 1 lines and sources** (CW = `731159bc8 scripts/film_cw/cards_plan4d.py` prior card; OOTB = bim-ootb `origin/main`):
+| Line | Source |
+|---|---|
+| What this project stands on · Stands on · Licensing · (table form) | CW |
+| What it gives · Licence | CW column heads ("What it gives this film", shortened) |
+| iDempiere · the ERP: its dictionary, windows and processes · GPL-2.0 | CW row 1 |
+| Compiere → ADempiere · the open ERP line: 1999, community fork 2006 · GPL-2.0 | `docs/archive/ADHistory.md:35,37`; licence CW row 3 |
+| Application Dictionary · metadata that defines the system itself · GPL-2.0 | `docs/MANIFESTO.md:340-341`; licence OOTB `README.md:289-290` (`erp/ad_seed.db`) |
+| sql.js (SQLite, WebAssembly) · a real database inside the browser tab · MIT · public domain | OOTB `THIRD_PARTY_NOTICES.md:13`; `prompts/FILM_HOLY_GRAIL.md:63` |
+| Service Worker · IndexedDB · works offline, installs; storage in the tab · web standards | `prompts/FILM_HOLY_GRAIL.md:62-63`; `docs/TwoAppsOneKernel.md:118`; `docs/ERPUserGuide.md:606` |
+| Local-first (Ink & Switch, 2019) · "the network is optional" · prior art, credited | `prompts/FILM_HOLY_GRAIL.md:34,78` |
+| BIM OOTB (this project) · the kernel and the SQLite twin · MIT | CW row 5; OOTB `README.md:287` |
+| MIT for this project's own code. · The ERP parts ported from iDempiere stay GPL-2.0, as their origin requires. | CW (Libero dropped: not in this film) |
+| github.com/red1oon/bim-ootb (LICENSE) · red1org@gmail.com | FILM_NARRATION HOUSE STYLE "email on the licence block" |
+
+**Closing card 2 lines and sources:**
+| Line | Source |
+|---|---|
+| Credentials | owner's words above |
+| Redhuan D. Oon (red1) · Kuala Lumpur, Malaysia | `README.md:149` |
+| Led ADempiere (2006), paved the way for iDempiere (2010) | `README.md:150-151` |
+| Author, Open Source ERP (Pearson Malaysia, 2010) | `README.md:151-153` |
+| Two decades of ERP manufacturing BOM expertise | `README.md:153` |
+| Red1's three lines · Information is free — you have to know. · People are not — you have to pay. · Contributors are priceless — you have to be. | CW |
+| Guide: red1oon.github.io/BIMCompiler/ERPUserGuide/#6-purchase-order-receipt-vendor-invoice-match | take `v2_take1/erp_film.log` `§FILM_GUIDE http=200 anchor=Y` |
+| Voices: AI-generated (Kokoro, local) | the v2 method card |
+
+**Voice on the closing cards** (CW `beats_plan4d.py` prior beat, shortened): "F: And what does all this stand on? | M: Open source, named on screen." · "M: And three lines he has kept since the ADempiere days. Information is free. People are not. Contributors are priceless."
+
+**Proof (`§P2PV3`), both cuts:**
+- Video packets joined by stream copy. The cards' H.264 headers are byte-equal to v2's.
+- `framemd5`: the 8304 frames from frame 86 of v3 equal v2's 8304 frames, 8304/8304 (whole span).
+- Frames 8918 = 86 + 8304 + 264 + 264. Video 371.583333 s, audio 371.583000 s. Decode errors 0.
+- Audio was encoded once more (AAC, 192k main, 96k phone) so the joins are sample-exact. v2's decoded audio had 256 samples past 346.0 s, trimmed. Lag against v2 is 0 samples; difference -46.0 dB (main), -26.3 dB (phone, from its low-rate source).
+- Loudness: v2 -16.9; v3 -16.9 (phone -17.0); the film's span -16.9 (-17.0); closing cards -17.2 and -17.1; opening card silent.
+
+**Left off for lack of a source or a clash:** a year for iDempiere on the lineage row (`ADHistory.md:39` says 2011, `README.md:151` says 2010); a GPL version or project link for Compiere itself beyond the CW row; a first-ship date for Service Worker (not sourced, `FILM_HOLY_GRAIL.md:86`).
