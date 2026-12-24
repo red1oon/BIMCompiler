@@ -172,6 +172,7 @@ nav:
 
   - Papers & Positioning:
       - "Deterministic Spatial Compilation (academic paper)": SpatialCompilationPaper.md
+      - "The Rosetta Stone Strategy (how results are proven)": TheRosettaStoneStrategy.md
       - "Defensive Disclosure: an Outside AI Proposes, the App Decides": AIProposerDefensiveDisclosure.md
       - "DXF2BIM — Deterministic 2D ⇄ BIM Round Trip (technical note)": DXF2BIM_TechnicalNote.md
       - "Browser-Scale Benchmark (one tab, local first)": BrowserScaleBenchmark.md

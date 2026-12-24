@@ -100,6 +100,8 @@ The AI cannot cheat these gates. G3 alone — a cryptographic digest of the enti
 
 > **Correction (2026-11-18):** these gates are a *local* discipline, run before committing. No CI job in either repo runs `RosettaStoneGateTest` or the full bim-ootb witness suite. CI runs syntax checks, lint, wiring audits, `scripts/system_is_real.sh`, and about 20 of bim-ootb's 1,491 witness scripts (Code Facts, core purity, the manifest round-trip, the BIM tools; counted from the workflow files 2026-11-18). "Must pass before a commit lands" is a working habit, not a mechanical block.
 
+The same rule reached drawings in December 2026. Our 2D plans looked right, yet the fills of the cut walls lay mirrored, north to south. What stopped "it looks right" from passing was an oracle and a measure: the author's own finished sheets of the same building, compared with ours line by line, in place. [The Rosetta Stone Strategy](TheRosettaStoneStrategy.md#a-second-use-judging-drawings) tells how it was done, what it found, and what one building cannot prove.
+
 ### 3. The Drift is tracked, not hidden
 
 When AI-generated code drifts from spec — and it does, consistently — the drift is documented. [The Drift](LAST_MILE_PROBLEM.md) tracks every known failure mode: walls that don't sit on slabs, columns that overlap, coordinates that shift by millimetres. 11 drift points, each citing the spec section it violates.
