@@ -3453,6 +3453,13 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>tell live sessions once</td>
 </tr>
 <tr>
+<td>B1b</td>
+<td>A dictionary belongs to the checkout it was built from: a build in one tree cannot overwrite another tree's (the shared one was overwritten again on 2026-12-24, by another lane's worktree)</td>
+<td>4 One door</td>
+<td>READY, small</td>
+<td>nothing</td>
+</tr>
+<tr>
 <td>C1</td>
 <td><code>code-facts ratchet</code> + one baseline file</td>
 <td>2 Trust</td>
@@ -4010,6 +4017,25 @@ three exceed the fast tier's limit, keep ERP local and say so in <code>tests/ci_
 modeller/ or erp/ needs its line in <code>&lt;app&gt;/questions.json</code>; <code>node scripts/gen_code_dict.js --app &lt;app&gt; --declare</code> adds it".
 <strong>Witness:</strong> the runner's own <code>§TABLE_CONTRACT app=modeller …</code> and <code>app=erp …</code> lines, both PASS, quoted in the PR; <strong>red</strong> (local):
 a scratch file that writes a declared table, <code>git add</code>ed, fails with the UNDECLARED line and exit 1 (remove it after).</p>
+<h2 id="b1b-a-dictionary-belongs-to-the-checkout-it-was-built-from-no-command-overwrites-another-trees-ready-small-found-again-2026-12-24">B1b — A dictionary belongs to the checkout it was built from: no command overwrites another tree's   (READY; small; found again 2026-12-24)<a class="headerlink" href="#b1b-a-dictionary-belongs-to-the-checkout-it-was-built-from-no-command-overwrites-another-trees-ready-small-found-again-2026-12-24" title="Permanent link">&para;</a></h2>
+<p><strong>The incident, the fifth of its kind.</strong> 2026-12-24 12:05 local: the owner's shared dictionary (<code>~/.cache/bim_code_facts/code_facts.db</code>)
+read <code>root=/tmp/wt-ootb-lf-formfields head=d5c01f26c</code>: another lane's worktree had built over it (a <code>dict</code>, a <code>ratchet</code> or
+<code>check --ci</code> with no private path). Until it was rebuilt, every <code>q</code>, hover and completion in the owner's editor answered for
+that lane's branch, with only a "stale" line to say so. B1 gave a private path (<code>CODE_FACTS_DICT</code>); it depends on every session of
+every lane remembering it. A rule that depends on a habit of other lanes is not a rule.
+<strong>Decided (session).</strong> The default path is keyed by the tree: <code>~/.cache/bim_code_facts/&lt;key&gt;/code_facts.db</code>, <code>&lt;key&gt;</code> = a short hash
+of the checkout's real path (<code>git rev-parse --show-toplevel</code>). The shared checkout keeps reading where it reads today through ONE
+compatibility rule: a tree whose key file is missing and whose path is the one recorded in the old file's <code>CF_Meta.root</code> adopts
+it (moved, not copied). <code>CODE_FACTS_DICT</code> still wins when set. Every reader (the verbs, the add-on, <code>dev.js</code>, the witnesses'
+<code>dictFile()</code>) goes through <code>lib/code_dict.js</code> <code>dictFile()</code>: change that ONE function and grep that nothing else spells the path.
+The add-on shows the tree's own dictionary, so a worktree opened in the editor is right too.
+<strong>Housekeeping, the disk is small:</strong> a key folder whose tree no longer exists is removed by <code>code-facts dict</code> when it runs
+(<code>git worktree list</code> of the same repository is the list of live trees; a folder of another repository's tree is left alone).
+<strong>Witness</strong> <code>§CODE_DICT_HOME trees=2 own_written=Y other_untouched=Y (bytes and mtime the same) adopted=Y env_wins=Y stale_folder_removed=Y
+readers_through_one_function=&lt;n&gt;/&lt;n&gt; red=&lt;n&gt;/&lt;n&gt; verdict=</code>: two temporary git trees; <code>dict</code> in the second leaves the first's file
+byte-identical · <strong>red:</strong> the old default (one file) changes it · a reader that spells the path itself is found by a parse of
+<code>devtools/</code> and <code>scripts/</code> (planted: one).
+<strong>Guide:</strong> JASAD Technical Guide §1 (where the dictionary lives); the README's <code>dict</code> line; the lane's traps lose a line.</p>
 <h2 id="c1-code-facts-ratchet-one-baseline-file-ready">C1 — <code>code-facts ratchet</code> + ONE baseline file   (READY)<a class="headerlink" href="#c1-code-facts-ratchet-one-baseline-file-ready" title="Permanent link">&para;</a></h2>
 <p><strong>Source.</strong> <code>prompts/SCALE_SUSTAIN_RATCHETS.md</code> §ASSESSMENT 2026-12-19 ("still unowned, and worth doing", three groups) and the
 F-2 ceilings promised for 2026-11-30 (<code>CODE_ARCHITECTURE_DESIGN.md</code> §F.3). Read both before building.
@@ -4390,7 +4416,13 @@ pointing at the course. The owner's local sheet is not the builder's to edit: re
   <strong>Against the spec.</strong> (1) The row shape is H6's (units / exercises / steps); <code>check</code> may be one object or a list; a <code>read</code> step has no <code>type</code> and shows the previous output with its own <code>mark</code>. (2) The page is H6's book, not H1's collapsed blocks; the answers are in Appendix A and each review answer is a collapsed <code>&lt;details&gt;</code> on the web page and hidden in print. (3) Extended <code>scripts/guide/print_check.js</code> (ONE implementation): the row/lead/table selectors read <code>table.lab-steps</code> too, and a new P13 (at most 4 step rows per page); the UAT guide gives identical P lines before and after (P13: not judged). (4) The Developer Guide §4.5 has the one pointer line; <code>mkdocs.yml</code> has the nav line under the Developer Guide. (5) <code>needs: "hand"</code> is not in the spec's four values; it marks the exercises nobody can run (none now: the daily drill and "save a question of your own" became steps or were dropped, see below).
   <strong>Dropped (Decided 6).</strong> D4 of the seed "save one question of your own": it writes the learner's own <code>~/.config</code> file; no honest picture or check of it. The seed's <code>@proofs-of viewer/grid_drag.js</code> row changed meaning: it answers one <code>NAMES</code> row, not "0 rows", and became a teaching step (2.2). H3's six candidates all behaved; the witness applies each in a scratch worktree and finds the tree hash unchanged.
   <strong>Published 2026-12-20</strong> with <code>scripts/safe_gh_deploy.sh</code> (<code>§DEPLOY-DONE</code>; its first attempt ABORTED harmlessly: this roadmap page said the print call literally, so step 2b took it for a printable guide; reworded). Fetched back: <code>https://red1oon.github.io/BIMCompiler/JASADCourse/</code> 200 ("Who writes a table" found), <code>.../JASADCourse.pdf</code> 200, 70 pages, 3,473,470 bytes (= the checked PDF), <code>.../DeveloperGuide/</code> holds the pointer line, a picture URL answers 200. The UAT guide's PDF was re-made and passes (P13 not judged for it).
-  <strong>H4 <code>code-facts drill</code> stays READY</strong>, not started (owner 2026-12-20: go easy on PRs until the session closes).
+  <strong>H4 <code>code-facts drill</code> stays READY</strong>, not started (owner 2026-12-20: go easy on PRs until the session closes).</li>
+<li><strong>The course follows the films ✅ (2026-12-24, by the film builder; exercises, films table; not published):</strong> <code>scripts/jasad_course/films.json</code> = one row per film (<code>address</code> empty until the owner gives it; episodes 1 to 8 and the
+  playlist filled from the owner's playlist, each video's title read back from its public page; <code>shows</code> = the exercises it shows, <code>used_in</code> = the case study step that stands on it). The generator prints <em>The films of this course</em> near the front and
+  "Watch first" on the exercises a film shows. New exercises <strong>1.10</strong> (ask the business dictionary) and <strong>3.7</strong> (what did my change break?). <code>gen_course.js</code> and the witness no longer hand <code>--db</code> to <code>cf q</code> (the verb reads <code>CODE_FACTS_DICT</code> since B1,
+  and refuses a question to the Application Dictionary when <code>--db</code> is given). After an address is added: <code>node scripts/jasad_course/gen_course.js --render</code>.
+  Full run on the final page (bim-ootb <code>5b39c805e</code>): <code>§JASAD_COURSE_W exercises=21 run=35 matched=35/35 … changed_then_clean=7/7 … verdict=PASS</code> · <code>§JASAD_BOOK_W units=3 exercises=21 steps=137 pictured=137/137 … marks_found=77/77 … print=PASS … red=6/6 verdict=PASS</code>.
+  On this machine the pictures and the witness need <code>PUPPETEER_EXECUTABLE_PATH</code> (the bundled Chrome is not installed).
   <strong>Found in the tool, not fixed here.</strong> <code>cf check</code> prints <code>verdict=FAIL</code> and exits 0. <code>cf q</code> ignores <code>CODE_FACTS_DICT</code> (it reads <code>~/.cache</code> or <code>--db</code>), while <code>cf impact</code> honours it. The new witness skeleton FAILs on an empty population (the spec said INCONCLUSIVE). <code>cf contract</code> with one undeclared writer also prints <code>FAIL red: a planted undeclared writer ... is caught</code> (the red control is fooled by the real undeclared one). <code>cf dict --out &lt;file&gt;</code> already works on main (<code>gen_code_dict.js</code> has <code>--out</code>), so the private dictionary needs no B1 for the terminal. The terminal <code>cf tag</code> output names <code>bim-compiler — checkout not found</code> when no compiler checkout is given.</li>
 </ul>
 <hr />
@@ -6419,8 +6451,11 @@ naming a command the add-on does not register FAILS.</p>
   … failed=0 … verdict=PASS</code>.</li>
 <li><code>internal/APP_SURFACE.md</code> is behind main since bim-ootb #4310 and #4323 (10 lines, all <code>erp/idempiere.html</code>): left alone, as the
     Technical Guide says; told to the ERP lane as information.</li>
-<li><strong>W-CODEFACTS-CLI <code>same=9/10</code> is red on main <code>b70642dc2</code> too</strong> (the <code>check</code> verb). The recorded cause ("one character") is
-    WRONG: the nine passing verbs differ by one character as well. The cause is not known: a small item for this lane.</li>
+<li><strong>W-CODEFACTS-CLI <code>same=9/10</code> was red on main <code>b70642dc2</code> too</strong> (the <code>check</code> verb). The recorded cause ("one character") was
+    WRONG. <strong>Cause found and fixed the same day (bim-ootb #4329, PR #4330 → main <code>3e7721fd7</code>):</strong> the check writes the service workers before its
+    audit and prints how many it had to write; the witness asks it twice, so the first text says <code>§SHIP_SW … written=3</code> and the
+    second <code>written=0</code>. The witness sets that one count aside, with a red control (another difference on that line still fails):
+    <code>§CODEFACTS_CLI verbs=10 same=10/10 help_rows=28 pure=Y isolated=Y dict_private=Y red=4/4 verdict=PASS</code>.</li>
 <li>Not seen in a real editor: the walkthrough and the <em>Run the witnesses of my change</em> command (the stub only).</li>
 <li><strong>R1b + R2 + R9c ✅ MERGED, 2026-12-24</strong> (bim-ootb PR #4328 → main <code>7a17b8f19</code>; CI three jobs green on the synced head; issue #4318; 18 files, +386 / −52; one Opus builder, resumed; the lead synced it
   with main after #4325 and re-measured: <code>§RATCHET_GATE ratchets=9 … same=9 … worse=0 … verdict=PASS</code>, manifest check PASS).</li>
@@ -6790,6 +6825,45 @@ copied_rows= no_ad_said= planted= red= verdict=</code>:
 - no AD file → every question says so and the verdict is INCONCLUSIVE.
 <strong>Deletion budget:</strong> none yet (V4 deletes the generated copy). <strong>Guide:</strong> JASAD Developer Guide §4, "Ask the business dictionary";
 Technical Guide: <code>--ad</code>, the one reader, what is not in the AD.</p>
+<h3 id="v1b-the-code-dictionary-judges-erp-statements-against-the-apps-own-database-not-the-seed-file-merged-bim-ootb-4338-2867c7134-status-v-found-by-the-review-of-2026-12-24-letter-w">V1b — The Code Dictionary judges ERP statements against the APP'S OWN database, not the seed file   (✅ MERGED, bim-ootb #4338 → <code>2867c7134</code>: STATUS — V; found by the review of 2026-12-24, letter W)<a class="headerlink" href="#v1b-the-code-dictionary-judges-erp-statements-against-the-apps-own-database-not-the-seed-file-merged-bim-ootb-4338-2867c7134-status-v-found-by-the-review-of-2026-12-24-letter-w" title="Permanent link">&para;</a></h3>
+<p><strong>Measured on bim-ootb main <code>3e7721fd7</code></strong> (<code>~/.cache/jasad_ad/review_2026-12-24/unknown_probe.log</code>; the probe is
+<code>scripts/code_arch/unknown_probe.js</code>): <code>§UNKNOWN_PROBE unknown_rows=648 by_app={"viewer":121,"modeller":39,"erp":466,"common":22}
+no_table_rows=400 of_those_table_in_booted_kernel=277 kernel_tables=897 seed_tables=402 kernel_only=495</code> · the tables most
+missed: <code>ad_message</code> 64, <code>ad_wf_node</code> 26, <code>ad_sysconfig</code> 15, <code>ad_workflow</code> 15, <code>c_conversiontype</code> 7, <code>ad_searchdefinition</code> 6.
+<strong>The cause.</strong> <code>scripts/gen_code_dict.js</code> <code>build()</code> takes the ERP's reference schema from the FILE <code>erp/ad_seed.db</code>
+(<code>schemaOf(f)</code>, its <code>sqlite_master</code>; <code>erpRows</code>, lines 408-413 at that commit). The app never runs on that file alone:
+<code>erp/ws_kernel.js</code> <code>load()</code> applies <code>erp/patches/ad_seed.db.sql</code> and the boot overlays, and 495 of the running app's 897 tables
+and views exist only after that. A statement on one of them is <code>UNKNOWN no_table</code>: no EXPLAIN, no column check, an
+<code>unknown-table</code> line in the editor for code that is right. Every lane that adds an overlay table grows it (statements the
+dictionary cannot judge: 461 on 2026-12-23, 524 on 2026-12-24).
+<strong>Decided (session).</strong> Letter V's rule applied to the generator: the app's database has ONE owner, <code>ws_kernel.js</code> <code>load()</code>; the
+generator ASKS it. The ERP reference rows are the <code>sqlite_master</code> of the booted kernel's database, read in a CHILD process (the
+kernel's modules register things; the generator's process stays clean), printed as JSON. No copy of the patch file's statements
+in the generator, no list of overlays. When the kernel cannot start (no seed file, a pointer stub, an error) the generator falls
+back to the seed file and SAYS so on its <code>§CODE_DICT_REF</code> line (<code>erp_schema=seed why=…</code>); it never guesses and never stops.
+A table the seed has keeps its <code>Source</code> (<code>db:ad_seed.db</code>); a table only the boot adds gets a <code>Source</code> that says so (the touch
+panel's ERP picture asks by <code>Source</code>: decide there whether the added tables light, and prove W-CODEFACTS-PANEL either way).
+<strong>Build.</strong> <code>scripts/lib/erp_schema.js</code> <code>rows(root)</code> → <code>{ rows:[[type,name,sql]], from:'kernel'|'seed', why, kernel_tables,
+seed_tables }</code> (the child process; a cache file keyed on the content of the seed, the patch file and every <code>erp/ad_*.js</code> the
+kernel requires is allowed if the build's time needs it: measure first, the kernel starts in 2 to 5 s) · <code>gen_code_dict.js</code>
+uses it where it reads the seed file today · the line <code>§CODE_DICT_REF file=ad_seed.db … erp_schema=kernel kernel_only=&lt;n&gt;</code> ·
+<code>W-DICT-SAVE</code>'s <code>schemaOf</code> and <code>devtools/code-facts/broken_tables.js</code> take the same rows if they read the seed themselves
+(grep; one implementation).
+<strong>Witness</strong> <code>scripts/tests/witness_code_dict_erp_schema.js</code>, <code>§CODE_DICT_ERP_SCHEMA kernel_tables= seed_tables= kernel_only=
+unknown_before= unknown_after= newly_judged= newly_exact= newly_diff= still_no_table= same_as_kernel_explain= fallback_said=
+planted= red= verdict=</code>: <code>unknown_before</code> is measured with the falsifier <code>CODE_DICT_ERP_SCHEMA=seed</code> (the old source, kept as
+a switch) on the same tree · <strong>independent side:</strong> each newly judged statement is prepared with <code>EXPLAIN</code> on the kernel's own
+database opened apart from the generator, and the tables SQLite opens equal the row's · <code>newly_diff</code> must be 0 and the
+dictionary's total <code>diff=0</code> holds · the statements STILL <code>no_table</code> are listed by table (a table nothing creates is a finding
+for its lane, not a failure) · planted: a statement on a table only a boot overlay creates is <code>EXACT</code>; with the falsifier it
+is <code>UNKNOWN</code> (<strong>red</strong>) · a tree with no seed file falls back and says so, INCONCLUSIVE for the kernel part.
+<strong>Ratchets and gates (measure, never pick):</strong> the count of statements the dictionary cannot judge falls: accept the new
+baselines with their why (<code>ratchet --accept &lt;name&gt; --why "JASAD V1b: judged against the app's own database"</code>); a newly judged
+statement may show a REAL fault (a column that does not exist): each is listed in STATUS for its lane, none is edited here ·
+<code>code_dict_dynamic</code>, <code>code_dict_handles</code>, <code>hand_written_row_saves</code> must not move · the four contracts (the tokenizer's names)
+must not move · <code>advise</code> on the 35 files of letter W: <code>unknown-table</code> 90 → the number left, stated · the whole dictionary set
+and <code>check --ci</code> before the push · the CI runner must reach the same numbers (it has the seed file: a normal tracked file).
+<strong>Guide:</strong> JASAD Technical Guide §4 step 5 ("the ERP seed" → the app's own database) and §9's limits table.</p>
 <h3 id="v2-the-ad-in-the-editor-hover-completion-f12-ready-after-v1-and-after-both-parked-branches-are-on-main-it-edits-completejs-and-the-add-on">V2 — The AD in the editor: hover, completion, F12   (READY after V1 AND after both parked branches are on main: it edits <code>complete.js</code> and the add-on)<a class="headerlink" href="#v2-the-ad-in-the-editor-hover-completion-f12-ready-after-v1-and-after-both-parked-branches-are-on-main-it-edits-completejs-and-the-add-on" title="Permanent link">&para;</a></h3>
 <p><strong>Build.</strong> In <code>complete.js</code> and the add-on's hover provider, each only where the PARSER places the cursor (I1's rule):
 | Where | Offered or shown | From |
@@ -6830,6 +6904,30 @@ developer names with <code>--db</code>. Left until V1 to V4 show what the patter
 <h3 id="status-v-the-builder-appends-here">STATUS — V (the builder appends here)<a class="headerlink" href="#status-v-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
 <li>2026-12-23: the idea measured and specced by the lead (twenty-sixth session). Nothing built.</li>
+<li><strong>V1b ✅ MERGED, bim-ootb PR #4338 → main <code>2867c7134</code></strong> (CI three jobs green on the synced head; on that tree, after a new Parity commit had raised main's count: <code>unknown_before=540 unknown_after=288 newly_judged=253 newly_exact=247 newly_partial=6 newly_diff=0 … same_as_kernel_explain=253/253 … red=2/2 verdict=PASS</code>, contracts 4 / 4, <code>§RATCHET_GATE … worse=0</code>; issue #4332; 8 files, +222 / −15, no app file; one Opus builder, cut once by the usage limit
+  and resumed). The Code Dictionary judges ERP statements against the STARTED kernel's database (<code>scripts/lib/erp_schema.js</code>: the
+  kernel in a child process, its <code>sqlite_master</code> out; the seed file is the fallback and <code>§CODE_DICT_REF</code> says which answered).
+  <code>§CODE_DICT_ERP_SCHEMA kernel_tables=897 seed_tables=402 kernel_only=495 unknown_before=524 unknown_after=288 newly_judged=237
+  newly_exact=231 newly_partial=6 newly_diff=0 lost=0 now_other_reason=0 still_no_table=111 still_tables=54
+  same_as_kernel_explain=237/237 fallback_said=3/3 planted=4/4 red=2/2 verdict=PASS</code>.</li>
+<li>Before / after, four apps: unknown 524 → <strong>288</strong> (<code>no_table</code> 335 → 111) · exact 4,099 → 4,330 · partial 108 → 114 · <code>diff=0</code>
+    both · <code>dynamic</code> 422 both. <code>advise --rules all</code> on the review's files: <code>unknown-table</code> 92 → <strong>2</strong> (both <code>elements_rtree</code>,
+    Viewer). The gate: 9 of 9 SAME (no ratchet counts "unknown": nothing accepted); the four contracts did not move.</li>
+<li><strong>Decided by the builder, kept:</strong> tables the seed has load first, then the code's own CREATEs, then the tables only the start
+    adds · a table only the start adds has <code>Source</code> <code>db:ad_seed.db+boot</code> and lights as an ERP table in the touch panel · the kernel's
+    answer is kept with a digest of the 120 files its start read (2 s to ask, 0.05 s kept).</li>
+<li><strong>Found on the way:</strong> sql.js keeps stack space for every <code>exec</code> that throws, so a process that builds repeatedly runs out
+    (176 KB lost per Modeller build on main; 0 now); it may reach the add-on after many saves (inferred, not measured) ·
+    W-CODE-DICT-COMMON's hand-pinned lines for <code>common/model_views.js</code> went stale when bim-ootb #4321 merged (fixed in the PR; it
+    is not a CI step, so nothing said so) · W-CODEFACTS-PANEL's row check did not allow a <code>common/</code> file (fixed).</li>
+<li><strong>Three faults of app code the list of still-refused statements showed, told to the Parity lane, none edited here:</strong>
+    <code>erp/model_master.js:468</code> reads <code>c_paymentschedule</code> (the table is <code>C_PaySchedule</code>; the error is caught, so the check always
+    passes) · <code>erp/callouts/sqlfn.js:32</code> / <code>:510</code> read <code>M_Product_BOM</code> and <code>erp/processes/PackageCreate.js:38</code> reads
+    <code>X_PackageLineWeight</code> (the started kernel has neither) · <code>ws_kernel.load()</code> does not run the context-help overlay the page runs
+    (<code>ad_ctxhelp</code>: 12 columns headless, 19 on the page).</li>
+<li><strong>Limits:</strong> <code>broken --tables</code> judges both sides on the working tree's kernel: a table only the start creates that loses a
+    column shows as already unknown, not as broken · 288 is this machine's number; a runner with no building database reads more
+    Viewer statements as unknown, so the count is not a gate · the new witness is not a CI step.</li>
 <li><strong>V0 MEASURED, 2026-12-23</strong> (the lead; python <code>sqlite3</code> on a scratch copy; bim-ootb main <code>b43ff0492</code>).</li>
 <li><strong>V0a, the app's AD against the seed file.</strong> The patch file applied statement by statement (3,839 statements, 3,836 taken,
     3 refused: <code>ALTER … ADD COLUMN</code> of a column the seed already has): <code>AD_Ref_List</code> 1,500 → 1,546 (+46), <code>AD_Tab</code> 1,135 → 1,136
@@ -6907,6 +7005,110 @@ every file of <code>erp/callouts/</code> (the kernel alone loads 8 of 28).</li>
   branch's head commit body (<code>feat/jasad-dict-2</code>, <code>feat/jasad-tools-2</code>) before anything else. The Modeller 2D lane agreed to the one
   header comment in <code>viewer/lib/room_walker.js</code> (it adds: since bim-ootb #4315 that file also exports <code>stampState</code>,
   <code>presentRoomCount</code>, <code>STOREY_FLOOR_MARK</code>).</li>
+</ul>
+<hr />
+<h2 id="w-the-review-of-2026-12-24-do-paritys-and-modeller-2ds-recent-changes-break-our-code-insights-owner-2026-12-24-twenty-sixth-session-a-review">W — THE REVIEW OF 2026-12-24: do Parity's and Modeller 2D's recent changes break our code insights?   (owner 2026-12-24; twenty-sixth session; a review)<a class="headerlink" href="#w-the-review-of-2026-12-24-do-paritys-and-modeller-2ds-recent-changes-break-our-code-insights-owner-2026-12-24-twenty-sixth-session-a-review" title="Permanent link">&para;</a></h2>
+<p><strong>Owner, 2026-12-24:</strong> <em>"check recent Parity and Modeller 2D work if they breaking our code insights"</em>.
+<strong>What was read.</strong> bim-ootb main since letter Q's range: <code>335ae5921..3e7721fd7</code>, the six commits of those two lanes: Parity
+<code>408c77f75</code> (#4310), <code>b70642dc2</code> (#4323), <code>323674080</code> (#4326); Modeller 2D <code>489190223</code> (#4307), <code>cd29a22be</code> (#4311),
+<code>b22f01fd8</code> (#4315): 35 app files. And the OPEN Modeller 2D draft #4321 (<code>feat/m2d-rosetta</code>, +1,037 / −192), as a local scratch
+merge with today's main (never pushed). With the lane's own tools on the shared checkout, and by hand. Logs:
+<code>~/.cache/jasad_ad/review_2026-12-24/</code> on the owner's machine (a review's scratch, not in a repo).</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Line read</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code-facts contract</code></td>
+<td><code>§TABLE_CONTRACT_ALL apps=4/4 viewer=PASS modeller=PASS erp=PASS common=PASS verdict=PASS</code></td>
+<td>every writer is declared</td>
+</tr>
+<tr>
+<td><code>code-facts pure</code></td>
+<td><code>§CORE_PURE files=132 parse_fail=0 forbidden=0 red_control=detected verdict=PASS</code></td>
+<td>CLOCK RULE kept</td>
+</tr>
+<tr>
+<td><code>code-facts broken --base 335ae5921 --tables</code></td>
+<td><code>§BROKEN … fields=2105-&gt;2105 gone=0 lost_writer=0 new_no_writer=0 … set_never_read=288-&gt;288 … verdict=CLEAN</code> · <code>§BROKEN_TABLES … statements=5063-&gt;5153 prepared_at_base=4169 refused_now=0 … already_unknown=476 new_unknown=48 ddl_changed=6 … verdict=CLEAN</code></td>
+<td>nothing that worked is broken; 48 NEW statements cannot be judged (F1)</td>
+</tr>
+<tr>
+<td><code>code-facts unread --twice</code></td>
+<td><code>§UNREAD fields=2105 set_never_read=288 … defined_twice=6</code></td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>W-DICT-SAVE</td>
+<td><code>§DICT_SAVE_W sites=117 … moved_proved=117/117 … new=2 new_proved=2/2 … stays=22 … red=13/13 verdict=PASS</code></td>
+<td>no save moved or lost</td>
+</tr>
+<tr>
+<td>W-ERP-HOVER (page part off)</td>
+<td><code>E1 kind=callout registered=17 indexed=17 · process 62/62 · model 61/61 · validator 72/72</code> · <code>E2 fields=12214 … wrong_line=0 unresolved=0 … false_unported=0</code> · <code>VERDICT PASS</code></td>
+<td>every registration Parity added is found at its line</td>
+</tr>
+<tr>
+<td>W-AD-REF (on main, the same day)</td>
+<td><code>§AD_REF_W … same_as_hand_sql=9971/9971 … verdict=PASS</code></td>
+<td>the AD answers</td>
+</tr>
+<tr>
+<td><code>code-facts advise --rules all</code>, the 35 files</td>
+<td>warning=0 · information=92 (<code>unknown-table</code> 90, <code>unknown-column</code> 1) · hint=0</td>
+<td>nothing CI would fail; 90 lines of noise (F1)</td>
+</tr>
+<tr>
+<td><code>code-facts cost 335ae5921</code></td>
+<td><code>§DEPLOY_COST app=erp … boot_delta=+102555 … new_boot=7</code> · modeller <code>+3674</code> · viewer <code>+4204</code></td>
+<td>the ERP's start-up grew by 102 KB in three commits (F2)</td>
+</tr>
+<tr>
+<td><code>code-facts ratchet</code> (all 30, not only the gate)</td>
+<td><code>§RATCHET ratchets=30 measured=26 not_measured=4 same=20 better=3 worse=3 failed=0 … verdict=FAIL</code></td>
+<td>three WORSE, none gated, the same three as letter Q's F7: <code>f2_boot_bytes_erp</code> 6,304,373 → 6,479,045 (+2.8 %, F2) · <code>f2_boot_bytes_modeller</code> 2,136,747 → 2,164,366 (+1.3 %) · <code>sustain_longest_own_file_lines</code> 4,921 → 4,938 (<code>viewer/streaming.js</code>, the RVT lane). Better: <code>witnesses_with_proves</code> 33 → 55, <code>functions_outlined</code> 20,217 → 22,399</td>
+</tr>
+<tr>
+<td>the open draft #4321 merged with main</td>
+<td><code>§MANIFEST_CHECK … verdict=PASS</code> · <code>§DICT_SAVE_W sites=117 … verdict=PASS</code> · <code>§TABLE_CONTRACT_ALL apps=4/4 … verdict=PASS</code> · <code>§RATCHET_GATE ratchets=9 … same=9 … worse=0 … verdict=PASS</code> · <code>advise</code> on its 10 files: warning=0, information=2</td>
+<td>it will pass the lane's gates as it stands</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict by change (by hand).</strong>
+- <strong>Parity, the look-and-feel shell (<code>erp/desktop_frame.js</code>, <code>ad_form_layout.js</code>, <code>ad_shell_overlay.js</code>, <code>ad_message_overlay.js</code>,
+  the hunks of <code>idempiere.html</code>, <code>crud_overlay.js</code>): in the frame.</strong> Each file cites its Java <code>file:line</code> (<code>HeaderPanel.java:78-138</code>,
+  <code>ADTabpanel.java:543-997</code>, <code>GridTab.java:3506-3523</code>, <code>DefaultDesktop.doCreatePart:225-340</code>); <code>desktop_frame.js</code> says of itself
+  "no window, tab or menu entry is named here" and the text agrees; the form layout is a PURE function; no added line compares a
+  table or a window name with a literal (a text count over the three commits: 0). The two <code>Date.now()</code> of <code>ad_seed_equal_overlay.js</code>
+  time a boot step and are outside the core list (W-CORE-PURE PASS).
+- <strong>Parity, the model rules (<code>model_invoice.js</code>, <code>model_ctor.js</code>, <code>model_order.js</code>, <code>model_post.js</code>, <code>ad_modelval.js</code>): in the frame</strong>;
+  the validators they register are all indexed (72 / 72).
+- <strong>Modeller 2D (<code>section_cut.js</code>, <code>grid_overlay.js</code>, <code>nf_tree_lens.js</code>, <code>lib/room_walker.js</code>): in the frame and ahead of it:</strong> every
+  hunk names its spec and its witness, prints a <code>§</code> line that says WHY it did nothing (<code>§M2D_FLOORS ask=no:&lt;reason&gt;</code>), and the five
+  producers of a storey's floor carry their <code>@answers</code> tag (the first tags of roadmap T1, which is not built: nothing reads them yet).</p>
+<p><strong>Findings.</strong>
+- <strong>F1. The lanes do not break the insights; the TOOL is falling behind them.</strong> Statements the dictionary cannot judge: 461
+  (2026-12-23) → 524. The new ones are on tables the running app HAS and the seed file lacks (<code>ad_message</code> 51 statements in one
+  file, <code>ad_fieldgroup</code>, <code>ad_tree_favorite</code>, <code>ad_searchdefinition</code>, <code>pa_dashboardpreference</code>): <code>277</code> of the <code>400</code> rows refused for
+  want of a table name a table of the booted kernel (897 tables against the seed file's 402). → <strong>V1b</strong> (roadmap letter V), a
+  build spec; handed to a builder the same day.
+- <strong>F2. The ERP's start-up grew by 102,555 bytes in three commits</strong> (7 new start-up files; the largest: <code>desktop_frame.js</code>
+  35 KB, <code>ad_message_overlay.js</code> 26 KB, <code>ad_shell_rows.js</code> 14 KB of generated ROWS, <code>ad_form_layout.js</code> 10 KB). The same remark
+  as letter Q's F7 for <code>ad_mfg_routing_overlay.js</code>: rows shipped as a start-up script cost every start; a row patch costs none.
+  Information for the Parity lane; no gate says so.
+- <strong>F3. <code>@answers</code> tags are planted and unread.</strong> T1 (the tag's reader) is the next dictionary item after V1b: until then the
+  five tags inform a person who opens the file, and no tool.
+- <strong>F4. Nothing was found in the open 2D draft.</strong> One thing to know when it merges: it edits <code>viewer/grid_overlay.js</code>, whose six
+  <code>saved_sections</code> saves are frozen rows of W-DICT-SAVE; on today's main the witness passes with the draft as it stands.</p>
+<h3 id="status-w">STATUS — W<a class="headerlink" href="#status-w" title="Permanent link">&para;</a></h3>
+<ul>
+<li>2026-12-24: the review made; F1 → V1b specced and dispatched; F2 told to the Parity lane. The Modeller 2D session had closed before its verdict could be sent: this letter is its record.</li>
 </ul>
 <hr />
 <h2 id="owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer">⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)<a class="headerlink" href="#owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer" title="Permanent link">&para;</a></h2>
