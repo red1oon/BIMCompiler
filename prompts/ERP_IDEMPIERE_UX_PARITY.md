@@ -396,3 +396,18 @@ Every row can say INCONCLUSIVE (empty population); a falsifier (`LF_BREAK=<row>`
 - (f) Legacy's `savePreference` also writes the creator's other preference rows with their defaults; ours writes the one row.
 - (g) A number with more than 12 decimals is rounded by the browser, not by legacy's formatter.
 **The rest of the comb's first table is still open:** the tab strip against legacy's detail pane (taken by an Opus builder the same day on the owner's word *"use Opus agents where needed"*; its record will be §LF-DETAILPANE), the status line's place, the "Select Query" box, the toolbar's height (39 px against 36).
+
+### §LF-COMB second reading — 2026-12-24: one record on both screens, part by part (`erp/tests/comb_window.js`, a measuring tool; logs `comb_legacy1.log`, `comb_ours1.log`)
+Business Partner, the record with Search Key TreeFarm (id 114, the same row on both sides), GardenAdmin, 1440 × 900. Legacy recorded into `erp/tests/fixtures/legacy_comb.json`; nothing saved.
+| Part | Equal | The differences (each a gap, none accepted) |
+|---|---|---|
+| Grid, column headers | 35 of 35 in place | none |
+| Toolbar, buttons and order | 17 of 17, same order | the "Select Query" box at the left end is missing |
+| Toolbar, enabled, record unchanged | 12 of 17 | Save and Undo are on (legacy: off until something changes); Report, Detail record and Label / Tag are off (legacy: on) |
+| Toolbar, enabled, after a typed change | 10 of 17 | New, Copy, Delete and ReQuery stay on (legacy: off while a change waits); Report, Detail record, Label / Tag as above |
+| Toolbar, enabled, on New | 11 of 17 | New, Copy, ReQuery, Zoom Across and Process are on (legacy: off); Detail record off (legacy: on) |
+| Toolbar, enabled, grid view | 14 of 17 | Report, Detail record, Label / Tag |
+| Status line | 0 of 4 states | ours always "Window › Tab · Record n of N" at the foot; legacy's is empty on a plain record, "Inserted" on New, "Data requeried" after the grid toggle, under the path row |
+| Form fields (label, editor, shown value, read-only) | 9 of 25, same fields, same order | a lookup shows "GardenWorld (11)", "* (0)", "Vendors (104)" where legacy shows the name alone (3 fields; this is G13); a list shows "O · Credit OK" for "Credit OK" (1); a Yes-No field's label carries the mandatory star, legacy's never does (8); an amount shows "0" and "-4217.5" for "0.00" and "-4,217.50" (2); legacy's number, URL and image fields have their own editors with a button (calculator, open link, picture): ours are plain boxes (counted in the 16) |
+| Field groups shown | 2 of 3 | "Vendor Information" is shown by legacy for this vendor, not by ours |
+**Who closes what (owner 2026-12-24: *"use Opus agents where needed"*):** the detail pane = the first Opus builder (§LF-DETAILPANE); the form fields and the field group = a second Opus builder (§LF-FORMFIELDS); the toolbar's enabled states, the status line and the "Select Query" box come after the detail pane, on the same page file (§LF-TOOLBAR-STATE, not started).
