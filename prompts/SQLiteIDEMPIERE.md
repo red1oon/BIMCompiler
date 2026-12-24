@@ -20,7 +20,16 @@ unknown is a ⛔ in §9, not a guess. Honour until DONE.
 7. **Recorded exemption, HELP CONTENT ONLY (user's own words, 2026-11-16):** *"We do it in kernel ERP twin not legacy to avoid confusion when we need to compare with original. Extra how-to will be your lane's big task as HELP is major boost."* The twin may show MORE help than legacy: extra how-to and Context Help text, search, and help packs per language. They live in the twin kernel only and are never installed into legacy, which stays the untouched original. NOT exempt, still equal to legacy: the field tooltip (= `AD_Field.Description`, `WEditor.java:333`), the right-panel shape (`HelpController`), every operation, result and book. Owner: `prompts/VOCAB_MESSAGE_CATALOG.md` ▶ RESUME HERE D1-D4, §7-§9.
 8. **Recorded exemption, the Donate gadget ONLY (user's own words, 2026-12-24):** *"DOnate gadget can be removed. Just keep them off."* `PA_DashboardContent` 200005 stays off in the twin on Home, in the side panel and in Manage Gadgets; nothing else about the gadgets may differ (record: `prompts/ERP_IDEMPIERE_UX_PARITY.md` §LF-SHELL).
 
-## ▶ NEXT SESSION STARTS HERE (2026-12-24, close of the SEVENTH session; owner "resume parity", then *"use Opus agents where needed"*) — the appearance comb goes on: the toolbar's states and the status line next
+## ▶ NEXT SESSION STARTS HERE (2026-12-24, close of the EIGHTH session; owner: *"finish the pending parity gaps first"*, then *"wrap up, resume new session"*) — one draft pull request to settle and merge, one builder's slice to finish
+**State at the close (records: `prompts/ERP_IDEMPIERE_UX_PARITY.md` §LF-TOOLBAR-STATE and §LF-FORMBUTTONS SPEC; §G14 – §G16 and §G11 at the end of this file):**
+- **bim-ootb #4339 is a DRAFT** (branch `parity/g11-notnull`): the window toolbar's enabled states, the status line under the path row, the "Select Query" box, the Alt accelerators (W-LF-TOOLBAR 8 of 8, 295 of 295 windows); the kernel gaps G14 (payment term validity), G15 (the views `M_Product_BOM`, `X_PackageLineWeight`), G16 (one list of boot overlays for every start-up path); G11 (7,435 NULL cells filled from legacy's own rows and DEFAULTs, 2,957 left and listed). Pressed and fast-checked on that tree.
+- **▶ FIRST THING: settle the three points that keep #4339 a draft, then mark it ready and merge.** (1) Try it, do not reason it: a journal entry recorded BEFORE G11 that updates a cell G11 now fills carries `old: null`; `guardEntry` (`erp/ws_kernel.js`) compares old values and by its code would refuse the entry. Make one such entry on main, replay it guarded on the branch; if it is refused, the guard must treat "was NULL, now legacy's DEFAULT" as the same row (legacy's rule, not a loosened check), with a witness. (2) G11 adds about 40 KB to the start-up files (`ad_notnull_rows.js`): move the rows out of the start-up path if a reader can still be served at its first query, or say why not. (3) Four completed invoices of a demo tenant now read Processed = N, Posted = N. Two things in that pull request are the owner's to see: the review stamp `depsReview` in `erp/modules.json` signed "parity lane" for one new file, and a ratchet baseline moved by 2 with its reason.
+- **The form's button fields (§LF-FORMBUTTONS) are built but NOT gated and NOT pushed.** Its builder stopped on the usage limit. The work is a LOCAL commit on bim-ootb branch `lf/form-buttons` (`a5df93453`, on top of the toolbar and kernel slices) and a patch file `build/erp/logs_lf_comb/fb_WIP.patch` in the main checkout; spec `fb_SPEC.md` beside it. Its own witness read `§LFB_VERDICT PASS pass=7` and the four look-and-feel witnesses stayed green; about twenty older tests it ran are red and were NOT yet compared with main (`fb_n_ALL.txt`): do that first, then the press, the fast checks, the result file, and stack it on #4339 or after it.
+- **The pilot** holds test documents a builder left by running bridge witnesses by hand without the lock (sales orders 60261 – 60266, product 134's cost rows); five web-service types for payment terms were added on purpose. Restore the pilot's snapshot before the next whole bridge run if a row reads oddly.
+**Then, in this order:** the Document Action dialog and the Posted button land with §LF-FORMBUTTONS; Report on a table without a print format and Label / Tag (the two toolbar buttons still off where legacy's are on); the five bim-compiler witnesses whose save-and-find steps predate the in-place form (`witness_so_child_bind`, `witness_kind2_readback`, `witness_p2p_invoice_match`, `witness_callout_campaign`, `witness_e2e_business_cycle`); the open lists at the end of each result section; `ninja_stage.js` writes dictionary rows with short column lists (the G11 cause, its own item); then G5 + G7 and the list of the blocks below. Fixed Assets stays lower priority.
+**Lessons of the eighth session:** (1) a builder that is resumed after a long run can die of its own context: start a fresh one with a complete brief and the existing worktree. (2) a builder told "run the neighbours" ran bridge witnesses by hand against the pilot, unlocked: say in every brief that bridge witnesses are the press's to run. (3) redrawing the toolbar on every keystroke swallowed a Save click; redraw when the changed state turns. (4) usage limits stopped two builders mid-gate: have a builder commit locally before its gates, so a stop loses nothing.
+
+## ▶ (superseded by the block above for what comes first) NEXT SESSION STARTS HERE (2026-12-24, close of the SEVENTH session; owner "resume parity", then *"use Opus agents where needed"*) — the appearance comb goes on: the toolbar's states and the status line next
 **Done in the seventh session (record: `prompts/ERP_IDEMPIERE_UX_PARITY.md` §LF-COMB and the three sections under it; one pull request, bim-ootb #4337):**
 - **The owner's item, the record position at the right of the window's top bar:** it is legacy's link now, in legacy's row under the toolbar, and opens Record Info as legacy shows it (title, text, Change Log, Time Line). Text and buttons equal legacy in 8 of 8 states; 295 of 295 menu windows (§LF-BREADCRUMB).
 - **The comb as a tool:** `erp/tests/comb_window.js` reads one record on both screens part by part (toolbar per state, status line, every form field, grid headers) and counts the differences. Run it before and after any look-and-feel slice.
@@ -3299,3 +3308,179 @@ Legacy reads IMAP inside the process. A browser cannot, and the relay must not r
 
 ## 2026-12-09 — TWIN GAP found: the welcome-panel Calendar + Activities gadgets (from the NL lane; owner: *"Request naturally appears in Idempiere calendar in its welcome panel. It has issue tracker model that is useful to fulfil the reporting layers"*)
 Legacy draws open Requests on the **Calendar** gadget by DateNextAction / DateStartPlan / DateCompletePlan / StartTime / EndTime, coloured by the Request Type's HeaderColor / ContentColor (`org.adempiere.ui.zk/WEB-INF/src/org/adempiere/webui/dashboard/DPCalendar.java:285-296`), and counts my open Requests due today in **Activities** (`DPActivitiesModel.getRequestCount`, :59-65). The twin's Home draws both as **"Not ported yet"** (bim-ootb `erp/overlay/home.js:202`, `§DASH-UNPORTED kind=calendar|activities`). A divergence to close on the SQLite side (CARDINAL rule), as generic gadget kinds in `erp/overlay/home.js` — never per window. Queued in bim-ootb `prompts/NLP_GUIDED_CATEGORIES.md` RESUME 2026-12-09 NEXT (1). Parity proof to write with it: the same Requests on the pilot and the twin → the same calendar entries (dates, colours) and the same Activities count.
+
+### §G14 SPEC: payment term validity
+**Issue.** Every payment term saved on the twin is set valid, whatever its schedule says; the schedule rows never touch the term; the term's own "Validate" button has no port.
+**Legacy** (`org.adempiere.base/src/org/compiere/model/`):
+- `MPaymentTerm.getSchedule` :108-142 reads the ACTIVE rows of `C_PaySchedule` of the term. `validate` :148-181: no active row = the term is valid; else the sum of `Percentage` must be exactly 100 (`compareTo`), the term takes the result, and every active row whose `IsValid` differs is set and saved (`saveEx`). It returns `@OK@`, or `@Total@ = <sum> - @Difference@ = <100 - sum>`.
+- `MPaymentTerm.beforeSave` :414-442: the two fixed-day refusals, the negative Net Days refusal, then `validate()` when the record is not new or not yet valid. The message is dropped here: an unbalanced schedule does not refuse the save.
+- `MPaySchedule.beforeSave` :109-118: Percentage or IsActive changed (a new row counts) = the row's `IsValid` goes to N. `afterSave` :121-135: a new row, or one of those two changed = the parent's `validate()` and `saveEx()`. `afterDelete` :138-146: the same.
+- `PaymentTermValidate.doIt` (`org.adempiere.base.process/.../PaymentTermValidate.java`, AD_Process 243, the term's button): `validate()`, `saveEx()`, returns "OK" or refuses with the unbalanced message (`AdempiereUserError`). This is the only place the message is shown.
+**Ours before.** `erp/model_master.js paymentTermBefore` counts rows of `c_paymentschedule`, a table that does not exist; the error is caught, the count is 0, the term is valid. No `c_payschedule` rule. AD_Process 243 not ported.
+**Ours after.** One function `paymentTermValidate` in `model_master.js`; `c_paymentterm` (before; and the rows after the term's write) and `c_payschedule` (before, after new / change / delete) call it; `erp/processes/PaymentTermValidate.js` calls it too.
+**Witness** W-PAYTERM-VALID (`erp/tests/witness_payterm_validity.js`), against the answers recorded on the pilot by `scripts/bridge/payterm_legacy.js`; every step compares the term's `IsValid`, each row's `Percentage / IsActive / IsValid`, accepted or refused, and the button's text:
+| step | issue it proves |
+|---|---|
+| T new, no row | no schedule = valid |
+| one 50 % row | the term that must turn invalid (the defect) |
+| term saved again (name) | the term's own save must not set it valid |
+| button on the invalid term | the text legacy shows |
+| second 50 % row | 100 % = term and both rows valid (rows written by the parent) |
+| button on the valid term | OK |
+| second row set to 60 | change of a row makes all invalid |
+| first row 60 too (60 + 60) | above 100 is invalid too |
+| a row's Net Days only | not a trigger: nothing changes |
+| second row deactivated, first = 100 | inactive rows are not counted, and keep N |
+| 33.33 + 33.33 + 33.34 | exact decimal sum, not a float |
+| row deleted | delete re-judges |
+| all rows deleted | valid again |
+Falsifiers: the old read (`c_paymentschedule`) put back; the delete hook removed. Both must FAIL.
+
+### §G15 SPEC: names an ERP statement reads that the started kernel does not have
+**(a) BOM price and BOM quantity. The record's reading was wrong in one point:** legacy's functions do read `M_Product_BOM`. In legacy's database it is a VIEW over `PP_Product_BOM` / `PP_Product_BOMLine` (AD_Table row inactive, view alive), so `\sf adempiere.bompricestd` and its brothers name it today. Our ports (`erp/callouts/sqlfn.js:20-40`, `:500-530`) are faithful; the VIEW was missing in the kernel, so `R.DB` read an error and a BOM product priced 0 and had 99999 (or 0) on hand. (W-FN-PARITY never saw it: it copies the view's rows in as a table.)
+Legacy functions that read the view: 7 (`bompricestd`, `bompricelist`, `bompricelimit`, `bomqtyonhand`, `bomqtyonhandforreservation`, `bomqtyordered`, `bomqtyreserved`); `bomqtyavailable` calls two of them = 8 functions of ours. The three `…asi` functions read `PP_Product_BOM` directly and have no port and no reader here.
+**(b)** `X_PackageLineWeight` (`MPackage.beforeSave :218-231`, a package's Weight from its lines) is a view of legacy the kernel lacks.
+**Ours after:** both views added to the generated overlay `erp/ad_views_overlay.js` by its generator (`pg_get_viewdef`, the one translator). No function is touched.
+**Witnesses:** W-VIEWS-PARITY (legacy rows = twin rows on the pilot's base rows, every overlay view); W-BOM-FN `erp/tests/witness_bom_functions.js` on the STARTED kernel:
+| arm | issue |
+|---|---|
+| K0 | the kernel has the view and its rows for each BOM product equal legacy's |
+| A | seed data as shipped: the three prices of each BOM product per price list version = legacy, where the price rows are the same on both sides |
+| B | the pilot's own base rows in the kernel: 8 functions, every BOM product, every price list version / warehouse / locator route |
+| C | as B with every BOM product not stocked and unpriced on BOTH sides (a rolled-back transaction on the pilot), so that each of them walks its components |
+| PKG | the weight PackageCreate reads is the lines' weight |
+Falsifier: the view dropped from the kernel = FAIL.
+**(c)** the list of the JASAD log: each ERP name classed (1) wrong or missing legacy name, (2) created by a plugin or a lazy step before the statement runs, (3) truly missing.
+
+### §G16 SPEC: one list of boot overlays, read by every start-up path
+**Issue.** The page (`erp/idempiere.html`, boot block), the headless kernel (`erp/ws_kernel.js load()`) and `erp/ws_server.js openDb()` each spell out their own list of overlays, and the lists differ. A witness on the headless kernel then judges other tables than the user's. (`ws_server.js start()` runs `Kernel.load`, so the served web service has the kernel's list too; `openDb` is called by nobody.)
+**Legacy.** One database, one schema for every client (web UI, web service, server processes). The measure is therefore: the same tables, columns and overlay rows whatever started the kernel.
+**First measured:** a table "overlay x path" and, for every table, its column set per path.
+**After:** `erp/boot_overlays.js` = the ONE ordered list, each entry with its module, its global and what it does, and `run(db)`; the page and the headless kernel call it; `ws_server.js openDb` deleted. An entry marked `page` is left out of a headless start with its reason in the list.
+**Witness** W-BOOT-ONE-LIST (`erp/tests/witness_boot_overlays.js`): B1 no start-up path names an overlay module itself; B2 every overlay file of `erp/` is in the list; B3 the column set of every table and view is the same after the page's boot (a real headless page, read before the plugins start) and after `ws_kernel.load()` and `ws_server.start()`: X of N; B4 the row counts of the dictionary tables are the same too. Falsifier: one overlay left out of one path = FAIL.
+
+### §G14 RESULT: payment term validity
+**Legacy** (recorded on the pilot, `scripts/bridge/payterm_legacy.js`, 21 steps): a term without active schedule rows is valid; with rows the percentages must add up to exactly 100; the term and every active row take the result; a new, changed, deactivated or deleted row re-judges its term; an unbalanced schedule never refuses the save; only the term's Validate button (AD_Process 243) shows the text, "Total = 50 - Difference = 50", as a refusal.
+**Ours before:** every saved term valid; a row never touched its term; the button had no port. The same 21 steps with the old read put back: 7 of 21 equal.
+**Ours now:** 21 of 21 steps equal on the model path (web service, imports) and 21 of 21 on the window path.
+`§PAYTERM_VERDICT PASS W-PAYTERM-VALID paths_equal=2 of 2 steps=21 invalid_steps=13 falsifiers_red=2 of 2` (falsifiers: the old read 7 of 21; no re-check after a delete 18 of 21).
+Text note: the pilot's web service stores 50 as 50.0, so its text prints "50.0"; numbers inside the text are compared as numbers.
+Neighbours still green: W-MS 21 cases, W-NC6 24 cases, W-WOP 6 of 6.
+**Open:** nothing on this item.
+
+### §G15 RESULT: names the kernel did not have
+**(a) BOM price and quantity.** Correction to the record: legacy's functions DO read `M_Product_BOM`; in its database that is a VIEW over `PP_Product_BOM` / `PP_Product_BOMLine`. Our 8 functions were right, the view was missing. It is in the generated overlay now; no function was touched.
+| arm | legacy = ours |
+|---|---|
+| K0 the view's rows per BOM product, shipped seed | 6 of 6 products with the same BOM on both sides (the seventh, 50007, has its two lines switched off on the pilot only; a stock legacy database has them on, as the seed) |
+| A three prices, shipped seed | 72 of 72 (4 of 13 price list versions hold the same price rows on both sides) |
+| B 8 functions, the pilot's own rows in the kernel | 1113 of 1113 (7 of 7 BOM products) |
+| C as B, every BOM product unstocked and unpriced on both sides, so each walks its components | 1113 of 1113 (240 of them an error on both sides: a component with BOM quantity 0) |
+`§BOMFN_VERDICT PASS W-BOM-FN`; falsifier (view dropped): 570 of 1113 differ.
+Legacy functions reading the view: 7 of 7 have a port here (`bomqtyavailable` calls two of them). The three `...asi` functions read `PP_Product_BOM` directly; no port and no reader here.
+**(b) `X_PackageLineWeight`:** in the overlay; PKG arm 1 of 1 package. `§VIEWS summary views=24 PASS=24 FAIL=0 INCONCLUSIVE=0 verdict=PASS`. That witness was itself not sound and is mended: it copied `m_product_bom` in as a table (so the view was never judged), had no clock (`rv_pp_mrp` read 0 rows), and compared a time with a zone wrongly.
+**(c) the ERP names of the list** (statement counts):
+| class | names | what was done |
+|---|---|---|
+| 1 a name legacy has otherwise, or a legacy view we lacked | `c_paymentschedule` 1 (model_master.js:468), `m_product_bom` 2 (callouts/sqlfn.js:32, :510), `x_packagelineweight` 1 (processes/PackageCreate.js:38) = 3 names, 4 statements | fixed |
+| 2 made before the statement runs (no defect) | `erp_search` 7 (erp_search.js:64, :97), `lhdn_einvoice` 6 + `lhdn_einvoicesource` 2 (plugins/einvoice_my.mjs:204), `bim_document` 4 (plugins/bim_document.mjs:322), `c_payment_v` 2 (callouts/views.js ensureView, called on the line before in CalloutBankStatement.js:47 and DunningRunCreate.js:218), `pos_sodaref` 3, `pos_branchdaystatement` 1, `pos_floorplan` 1, `pos_tillref` 1 (ad_import_tables.js:53-62 ensurePos), `pos_kitchenorder` 2, `pos_kitchenstatus` 2 (kds_core.js:17-18) = 11 names, 31 statements | listed |
+| 3 truly missing | `ad_menu_table` 1 (report_overlay.js:1035): legacy has no such table; the branch behind it could never run | the dead branch deleted |
+| not an ERP statement | `documents` 7 (viewer/handlers/construction.js), `ad_building_registry` 1 + `ad_element_placement` 1 (modeller/tools/library_audit.js, another database) | listed |
+Counted again by the Code Dictionary's own witness: refused statements 111 -> 106, names 54 -> 50.
+
+### §G16 RESULT: one list of boot overlays
+**Measured before** (table and view shapes read just before the page's plugins start):
+| overlay or patch | page | ws_kernel = ws_server = the witnesses' kernel | command line (erp_cli.js) |
+|---|---|---|---|
+| ad_seed.db.sql | yes | yes | yes |
+| mfg.sql | yes | NO | yes |
+| ad_bim_link, system_tenant, ad_shell, ad_message, ad_dashboard, ad_hba_seed | yes | NO | NO |
+| ad_search | yes | NO | yes |
+| ad_ctxhelp | yes | NO | on first use |
+| ad_index | yes | yes | yes |
+| ad_rule, ad_import_tables, ad_site_task, ad_mfg_routing, ad_taxcat, ad_fact_date, ad_seed_equal, ad_docvalue, ad_tables, ad_views | yes | yes | NO |
+| bim_orders | yes | no | no |
+| tables with the page's columns | 897 | 890 of 897 | 506 of 897 |
+| tables with other row counts | - | 24 | 21 (and 390 tables absent) |
+`ws_server.js openDb` had a fourth list and no caller; the served web service always ran the kernel's list.
+**Now:** `erp/boot_overlays.js` holds the one ordered list (20 overlays, 2 patch files); the page, the headless kernel and the command line run it. Page-only: `bim_orders_overlay.js` alone, because it copies projects from the browser's own file store. `openDb` deleted.
+`§BOOTLIST_VERDICT PASS W-BOOT-ONE-LIST overlays=20 start_up_paths=4 failed=0`: same columns 897 of 897 and same row counts 897 of 897 on each of the three headless paths against a real page. Falsifiers red: context help left out (2 tables' columns), shell rows left out (3 tables' rows).
+**Not covered, listed:** four pages that open the raw seed as read-only demos (`erp.html`, `kanban_lens.html`, `pivot_lens.html`, `spike_writepath.html`) and the door's generic readers (`ops_cli.js`, `ledger_sign.js`) are not kernel start-ups and run no overlay.
+
+### Scripts that used the removed tab strip (bim-compiler)
+42 of 42 files under `scripts/` moved (0 left): 5 witnesses, 4 other tools, 33 film scripts. New `scripts/erp_tabs.js` finds bim-ootb `erp/tests/tab_nav.js` and throws when the tab was not reached. The helper itself was run on a real page: `§TABSMOKE_VERDICT PASS specs=6 of 6 absent_tab_refused=true`.
+The five witnesses: none was green before the strip was removed. Their first step waited for a toolbar button titled "New record", gone since bim-ootb #2102; that selector is mended too. Run once each on today's tree, all still red, each at a step before the tabs matter: W-SO-CHILD-BIND FAIL (no §CRUD-CREATE-SEL line after Save), W-KIND2-READBACK FAIL (looks for a grid row after Save; the form stays, as legacy), W-P2P-INVOICE-MATCH FAIL (row handle gone stale), W-CALLOUT-CAMPAIGN INCONCLUSIVE, W-E2E-BUSINESS-CYCLE red from stage 1. **OPEN:** they need a rewrite of their save-and-find steps.
+The other 37: `node --check` passes; not run.
+
+### Gates
+Press: `§BUMP_PARITY … verdicts=4 new=[] … verdict=PASS`, `§M3_VERDICT HARNESS-PASS fails=0 inconclusive=0 findings=0`, 16 touched witnesses `new_fail=[]`. Fast checks: `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 skipped=4 verdict=PASS`. JASAD: broken CLEAN; contract first FAIL (two new view writers undeclared), declared with `--declare`, then PASS inside the fast checks; advise 0 warnings on 10 files.
+By hand: every witness that starts the headless kernel (110) and every command-line one (84 with the manifest test). Each that is not green was run on main too: the same result there, except those the change itself moved, which were mended: W-MIS-ROLE (its own count ignored the demo rows the page takes out), W-PROC-SYSDATE (a fake clock exact to the minute), W-SQL-LENS X2 (a list naming the deleted openDb).
+Two exceptions, not compared cleanly with main: `witness_help_peek` (ran out of its 300 s here, not repeated on main) and `witness_ws_diff_docaction` (crashed "fetch failed" here, INCONCLUSIVE with 8 differences on main; the two ran against the pilot at the same time). `witness_ws_diff_read` and `_composite` were repeated one after the other under the pilot lock: the same 2 differences each on both trees.
+**A rule broken by this lane:** the by-hand list included the `witness_ws_diff_*` files, which talk to the pilot, and ran them WITHOUT the pilot lock (about 20:20 to 20:27 local, two at once). See "left on the pilot".
+
+### Left on the pilot
+Payment terms and schedule rows: none (both throwaway terms deleted through the web service). Kept: 5 web-service types (`Bridge_deleteData_C_PaymentTerm`, `Bridge_createData_ / updateData_ / deleteData_C_PaySchedule`, `Bridge_RunProcess_PaymentTermValidate`). From the unlocked `witness_ws_diff_docaction` runs: sales orders 60261 and 60262 (voided) and 60263 to 60266 (drafts), and its own set-up of product 134 (`M_Cost` quantity set to 4, its cost history and cost details deleted). The press ran after that and passed.
+
+### §G11 SPEC (2026-12-24, written before the code)
+**Issue.** Legacy declares a column NOT NULL; the twin, after its start, holds NULL there. A status line, a filter, a record link or a rule that reads the cell sees something legacy can never show.
+
+**Re-measure (the STARTED kernel, `erp/ws_kernel.js load()`, against the stock `idempiere` database's `information_schema`; log `g11_measure_before.log`).** 337 columns hold NULL, 10,247 cells (the older figure, 10,288, was the seed + patch without the overlays; the tax-category overlay already fills 41). The denominator is 10,716 NOT NULL columns, not 6,229: the tables overlay now creates 385 more tables, empty.
+
+**Cause, in two parts.**
+1. *Seed rows written with a hand-made column list.* Nothing "loses" a value on the way: the statement or extractor that made the row never named the column, and SQLite holds no DEFAULT and no NOT NULL to object. Examples: `ad_seed.db.sql` inserts AD_SysConfig with 10 columns (no Created / CreatedBy / Updated / UpdatedBy), M_Cost the same way; Fact_Acct was extracted without its five standard columns; the demo tenants and the demo rows inside GardenWorld were made by scripts.
+2. *The list of physical defaults is short.* The write path (`model_layer.js` Trx.insert; the window's New, `crud_overlay.js _fillDdlDefaults`) does fill a missing column from `ad_ddl_default`, as PostgreSQL does when PO.saveNew leaves a null column out of the INSERT. But that table was extracted only for the tables the seed held THEN: every table that came later through a boot overlay (404 of them, C_Cash and AD_ToolbarButton among them) has no row in it. So a record a user saves in those tables today gets NULL where legacy stores its default. This is a second, live defect; it is closed by completing the list, in the same overlay, and measured by creating rows.
+
+**What legacy has → source of each value, in order.**
+1. The same row in the stock database (`_UU` first, else the primary key, and then only when the row's other identifying cells agree). Stock, not the pilot: the tests write to the pilot. Differences between the two are counted by the generator.
+2. The column's physical DEFAULT, when it is a constant.
+3. Neither → left NULL and listed. **`now()` / `statement_timestamp()` is not a constant**: legacy's value is the moment of the insert, which the seed never recorded. Writing the start time would give a different value at each start and on each device, so such a cell is listed, not filled (only for rows legacy does not hold).
+
+**Ours after.** `erp/ad_seed_equal_overlay.js` (already run by every start-up path) gets three generic steps: (a) the missing `ad_ddl_default` rows; (b) legacy's own values for the rows it holds, from the generated `erp/ad_notnull_rows.js` (`erp/patches/build_notnull_overlay.py`); (c) for every column of `ad_ddl_notnull.js` marked "has a default": `SET c = COALESCE(c, <ad_ddl_default>) WHERE c IS NULL`. (c) carries no data of its own and names no table: the two lists the twin already loads decide. Only NULL cells change; the hashed patches are not touched.
+
+**Witness W-G11-NOTNULL** (`erp/tests/witness_g11_notnull.js`; oracle fixture `erp/tests/fixtures/legacy_notnull.json`):
+| row | issue it proves or disproves |
+|---|---|
+| N1 | a cell legacy's own row gives is still NULL |
+| N2 | a cell legacy's constant DEFAULT gives is still NULL |
+| N3 | a cell is left NULL without a stated reason, or the reason is not true |
+| N4 | a value written differs from legacy's (checked against the fixture, not against the overlay's own file) |
+| N5 | a cell that was NOT NULL was changed |
+| N6 | a second start changes something |
+| N7 | a start-up path does not run it (kernel, web-service host, page) |
+| N8 | a record saved at run time still gets NULL (three tables, two of them from the short list) |
+| N9 | the hashed patches changed |
+Falsifier: `G11_BREAK=<table>.<column>` keeps that column out of the overlay → N1 / N2 must FAIL and name it.
+Books: `witness_post_*` before and after, and the legacy bridge inside the press.
+
+### §G11 RESULT (2026-12-24)
+**The cause.** The seed's rows were written with hand-made column lists; a column nobody named stayed NULL, because SQLite has neither legacy's DEFAULT nor its NOT NULL. That explains all of it. The same cause had a live half: the write path fills missing columns from `ad_ddl_default`, and that list was extracted before the boot overlays created their tables.
+
+**Before → after, the started kernel** (W-G11-NOTNULL on the final branch, with the one overlay list of G16 merged in, so the kernel now loads the manufacturing patch as the page does; N = 10,729 NOT NULL columns on the tables the twin holds):
+| | columns clean | cells NULL | legacy's own row gives | legacy's DEFAULT gives | neither |
+|---|---|---|---|---|---|
+| before | 10,387 of 10,729 | 10,392 | 2,892 | 4,543 | 2,957 |
+| after | 10,604 of 10,729 | 2,957 | **0** | **0** | 2,957 |
+
+(Before G16 was merged: N 10,716, 10,247 cells before, 2,832 after.) All four start-up paths end with nothing fillable left: kernel, web-service host and command line 2,957 NULL cells, the page 2,958 (one more document type, brought by the BIM Document plugin).
+
+- *From the same row in legacy, 2,892 cells, 609 rows:* AD_SysConfig 202 rows, Fact_Acct 300 (GardenWorld), M_Cost 95, PA_ReportColumn 12. Read from the stock database. The pilot agrees on all of them but M_Cost (Updated on 41 rows, UpdatedBy on 1: its tests moved them), which is why stock was chosen.
+- *From the column's constant DEFAULT, 4,543 cells, 846 rows.*
+- *Left NULL, 2,957 cells in 125 columns, each listed as a `§G11_LEFT` line:* 2,236 cells where legacy has no DEFAULT and no such row (demo documents without a document type, price list or payment term); 686 where the DEFAULT is `now()`, the moment of an insert the seed did not record (Fact_Acct of demo tenant 13, 600; staged dictionary rows, 86); 35 where the DEFAULT is NULL (M_ProductPrice_ID). By client, counted before the manufacturing patch joined (2,832): tenant 13 1,200 · tenant 12 1,041 · no client 276 · GardenWorld 270 (its demo orders and manufacturing orders) · tenants 14 and 16 45.
+
+**Records saved at run time were affected too.** Without the step a new Cash Journal kept 4 NULLs (BeginningBalance, Processed, Posted, IsApproved) and a Toolbar Button 5; a Product 0. `ad_ddl_default` held 1,067 of the 1,597 constant defaults, short on 235 tables; now 1,597 of 1,597 and all three records hold none. Fixed at the list both write paths read, not by a backfill. One more path had it: a plugin's dictionary rows (`plugin_registry.js ctx.dict.insert`; the BIM Document plugin starts with the page) now take the class's first value, else the DEFAULT.
+
+**On screen.** `witness_lf_window.js` full sweep: W1 295 of 295 windows, "0 whose record has no CreatedBy" (3 before: Accounting Fact Details, Accounting Fact Balances, System Configurator). Verdict PASS 10 of 10.
+
+**Start-up cost.** Files: `ad_notnull_rows.js` 33,291 bytes (10,392 gzipped) + about 5 KB in the overlay + 1.1 KB in `plugin_registry.js`. Time: the step takes 56 ms in the page (median of 8 starts), about 80 ms in node. The page's own boot figure was 1,930 ms before and 2,023 ms after (median of 8 each, machine busy, spread larger than the difference). Slightly over the 30 KB line in raw bytes, far under it as sent; not made lazy, because a reader needs the values at the first query.
+
+**Books.** The nine `witness_post_*` before and after: logs identical (`matchinv` ends INCONCLUSIVE, exit 3, both times). Those witnesses read the bare seed, so they were run again on a seed with the step applied and one without: same verdicts, the only differing lines are counts of the shared pilot, which another run was writing to.
+On the final branch, after G16 was merged in, all nine were run once more: the same verdict lines (eight PASS, `matchinv` INCONCLUSIVE as before); the logs differ only where they count or name documents of the shared pilot, which other runs keep adding to.
+
+**Verdicts.** `§G11_VERDICT PASS pass=16 fail=0 inconclusive=0` · 7,435 of 7,435 written values equal legacy's, 2,722,460 filled cells compared and none changed, a second start changes 0. Falsifiers: `G11_BREAK=fact_acct.createdby` → FAIL, names 300 cells; `G11_BREAK=c_order.posted` → FAIL, names 28. Press: `§BUMP_PARITY … verdicts=4 new=[] silent=[] verdict=PASS`, `§BUMP_DONE … written=2`. An earlier press was blocked: the bridge's `witness_m3_gap` hit its 600 s limit while the machine was loaded; alone it took 304 s and passed, nothing was overridden. Fast checks: `§CI_LOCAL steps=29 ran=25 passed=25 failed=0 skipped=4 verdict=PASS`. The first run of the fast checks failed on two: the owner of the new file in `modules.json` (corrected), and the ratchet `code_dict_dynamic` 422 → 424, **accepted with a reason**: the overlay takes its table names from legacy's list, and a literal per table would be the hand list the AD-layer law forbids.
+
+**Stays open.**
+1. The 2,957 cells neither source gives. Most belong to the demo tenants (G10, the owner's). For the 686 with a `now()` default the seed holds no insert time.
+2. A completed demo invoice of tenant 12 (4 of them) now reads Processed = N, Posted = N, the column's DEFAULT; legacy's own completion would have left Processed = Y. The rows never went through a completion.
+3. Ninja's stage (`ninja_stage.js`) writes dictionary rows with short column lists (no client, Created, EntityType, AccessLevel). Read in the code, not changed: legacy's class constructors give other values than the column DEFAULT there (a tab's IsSingleRow N, not Y), so it needs its own item.
+4. Seen on the way, not touched: 125 of the 300 GardenWorld Fact_Acct rows carry a time in DateAcct / DateTrx where the stock database now holds midnight; C_Tax_ID, M_Product_ID, C_BPartner_ID and Line_ID hold an empty text where legacy has NULL.
+5. A saved change from before this step records `old: null` for such a cell. The guarded journal replay (`ws_kernel.js guardEntry`) compares `old`, so it would refuse that entry on a start that now holds the default. Read in the code, not tried.
