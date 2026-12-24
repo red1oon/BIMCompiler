@@ -1,0 +1,19 @@
+beat	cut	shot	spoken	evidence
+cover	both	cover	F: They sent me a model. What I needed... was a plan.	
+model	both	S1	F: It is a fine model. I can turn it round all day. But where do I put my tape measure? | M: No drawings came with it? | F: None. Just the IFC file.	rosetta/NOTE.txt: the DB is the IFC (Reference View) through the normal import route
+grid	both	S2	M: One key. Two, for 2D. | F: Oh! Labels, all round the building. | M: That is the engineer's own grid. The file was carrying it all along.	S2/take.log §GRID_DETECT source=stated lines=29
+plan	both	S3	F: G, for ground floor. And there it is. A proper plan! | M: Cut a little above the floor, the way a draughtsman would. The title says where.	S3/take.log §VIEW_LOCK, §PLAN_CAPTION
+dim	both	S4	F: So, from C one across to C two... | M: Nine metres forty. | F: I can set out from that. And those are the names the engineer uses.	verify/p2_page.log RS1 217 of 217, RS3 172 of 173; the figure 9400 is drawn on the take
+cut	both	S5	F: What is solid white, I would walk into. | M: That is the cut. The thin lines lie below it, and a dashed one hides under a floor. | F: And the yellow? | M: Each piece, saying what it is.	verify/p2_page.log RS5 453 of 453, RS9 11317 of 11533 m, RS10 1554 of 1635 m, RS6 350 of 361
+author	alternate	author	F: But is it right? | M: This is the engineer's own sheet. And this... is ours, cut from the file. | F: The same grid. The same walls. In the same place.	verify/p2_page.log RS1 217 of 217, RS4 4635 of 4823 m
+basement	both	S6	M: The basement.	
+level1	both	S6	F: The first floor.	
+roof	both	S6	F: The roof, from above. Who drew all these? | M: Nobody. Each one is cut from the model, the moment you ask.	S6/take.log one §PLAN_CAPTION per plan; verify/p2_page.log RS12 2939 of 3075 m
+front	both	S8	F: And from the side! | M: The levels, with their names and their heights.	verify/p2_page.log RS11 71 of 74, storey levels on elevations 9 of 9
+hosp	both	H1	F: All right. That one was tidy. Now try this! | M: A whole hospital. Sixty-three thousand pieces.	H1/take.log the page status: DONE, Hospital 63,065 elements
+hplan	both	H1	F: Level three. The whole floor, on one sheet.	
+hzoom	both	H1	F: And I can walk my finger down the corridor. Rooms, stairs, and which way the doors swing.	H1/take.log §PLAN_OUTLINE; the door arcs and stairs are on the take
+honest	both	H1	M: One thing. This file never stated a grid. These few lines are worked out from the building. They are not the designer's. | F: Good to know. Next time, I ask for the grid with the model.	H1/take.log §GRID_DETECT source=inferred; MODELLER_MASTER: no Hospital source IFC holds an IfcGrid
+close	both	S3	F: They sent me a model. | M: And? | F: And I have my plans.	
+trial	both	trial	M: Still on trial. Testers are welcome.	
+last	both	last		
