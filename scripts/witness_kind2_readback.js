@@ -18,23 +18,17 @@
 // listTip/readTip (§Fix 2026-07-21), so a Sales Order authored through the real UI is a candidate for
 // BOTH 118 and 119 with one undelivered/uninvoiced line. NOTHING is seeded behind the UI's back.
 //
-// REAL USER PATH ONLY: every mutation is a page.click()/fill()/selectOption() on the real toolbar /
-// inline form / DocAction bar / process pane. Helpers are reused VERBATIM from
-// scripts/witness_p2p_invoice_match.js (mkWaiter/waitForCrudPersist/fillField/clickToolbarBtn/
-// rowIdByText/clickRowOpen/deepUrl/foldedRowsFor). The only page.evaluate() calls are READ-ONLY
-// observation through the app's OWN published accessors (window.__crud.core.listTip,
-// window.__crud.kernelDb, window.KernelOps.replayOps) — never a fake commit.
+// REAL USER PATH ONLY: the steps are scripts/erp_form.js (New, fill, Save, tab, Document Action, a process on its own
+// parameter form). The only page.evaluate() calls are READ-ONLY observation through the app's OWN published accessors
+// (window.__crud.core.listTip, window.__crud.kernelDb, window.KernelOps.replayOps) — never a fake commit.
+// Since the verbatim ports of InOutGenerate / InvoiceGenerate the run itself commits (§PROC-COMMIT): there is no separate
+// "Confirm & Post". What is judged is unchanged: what the run committed, read back by the one read primitive.
 //
 // A break is a real finding, not a script bug — read the log, don't assume PASS from exit code.
-// Run: WITNESS_ROOT=/home/red1/bim-ootb node scripts/witness_kind2_readback.js
+// Run: BRIDGE_OOTB=<a bim-ootb checkout> node scripts/witness_kind2_readback.js > <log>
+// W5_BREAK=1: the lines are looked for under another document; stages 2 and 3 must turn FAIL.
 'use strict';
-const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
-var path = require('path'), http = require('http'), fs = require('fs');
-var ROOT = process.env.WITNESS_ROOT || '/home/red1/bim-ootb';
-var MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
-  '.db': 'application/octet-stream', '.wasm': 'application/wasm' };
-function reqPw() { try { return require('playwright'); } catch (e) { return require('/home/red1/bim-ootb/tests/node_modules/playwright'); } }
-
+const F = require('./erp_form.js');
 function log(m) { console.log('   ' + m); }
 var stageResults = [];
 // §K2RB — the stage line. committedOps/rawDocs/rawLines come from the SIGNED op log; readableDocs/
@@ -52,37 +46,6 @@ function k2rb(n, name, f) {
 }
 function verdict(ok, label, detail) { console.log('   ' + (ok ? '🟢' : '🔴') + ' ' + label + (detail ? ' — ' + detail : '')); }
 
-function mkWaiter(page, tag) {
-  var lines = [], cursor = 0;
-  // Log Mandate: the shipped \u00a7-log is PRIMARY EVIDENCE \u2014 echo EVERY \u00a7 line, never a filter narrowed
-  // to the lines we already expect (that is how a reject reason goes missing).
-  page.on('console', function (m) { var t = m.text(); lines.push(t); if (/^\u00a7/.test(t)) log('[' + tag + '] ' + t); });
-  page.on('dialog', function (d) { log('[' + tag + '] ALERT: ' + d.message()); d.accept(); });
-  return {
-    lines: lines,
-    wait: function (regexes, timeoutMs) {
-      var start = Date.now();
-      return new Promise(function (resolve, reject) {
-        (function poll() {
-          for (; cursor < lines.length; cursor++) {
-            for (var i = 0; i < regexes.length; i++) if (regexes[i].test(lines[cursor])) return resolve({ line: lines[cursor], which: i });
-          }
-          if (Date.now() - start > (timeoutMs || 12000)) return reject(new Error('[' + tag + '] timeout waiting for ' + regexes.join(' | ')));
-          setTimeout(poll, 100);
-        })();
-      });
-    }
-  };
-}
-function waitForCrudPersist(waiter, table, timeoutMs) {
-  var rxPersist = new RegExp('§CRUD-PERSIST key=' + table + ' '), rxReject = new RegExp('§CRUD-GATE key=' + table + '.*REJECT'),
-    rxSkip = new RegExp('§(CRUD-HOSTCREATE|INPLACE-NEW) table=' + table + ' skipped');
-  return waiter.wait([rxPersist, rxReject, rxSkip], timeoutMs).then(function (r) {
-    if (r.which === 0) return { committed: true, line: r.line };
-    if (r.which === 1) return { committed: false, reason: 'owner-gate REJECT', line: r.line };
-    return { committed: false, reason: 'create not permitted', line: r.line };
-  }).catch(function (e) { return { committed: false, reason: 'timeout: ' + e.message }; });
-}
 // foldedRowsFor — READ-ONLY observation of a fresh (sidecar-only) row set through the app's OWN
 // published listTip accessor. baseRows=[] on purpose: these tables DO carry seed rows, but a
 // generated document can only be a listTip overlay row, so [] isolates exactly the population under
@@ -112,99 +75,38 @@ function rawOpsFor(page, opType, table) {
     return { ok: true, rows: rows };
   }, { opType: opType, table: table });
 }
-async function fillField(page, col, value) {
-  var sel = '#idmp-inline-mount input[data-col="' + col + '"], #idmp-inline-mount select[data-col="' + col + '"]';
-  var el = await page.$(sel);
-  if (!el) return 'absent';
-  var disabled = await el.evaluate(function (e) { return !!e.disabled; });
-  if (disabled) return 'locked';
-  var visible = await el.isVisible();
-  if (!visible) return 'hidden';
-  var tag = await el.evaluate(function (e) { return e.tagName; });
-  if (tag === 'SELECT') await page.selectOption(sel, String(value)).catch(function () { return 'no-option'; });
-  else await page.fill(sel, String(value));
-  return true;
-}
-async function clickToolbarBtn(page, tb) {
-  var btn = await page.$('#idmp-toolbar [data-tb="' + tb + '"]');
-  if (!btn) return false;
-  await btn.click();
-  return true;
-}
-async function rowIdByText(page, text) {
-  var rows = await page.$$('tr[data-ad-record]');
-  for (var i = 0; i < rows.length; i++) {
-    var t = await rows[i].textContent();
-    if (t && t.indexOf(text) >= 0) return { id: await rows[i].getAttribute('data-ad-record'), handle: rows[i] };
-  }
-  return null;
-}
-// clickRowOpen — open the RECORD, not a cell editor (the in-place grid editor stops propagation on
-// every data cell; only the DocStatus chip cell and the checkbox cell reach the row handler).
-async function clickRowOpen(row, opts) {
-  var statusCell = await row.$('td[data-ad-col="DocStatus"]');
-  if (statusCell) { await statusCell.click(opts); return; }
-  var cbCell = await row.$('td.idmp-cbcol');
-  if (cbCell) { await cbCell.click(Object.assign({ position: { x: 2, y: 2 } }, opts || {})); return; }
-  await row.click(opts);
-}
-function deepUrl(port, params) {
-  var q = Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
-  return 'http://localhost:' + port + '/erp/idempiere.html?' + q;
-}
-
 // runGenerator — stages 2 and 3 are the SAME shape against two different processes, so they share one
 // driver. procId/selAttr/docTable/lineTable/docPk/linePk describe the one that differs.
-async function runGenerator(page, w, port, cfg, orderId, stageNo) {
-  var f = { committedOps: 0, rawDocs: 0, rawLines: 0, readableDocs: 0, readableLines: 0, result: 'FAIL', detail: '' };
-  await page.goto(deepUrl(port, { login: 'GardenAdmin', process: cfg.procId }), { waitUntil: 'load' });
-  await page.waitForSelector('select[' + cfg.selAttr + ']', { timeout: 25000 });
-  var opts = await page.$$eval('select[' + cfg.selAttr + '] option', function (os) { return os.map(function (o) { return o.value; }).filter(function (v) { return v; }); });
-  if (opts.indexOf(String(orderId)) < 0) {
-    f.result = 'INCONCLUSIVE';
-    f.detail = 'the freshly-authored order ' + orderId + ' is not among the ' + opts.length + ' picker candidates [' + opts.join(',') + '] — nothing to generate from, so nothing was judged';
-    return f;
-  }
-  await page.selectOption('select[' + cfg.selAttr + ']', String(orderId));
-  await page.click('button[data-proc-run]');
-  await page.waitForSelector('.idmp-procresult', { timeout: 15000 });
-  var rxProc = new RegExp('^\\u00a7AD-PROC-LIVE proc=' + cfg.procId + ' ');
-  var procLine = w.lines.filter(function (l) { return rxProc.test(l); }).pop() || '(no §AD-PROC-LIVE line for proc ' + cfg.procId + ')';
-  f.detail = 'proc=' + procLine;
-  var confirm = await page.$('button[data-genprocess-confirm]');
-  if (!confirm) {
-    f.result = 'INCONCLUSIVE';
-    f.detail = 'generate produced NO op-group (empty result — no Confirm & Post button rendered); ' + procLine;
-    return f;
-  }
-  await confirm.click();
-  var grp = await w.wait([/§GENPROCESS-CONFIRM .*committed=Y/, /§GENPROCESS-CONFIRM .*committed=N/], 20000)
-    .catch(function (e) { return { line: 'TIMEOUT ' + e.message, which: 1 }; });
-  f.detail = grp.line;
-  if (grp.which !== 0) { f.result = 'FAIL'; return f; }
-  var m = /ops=(\d+)/.exec(grp.line); f.committedOps = m ? Number(m[1]) : 0;
-  await page.waitForTimeout(900);
+async function runGenerator(o, cfg, orderId, stageNo) {
+  var page = o.page, f = { committedOps: 0, rawDocs: 0, rawLines: 0, readableDocs: 0, readableLines: 0, result: 'FAIL', detail: '' };
+  var r = await o.run(cfg.procId, cfg.params);
+  log('§K2RB-RUN proc=' + cfg.procId + ' params=' + JSON.stringify(r.fills) + ' ' + r.line + ' | ' + r.commit);
+  f.detail = r.line + ' ' + r.commit;
+  if (r.line === 'not run') { f.result = 'INCONCLUSIVE'; f.detail = 'the parameter form does not take ' + JSON.stringify(r.fills) + ' — nothing was run, so nothing was judged'; return f; }
+  if (!r.ok) return f;
+  if (!r.commit) { f.result = 'INCONCLUSIVE'; f.detail = 'the run committed nothing (empty result) — nothing to read back; ' + r.line; return f; }
+  if (!/committed=true .*verifyChain=ok/.test(r.commit)) return f;
+  f.committedOps = Number((/ ops=(\d+)/.exec(r.commit) || [])[1] || 0);
 
   // ── the two claims, side by side ──
-  var rawD = await rawOpsFor(page, 'CREATE_DOCUMENT', cfg.docTable);
-  var rawL = await rawOpsFor(page, 'CREATE_LINE', cfg.lineTable);
-  var crudD = await rawOpsFor(page, 'CRUD_CREATE', cfg.docTable);
-  var crudL = await rawOpsFor(page, 'CRUD_CREATE', cfg.lineTable);
-  f.rawDocs = (rawD.rows || []).length + (crudD.rows || []).length;
-  f.rawLines = (rawL.rows || []).length + (crudL.rows || []).length;
+  var mine = function (rows) { return rows.filter(function (r) { return String(r.c_order_id) === String(orderId); }); };   // the documents of THIS order (a run may serve others too)
+  var low = function (p) { var x = {}; Object.keys(p.fields || p).forEach(function (k) { x[k.toLowerCase()] = (p.fields || p)[k]; }); return x; };
+  f.rawDocs = mine((await rawOpsFor(page, 'CRUD_CREATE', cfg.docTable)).rows.map(low)).length;
+  f.rawLines = (await rawOpsFor(page, 'CRUD_CREATE', cfg.lineTable)).rows.length;
   var fdD = await foldedRowsFor(page, cfg.docTable, cfg.docPk);
   var fdL = await foldedRowsFor(page, cfg.lineTable, cfg.linePk);
-  f.readableDocs = (fdD.rows || []).length;
+  fdD.rows = mine(fdD.rows || []);
+  f.readableDocs = fdD.rows.length;
   f.readableLines = (fdL.rows || []).length;
 
   // the LINK is the real question, not just the count: does a readable line point at a readable doc?
-  var docPks = (fdD.rows || []).map(function (r) { return r[cfg.docPk]; });
+  var docPks = (fdD.rows || []).map(function (r) { return process.env.W5_BREAK ? r[cfg.docPk] - 100000 : r[cfg.docPk]; });
   var linked = (fdL.rows || []).filter(function (r) { return docPks.indexOf(r[cfg.parentFk]) >= 0; }).length;
   // §CLOSE.7 rule 2 — "counts agreeing is not evidence the values arrived": the FK fold once read
   // attempted=118 inserted=118 failed=0 while binding NULL into every column. So print a STORED ROW,
   // not a count. A row whose non-null columns are only the pk + the audit stamps is a hollow row and
   // is reported as such, even though the count would have said 1.
-  var sampleDoc = (fdD.rows || [])[0] || null, sampleLine = (fdL.rows || [])[0] || null;
+  var sampleDoc = (fdD.rows || [])[0] || null, sampleLine = (fdL.rows || []).filter(function (r) { return sampleDoc && r[cfg.parentFk] === sampleDoc[cfg.docPk]; })[0] || (fdL.rows || [])[0] || null;
   function payload(row) {                      // columns that carry actual document data (not pk/audit/std defaults)
     if (!row) return [];
     var std = { createdby: 1, updatedby: 1, created: 1, updated: 1, isactive: 1, processed: 1, processing: 1, posted: 1,
@@ -227,28 +129,13 @@ async function runGenerator(page, w, port, cfg, orderId, stageNo) {
   if (f.result !== 'PASS')
     log('   ↳ ' + ((f.readableDocs && f.readableLines)
       ? 'the rows are READABLE but HOLLOW — docPayloadCols=' + docPayload.length + ' linePayloadCols=' + linePayload.length +
-        ' (a count of 1 with no data columns is the §CLOSE.7 rule-2 failure, not a pass)'
-      : 'the group committed (verifyOk) but the CRUD read path cannot see it: engine vocabulary ' +
-        'CREATE_DOCUMENT/CREATE_LINE, listTip folds CRUD_CREATE/UPDATE/DELETE only'));
+        ' linesLinkedToADoc=' + linked + ' (a count of 1 with no data columns, or with no document, is the §CLOSE.7 rule-2 failure, not a pass)'
+      : 'the group committed (verifyChain ok) but the CRUD read path cannot see it'));
   return f;
 }
 
 (async function () {
-  var server = http.createServer(function (req, res) {
-    var p = decodeURIComponent(req.url.split('?')[0]);
-    var fp = path.join(ROOT, p);
-    if (!fp.startsWith(ROOT) || !fs.existsSync(fp) || fs.statSync(fp).isDirectory()) { res.writeHead(404); res.end('nf'); return; }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream' });
-    fs.createReadStream(fp).pipe(res);
-  });
-  await new Promise(function (r) { server.listen(0, r); });
-  var port = server.address().port;
-  var browser = await reqPw().chromium.launch();
-  var harnessThrew = false;
-  var page = await browser.newPage();
-  var w = mkWaiter(page, 'K2RB');
-  var today = new Date().toISOString().slice(0, 10);
-  var newSoId = null;
+  var harnessThrew = false, today = F.today(), newSoId = null, o = await F.start({ tag: 'K2RB' });
 
   try {
     // ════════════════════════════════════════════════════════════════════
@@ -262,77 +149,19 @@ async function runGenerator(page, w, port, cfg, orderId, stageNo) {
     // follows with String(Date.now()).
     var uniqDoc = String(Date.now());
     try {
-      await page.goto(deepUrl(port, { login: 'GardenAdmin', window: 143 }), { waitUntil: 'load' });
-      await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 25000 });
-      await clickToolbarBtn(page, 'new');
-      await page.waitForSelector('#idmp-inline-mount [data-col="c_bpartner_id"]', { timeout: 10000 });
-      var filled = {};
       // Every value EXTRACTED from the served seed's own completed Sales Order 108 and its line 124 —
       // the row renderOrderPicker already offers — so nothing here is chosen or invented:
       //   c_order 108: bpartner 118, bp_location 113 (its ONLY location), warehouse 103, pricelist 103,
       //                doctypetarget 133 ('Standard Order', DocBaseType SOO, IsSOTrx Y), org 11
       //   c_orderline 124: product 128, uom 100, tax 105, warehouse 103
-      filled.documentno = await fillField(page, 'documentno', uniqDoc);
-      filled.c_bpartner_id = await fillField(page, 'c_bpartner_id', '118');
-      filled.c_bpartner_location_id = await fillField(page, 'c_bpartner_location_id', '113');
-      filled.dateordered = await fillField(page, 'dateordered', today);
-      filled.datepromised = await fillField(page, 'datepromised', today);
-      filled.m_warehouse_id = await fillField(page, 'm_warehouse_id', '103');
-      filled.m_pricelist_id = await fillField(page, 'm_pricelist_id', '103');
-      filled.c_doctypetarget_id = await fillField(page, 'c_doctypetarget_id', '133');
-      filled.deliveryrule = await fillField(page, 'deliveryrule', 'F');
-      filled.invoicerule = await fillField(page, 'invoicerule', 'I');
-      filled.grandtotal = await fillField(page, 'grandtotal', '64.77');
-      log('§K2RB-FORM c_order fills: ' + Object.keys(filled).map(function (k) { return k + '=' + filled[k]; }).join(' '));
-      await clickToolbarBtn(page, 'save');
-      var p1 = await waitForCrudPersist(w, 'c_order', 15000);
-      log('§K2RB-SAVE table=c_order committed=' + p1.committed + (p1.reason ? ' reason=' + p1.reason : ''));
-      if (!p1.committed) throw new Error('SO header create did not persist: ' + p1.reason);
-      await page.waitForTimeout(700);
-      var found1 = await rowIdByText(page, uniqDoc);
-      if (!found1) throw new Error('no grid row found for documentno ' + uniqDoc);
-      newSoId = found1.id;
-      log('§K2RB-STATE new SO c_order_id=' + newSoId);
-
-      await clickRowOpen(found1.handle, { timeout: 8000 });
-      await page.waitForTimeout(500);
-      await TABS.openTab(page, 'Order Line');
-      await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 10000 });
-      await clickToolbarBtn(page, 'new');
-      await page.waitForSelector('#idmp-inline-mount [data-col="m_product_id"]', { timeout: 10000 });
-      var lf = {};
-      lf.c_order_id = await fillField(page, 'c_order_id', String(newSoId));
-      lf.c_bpartner_location_id = await fillField(page, 'c_bpartner_location_id', '113');
-      lf.dateordered = await fillField(page, 'dateordered', today);
-      lf.line = await fillField(page, 'line', '10');
-      lf.m_warehouse_id = await fillField(page, 'm_warehouse_id', '103');
-      lf.m_product_id = await fillField(page, 'm_product_id', '128');
-      lf.qtyentered = await fillField(page, 'qtyentered', '3');
-      lf.c_uom_id = await fillField(page, 'c_uom_id', '100');
-      lf.qtyordered = await fillField(page, 'qtyordered', '3');
-      lf.priceentered = await fillField(page, 'priceentered', '21.59');
-      lf.priceactual = await fillField(page, 'priceactual', '21.59');
-      lf.c_tax_id = await fillField(page, 'c_tax_id', '105');
-      log('§K2RB-FORM c_orderline fills: ' + Object.keys(lf).map(function (k) { return k + '=' + lf[k]; }).join(' '));
-      await clickToolbarBtn(page, 'save');
-      var p1b = await waitForCrudPersist(w, 'c_orderline', 15000);
-      log('§K2RB-SAVE table=c_orderline committed=' + p1b.committed + (p1b.reason ? ' reason=' + p1b.reason : ''));
-      if (!p1b.committed) throw new Error('SO line create did not persist: ' + p1b.reason);
-
-      await TABS.openTab(page, 'Order');
-      await page.waitForTimeout(600);
-      var found1b = await rowIdByText(page, uniqDoc);
-      if (!found1b) throw new Error('SO row not found on returning to header tab');
-      await clickRowOpen(found1b.handle, { timeout: 8000 });
-      await page.waitForTimeout(500);
-      var coBtn = page.locator('.idmp-docfsm button[data-doc-action="CO"]');
-      if (await coBtn.count()) { await coBtn.first().click(); await w.wait([/§AD-DOCFSM-LIVE.*clicked=CO/], 8000).catch(function () {}); }
-      await page.waitForTimeout(400);
-      var chip = await page.locator('.idmp-docfsm .chip').first().textContent().catch(function () { return null; });
-      var ok1 = !!(chip && /·\s*CO\b/.test(chip));
+      newSoId = await o.document(143, 'C_Order', { documentno: uniqDoc, c_bpartner_id: '118', c_bpartner_location_id: '113', dateordered: today, datepromised: today,
+        m_warehouse_id: '103', m_pricelist_id: '103', c_doctypetarget_id: '133', deliveryrule: 'F', invoicerule: 'I' });
+      await o.addLine('Order Line', 'C_OrderLine', { line: '10', m_product_id: '128', qtyentered: '3', c_uom_id: '100', priceentered: '21.59', c_tax_id: '105' });
+      await o.tab('Order');
+      var co = await o.act('C_Order', 'CO'), ok1 = co.ok && co.shown === 'CO', chip = co.shown;
       k2rb(1, 'SalesOrder', { committedOps: 2, rawDocs: 1, rawLines: 1, readableDocs: 1, readableLines: 1,
-        result: ok1 ? 'PASS' : 'FAIL', detail: 'SO id=' + newSoId + ' chip=' + chip });
-      verdict(ok1, 'Stage1: the authored Sales Order reaches CO', 'chip=' + chip);
+        result: ok1 ? 'PASS' : 'FAIL', detail: 'SO id=' + newSoId + ' Document Status shown=' + chip + ' ' + co.line });
+      verdict(ok1, 'Stage1: the authored Sales Order reaches CO', 'Document Status shown=' + chip);
       if (!ok1) throw new Error('SO did not reach CO — the generators gate on DocStatus=CO');
     } catch (e) {
       log('🔴 Stage1 threw: ' + e.message);
@@ -340,15 +169,15 @@ async function runGenerator(page, w, port, cfg, orderId, stageNo) {
     }
 
     // ════════════════════════════════════════════════════════════════════
-    // STAGE 2 — InOutGenerate (118) on that order → Confirm & Post → read back through listTip.
+    // STAGE 2 — InOutGenerate (118) for that order's customer and warehouse → read back through listTip.
     // ════════════════════════════════════════════════════════════════════
     console.log('\n═══ STAGE 2 — Generate Shipments (AD_Process 118) → commit → read back ═══\n');
     if (newSoId == null) {
       k2rb(2, 'GenerateShipment', { result: 'INCONCLUSIVE', detail: 'no Sales Order was authored — nothing was judged' });
     } else {
       try {
-        var f2 = await runGenerator(page, w, port, {
-          procId: 118, selAttr: 'data-genship-order', name: 'Generate Shipments',
+        var f2 = await runGenerator(o, {
+          procId: 118, params: { M_Warehouse_ID: '103', C_BPartner_ID: '118' }, name: 'Generate Shipments',
           docTable: 'm_inout', lineTable: 'm_inoutline', docPk: 'm_inout_id', linePk: 'm_inoutline_id', parentFk: 'm_inout_id'
         }, newSoId, 2);
         k2rb(2, 'GenerateShipment', f2);
@@ -359,15 +188,15 @@ async function runGenerator(page, w, port, cfg, orderId, stageNo) {
     }
 
     // ════════════════════════════════════════════════════════════════════
-    // STAGE 3 — InvoiceGenerate (119) on the same order → Confirm & Post → read back through listTip.
+    // STAGE 3 — InvoiceGenerate (119) on the same order → read back through listTip.
     // ════════════════════════════════════════════════════════════════════
     console.log('\n═══ STAGE 3 — Generate Invoices (AD_Process 119) → commit → read back ═══\n');
     if (newSoId == null) {
       k2rb(3, 'GenerateInvoice', { result: 'INCONCLUSIVE', detail: 'no Sales Order was authored — nothing was judged' });
     } else {
       try {
-        var f3 = await runGenerator(page, w, port, {
-          procId: 119, selAttr: 'data-geninv-order', name: 'Generate Invoices',
+        var f3 = await runGenerator(o, {
+          procId: 119, params: { C_Order_ID: String(newSoId) }, name: 'Generate Invoices',
           docTable: 'c_invoice', lineTable: 'c_invoiceline', docPk: 'c_invoice_id', linePk: 'c_invoiceline_id', parentFk: 'c_invoice_id'
         }, newSoId, 3);
         k2rb(3, 'GenerateInvoice', f3);
@@ -380,17 +209,16 @@ async function runGenerator(page, w, port, cfg, orderId, stageNo) {
     harnessThrew = true;
     console.log('🔴 HARNESS THREW: ' + e.message);
   } finally {
-    await browser.close();
-    server.close();
+    await o.close();
   }
 
   console.log('\n═══ SUMMARY ═══\n');
   stageResults.forEach(function (s) { console.log('  stage ' + s.n + ' (' + s.name + '): ' + s.result); });
-  var judged = stageResults.filter(function (s) { return s.result === 'PASS' || s.result === 'FAIL'; });
-  var allPass = judged.length === stageResults.length && stageResults.length >= 3 && stageResults.every(function (s) { return s.result === 'PASS'; });
-  if (!judged.length) console.log('\n🔴 W-KIND2-READBACK INCONCLUSIVE — no stage was actually judged (a 0 here means nothing, not "clean")');
-  else if (allPass) console.log('\n🟢 W-KIND2-READBACK PASS — every KIND-2 generator\'s committed document AND lines are readable through crud_core.listTip, and each line links to a readable document');
-  else console.log('\n🔴 W-KIND2-READBACK FAIL — a KIND-2 generator committed a signed, verified op-group that the CRUD read path cannot see (see the §K2RB lines: committedOps > 0 with readableDocs/readableLines 0)');
+  var gen = stageResults.filter(function (s) { return s.n > 1; }), bad = gen.filter(function (s) { return s.result === 'FAIL'; }), good = gen.filter(function (s) { return s.result === 'PASS'; });
+  // stage 1 only supplies the order: its failure is no word about the read-back
+  if (bad.length) console.log('\n🔴 W-KIND2-READBACK FAIL — ' + good.length + ' of 2 generators read back; a generator failed or committed rows the CRUD read path does not give back as a document with its lines (see the §K2RB lines)');
+  else if (good.length === 2) console.log('\n🟢 W-KIND2-READBACK PASS — 2 of 2 generators: the committed document AND lines are readable through crud_core.listTip, and each line links to a readable document');
+  else console.log('\n🔴 W-KIND2-READBACK INCONCLUSIVE — ' + good.length + ' of 2 generators judged (a 0 here means nothing, not "clean")');
   console.log('\nHarness completed to the end: ' + (!harnessThrew) + ' (exit code reflects HARNESS health only, not stage verdicts — read the §K2RB lines above)');
   process.exit(harnessThrew ? 1 : 0);
 })();

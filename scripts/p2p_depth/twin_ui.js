@@ -1,7 +1,7 @@
 // ⚠ DO NOT REMOVE — TWIN side of W-P2P-UI (prompts/ERP_DEPTH_FILM.md §P2P-DEPTH SPEC): the same purchase cycle keyed into the shipped erp/idempiere.html (windows 181/184/183/195), headless,
 // no GPU. READ the log (§P2P_UI twin lines); exit code is not evidence.
 'use strict';
-const TABS = require('../erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
+const TABS = require('../erp_tabs.js'), F = require('../erp_form.js');   // the window's tabs and the Document Action dialog, by the page's own controls
 const http = require('http'), fs = require('fs'), path = require('path');
 const VENDOR = /^Seed Farm/, PRODUCT = /Mulch/, QTY = '10';
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.css': 'text/css', '.png': 'image/png', '.db': 'application/octet-stream', '.sql': 'text/plain', '.svg': 'image/svg+xml' };
@@ -30,7 +30,7 @@ function make(page, U, say, logs) {
   }
   async function form() { return page.$$eval('#idmp-inline-mount [data-col]', (e) => e.filter((x) => x.offsetParent && /INPUT|SELECT|TEXTAREA/.test(x.tagName)).reduce((o, x) => { o[x.getAttribute('data-col')] = x.tagName === 'SELECT' ? (x.selectedOptions[0] || {}).text : x.type === 'checkbox' ? x.checked : x.value; return o; }, {})); }
   async function complete(table, pk) {
-    const n = logs.length; await click('[data-doc-action="CO"]', 4500);
+    const n = logs.length; if (!(await F.docAction().run(page, 'CO', { click: (s) => click(s) }))) throw new Error(table + ': Complete is not offered by the Document Action dialog'); await w(4500);
     const da = logs.slice(n).filter((l) => new RegExp('§MODEL-DOCACTION table=' + table + ' ').test(l)).pop() || '';
     say('§P2P_UI twin ' + da.slice(0, 120)); if (!/ok=true status=CO/.test(da)) throw new Error(table + ' not completed: ' + (da || logs.slice(n).slice(-5).join(' | ')).slice(0, 300));
     logs.slice(n).filter((l) => /§MODEL-POST /.test(l)).forEach((l) => say('§P2P_UI twin ' + l.slice(0, 160)));

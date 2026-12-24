@@ -17,7 +17,7 @@
 'use strict';
 const F = require('./erp_form.js'), log = (m) => console.log('   ' + m);
 (async () => {
-  const o = await F.start({ tag: 'W' }), doc = String(Date.now()), today = new Date().toISOString().slice(0, 10), rows = [];   // the number must be numeric (c_order.documentno rule docno_numeric)
+  const o = await F.start({ tag: 'W' }), doc = String(Date.now()), today = F.today(), rows = [];   // the number must be numeric (c_order.documentno rule docno_numeric)
   const claim = (id, ok, name, d) => { rows.push(ok); console.log('   ' + (ok ? '🟢' : '🔴') + ' ' + id + ' ' + name + ' — ' + d); };
   let threw = '';
   try {
@@ -28,7 +28,7 @@ const F = require('./erp_form.js'), log = (m) => console.log('   ' + m);
     const own = (await o.sql("SELECT c_order_id AS i FROM c_order WHERE documentno='" + doc + "'")).map((r) => String(r.i)), id = own[0];
     const sel = await o.line(/§CRUD-CREATE-SEL table=c_order /, n0, 5000), selPk = (/ sel=(-?\d+)/.exec(sel || '') || [])[1];
     claim('B1', own.length === 1 && before.indexOf(id) < 0 && String(s.id) === id && s.documentno === doc && selPk === id, 'after Save the form stands on the order just created', 'books=' + JSON.stringify(own) + ' form=' + s.id + ' number shown=' + s.documentno + ' ' + (sel || 'no §CRUD-CREATE-SEL line'));
-    if (process.env.W5_BREAK) { await o.page.click('#idmp-breadcrumb [data-nav="prev"]:not([disabled]), #idmp-breadcrumb [data-nav="first"]:not([disabled])'); await o.wait(1200); log('§W5_BREAK the form moved to record ' + ((await o.snap()) || {}).currentKey); }
+    if (process.env.W5_BREAK) { await o.page.click('#idmp-breadcrumb [data-bc="first"]:not([disabled])'); await o.wait(1200); log('§W5_BREAK the form moved to record ' + ((await o.snap()) || {}).currentKey); }
     const n1 = o.lines.length, c = await o.tab('Order Line'), md = await o.line(/§IDEMPIERE-MD tab=Order Line/, n1, 5000);
     const filter = (/filter=C_Order_ID=(-?\d+)/.exec(md || '') || [])[1];
     claim('B2', String(c.linkValue) === id && filter === id && c.rows.every((r) => String(r.link) === id), 'the Order Line tab is bound to the NEW order, not to a stale one', 'link=' + c.linkValue + ' filter=' + filter + ' rows=' + c.rows.length + ' new order=' + id);

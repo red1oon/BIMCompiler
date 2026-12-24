@@ -10,6 +10,7 @@ function root() {
   if (!r || !fs.existsSync(path.join(r, 'erp', 'idempiere.html'))) { console.log('§ERP_FORM INCONCLUSIVE set BRIDGE_OOTB (or OOTB) to a bim-ootb checkout; got ' + JSON.stringify(r || '')); process.exit(2); }
   return path.resolve(r);
 }
+const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, '0')).join('-'); };   // the local day, as the page's own default
 const docAction = () => require(path.join(root(), 'erp', 'tests', 'doc_action.js'));
 const CELL = (col) => ['input', 'select', 'textarea'].map((t) => '#idmp-inline-mount ' + t + '[data-col="' + col + '"]').join(', ');
 
@@ -54,6 +55,15 @@ function on(page, lines) {
     const r = { committed: true, id: s ? s.currentKey : null, documentno: await o.value('documentno'), status: await o.status(), line: l };
     console.log('   §ERP_FORM saved table=' + key + ' the form stands on id=' + r.id + ' documentno=' + r.documentno + ' status="' + r.status + '"'); return r;
   };
+  // a header typed into its window and saved: the form must then show the number that was typed. -> the record's key
+  o.document = async (win, table, vals, base) => {
+    await o.openWindow(win, base || o.base); await o.newRecord(); await o.fillAll(vals); const r = await o.save(table);
+    if (!r.committed) throw new Error(table + ' did not save: ' + r.reason);
+    if (r.id == null || r.documentno !== vals.documentno) throw new Error('after Save the form shows ' + table + ' ' + r.documentno + ' (key ' + r.id + '), not the one typed (' + vals.documentno + ')');
+    return r.id;
+  };
+  // one line typed on a child tab -> its key
+  o.addLine = async (spec, table, vals) => { await o.tab(spec); await o.newRecord(); await o.fillAll(vals); const r = await o.save(table); if (!r.committed || r.id == null) throw new Error(table + ' did not save: ' + (r.reason || 'the form does not stand on it')); return r.id; };
   o.tab = async (spec) => { await TABS.openTab(page, spec); await page.waitForTimeout(600); return o.snap(); };
   // a document action by the button and its dialog -> { ran, ok, shown (the form's Document Status after it), line }
   o.act = async (table, code) => {
@@ -97,4 +107,4 @@ async function start(opts) {
   const o = on(page, lines); o.errs = errs; o.base = 'http://localhost:' + srv.address().port; o.root = R; o.open = (win) => o.openWindow(win, o.base); o.run = (id, params) => o.process(id, o.base, params); o.close = async () => { await browser.close(); srv.close(); };
   console.log('§ERP_FORM tree=' + R + ' base=' + o.base); return o;
 }
-module.exports = { root, on, start, docAction };
+module.exports = { root, on, start, docAction, today };

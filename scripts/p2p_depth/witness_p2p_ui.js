@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), cp = require('child_process');
 const HOME = require('os').homedir();
 const { chromium } = require(HOME + '/bim-ootb/tests/node_modules/playwright');
 const { plain } = require('./ui'), LEG = require('./legacy_ui'), TW = require('./twin_ui');
-const OOTB = process.env.OOTB || path.join(HOME, 'bim-ootb');
+const OOTB = require('../erp_form.js').root();
 const OUT = process.env.P2P_OUT || path.join(HOME, '.cache', 'bim_p2p_depth');
 fs.mkdirSync(OUT, { recursive: true });
 const say = (s) => console.log(s);

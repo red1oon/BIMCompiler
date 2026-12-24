@@ -1,11 +1,10 @@
 // ⚠ DO NOT REMOVE — twin sales-order gesture recorder (ERP_FRIENDLY_OPS_LENS §3 flow a). Derived from bim-ootb erp/tests/poc_depth_cycle_live.js (D1-D3). G = clicks+selects+typed, same unit as so_flow.js. READ THE LOG; verdict from §MODEL-DOCACTION + tables, not exit code.
 'use strict';
-const TABS = require('../erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
-// Run: node tests/poc_depth_cycle_live.js 2>&1 | tee tests/poc_depth_cycle_live.log        (cwd = bim-ootb/erp)
-'use strict';
+const TABS = require('../erp_tabs.js'), F = require('../erp_form.js');   // the window's tabs and the Document Action dialog, by the page's own controls
+// Run: BRIDGE_OOTB=<a bim-ootb checkout> [DOCTYPE= BP= PAY=1 CHAIN=1] node scripts/odoo_observe/twin_so_flow.js > <log>
 const { chromium } = require(process.env.PW || (require('os').homedir() + '/bim-ootb/tests/node_modules/playwright'));
 const http = require('http'), fs = require('fs'), path = require('path');
-const ROOT = (process.env.REPO||require('os').homedir()+'/bim-ootb');
+const ROOT = F.root();
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.css': 'text/css', '.png': 'image/png' };
 const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.split('?')[0]); const f = path.join(ROOT, p);
   fs.stat(f, (e, s) => { if (e || s.isDirectory()) { r.writeHead(404); r.end(); return; }
@@ -49,7 +48,7 @@ const ok = (id, name, cond, detail) => { console.log((cond ? '  ✅ ' : '  ❌ '
   await hc(NEWB); await pg.waitForSelector('#idmp-inline-mount .cfrow'); await pg.waitForTimeout(600);
   await pick('c_doctypetarget_id', new RegExp(process.env.DOCTYPE || '^POS Order')); await pick('c_bpartner_id', new RegExp(process.env.BP || 'Joe Block')); await pick('ad_org_id', /^HQ/);
   const docnoShown = await pg.$eval(F('documentno'), e => e.value);
-  let n0 = logs.length; await hc('#idmp-toolbar [title^="Save"]'); await pg.waitForTimeout(1800);
+  let n0 = logs.length; await hc('#idmp-toolbar [data-tb="save"]'); await pg.waitForTimeout(1800);
   const s1 = logs.slice(n0);
   ok('D1', 'a New order saved with the preview number ("' + docnoShown + '") is NOT rejected by the numeric pin',
     !s1.some(l => /§CRUD validate key=c_order verb=create REJECT/.test(l)) && s1.some(l => /§CRUD validate key=c_order verb=create ok/.test(l)),
@@ -61,12 +60,12 @@ const ok = (id, name, cond, detail) => { console.log((cond ? '  ✅ ' : '  ❌ '
   await hc(NEWB); await pg.waitForTimeout(900);
   await pick('m_product_id', new RegExp(process.env.PRODRE || 'Mulch')); await pg.waitForTimeout(800);
   GT.type++; await pg.fill(F('qtyentered'), '1'); await pg.locator(F('qtyentered')).first().blur().catch(() => {}); await pg.waitForTimeout(600);
-  await hc('#idmp-toolbar [title^="Save"]'); await pg.waitForTimeout(2000);
+  await hc('#idmp-toolbar [data-tb="save"]'); await pg.waitForTimeout(2000);
   await TABS.openTab(pg, 'TabLevel 0 · C_Order', { click: hc }); await pg.waitForTimeout(1000);
  
 
   // ── D2/D3 · Complete
-  n0 = logs.length; await hc('[data-doc-action="CO"]'); await pg.waitForTimeout(4500);
+  n0 = logs.length; await F.docAction().run(pg, 'CO', { click: hc }); await pg.waitForTimeout(4500);
   const c = logs.slice(n0), da = c.filter(l => /§MODEL-DOCACTION table=c_order/.test(l)).pop() || '';
   ok('D2', 'Complete on an order typed this session reaches the model layer and succeeds (not "no lines")', /ok=true status=CO/.test(da), da.slice(0, 160));
   const tables = (da.match(/tables=(\{.*?\})(?: msg|$)/) || [])[1] || '', has = t => new RegExp('"' + t + ':CREATE"').test(tables) || new RegExp('"' + t + ':UPDATE"').test(tables);
@@ -114,8 +113,8 @@ const ok = (id, name, cond, detail) => { console.log((cond ? '  ✅ ' : '  ❌ '
     let amt = await pg.$eval(F('payamt'), e => e.value).catch(() => '?'), typedAmt = 0;
     if (inv && Number(amt) === 0) {   // KNOWN twin defect (ERP_FRIENDLY_OPS_LENS §34): the invoice callout drops a session-made (negative synthetic) id, so PayAmt stays 0; type it, count it separately
       const ig = (await tip('SELECT grandtotal AS g FROM c_invoice WHERE c_invoice_id=' + inv.v))[0]; await pg.fill(F('payamt'), String(ig.g)); await pg.locator(F('payamt')).first().blur().catch(() => {}); await pg.waitForTimeout(600); GT.type++; typedAmt = 1; amt = String(ig.g); }
-    n0 = logs.length; await hc('#idmp-toolbar [title^="Save"]'); await pg.waitForTimeout(1800);
-    n0 = logs.length; await hc('[data-doc-action="CO"]'); await pg.waitForTimeout(4000);
+    n0 = logs.length; await hc('#idmp-toolbar [data-tb="save"]'); await pg.waitForTimeout(1800);
+    n0 = logs.length; await F.docAction().run(pg, 'CO', { click: hc }); await pg.waitForTimeout(4000);
     const pd = logs.slice(n0).filter(l => /§MODEL-DOCACTION table=c_payment/.test(l)).pop() || '';
     const pr = await tip('SELECT payamt AS a, c_invoice_id AS i, docstatus AS s FROM c_payment WHERE c_payment_id < 0 ORDER BY c_payment_id LIMIT 1'); const ir = await tip('SELECT grandtotal AS g, ispaid AS p FROM c_invoice WHERE c_invoice_id=' + (inv ? inv.v : -45)); console.log('§TWIN_PAY_DB payment=' + JSON.stringify(pr) + ' invoice=' + JSON.stringify(ir));
     payOk = /ok=true status=CO/.test(pd) && pr.length && Number(pr[0].a) > 0;

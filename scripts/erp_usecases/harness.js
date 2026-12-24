@@ -8,7 +8,7 @@ const os = require('os'), http = require('http'), fs = require('fs'), path = req
 const { chromium } = require(process.env.PW || (os.homedir() + '/bim-ootb/tests/node_modules/playwright'));
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.css': 'text/css', '.png': 'image/png', '.xlsx': 'application/octet-stream', '.ttf': 'font/ttf', '.db': 'application/octet-stream', '.svg': 'image/svg+xml' };
 async function open(root, opts) {
-  opts = opts || {};
+  opts = opts || {}; process.env.WITNESS_ROOT = path.resolve(root);   // the page's own test helpers (erp_tabs.js, erp_form.js) come from the tree that is served
   const srv = http.createServer((q, r) => { const p = decodeURIComponent(q.url.split('?')[0]); const f = path.join(root, p);
     fs.stat(f, (e, s) => { if (e || s.isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream', 'Content-Length': s.size }); fs.createReadStream(f).pipe(r); }); });
   await new Promise(r => srv.listen(0, r));

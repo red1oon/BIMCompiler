@@ -16,7 +16,7 @@ module.exports = {
   WS_ROLE: Number(process.env.PILOT_WS_ROLE || 102),
   WS_ORG: Number(process.env.PILOT_WS_ORG || 11),
   WS_WH: Number(process.env.PILOT_WS_WH || 103),
-  OOTB: process.env.PILOT_OOTB || '/tmp/wt-pilot',              // bim-ootb worktree served to the headless browser
+  OOTB: process.env.PILOT_OOTB || process.env.WITNESS_ROOT || process.env.BRIDGE_OOTB || process.env.OOTB,   // bim-ootb checkout served to the headless browser; none set = pilot_ours.js stops
   PW: process.env.PW || (os.homedir() + '/bim-ootb/tests/node_modules/playwright'),
   // psql through the docker container. Returns rows as arrays (unaligned, | separated). Never throws silently.
   psql(sql) {
