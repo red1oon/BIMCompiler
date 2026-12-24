@@ -14,10 +14,13 @@ const OOTB = process.env.BRIDGE_OOTB, BREAK = process.env.COMMIT_BREAK || '', N 
 const log = s => console.log(s), CL = 11, TYPES = ['N', 'C', 'B', 'A', 'S', 'O'];
 if (!OOTB) { log('§COMMIT_VERDICT INCONCLUSIVE set BRIDGE_OOTB'); process.exit(3); }
 class Unjudged extends Error {}
-const oracle = body => new Promise((res, rej) => {
+const oracle0 = body => new Promise((res, rej) => {
   const d = JSON.stringify(Object.assign({ ctx: { client: CL, org: 11, role: 102, user: 101 } }, body));
   const rq = http.request({ host: '127.0.0.1', port: 8097, method: 'POST', headers: { 'Content-Length': Buffer.byteLength(d) } }, r => { let b = ''; r.on('data', c => { b += c; }); r.on('end', () => { try { res(JSON.parse(b)); } catch (e) { rej(new Unjudged('answer not JSON: ' + b.slice(0, 120))); } }); });
   rq.setTimeout(120000, () => rq.destroy(new Unjudged('no answer in 120 s'))); rq.on('error', e => rej(e instanceof Unjudged ? e : new Unjudged(String(e.message)))); rq.end(d); });
+// legacy's answers are kept in ~/.cache/bim_bridge/commitment_tape.json (COMMIT_RECORD=<file>); COMMIT_REPLAY=<file> judges the twin against those answers without posting on the pilot again (falsifiers, twin work): said on the verdict line, a missing answer is unjudged
+const fs = require('fs'), REP = process.env.COMMIT_REPLAY || '', REC = REP ? '' : process.env.COMMIT_RECORD || path.join(require('os').homedir(), '.cache/bim_bridge/commitment_tape.json'), tape = REP ? JSON.parse(fs.readFileSync(REP, 'utf8')) : {};
+const oracle = async body => { const id = JSON.stringify(body); if (REP) { if (!tape[id]) throw new Unjudged('not on the tape'); return tape[id]; } const a = await oracle0(body); if (REC) tape[id] = a; return a; };
 const pg = sql => JSON.parse(execFileSync('docker', ['exec', '-i', 'postgres', 'psql', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'idempiere_pilot', '-tAq'], { input: `SET search_path=adempiere;\nSELECT coalesce(json_agg(t),'[]') FROM (${sql}) t;\n`, encoding: 'utf8', maxBuffer: 1 << 29 }).replace(/^SET\n/, '').trim());
 const COLS = ['c_acctschema_id', 'postingtype', 'account_id', 'c_currency_id', 'amtsourcedr', 'amtsourcecr', 'amtacctdr', 'amtacctcr', 'qty', 'm_product_id', 'c_uom_id', 'line_id', 'ad_org_id', 'ad_orgtrx_id', 'c_bpartner_id', 'datetrx', 'dateacct', 'c_period_id', 'gl_category_id', 'description',
   'c_tax_id', 'm_warehouse_id', 'm_locator_id', 'c_locfrom_id', 'c_locto_id', 'c_charge_id', 'c_project_id', 'c_projectphase_id', 'c_projecttask_id', 'c_campaign_id', 'c_activity_id', 'a_asset_id', 'c_costcenter_id', 'c_department_id', 'm_attributesetinstance_id', 'user1_id', 'user2_id', 'c_salesregion_id'];
@@ -144,6 +147,7 @@ const short = k => k.split(' ').filter(x => !/=-$/.test(x)).join(' ').replace(/c
   const after = S0(), untouched = before === after; log(`§COMMIT_PILOT_UNTOUCHED ${untouched ? 'PASS' : 'CHANGED'} before=${before} after=${after}`);
   const schemaSame = before.split(' fact_acct=')[0] === after.split(' fact_acct=')[0];
   const judged = Object.values(stat).reduce((a, s) => a + s.judged, 0), equal = Object.values(stat).reduce((a, s) => a + s.equal, 0), fail = diffs.length || wrong || act.moved || intrx === 'FAIL' || (neg && !neg.caught) || !schemaSame;
-  log(`§COMMIT_VERDICT ${fail ? 'FAIL' : vac || unjudged || !neg || intrx !== 'PASS' ? 'INCONCLUSIVE' : 'PASS'} equal=${equal} of ${judged} documents x types, variants=${work.filter(w => w.sets).length}, inconclusive=${vac + unjudged}, same_trx=${intrx}, break=${BREAK || 'none'}, ms=${Date.now() - t0}`);
+  log(`§COMMIT_VERDICT ${fail ? 'FAIL' : vac || unjudged || !neg || intrx !== 'PASS' ? 'INCONCLUSIVE' : 'PASS'} equal=${equal} of ${judged} documents x types, variants=${work.filter(w => w.sets).length}, inconclusive=${vac + unjudged}, same_trx=${intrx}, break=${BREAK || 'none'}, legacy=${REP ? 'replayed from ' + path.basename(REP) : 'live'}, ms=${Date.now() - t0}`);
+  if (REC) fs.mkdirSync(path.dirname(REC), { recursive: true }), fs.writeFileSync(REC, JSON.stringify(tape));
   process.exit(fail ? 1 : vac || unjudged || intrx !== 'PASS' ? 3 : 0);
 })().catch(e => { const u = e instanceof Unjudged; console.log(`§COMMIT_VERDICT ${u ? 'INCONCLUSIVE' : 'FAIL exception'} ${u ? e.message : e.stack}`); process.exit(u ? 3 : 2); });
