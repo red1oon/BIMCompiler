@@ -1,6 +1,5 @@
 $ cf bump viewer/vo_approve.js
 §BUMP page=viewer/viewer.html ref=vo_approve.js v=bceb3b57->1746ad37 (manifest viewer/modules.json)
-§BUMP sw=viewer/sw.js CACHE_VERSION v2048->v2049 (for: viewer/viewer.html) (manifest viewer/modules.json)
 §BUMP_CODE file=viewer/vo_approve.js code=1746ad37 sites=1 stale=1
-§BUMP_DONE targets=1 pages=1 loaders=0 sw=1 mode=dry-run written=0
+§BUMP_DONE targets=1 pages=1 loaders=0 sw=0 sw_local=0 mode=dry-run written=0
 dry run — nothing written. Add --write to apply, then run: node tests/audit_sw_precache.js

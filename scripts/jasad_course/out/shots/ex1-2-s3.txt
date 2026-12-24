@@ -1,91 +1,112 @@
 $ cf q @shared --limit 300
-Name                     Apps                   Readers  Writers
-kernel_ops               erp, modeller, viewer  142      83
-tasks                    modeller, viewer       63       37
-task_sequences           modeller, viewer       11       29
-element_transforms       modeller, viewer       297      26
-elements_meta            modeller, viewer       497      23
-task_elements            modeller, viewer       18       20
-schedules                modeller, viewer       7        16
-documents                erp, viewer            13       15
-project_metadata         modeller, viewer       24       14
-c_project                erp, viewer            37       12
-m_inout                  erp, viewer            19       10
-c_order                  erp, modeller, viewer  37       9
-document_lines           erp, viewer            3        8
-ifc_spaces               modeller, viewer       8        8
-component_geometries     modeller, viewer       29       7
-c_projectline            erp, viewer            14       6
-c_projecttask            erp, viewer            5        6
-ad_column                erp, viewer            99       5
-ad_table                 erp, viewer            145      5
-element_instances        modeller, viewer       49       5
-element_parts            modeller, viewer       8        5
-m_inoutline              erp, viewer            14       5
-r_status                 erp, viewer            12       5
-storey_elevation         modeller, viewer       11       5
-c_orderline              erp, viewer            13       4
-element_pset_common      modeller, viewer       11       4
-ifc_grid_axis            modeller, viewer       2        4
-m_product                erp, viewer            78       4
-rel_fills_host           modeller, viewer       5        4
-spatial_structure        modeller, viewer       51       4
-ad_role                  erp, viewer            28       3
-m_product_category       erp, viewer            12       3
-upgrade_changes          modeller, viewer       3        3
-bom_tree                 modeller, viewer       2        2
-c_invoice                erp, viewer            40       2
-c_invoiceline            erp, viewer            12       2
-c_periodcontrol          erp, viewer            7        2
-drawn_walk_line          modeller, viewer       2        2
-drawn_walk_marker        modeller, viewer       2        2
-element_dxf2bim          modeller, viewer       3        2
-element_predefined_type  modeller, viewer       1        2
-m_product_category_acct  erp, viewer            9        2
-r_requesttype            erp, viewer            5        2
-rel_aggregates           modeller, viewer       6        2
-rel_contained_in_space   modeller, viewer       16       2
-ad_clientinfo            erp, viewer            51       1
-ad_ddl_default           erp, viewer            4        1
-c_acctschema             erp, viewer            37       1
-c_acctschema_default     erp, viewer            16       1
-c_bp_group_acct          erp, viewer            4        1
-c_bpartner               erp, viewer            49       1
-c_bpartner_location      erp, viewer            31       1
-c_conversion_rate        erp, viewer            13       1
-c_currency               erp, viewer            40       1
-c_doctype                erp, viewer            83       1
-c_elementvalue           erp, viewer            17       1
-c_period                 erp, viewer            17       1
-c_tax                    erp, viewer            14       1
-c_tax_acct               erp, viewer            1        1
-c_taxcategory            erp, viewer            4        1
-c_validcombination       erp, viewer            12       1
-m_costelement            erp, viewer            11       1
-m_inventoryline          erp, viewer            7        1
-m_locator                erp, viewer            30       1
-m_storageonhand          erp, viewer            13       1
-r_request                erp, viewer            23       1
-r_requestupdate          erp, viewer            5        1
-r_statuscategory         erp, viewer            1        1
-(none)                   erp, modeller, viewer  49       0
-_shim_attributes         modeller, viewer       4        0
-ad_mep_anchor            modeller, viewer       6        0
-ad_mep_pattern           modeller, viewer       4        0
-ad_placement_offset      modeller, viewer       6        0
-ad_ref_list              erp, viewer            31       0
-ad_space_type_mep_bom    modeller, viewer       8        0
-arc_envelope             modeller, viewer       2        0
-building_origin          modeller, viewer       2        0
-building_room            modeller, viewer       2        0
-c_uom                    erp, viewer            21       0
-cl_op                    erp, modeller          2        0
-m_inventory              erp, viewer            3        0
-m_movement               erp, viewer            9        0
-m_movementline           erp, viewer            7        0
-m_transaction            erp, viewer            5        0
-pp_order                 erp, viewer            6        0
-pp_product_bom           erp, viewer            11       0
-pp_product_bomline       erp, viewer            6        0
-sqlite_master            erp, modeller, viewer  123      0
-88 row(s)
+Name                     Apps                           Readers  Writers
+ad_tab                   common, erp                    53       131
+kernel_ops               common, erp, modeller, viewer  142      86
+tasks                    modeller, viewer               63       37
+task_sequences           modeller, viewer               11       29
+element_transforms       common, modeller, viewer       320      26
+elements_meta            common, modeller, viewer       520      23
+task_elements            modeller, viewer               18       20
+schedules                modeller, viewer               7        16
+documents                erp, viewer                    13       15
+spatial_structure        common, modeller, viewer       62       15
+project_metadata         modeller, viewer               24       14
+c_project                erp, viewer                    37       12
+m_inout                  erp, viewer                    19       10
+c_order                  erp, modeller, viewer          37       9
+ad_table                 common, erp, viewer            189      8
+document_lines           erp, viewer                    3        8
+ifc_spaces               common, modeller, viewer       11       8
+rel_contained_in_space   common, modeller, viewer       18       8
+ad_menu                  common, erp                    28       7
+component_geometries     modeller, viewer               30       7
+ad_column                common, erp, viewer            137      6
+c_projectline            erp, viewer                    14       6
+c_projecttask            erp, viewer                    5        6
+fact_acct                common, erp                    23       6
+model_views              common, viewer                 1        6
+ad_field                 common, erp                    14       5
+ad_process               common, erp                    22       5
+ad_window                common, erp                    37       5
+cl_op                    common, erp, modeller          32       5
+element_instances        modeller, viewer               49       5
+element_parts            modeller, viewer               8        5
+ifc_grid_axis            common, modeller, viewer       2        5
+m_inoutline              erp, viewer                    14       5
+r_status                 erp, viewer                    12       5
+storey_elevation         modeller, viewer               11       5
+c_orderline              common, erp, viewer            14       4
+element_pset_common      modeller, viewer               11       4
+m_product                common, erp, viewer            79       4
+rel_fills_host           modeller, viewer               5        4
+ad_role                  common, erp, viewer            36       3
+ad_treenodemm            common, erp                    11       3
+m_product_category       erp, viewer                    12       3
+upgrade_changes          modeller, viewer               3        3
+bom_tree                 modeller, viewer               2        2
+c_invoice                erp, viewer                    40       2
+c_invoiceline            erp, viewer                    12       2
+c_periodcontrol          erp, viewer                    7        2
+drawn_walk_line          modeller, viewer               2        2
+drawn_walk_marker        modeller, viewer               2        2
+element_dxf2bim          modeller, viewer               3        2
+element_predefined_type  modeller, viewer               1        2
+m_product_category_acct  erp, viewer                    9        2
+r_requesttype            erp, viewer                    5        2
+rel_aggregates           modeller, viewer               6        2
+storey_walkable_raster   common, viewer                 8        2
+ad_client                common, erp                    20       1
+ad_clientinfo            erp, viewer                    52       1
+ad_ddl_default           erp, viewer                    4        1
+ad_org                   common, erp                    23       1
+ad_window_access         common, erp                    8        1
+c_acctschema             erp, viewer                    37       1
+c_acctschema_default     erp, viewer                    16       1
+c_bp_group_acct          erp, viewer                    4        1
+c_bpartner               erp, viewer                    49       1
+c_bpartner_location      erp, viewer                    31       1
+c_conversion_rate        erp, viewer                    13       1
+c_currency               common, erp, viewer            41       1
+c_doctype                erp, viewer                    85       1
+c_elementvalue           erp, viewer                    17       1
+c_period                 erp, viewer                    17       1
+c_tax                    erp, viewer                    14       1
+c_tax_acct               erp, viewer                    1        1
+c_taxcategory            erp, viewer                    4        1
+c_validcombination       erp, viewer                    12       1
+m_costelement            erp, viewer                    11       1
+m_inventoryline          erp, viewer                    7        1
+m_locator                erp, viewer                    30       1
+m_storageonhand          erp, viewer                    13       1
+m_warehouse              common, erp                    23       1
+r_request                erp, viewer                    23       1
+r_requestupdate          erp, viewer                    5        1
+r_statuscategory         erp, viewer                    1        1
+(none)                   common, erp, modeller, viewer  54       0
+_shim_attributes         modeller, viewer               4        0
+ad_mep_anchor            modeller, viewer               6        0
+ad_mep_pattern           modeller, viewer               4        0
+ad_placement_offset      modeller, viewer               6        0
+ad_preference            common, erp                    3        0
+ad_process_para          common, erp                    14       0
+ad_ref_list              common, erp, viewer            38       0
+ad_ref_table             common, erp                    17       0
+ad_reference             common, erp                    12       0
+ad_searchdefinition      common, erp                    6        0
+ad_space_type_mep_bom    modeller, viewer               8        0
+ad_val_rule              common, erp                    9        0
+arc_envelope             modeller, viewer               2        0
+building_origin          modeller, viewer               2        0
+building_room            modeller, viewer               2        0
+c_uom                    erp, viewer                    21       0
+columns                  common, erp                    3        0
+m_inventory              erp, viewer                    3        0
+m_movement               erp, viewer                    9        0
+m_movementline           erp, viewer                    7        0
+m_transaction            erp, viewer                    5        0
+pp_order                 erp, viewer                    6        0
+pp_product_bom           erp, viewer                    11       0
+pp_product_bomline       erp, viewer                    6        0
+sqlite_master            common, erp, modeller, viewer  139      0
+tables                   common, erp                    2        0
+109 row(s)

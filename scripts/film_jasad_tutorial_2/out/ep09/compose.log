@@ -1,0 +1,32 @@
+§CUT beat=cover kind=cover start=0.000 D=6.417 take_s=0.00 held_s=6.42 voice_at=0.40 voice_s=5.41
+§LOOK beat=ask line=0 at=11.63 zoom=2.40 text=["cf ad C_Order.DocStatus"]
+§LOOK beat=ask line=2 at=22.00 zoom=1.90 text=["source=\"the app's own (seed + patch file + boot overlays)\""]
+§CUT beat=ask kind=shot start=6.417 D=20.458 take_s=5.67 held_s=14.79 voice_at=11.88 voice_s=14.40
+§LOOK beat=what line=0 at=27.12 zoom=1.90 text=["List · mandatory · default DR"]
+§LOOK beat=what line=1 at=33.61 zoom=1.33 text=["field    value            CO                                                                                         Completed", "field    value            CO                                                                                         Completed"]
+§LOOK beat=what line=2 at=37.36 zoom=1.23 text=["field    value            ??                                                                                         Unknown", "field    value            WP                                                                                         Waiting Payment"]
+§LOOK beat=what line=3 at=40.63 zoom=1.90 text=["field    shown on         Business Partner Info > Partner Orders", "field    shown on         Sales Rep Info > Orders"]
+§CUT beat=what kind=shot start=26.875 D=18.708 take_s=0.04 held_s=18.67 voice_at=27.38 voice_s=17.62
+§LOOK beat=save line=1 at=49.43 zoom=1.48 text=["on save  model            beforeSave,initialClock,initialDefaults          core@0    erp/model_order.js:57", "on save  model validator  MOrder.priceListImmutable (BEFORE_SAVE)          base      erp/ad_modelval.js:442"]
+§LOOK beat=save line=2 at=56.09 zoom=2.20 text=["on save  model validator  MOrder.warehouseMandatory"]
+§LOOK beat=save line=3 at=60.88 zoom=2.02 text=["MOrder.warehouseMandatory", "erp/ad_modelval.js:301"]
+§CUT beat=save kind=shot start=45.583 D=19.958 take_s=0.88 held_s=19.08 voice_at=46.32 voice_s=18.61
+§LOOK beat=open line=1 at=72.93 zoom=2.00 text=["MOrder.warehouseMandatory"]
+§LOOK beat=open line=2 at=75.72 zoom=2.00 text=[":1206-1215"]
+§CUT beat=open kind=shot start=65.542 D=14.833 take_s=2.29 held_s=12.54 voice_at=67.95 voice_s=11.84
+§CUT beat=twin kind=twin start=80.375 D=17.458 take_s=0.00 held_s=17.46 voice_at=80.97 voice_s=16.24
+§LOOK beat=table line=1 at=108.39 zoom=2.00 text=["C_BPartner_ID           Business Partner      Search        -> C_BPartner"]
+§LOOK beat=table line=2 at=111.02 zoom=2.00 text=["-> C_BPartner"]
+§LOOK beat=table line=3 at=113.13 zoom=1.10 text=["C_BPartner_ID           Business Partner", "CalloutOrder.bPartner"]
+§CUT beat=table kind=shot start=97.833 D=19.542 take_s=5.38 held_s=14.17 voice_at=103.41 voice_s=13.37
+§LOOK beat=window line=0 at=122.12 zoom=1.90 text=["@code-of-window \"Sales Order\""]
+§LOOK beat=window line=1 at=125.08 zoom=2.00 text=["Tab               Level  Table", "POS Payment       1      C_POSPayment"]
+§LOOK beat=window line=2 at=129.90 zoom=1.60 text=["Order             0      C_Order", "OnSave", "17"]
+§LOOK beat=window line=4 at=135.70 zoom=2.00 text=["Reads  Writes", "37     9"]
+§CUT beat=window kind=shot start=117.375 D=25.500 take_s=4.88 held_s=20.62 voice_at=122.37 voice_s=19.92
+§CUT beat=recap kind=table start=142.875 D=15.750 take_s=0.00 held_s=15.75 voice_at=143.38 voice_s=14.65
+§CUT beat=trial kind=trial start=158.625 D=3.375 take_s=0.00 held_s=3.38 voice_at=159.03 voice_s=2.38
+§CUT beat=last kind=last start=162.000 D=11.000 take_s=0.00 held_s=11.00 voice_at=162.40 voice_s=0.00
+§KEYS typed=78 of 78 returns=4 of 4 track_s=173.000 film_s=173.000 peak_before_scale=1.433
+§KEYS_VERDICT PASS
+§COMPOSE_DONE film=173.00s frames=4152 beats=11 keys=82 clicks=1 hand_events=92 text_overflow=0

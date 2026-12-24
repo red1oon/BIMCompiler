@@ -1,17 +1,18 @@
 $ cf q @touches viewer/vo_fold.js foldVariationOrder
-Line  What   Name                Mode
-106   table  c_project           R
-109   table  c_order             R
-117   table  c_order             R
-120   table  c_order             R
-124   table  c_order             R
-130   table  c_doctype           R
-131   table  c_order             W
-152   table  m_product_category  R
-155   table  m_product_category  W
-161   table  c_uom               R
-163   table  m_product           R
-166   table  m_product           W
-174   table  c_orderline         W
-186   table  c_order             W
-14 row(s)
+Line  What    Name                Mode
+107   table   c_project           R
+110   table   c_order             R
+118   table   c_order             R
+121   table   c_order             R
+125   table   c_order             R
+131   table   c_doctype           R
+132   table   c_order             W
+153   table   m_product_category  R
+156   table   m_product_category  W
+162   table   c_uom               R
+164   table   m_product           R
+167   table   m_product           W
+175   table   c_orderline         W
+187   module  DictSave.update     C
+187   table   c_order             W
+15 row(s)

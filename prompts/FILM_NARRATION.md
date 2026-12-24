@@ -318,6 +318,13 @@ The film: `~/Videos/Modeller_2D_The_Plan_Inside_The_Model_EN_v2_2026-12-24.mp4` 
 6. **What the corner must never show:** a key that was not pressed in that take, a shortcut the product does not have, or a pace no person could keep. Check before a film with this strip is called done: the events in `take.json` equal the caps and marks shown, in order (count them in the build log).
 **Use it for:** every film of an app's own screen (Viewer, Modeller, ERP windows). A film whose point is a typed command keeps the typed terminal strip of house style 1.
 
+**The same form for a TERMINAL and an EDITOR (JASAD tutorial 09, 10 and case study 1 v3, 2026-12-24; builder `scripts/film_jasad_tutorial_2/`).** This changes the last line above: a film whose point is a typed command can have the hand strip too, because the real VS Code can be driven like a page.
+1. **The real editor, key by key** (`kit.js`): VS Code on a private virtual display, its own debugging port, real key and mouse events, one picture per change of the screen taken three times larger than it is shown, and with each picture the TEXT on the screen and the place of every letter, read from the editor's layout. So a close-up names a text and the film finds it; a text that is not on the screen stops the build.
+2. **A third band below the screen:** WHAT I DO while the hand works, WHAT IT MEANS (one term from the screen = its meaning in plain words) while it is explained. The screen itself stays uncovered; the close-up is the camera moving in on the same picture, the thing talked about outlined, the rest dimmed.
+3. **The camera is near the hand while it types,** goes back for the whole answer, then in to one thing at a time. A close-up shows both ends of a relation (the rule AND its file, the question marks AND the list that fills them), else it explains nothing.
+4. **Say it before it is done, or say it in the past.** The voice comes after the keys, so a line such as "now choose" over a picture where the choice was already made is a fault: give it its own held picture before the action.
+5. **Every row a close-up shows is held against the same command run apart from the take,** word for word (`checks.py` SCREEN), and every number said has its source (NUMBERS). On the first cut of case study 1 that check found two number words with no source.
+
 ## ▶ PLAYBOOK — "make a narrated / dialogue film" (read this first; written 2026-10-03 after 7 films shipped)
 **What red1 likes (settled, don't re-ask):** a LIVELY two-voice DIALOGUE (F asks/reacts, M explains), not a monologue
 readout. Every pause filled where the picture allows. Questions must sound like questions (measured, §NARR_TONE).

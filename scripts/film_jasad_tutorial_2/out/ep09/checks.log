@@ -1,0 +1,35 @@
+§CHK_HAND_VERDICT PASS shown=92 in_the_take=92 red(a key left out)=caught
+§CHK_NUMBER beat=what said=twelve source=cmd_col.log there=12
+§CHK_NUMBER beat=what said=Five source=cmd_col.log there=5
+§CHK_NUMBER beat=twin said=three source=twin.json there=3
+§CHK_NUMBER beat=window said=seventeen source=cmd_win.log there=17
+§CHK_NUMBER beat=recap said=1.10 source=exercise there=1.10
+§CHK_NUMBER beat=what said=ninety-one source=cmd_col.log there=12
+§CHK_NUMBERS_VERDICT PASS numbers_said=5 wrong=[] red(ninety-one)=caught
+§CHK_SCREEN_VERDICT PASS texts=28 not_in_the_logs=[] red(a changed row)=caught
+§CHK_MEANS_VERDICT PASS close_ups=18 of 18 text_past_its_box=0
+§CHK_GUIDE_VERDICT PASS §FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/JASADDeveloperGuide/#45-ask-the-business-dictionary http=200 anchor=Y
+§K2 OK   run 6.46-10.02 keys=25 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.5 dB (gap 162.5) | film peak -8.2 dBFS
+§K2 OK   run 67.25-67.35 keys=1 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.5 dB (gap 162.5) | film peak -15.5 dBFS
+§K2 OK   run 97.87-100.89 keys=21 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.5 dB (gap 162.5) | film peak -8.5 dBFS
+§K2 OK   run 117.42-121.77 keys=35 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.5 dB (gap 162.5) | film peak -7.8 dBFS
+§K2_VERDICT PASS runs=4 bad=0 mean_key_peak=-10.0 dBFS
+§CHK_K2_VERDICT PASS §K2_VERDICT PASS runs=4 bad=0 mean_key_peak=-10.0 dBFS
+§CHK_DECODE_VERDICT PASS errors=0
+§CHK_FRAMES_VERDICT PASS 4152 of 4152
+§CHK_BLACK_VERDICT PASS []
+§CHK_LOUD_VERDICT PASS I=-17.0 LUFS
+§CHK_SILENCE_VERDICT PASS runs over 2 s=[(101.0, 103.4), (161.4, 173.0)] over 5 s in the story=[]
+§CHK_ASR beat=cover words_heard=1.00 | I know the sales order window. I know its document status, but where is the code behind it?
+§CHK_ASR beat=ask words_heard=0.90 | CF is the tool, a D is the application dictionary, then the table, a dot, and the column.  Just as I would look it up in table and column.  It is that dictionary.  apps own read at the moment you ask.
+§CHK_ASR beat=what words_heard=1.00 | The first row is the column's own record, a list, mandatory, it starts as DR.  And this is the list, CO completed, I know these.  All twelve, one row for each value.  Then where a user meets it, five places, sales order is one.
+§CHK_ASR beat=save words_heard=1.00 | And further down, those are not dictionary rows.  That is the code. On save means, when a user saves the order, every one of these runs.  M order, warehouse mandatory. I know that rule from the Java.  And at the end of the row where it is written, the file and the line.
+§CHK_ASR beat=open words_heard=0.92 | Control and a click on it, and the editor opens that file on that line.  The same name and those numbers.  The place in M ordered .java that it was taken from.
+§CHK_ASR beat=twin words_heard=1.00 | So I can read it against the Java.  First both ask the same, is there a warehouse on the order?  If not, take the one from the login.  None there either, refuse the save, fill mandatory.  The same three steps, I can read this.
+§CHK_ASR beat=table words_heard=1.00 | Leave the column off and you get the whole table, one row for each column, business partner  and this arrow, the table it points to, and beside it, the callout that runs when you  you pick a partner.
+§CHK_ASR beat=window words_heard=1.00 | But what if all I know is the window's name?  Then ask with the name.  Each row is a tab and the table under it.  On the order tab, 17 rules run on save.  The ones we just saw.  Reads and writes count only code that names the table.  The engine's own saves are not in them.
+§CHK_ASR beat=recap words_heard=1.00 | So, from a column from a table, or from a window to the code.  And back from a file to its windows.  It is not yet in the editor's hover.  That is the next step.  Your turn.  Exercise 1.10 in the course.
+§CHK_ASR beat=trial words_heard=1.00 | Still on trial, testers are welcome.
+§CHK_ASR_VERDICT PASS under 0.70: []
+§CHK_PRIVACY_VERDICT PASS frames_read=173 on_screen_hits=[] in_the_takes_text=[]
+§FILM_CHECKS ep=09 PASS not_passed=0

@@ -1,0 +1,39 @@
+Step     Kind             Name                                             Owner     At                      Legacy  Note
+field    dictionary       C_Order.DocStatus                                entity D                                  List · mandatory · default DR · values ??,AP,CL,CO,DR,IN,IP…
+field    name             Document Status                                                                            The Document Status indicates the status of a document at t…
+field    value            ??                                                                                         Unknown
+field    value            AP                                                                                         Approved
+field    value            CL                                                                                         Closed
+field    value            CO                                                                                         Completed
+field    value            DR                                                                                         Drafted
+field    value            IN                                                                                         Invalid
+field    value            IP                                                                                         In Progress
+field    value            NA                                                                                         Not Approved
+field    value            RE                                                                                         Reversed
+field    value            VO                                                                                         Voided
+field    value            WC                                                                                         Waiting Confirmation
+field    value            WP                                                                                         Waiting Payment
+field    shown on         Business Partner Info > Partner Orders
+field    shown on         Purchase Order > Purchase Order
+field    shown on         Sales Opportunity > Quote/Order
+field    shown on         Sales Order > Order
+field    shown on         Sales Rep Info > Orders
+on save  model            beforeSave,initialClock,initialDefaults          core@0    erp/model_order.js:57
+on save  doc action       C_Order                                          core@0    erp/model_order.js:789
+on save  model validator  MOrder.issotrxFromWindow (BEFORE_SAVE)           base      erp/ad_modelval.js:272
+on save  model validator  MOrder.clientNotZero (BEFORE_SAVE)               base      erp/ad_modelval.js:298
+on save  model validator  MOrder.warehouseMandatory (BEFORE_SAVE)          base      erp/ad_modelval.js:301
+on save  model validator  MOrder.warehouseOrgCheck (BEFORE_SAVE)           base      erp/ad_modelval.js:306
+on save  model validator  MOrder.bpLocationConsistency (BEFORE_SAVE)       base      erp/ad_modelval.js:311
+on save  model validator  MOrder.bpLocationDefault (BEFORE_SAVE)           base      erp/ad_modelval.js:324
+on save  model validator  MOrder.billDefaults (BEFORE_SAVE)                base      erp/ad_modelval.js:351
+on save  model validator  MOrder.priceListDefault (BEFORE_SAVE)            base      erp/ad_modelval.js:360
+on save  model validator  MOrder.currencyFromPriceList (BEFORE_SAVE)       base      erp/ad_modelval.js:372
+on save  model validator  MOrder.salesRepFromCtx (BEFORE_SAVE)             base      erp/ad_modelval.js:381
+on save  model validator  MOrder.docTypeTargetDefault (BEFORE_SAVE)        base      erp/ad_modelval.js:389
+on save  model validator  MOrder.deliveryInvoiceRuleDefault (BEFORE_SAVE)  base      erp/ad_modelval.js:412
+on save  model validator  MOrder.paymentTermDefault (BEFORE_SAVE)          base      erp/ad_modelval.js:428
+on save  model validator  MOrder.prepayNoCash (BEFORE_SAVE)                base      erp/ad_modelval.js:436
+on save  model validator  MOrder.priceListImmutable (BEFORE_SAVE)          base      erp/ad_modelval.js:442
+36 row(s)
+§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=2927 tables=1004 columns=26161 list_values=1546 windows=375 sites=331

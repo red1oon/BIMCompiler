@@ -1,0 +1,93 @@
+{
+ "refused": 8,
+ "refused_words": "eight",
+ "files": [
+  "erp/erp_kernel.js",
+  "erp/kanban_host.js",
+  "erp/mfg_mrp.js",
+  "erp/odoo_agent/erp_kernel.js"
+ ],
+ "last": [
+  [
+   "LEARNED FROM",
+   [
+    [
+     "Java editors",
+     "the list of compile errors that comes up when you rename something still in use"
+    ],
+    [
+     "SQLite",
+     "its own refusal of a statement, word for word (public domain)"
+    ]
+   ]
+  ],
+  [
+   "WHAT STANDS BEHIND IT",
+   [
+    [
+     "W-BROKEN",
+     "PASS: planted changes, the lines it must name and the ones it must not"
+    ],
+    [
+     "This change",
+     "8 statements refused in 4 files; put back, asked again: CLEAN"
+    ],
+    [
+     "Built in",
+     "bim-ootb #4275, #4313; filmed on 5b39c805e"
+    ]
+   ]
+  ],
+  [
+   "NOT CLAIMED",
+   [
+    [
+     "Run-time names",
+     "a table or column name put together while the program runs is not seen"
+    ],
+    [
+     "A second copy",
+     "the Odoo agent carries its own copy of this kernel, table included: its lines are in the list because they are judged against the changed table"
+    ],
+    [
+     "Tables of a data file",
+     "a table that a shipped database also holds is listed as \"not judged\""
+    ]
+   ]
+  ],
+  [
+   "HOW IT WAS FILMED",
+   [
+    [
+     "The screen",
+     "the real VS Code and its terminal: each key and click shown is one it received; the waiting is cut; a line longer than the window is cut at its edge; the close-ups are the film's camera on the same picture"
+    ],
+    [
+     "The keys",
+     "real recorded presses by eklee, cut by qubodup, OpenGameArt, CC BY 3.0"
+    ],
+    [
+     "The voices",
+     "AI-generated (Kokoro, on this machine)"
+    ]
+   ]
+  ],
+  [
+   "READ MORE",
+   [
+    [
+     "The guide",
+     "red1oon.github.io/BIMCompiler/JASADDeveloperGuide/#55-what-did-my-change-break"
+    ],
+    [
+     "Used in",
+     "Case study 1, part 1, Change it: a wrong column name, caught on one line"
+    ],
+    [
+     "Practise it",
+     "JASAD course, unit 3, exercise 3.7: the same change, from the terminal"
+    ]
+   ]
+  ]
+ ]
+}

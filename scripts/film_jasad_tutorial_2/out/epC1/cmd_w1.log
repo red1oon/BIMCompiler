@@ -1,0 +1,5 @@
+  FAIL a hand-written row save is left beside a moved one: viewer/schedule_author_ui.js:180 UPDATE tasks SET schedule_start=?, schedule_finish=?, schedule_duration=? WHERE task_id=?
+  FAIL no hand-written row save is left beside a moved one, but for the listed ones, and every listed one is still in the tree
+moved_proved=118/118
+text_same=118/118
+verdict=FAIL

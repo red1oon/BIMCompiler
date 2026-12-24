@@ -46,6 +46,7 @@
 
 <style>
 .md-typeset .lab-strip { border-top: 3px solid #0f62fe; padding-top: .5em; color: #333; font-size: .85em; }
+.md-typeset .lab-watch { font-size: .85em; margin: .2em 0 .4em; }
 .md-typeset .lab-why { margin: .6em 0 1em; }
 .md-typeset table.lab-steps { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10pt; }
 .md-typeset table.lab-steps td { vertical-align: top; border: 0; border-top: 1px solid #c6c6c6; padding: 8pt 6pt; }
@@ -117,6 +118,12 @@ details.lab-ans { margin: 2pt 0 4pt 12pt; }
 {{LEARNING_PATH}}
 
 **The method.** For every exercise, answer from memory first and only then check. Read the step, say what you expect, then type it. Repeat the daily drill (exercise 1.8) on a new file every day. A unit is finished when its row on the progress sheet is ticked **without** opening the answer key in Appendix A.
+
+## The films of this course {#films}
+
+Short films show the same tools at work, one topic each. Where a film shows what an exercise asks, the exercise says **Watch first**. The course does not need them: every step is in this book. {{PLAYLIST}}
+
+{{FILMS}}
 
 ## How to read this book {#how-to-read}
 
