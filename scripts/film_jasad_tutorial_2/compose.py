@@ -31,7 +31,7 @@ def place(t, pic, L):
         end = lambda r: r['x'][len(r['t'])] if not cols else r['x'][(list(re.finditer(r'\S+(?: \S+)*', r['t'])) + [None] * 9)[cols - 1].end()]
         boxes = [(min(b[0] for b in boxes), boxes[0][1], max(end(r) for r in mid) + 3, boxes[-1][3])]
     x0, y0, x1, y1 = min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes); px, py = L.get('pad', (22, 34)); w = max(x1 - x0 + 2 * px, (y1 - y0 + 2 * py) * 1920 / PH, 1280 / L.get('zoom', 2.4)); w = min(w, 1280); h = w * PH / 1920
-    cx = x0 - px + w / 2 if x1 - x0 + 2 * px < w and L.get('left', 1) else (x0 + x1) / 2; vx = min(max(cx - w / 2, 0), 1280 - w); vy = min(max((y0 + y1) / 2 - h / 2, 0), FULL[3] - h)
+    cx = (x0 + x1) / 2; vx = min(max(cx - w / 2, 0), 1280 - w); vy = min(max((y0 + y1) / 2 - h / 2, 0), FULL[3] - h)
     return boxes, (vx, vy, vx + w, vy + h), seen
 def typed(evs):
     """the stretches where the hand types a command: (its first key, its return key), so that the camera can be near the line while it is typed"""
@@ -39,7 +39,7 @@ def typed(evs):
     for e in evs:
         if e['kind'] == 'key' and len(e['label']) == 1 and a is None: a = e['t']
         if e['kind'] == 'return' and a is not None: out.append((a, e['t'])); a = None
-    if a is not None: out.append((a, max(e['t'] for e in evs)))
+    if a is not None: out.append((a, max(e['t'] for e in evs) + 0.5))
     return out
 NEAR = lambda q: (q[0], q[1], q[0] + 1280 / q[2], q[1] + 1280 / q[2] * PH / 1920)
 plan, t0 = [], 0.0; keys, clicks, voices, subs, shown = [], [], [], [], []
@@ -145,7 +145,7 @@ for p in plan:
         if kind:
             q = min(1, (i + 1) / 10); im = base if q == 1 else Image.blend(Image.new('RGB', base.size, C.BG), base, q)
         else:
-            im = Image.new('RGB', (1920, 1080), C.BG); L = [l for l in p['looks'] if l['t'] <= t]; cur = L[-1] if L else None; prev = L[-2]['view'] if len(L) > 1 else FULL
+            im = Image.new('RGB', (1920, 1080), C.BG); L = [l for l in p['looks'] if l['t'] <= t]; cur = L[-1] if L else None; stay = len(b.get('near') or ()) > 3; prev = L[-2]['view'] if len(L) > 1 else NEAR(b['near']) if stay else FULL   # near with a start time: the camera stays there until the first close-up
             if b.get('draw'):
                 n = (cur or {}).get('n') or 0
                 if n not in drawn: drawn[n] = getattr(C, b['draw'])(N.CARDS[b['id']], n)
@@ -154,7 +154,7 @@ for p in plan:
                 fr = p['seq'][min(i, len(p['seq']) - 1)]; e = ease((t - cur['t']) / 0.7) if cur else 1; view = tuple(u + (v - u) * e for u, v in zip(prev, cur['view'])) if cur else FULL
                 if e >= 1 and cur: view = tuple(cur['view'])
                 if not cur and p['near']:   # near the line while it is typed, back for the answer
-                    a, z = p['near'][0][0], p['near'][-1][1]; g = ease((t - a) / 0.6) * (1 - ease((t - z - 0.15) / 0.7)); view = tuple(u + (v - u) * g for u, v in zip(FULL, NEAR(b['near']))) if g > 0 else FULL
+                    a, z = b['near'][3] if len(b['near']) > 3 else p['near'][0][0], p['near'][-1][1]; g = ease((t - a) / 0.6) * (1 if stay else 1 - ease((t - z - 0.15) / 0.7)); view = tuple(u + (v - u) * g for u, v in zip(FULL, NEAR(b['near']))) if g > 0 else FULL
                 im.paste(screen(b['take'], fr['i'], view, cur['boxes'] if cur else [], round(ease((t - cur['t'] - 0.25) / 0.5), 1) if cur else 0), (0, SH)); q = 1920 / (view[2] - view[0]); x, y = (fr['x'] - view[0]) * q, (fr['y'] - view[1]) * q
                 if not cur and 0 <= x < 1920 and 0 <= y < PH - 30: cursor(ImageDraw.Draw(im), x, SH + y)
             strip(im, p, i); band(im, p, cur, i); footnote(im, b)
