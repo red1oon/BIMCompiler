@@ -7,6 +7,8 @@ Owner, 2026-12-20: *"Triage out the roadmap in complete specs in the prompts/# f
 Written by the seventeenth software-lane session after G13 / G14 (bim-ootb main `241a51d3c`). Every number below was measured
 that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` §M).
 
+**⏸ PAUSED BY THE OWNER, 2026-12-24** (until Modeller and Parity work is further on). The order he was given for the return: B1b → (one prompt for typing, his yes first) → V2 → lesson 11 → T0, T1 + T2. The explanation of each, and the three hovers told apart: `prompts/CODE_ARCHITECTURE_DESIGN.md`, the block above "▶ NEXT SESSION".
+
 ## TRIAGE (work top to bottom; WORK-TO-ZERO: an item ends ✅ with its witness line, or ⛔ with one question)
 
 | # | Item | Stage | State | Needs |
