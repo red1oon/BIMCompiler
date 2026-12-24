@@ -2928,6 +2928,7 @@ merge with today's main (never pushed). With the lane's own tools on the shared 
 | W-AD-REF (on main, the same day) | `§AD_REF_W … same_as_hand_sql=9971/9971 … verdict=PASS` | the AD answers |
 | `code-facts advise --rules all`, the 35 files | warning=0 · information=92 (`unknown-table` 90, `unknown-column` 1) · hint=0 | nothing CI would fail; 90 lines of noise (F1) |
 | `code-facts cost 335ae5921` | `§DEPLOY_COST app=erp … boot_delta=+102555 … new_boot=7` · modeller `+3674` · viewer `+4204` | the ERP's start-up grew by 102 KB in three commits (F2) |
+| `code-facts ratchet` (all 30, not only the gate) | `§RATCHET ratchets=30 measured=26 not_measured=4 same=20 better=3 worse=3 failed=0 … verdict=FAIL` | three WORSE, none gated, the same three as letter Q's F7: `f2_boot_bytes_erp` 6,304,373 → 6,479,045 (+2.8 %, F2) · `f2_boot_bytes_modeller` 2,136,747 → 2,164,366 (+1.3 %) · `sustain_longest_own_file_lines` 4,921 → 4,938 (`viewer/streaming.js`, the RVT lane). Better: `witnesses_with_proves` 33 → 55, `functions_outlined` 20,217 → 22,399 |
 | the open draft #4321 merged with main | `§MANIFEST_CHECK … verdict=PASS` · `§DICT_SAVE_W sites=117 … verdict=PASS` · `§TABLE_CONTRACT_ALL apps=4/4 … verdict=PASS` · `§RATCHET_GATE ratchets=9 … same=9 … worse=0 … verdict=PASS` · `advise` on its 10 files: warning=0, information=2 | it will pass the lane's gates as it stands |
 
 **Verdict by change (by hand).**
@@ -2959,7 +2960,7 @@ merge with today's main (never pushed). With the lane's own tools on the shared 
   `saved_sections` saves are frozen rows of W-DICT-SAVE; on today's main the witness passes with the draft as it stands.
 
 ### STATUS — W
-- 2026-12-24: the review made; F1 → V1b specced and dispatched; F2 told to the Parity lane.
+- 2026-12-24: the review made; F1 → V1b specced and dispatched; F2 told to the Parity lane. The Modeller 2D session had closed before its verdict could be sent: this letter is its record.
 
 ---
 
