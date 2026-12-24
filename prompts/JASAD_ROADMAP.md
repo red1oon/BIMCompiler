@@ -2749,6 +2749,46 @@ copied_rows= no_ad_said= planted= red= verdict=`:
 **Deletion budget:** none yet (V4 deletes the generated copy). **Guide:** JASAD Developer Guide §4, "Ask the business dictionary";
 Technical Guide: `--ad`, the one reader, what is not in the AD.
 
+### V1b — The Code Dictionary judges ERP statements against the APP'S OWN database, not the seed file   (READY; ONE Opus builder; found by the review of 2026-12-24, letter W)
+**Measured on bim-ootb main `3e7721fd7`** (`~/.cache/jasad_ad/review_2026-12-24/unknown_probe.log`; the probe is
+`scripts/code_arch/unknown_probe.js`): `§UNKNOWN_PROBE unknown_rows=648 by_app={"viewer":121,"modeller":39,"erp":466,"common":22}
+no_table_rows=400 of_those_table_in_booted_kernel=277 kernel_tables=897 seed_tables=402 kernel_only=495` · the tables most
+missed: `ad_message` 64, `ad_wf_node` 26, `ad_sysconfig` 15, `ad_workflow` 15, `c_conversiontype` 7, `ad_searchdefinition` 6.
+**The cause.** `scripts/gen_code_dict.js` `build()` takes the ERP's reference schema from the FILE `erp/ad_seed.db`
+(`schemaOf(f)`, its `sqlite_master`; `erpRows`, lines 408-413 at that commit). The app never runs on that file alone:
+`erp/ws_kernel.js` `load()` applies `erp/patches/ad_seed.db.sql` and the boot overlays, and 495 of the running app's 897 tables
+and views exist only after that. A statement on one of them is `UNKNOWN no_table`: no EXPLAIN, no column check, an
+`unknown-table` line in the editor for code that is right. Every lane that adds an overlay table grows it (statements the
+dictionary cannot judge: 461 on 2026-12-23, 524 on 2026-12-24).
+**Decided (session).** Letter V's rule applied to the generator: the app's database has ONE owner, `ws_kernel.js` `load()`; the
+generator ASKS it. The ERP reference rows are the `sqlite_master` of the booted kernel's database, read in a CHILD process (the
+kernel's modules register things; the generator's process stays clean), printed as JSON. No copy of the patch file's statements
+in the generator, no list of overlays. When the kernel cannot start (no seed file, a pointer stub, an error) the generator falls
+back to the seed file and SAYS so on its `§CODE_DICT_REF` line (`erp_schema=seed why=…`); it never guesses and never stops.
+A table the seed has keeps its `Source` (`db:ad_seed.db`); a table only the boot adds gets a `Source` that says so (the touch
+panel's ERP picture asks by `Source`: decide there whether the added tables light, and prove W-CODEFACTS-PANEL either way).
+**Build.** `scripts/lib/erp_schema.js` `rows(root)` → `{ rows:[[type,name,sql]], from:'kernel'|'seed', why, kernel_tables,
+seed_tables }` (the child process; a cache file keyed on the content of the seed, the patch file and every `erp/ad_*.js` the
+kernel requires is allowed if the build's time needs it: measure first, the kernel starts in 2 to 5 s) · `gen_code_dict.js`
+uses it where it reads the seed file today · the line `§CODE_DICT_REF file=ad_seed.db … erp_schema=kernel kernel_only=<n>` ·
+`W-DICT-SAVE`'s `schemaOf` and `devtools/code-facts/broken_tables.js` take the same rows if they read the seed themselves
+(grep; one implementation).
+**Witness** `scripts/tests/witness_code_dict_erp_schema.js`, `§CODE_DICT_ERP_SCHEMA kernel_tables= seed_tables= kernel_only=
+unknown_before= unknown_after= newly_judged= newly_exact= newly_diff= still_no_table= same_as_kernel_explain= fallback_said=
+planted= red= verdict=`: `unknown_before` is measured with the falsifier `CODE_DICT_ERP_SCHEMA=seed` (the old source, kept as
+a switch) on the same tree · **independent side:** each newly judged statement is prepared with `EXPLAIN` on the kernel's own
+database opened apart from the generator, and the tables SQLite opens equal the row's · `newly_diff` must be 0 and the
+dictionary's total `diff=0` holds · the statements STILL `no_table` are listed by table (a table nothing creates is a finding
+for its lane, not a failure) · planted: a statement on a table only a boot overlay creates is `EXACT`; with the falsifier it
+is `UNKNOWN` (**red**) · a tree with no seed file falls back and says so, INCONCLUSIVE for the kernel part.
+**Ratchets and gates (measure, never pick):** the count of statements the dictionary cannot judge falls: accept the new
+baselines with their why (`ratchet --accept <name> --why "JASAD V1b: judged against the app's own database"`); a newly judged
+statement may show a REAL fault (a column that does not exist): each is listed in STATUS for its lane, none is edited here ·
+`code_dict_dynamic`, `code_dict_handles`, `hand_written_row_saves` must not move · the four contracts (the tokenizer's names)
+must not move · `advise` on the 35 files of letter W: `unknown-table` 90 → the number left, stated · the whole dictionary set
+and `check --ci` before the push · the CI runner must reach the same numbers (it has the seed file: a normal tracked file).
+**Guide:** JASAD Technical Guide §4 step 5 ("the ERP seed" → the app's own database) and §9's limits table.
+
 ### V2 — The AD in the editor: hover, completion, F12   (READY after V1 AND after both parked branches are on main: it edits `complete.js` and the add-on)
 **Build.** In `complete.js` and the add-on's hover provider, each only where the PARSER places the cursor (I1's rule):
 | Where | Offered or shown | From |
@@ -2865,6 +2905,61 @@ developer names with `--db`. Left until V1 to V4 show what the pattern is worth.
   branch's head commit body (`feat/jasad-dict-2`, `feat/jasad-tools-2`) before anything else. The Modeller 2D lane agreed to the one
   header comment in `viewer/lib/room_walker.js` (it adds: since bim-ootb #4315 that file also exports `stampState`,
   `presentRoomCount`, `STOREY_FLOOR_MARK`).
+
+---
+
+## W — THE REVIEW OF 2026-12-24: do Parity's and Modeller 2D's recent changes break our code insights?   (owner 2026-12-24; twenty-sixth session; a review)
+
+**Owner, 2026-12-24:** *"check recent Parity and Modeller 2D work if they breaking our code insights"*.
+**What was read.** bim-ootb main since letter Q's range: `335ae5921..3e7721fd7`, the six commits of those two lanes: Parity
+`408c77f75` (#4310), `b70642dc2` (#4323), `323674080` (#4326); Modeller 2D `489190223` (#4307), `cd29a22be` (#4311),
+`b22f01fd8` (#4315): 35 app files. And the OPEN Modeller 2D draft #4321 (`feat/m2d-rosetta`, +1,037 / −192), as a local scratch
+merge with today's main (never pushed). With the lane's own tools on the shared checkout, and by hand. Logs:
+`~/.cache/jasad_ad/review_2026-12-24/` on the owner's machine (a review's scratch, not in a repo).
+
+| Check | Line read | Says |
+|---|---|---|
+| `code-facts contract` | `§TABLE_CONTRACT_ALL apps=4/4 viewer=PASS modeller=PASS erp=PASS common=PASS verdict=PASS` | every writer is declared |
+| `code-facts pure` | `§CORE_PURE files=132 parse_fail=0 forbidden=0 red_control=detected verdict=PASS` | CLOCK RULE kept |
+| `code-facts broken --base 335ae5921 --tables` | `§BROKEN … fields=2105->2105 gone=0 lost_writer=0 new_no_writer=0 … set_never_read=288->288 … verdict=CLEAN` · `§BROKEN_TABLES … statements=5063->5153 prepared_at_base=4169 refused_now=0 … already_unknown=476 new_unknown=48 ddl_changed=6 … verdict=CLEAN` | nothing that worked is broken; 48 NEW statements cannot be judged (F1) |
+| `code-facts unread --twice` | `§UNREAD fields=2105 set_never_read=288 … defined_twice=6` | unchanged |
+| W-DICT-SAVE | `§DICT_SAVE_W sites=117 … moved_proved=117/117 … new=2 new_proved=2/2 … stays=22 … red=13/13 verdict=PASS` | no save moved or lost |
+| W-ERP-HOVER (page part off) | `E1 kind=callout registered=17 indexed=17 · process 62/62 · model 61/61 · validator 72/72` · `E2 fields=12214 … wrong_line=0 unresolved=0 … false_unported=0` · `VERDICT PASS` | every registration Parity added is found at its line |
+| W-AD-REF (on main, the same day) | `§AD_REF_W … same_as_hand_sql=9971/9971 … verdict=PASS` | the AD answers |
+| `code-facts advise --rules all`, the 35 files | warning=0 · information=92 (`unknown-table` 90, `unknown-column` 1) · hint=0 | nothing CI would fail; 90 lines of noise (F1) |
+| `code-facts cost 335ae5921` | `§DEPLOY_COST app=erp … boot_delta=+102555 … new_boot=7` · modeller `+3674` · viewer `+4204` | the ERP's start-up grew by 102 KB in three commits (F2) |
+| the open draft #4321 merged with main | `§MANIFEST_CHECK … verdict=PASS` · `§DICT_SAVE_W sites=117 … verdict=PASS` · `§TABLE_CONTRACT_ALL apps=4/4 … verdict=PASS` · `§RATCHET_GATE ratchets=9 … same=9 … worse=0 … verdict=PASS` · `advise` on its 10 files: warning=0, information=2 | it will pass the lane's gates as it stands |
+
+**Verdict by change (by hand).**
+- **Parity, the look-and-feel shell (`erp/desktop_frame.js`, `ad_form_layout.js`, `ad_shell_overlay.js`, `ad_message_overlay.js`,
+  the hunks of `idempiere.html`, `crud_overlay.js`): in the frame.** Each file cites its Java `file:line` (`HeaderPanel.java:78-138`,
+  `ADTabpanel.java:543-997`, `GridTab.java:3506-3523`, `DefaultDesktop.doCreatePart:225-340`); `desktop_frame.js` says of itself
+  "no window, tab or menu entry is named here" and the text agrees; the form layout is a PURE function; no added line compares a
+  table or a window name with a literal (a text count over the three commits: 0). The two `Date.now()` of `ad_seed_equal_overlay.js`
+  time a boot step and are outside the core list (W-CORE-PURE PASS).
+- **Parity, the model rules (`model_invoice.js`, `model_ctor.js`, `model_order.js`, `model_post.js`, `ad_modelval.js`): in the frame**;
+  the validators they register are all indexed (72 / 72).
+- **Modeller 2D (`section_cut.js`, `grid_overlay.js`, `nf_tree_lens.js`, `lib/room_walker.js`): in the frame and ahead of it:** every
+  hunk names its spec and its witness, prints a `§` line that says WHY it did nothing (`§M2D_FLOORS ask=no:<reason>`), and the five
+  producers of a storey's floor carry their `@answers` tag (the first tags of roadmap T1, which is not built: nothing reads them yet).
+
+**Findings.**
+- **F1. The lanes do not break the insights; the TOOL is falling behind them.** Statements the dictionary cannot judge: 461
+  (2026-12-23) → 524. The new ones are on tables the running app HAS and the seed file lacks (`ad_message` 51 statements in one
+  file, `ad_fieldgroup`, `ad_tree_favorite`, `ad_searchdefinition`, `pa_dashboardpreference`): `277` of the `400` rows refused for
+  want of a table name a table of the booted kernel (897 tables against the seed file's 402). → **V1b** (roadmap letter V), a
+  build spec; handed to a builder the same day.
+- **F2. The ERP's start-up grew by 102,555 bytes in three commits** (7 new start-up files; the largest: `desktop_frame.js`
+  35 KB, `ad_message_overlay.js` 26 KB, `ad_shell_rows.js` 14 KB of generated ROWS, `ad_form_layout.js` 10 KB). The same remark
+  as letter Q's F7 for `ad_mfg_routing_overlay.js`: rows shipped as a start-up script cost every start; a row patch costs none.
+  Information for the Parity lane; no gate says so.
+- **F3. `@answers` tags are planted and unread.** T1 (the tag's reader) is the next dictionary item after V1b: until then the
+  five tags inform a person who opens the file, and no tool.
+- **F4. Nothing was found in the open 2D draft.** One thing to know when it merges: it edits `viewer/grid_overlay.js`, whose six
+  `saved_sections` saves are frozen rows of W-DICT-SAVE; on today's main the witness passes with the draft as it stands.
+
+### STATUS — W
+- 2026-12-24: the review made; F1 → V1b specced and dispatched; F2 told to the Parity lane.
 
 ---
 
