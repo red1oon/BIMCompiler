@@ -22,6 +22,7 @@
 // A break is a real finding: read the log, do not infer PASS from the exit code.
 // Run: WITNESS_ROOT=/home/red1/bim-ootb node scripts/witness_callout_campaign.js
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 var path = require('path'), http = require('http'), fs = require('fs'), cp = require('child_process');
 var ROOT = process.env.WITNESS_ROOT || '/home/red1/bim-ootb';
 var MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
@@ -190,7 +191,7 @@ function coverage(rows, registered) {
       return tag + '+blur';
     }
     async function clickToolbar(prefix) {
-      var b = await page.$('#idmp-toolbar button[title^="' + prefix + '"]');
+      var b = await page.$('#idmp-toolbar [data-tb="' + prefix + '"]');
       if (!b) return false; await b.click(); return true;
     }
     async function rowByText(text) {
@@ -207,14 +208,14 @@ function coverage(rows, registered) {
     // ══ A — the receipt LINE: the four fields the P2P witness still types ══════════════════════════
     console.log('\n═══ A — CalloutInOut.orderLine / .product on the real Material Receipt Line form ═══\n');
     await page.goto('http://localhost:' + port + '/erp/idempiere.html?login=GardenAdmin&window=184', { waitUntil: 'load' });
-    await page.waitForSelector('#idmp-toolbar button[title^="New record"]', { timeout: 25000 });
+    await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 25000 });
     var rcptRow = await rowByText(RCPT_DOC);
     if (!rcptRow) throw new Error('no grid row for receipt ' + RCPT_DOC);
     await openRow(rcptRow);
     await page.waitForTimeout(500);
-    await page.click('#idmp-tabstrip >> text=Receipt Line', { timeout: 8000 });
+    await TABS.openTab(page, 'Receipt Line');
     await page.waitForTimeout(400);
-    await clickToolbar('New record');
+    await clickToolbar('new');
     await page.waitForSelector('#idmp-inline-mount [data-col="c_orderline_id"]', { timeout: 12000 });
 
     var howA = await setField('c_orderline_id', OL);
@@ -247,8 +248,8 @@ function coverage(rows, registered) {
     // ══ B — the Payment screen ════════════════════════════════════════════════════════════════════
     console.log('\n═══ B — CalloutPayment.invoice / .amounts on the real Payment form ═══\n');
     await page.goto('http://localhost:' + port + '/erp/idempiere.html?login=GardenAdmin&window=195', { waitUntil: 'load' });
-    await page.waitForSelector('#idmp-toolbar button[title^="New record"]', { timeout: 25000 });
-    await clickToolbar('New record');
+    await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 25000 });
+    await clickToolbar('new');
     await page.waitForSelector('#idmp-inline-mount [data-col="payamt"]', { timeout: 12000 });
 
     // C — the date first: DateAcct must FOLLOW DateTrx, on the same form

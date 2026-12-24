@@ -85,7 +85,7 @@ const SO_START = { sel: 'div.hs-row > b', nth: 0 }, HD = (t) => ({ sel: 'b', tex
   n = con.length;
   if (link) { await page.evaluate((w) => Array.from(document.querySelectorAll('#idmp-howto-ctx a[data-help-win="' + w + '"]')).find((a) => a.textContent.trim() === 'Shipment (Customer)').click(), link.win);
     for (let i = 0; i < 30; i++) { await page.waitForTimeout(200); if (await page.evaluate(() => !!document.querySelector('#idmp-find-ov [data-find-ok]'))) { await page.click('#idmp-find-ov [data-find-ok]'); break; } if (last(con, /^§HELP_CTX .* type=T id=257 /, n)) break; } }
-  F.click.line = await waitLine(page, con, /^§HELP_CTX .* type=T id=257 /, n, 60); F.click.tab = await page.evaluate(() => { const t = document.querySelector('#idmp-tabstrip .idmp-adtab.active, #idmp-tabstrip .idmp-adtab.sel'); return t ? t.textContent.trim() : null; });
+  F.click.line = await waitLine(page, con, /^§HELP_CTX .* type=T id=257 /, n, 60); F.click.tab = await page.evaluate(() => { const t = window.IdmpGridTab.tabs().find((x) => x.active); return t ? t.name.trim() : null; });
   L('§FILM_FACTS click link=' + JSON.stringify(F.click.link) + ' -> ' + F.click.line);
   if (!F.click.line) { n = await openMenu(page, con, 180, /^§HELP_CTX .* type=T id=257 /); F.click.line = await waitLine(page, con, /^§HELP_CTX .* type=T id=257 /, n); F.click.viaMenu = true; L('§FILM_FACTS click did not reach window 169; opened from the menu: ' + F.click.line); }
   F.ship = { line: F.click.line }; F.ship.p = await panelFacts(page);

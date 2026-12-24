@@ -28,6 +28,7 @@
 // A break is a real finding, not a script bug — read the log, don't assume PASS from exit code.
 // Run: WITNESS_ROOT=/home/red1/bim-ootb node scripts/witness_kind2_readback.js
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 var path = require('path'), http = require('http'), fs = require('fs');
 var ROOT = process.env.WITNESS_ROOT || '/home/red1/bim-ootb';
 var MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css',
@@ -124,8 +125,8 @@ async function fillField(page, col, value) {
   else await page.fill(sel, String(value));
   return true;
 }
-async function clickToolbarBtn(page, titlePrefix) {
-  var btn = await page.$('#idmp-toolbar button[title^="' + titlePrefix + '"]');
+async function clickToolbarBtn(page, tb) {
+  var btn = await page.$('#idmp-toolbar [data-tb="' + tb + '"]');
   if (!btn) return false;
   await btn.click();
   return true;
@@ -262,8 +263,8 @@ async function runGenerator(page, w, port, cfg, orderId, stageNo) {
     var uniqDoc = String(Date.now());
     try {
       await page.goto(deepUrl(port, { login: 'GardenAdmin', window: 143 }), { waitUntil: 'load' });
-      await page.waitForSelector('#idmp-toolbar button[title^="New record"]', { timeout: 25000 });
-      await clickToolbarBtn(page, 'New record');
+      await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 25000 });
+      await clickToolbarBtn(page, 'new');
       await page.waitForSelector('#idmp-inline-mount [data-col="c_bpartner_id"]', { timeout: 10000 });
       var filled = {};
       // Every value EXTRACTED from the served seed's own completed Sales Order 108 and its line 124 —
@@ -283,7 +284,7 @@ async function runGenerator(page, w, port, cfg, orderId, stageNo) {
       filled.invoicerule = await fillField(page, 'invoicerule', 'I');
       filled.grandtotal = await fillField(page, 'grandtotal', '64.77');
       log('§K2RB-FORM c_order fills: ' + Object.keys(filled).map(function (k) { return k + '=' + filled[k]; }).join(' '));
-      await clickToolbarBtn(page, 'Save');
+      await clickToolbarBtn(page, 'save');
       var p1 = await waitForCrudPersist(w, 'c_order', 15000);
       log('§K2RB-SAVE table=c_order committed=' + p1.committed + (p1.reason ? ' reason=' + p1.reason : ''));
       if (!p1.committed) throw new Error('SO header create did not persist: ' + p1.reason);
@@ -295,9 +296,9 @@ async function runGenerator(page, w, port, cfg, orderId, stageNo) {
 
       await clickRowOpen(found1.handle, { timeout: 8000 });
       await page.waitForTimeout(500);
-      await page.click('#idmp-tabstrip >> text=Order Line', { timeout: 8000 });
-      await page.waitForSelector('#idmp-toolbar button[title^="New record"]', { timeout: 10000 });
-      await clickToolbarBtn(page, 'New record');
+      await TABS.openTab(page, 'Order Line');
+      await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 10000 });
+      await clickToolbarBtn(page, 'new');
       await page.waitForSelector('#idmp-inline-mount [data-col="m_product_id"]', { timeout: 10000 });
       var lf = {};
       lf.c_order_id = await fillField(page, 'c_order_id', String(newSoId));
@@ -313,12 +314,12 @@ async function runGenerator(page, w, port, cfg, orderId, stageNo) {
       lf.priceactual = await fillField(page, 'priceactual', '21.59');
       lf.c_tax_id = await fillField(page, 'c_tax_id', '105');
       log('§K2RB-FORM c_orderline fills: ' + Object.keys(lf).map(function (k) { return k + '=' + lf[k]; }).join(' '));
-      await clickToolbarBtn(page, 'Save');
+      await clickToolbarBtn(page, 'save');
       var p1b = await waitForCrudPersist(w, 'c_orderline', 15000);
       log('§K2RB-SAVE table=c_orderline committed=' + p1b.committed + (p1b.reason ? ' reason=' + p1b.reason : ''));
       if (!p1b.committed) throw new Error('SO line create did not persist: ' + p1b.reason);
 
-      await page.click('#idmp-tabstrip >> text=Order', { timeout: 8000 });
+      await TABS.openTab(page, 'Order');
       await page.waitForTimeout(600);
       var found1b = await rowIdByText(page, uniqDoc);
       if (!found1b) throw new Error('SO row not found on returning to header tab');

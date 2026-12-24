@@ -11,6 +11,7 @@
 //   awaited (__crud.withSidecar), THEN zoomed (IdmpHost.zoom) — and the beat requires `§ZOOM … landed=true` plus the note read back from the form's own fields.
 // Run: node record_sw.js <out dir> <sweep json | dry> [candidate index]       (dry = the first clash of the first pair; evidence of Go there relaxed; only for debugging a flow, never a take)
 'use strict';
+const TABS = require('../erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const C = require('./common.js'), S = require('./serve.js'), H = require('./handover.js'), { chromium } = require(C.NM + 'playwright');
 const OUT = C.path.resolve(process.argv[2]), SWEEP = process.argv[3] || 'dry', PICK = Number(process.argv[4] || 0), DRY = SWEEP === 'dry';
 const BLDG = process.env.SW_BUILDING || 'Hospital', NOTE = process.env.SW_NOTE || 'Pipe moved, the clash is clear now.';
@@ -300,10 +301,10 @@ const fillText = (page, sel, text, link) => page.evaluate(([sel, text, link]) =>
     const n0 = cons.E.length; await E8.evaluate(id => window.IdmpHost.zoom(232, null, id), t.id);
     for (let i = 0; i < 60 && !cons.E.slice(n0).some(x => /^§ZOOM window=232 /.test(x)); i++) await E8.waitForTimeout(300); await E8.waitForTimeout(2500);
     await snapL(E8); still({ frames: null });
-    const info = await E8.evaluate(() => [...document.querySelectorAll('#idmp-tabstrip > *')].map(e => (e.textContent || '').trim())); say('§SW_ERP tabstrip=' + JSON.stringify(info));
+    const info = await TABS.tabNames(E8); say('§SW_ERP tabs=' + JSON.stringify(info));
     const ti = info.findIndex(x => /^updates$/i.test(x)); if (ti < 0) throw new Error('the Request window shows no Updates tab; tabs=' + JSON.stringify(info));
-    const tc = await E8.evaluate(i => { const r = document.querySelectorAll('#idmp-tabstrip > *')[i].getBoundingClientRect(); return [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)]; }, ti); await snapL(E8); still({ frames: 14, tap: tc });
-    await E8.evaluate(i => document.querySelectorAll('#idmp-tabstrip > *')[i].click(), ti); await E8.waitForTimeout(2500);
+    await TABS.openTab(E8, ti, { click: async s => {   // the film shows where the finger lands, then the tap
+      const tc = await E8.evaluate(q => { const r = document.querySelector(q).getBoundingClientRect(); return [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)]; }, s); await snapL(E8); still({ frames: 14, tap: tc }); await E8.click(s); } }); await E8.waitForTimeout(2500);
     // the worker's Update on screen: step through the tab's records (the toolbar's next) until a field shows the note
     let fs = await formShows(E8), steps = 0;
     while (!fs.values.some(v => String(v).indexOf(NOTE) >= 0) && steps < 4) { const moved = await E8.evaluate(() => { const b = [...document.querySelectorAll('#idmp-toolbar button, #idmp-toolbar [title]')].find(x => /^next/i.test(x.title || x.getAttribute('aria-label') || '')); if (b && !b.disabled) { b.click(); return true; } return false; }); if (!moved) break; steps++; await E8.waitForTimeout(1500); fs = await formShows(E8); }

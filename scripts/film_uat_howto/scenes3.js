@@ -1,6 +1,7 @@
 // ⚠ DO NOT REMOVE — film "UAT, hands on" PART III (prompts/FILM_UAT_GUIDE.md §5.16): B4, chapter C (every document by hand), chapter D. READ THE LOG (§FILM_*).
 // Plugged into scenes.js's runner (same S / PREP maps, same driver). Selectors for B4 are the UAT Dry Run's (instruments/V.js); every expected value is the guide's Confirm text.
 'use strict';
+const TABS = require('../erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 module.exports = (S, PREP, D, H) => {
   const fs = require('fs'), path = require('path');
   const { GUIDE, BACK, OMNIBOX } = H;
@@ -39,7 +40,7 @@ module.exports = (S, PREP, D, H) => {
   // ---------------- r3: B4.4 open ↗ -> the Kernel ERP sign-in -> GardenAdmin -> Log In -> the project SHED and its tabs
   const tabRows = n => D.page.evaluate(n => { const bt = document.body.innerText.replace(/\s+/g, ' '); if (bt.indexOf(n + ' · 0 records') >= 0) return 0; const g = [...document.querySelectorAll('table.idmp-grid tr[data-i]')].filter(e => e.getBoundingClientRect().width > 0).length; return g || ([...document.querySelectorAll('input')].some(e => e.getBoundingClientRect().width > 0) ? 1 : 0); }, n);
   const amt = () => D.page.evaluate(() => [...document.querySelectorAll('input')].filter(e => e.getBoundingClientRect().width > 0 && (e.getAttribute('data-col') || e.name) === 'plannedamt').map(e => e.value)[0] || '');
-  const clickTab = async name => { const t = D.page.locator('.idmp-adtab', { hasText: new RegExp('^\\s*' + name + '\\s*$') }).first(); await D.aimClick(t, { label: 'tab ' + name }); await until(n => [...document.querySelectorAll('.idmp-adtab.active')].some(e => e.innerText.trim() === n), 20000, name); await D.sleep(1800); };
+  const clickTab = async name => { await TABS.openTab(D.page, name, { click: s => D.aimClick(s, { label: 'tab ' + name }), timeout: 20000 }); await D.sleep(1800); };
   S.r3 = async () => {
     D.cue('r3_start'); const before = D.pages().length; await D.aim('#find-erp-open', { label: 'SHED #… ↗' }); await D.click({ label: 'SHED #… ↗' });
     for (let i = 0; i < 80 && D.pages().length === before; i++) await D.sleep(250);
@@ -47,7 +48,7 @@ module.exports = (S, PREP, D, H) => {
     const users = await until(() => document.querySelectorAll('.idmp-login-user').length, 120000); D.fastEnd(); D.check(users >= 2, 'b44_signin_lists_users', 'entries=' + users); D.cue('r3_signin'); await D.sleep(1500);
     await D.aimClick(D.page.locator('.idmp-login-user', { hasText: 'GardenAdmin' }).first(), { label: 'GardenAdmin' }); await D.sleep(800);
     await D.aim('.idmp-login-actions button.primary', { label: 'Log In' }); D.cue('r3_login'); await D.click({ label: 'Log In' });
-    D.fastStart('the project window opens'); await until(() => document.querySelectorAll('.idmp-adtab').length > 0 && [...document.querySelectorAll('input')].some(e => (e.getAttribute('data-col') || e.name) === 'value' && e.value), 120000); D.fastEnd();
+    D.fastStart('the project window opens'); await until(() => window.IdmpGridTab && window.IdmpGridTab.tabs().length > 0 && [...document.querySelectorAll('input')].some(e => (e.getAttribute('data-col') || e.name) === 'value' && e.value), 120000); D.fastEnd();
     const f = await D.page.evaluate(() => { const o = {}; document.querySelectorAll('input').forEach(e => { const k = e.getAttribute('data-col') || e.name; if (k && e.getBoundingClientRect().width > 0) o[k] = e.value; }); return o; });
     D.check(f.value === 'SHED' && /BIM: SHED/.test(f.name || ''), 'b44_project_shed', JSON.stringify({ value: f.value, name: f.name }));   // guide B4.4: 'the project SHED (BIM: SHED)'
     const B44 = MD.split('\n').find(l => l.indexOf('| B4.4 |') === 0) || '';   // the guide's B4.4 row: every expected value below is parsed from it

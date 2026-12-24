@@ -12,7 +12,7 @@ const HELPER = `
 var __FS = require('fs'), __SH = process.env.FILM_SHOTS, __n = 0;
 async function __shot(p, name) { await new Promise(function (r) { setTimeout(r, 600); }); await p.screenshot({ path: __SH + '/' + name + '.png' });
   var box = await p.evaluate(function () { var q = function (s) { var e = document.querySelector(s); if (!e) return null; var r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, text: (e.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 160) }; };
-    return { vw: innerWidth, vh: innerHeight, chip: q('#team-chip'), toolbar: q('#idmp-toolbar'), tabs: q('#idmp-tabstrip'), grid: q('.idmp-grid'), conflicts: q('#team-conflicts'), body: q('body'), title: document.title, text: document.body.innerText.replace(/\\s+/g, ' ').slice(0, 600) }; });
+    return { vw: innerWidth, vh: innerHeight, chip: q('#team-chip'), toolbar: q('#idmp-toolbar'), tabs: q('#idmp-detail'), grid: q('.idmp-grid'), conflicts: q('#team-conflicts'), body: q('body'), title: document.title, text: document.body.innerText.replace(/\\s+/g, ' ').slice(0, 600) }; });
   __FS.writeFileSync(__SH + '/' + name + '.json', JSON.stringify(box, null, 1)); console.log('§FILM_SHOT ' + name + ' viewport=' + box.vw + 'x' + box.vh + ' chip=' + (box.chip ? box.chip.text.slice(0, 80) : '-')); }
 `;
 function inject(src, anchor, add, label) { if (src.split(anchor).length !== 2) throw new Error('anchor not found exactly once: ' + label); return src.replace(anchor, (m) => m + add); }

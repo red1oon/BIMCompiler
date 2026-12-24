@@ -6,6 +6,7 @@
 //   Checks (all numeric, none by eye): L legibility (effective_px >= 20), H height (top+bar+mh+caption = 1080, picture = 1920 x MH), R rect (inside the frame, >= 24 x 24), P pixels (coral on each box border).
 //   A shot whose targets do not fit one crop, or whose target was not found in the page, is INCONCLUSIVE, said here; it is never padded with a typed value.   Usage: OOTB=<pinned tree> node shoot_erp.js
 'use strict';
+const TABS = require('../erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http'), cp = require('child_process');
 const OOTB = process.env.OOTB || path.join(os.homedir(), '.cache', 'film_sql_doctor', 'ootb_v2'), PHASE = process.env.PHASE || 'before', OUT = path.join(__dirname, 'out'), ST = process.env.SHOOT_ST || path.join(OUT, 'stills'), BRK = process.env.SHOOT_BREAK || '';   // SHOOT_BREAK = RED CONTROLS (shoot_controls.js): offbox | wide | tiny, each plants ONE defect the checks must catch fs.mkdirSync(ST, { recursive: true });
 fs.mkdirSync(ST, { recursive: true });   // (in v1 this call sat inside the comment above and never ran)
@@ -129,8 +130,8 @@ async function shoot(p, spec) {
     const okT = tot ? await onTarget(tot.rect, '^Total Lines') : null; L('open on_target total=' + JSON.stringify(okT)); if (!okT) bad++;
     FACTS.open = { total: tot && tot.value, docno: dno && dno.value }; L('open field rows total=' + JSON.stringify(tot) + ' docno=' + JSON.stringify(dno && dno.value));
     await shoot(p, { id: 'invoice', beat: 'open', role: 'GardenWorld Admin', rects: { inv_total: tot && tot.rect }, boxed: ['inv_total'], ctx: [] });
-    const tabs = await R(p, () => [].map.call(document.querySelectorAll('#idmp-tabstrip .idmp-adtab'), (t) => t.textContent.trim())); L('open tabs ' + JSON.stringify(tabs));
-    await R(p, () => { const t = [].find.call(document.querySelectorAll('#idmp-tabstrip .idmp-adtab'), (x) => /^Invoice Line$/.test(x.textContent.trim())); if (t) t.click(); }); await W(2200); await R(p, INST);
+    const tabs = await TABS.tabNames(p); L('open tabs ' + JSON.stringify(tabs));
+    await TABS.openTab(p, 'Invoice Line'); await W(2200); await R(p, INST);
     // the line tab: a form row "Line Amount" or a grid column "Line Amount" with the cell under it: whichever the page shows, measured, said in the log
     const grid = () => R(p, () => { const th = [].find.call(document.querySelectorAll('th'), (x) => x.offsetParent && /^Line Amount/.test(x.textContent.trim())); if (!th) return null; const tr = th.closest('table').querySelector('tbody tr'), td = tr && tr.children[th.cellIndex]; if (!td) return { mode: 'grid-empty' };
       td.scrollIntoView({ block: 'center', inline: 'center' }); return { mode: 'grid', rect: window.__R.rc(td.getBoundingClientRect()), head: window.__R.rc(th.getBoundingClientRect()), value: td.textContent.trim() }; });

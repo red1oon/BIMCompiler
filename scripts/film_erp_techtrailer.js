@@ -21,6 +21,7 @@
 //       FirstCo owner login → customer → vendor → product tax category → payment term → sales order → order line,
 //       ending at the first step the build cannot do yet (a GAP is filmed as a gap, with its measured cause).
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const { chromium } = require(require('os').homedir() + '/bim-ootb/tests/node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 
@@ -125,7 +126,6 @@ let curLang = 'en_US';
     fact('i18n.' + code, last(n0, /§I18N lang=/) || 'NO §I18N LINE'); await hold(250);
   }
   const NEWB = '#idmp-toolbar [data-tb="new"]';
-  const TAB = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
   const NEXT = '#idmp-toolbar button:text-is("▶")';
   async function openMenuById(menuId) {
     const chain = await page.evaluate(id => {
@@ -232,15 +232,15 @@ let curLang = 'en_US';
     L = nextLang(); await beat('s14', L, 'Project Line IfcWall'); await hclick('.posted-ov-x'); await hold(400); await setLang(L, 'session');
     // iDempiere's Project Line tab holds only phase-less lines (AD_Tab whereclause); the Hospital's 28 lines sit under
     //   its 7 phases AND their tasks → Phase (Architecture) → Task (MASON) → Task Line (TabLevel 3) → IfcWall
-    await hclick('#idmp-tabstrip .idmp-adtab[title="TabLevel 1 · C_ProjectPhase"]'); await page.waitForTimeout(1200);
+    await TABS.openTab(page, 'TabLevel 1 · C_ProjectPhase', { click: hclick }); await page.waitForTimeout(1200);
     const arch = await one("SELECT C_ProjectPhase_ID FROM C_ProjectPhase WHERE C_Project_ID=990000 AND Name='Architecture'");
     await gotoRecord(arch);
     // the trick: the Hospital's lines carry a task too → Task (MASON) → Task Line (TabLevel 3) → IfcWall
-    await hclick('#idmp-tabstrip .idmp-adtab[title="TabLevel 2 · C_ProjectTask"]'); await page.waitForTimeout(1200);
+    await TABS.openTab(page, 'TabLevel 2 · C_ProjectTask', { click: hclick }); await page.waitForTimeout(1200);
     const mason = await one("SELECT l.C_ProjectTask_ID FROM C_ProjectLine l JOIN M_Product p ON p.M_Product_ID=l.M_Product_ID WHERE l.C_Project_ID=990000 AND p.Value='IfcWall'");
     fact('task', mason + ' ' + await one('SELECT Name FROM C_ProjectTask WHERE C_ProjectTask_ID=' + Number(mason)));
     await gotoRecord(mason);
-    await hclick('#idmp-tabstrip .idmp-adtab[title="TabLevel 3 · C_ProjectLine"]'); await page.waitForTimeout(1200);
+    await TABS.openTab(page, 'TabLevel 3 · C_ProjectLine', { click: hclick }); await page.waitForTimeout(1200);
     fact('taskLines', await page.$eval('#idmp-status', e => e.innerText).catch(() => ''));
     const wall = await one("SELECT l.C_ProjectLine_ID FROM C_ProjectLine l JOIN M_Product p ON p.M_Product_ID=l.M_Product_ID WHERE l.C_Project_ID=990000 AND p.Value='IfcWall'");
     fact('wallLine', JSON.stringify(await page.evaluate(id => window.__idmpDb.exec('SELECT l.PlannedQty, l.PlannedAmt FROM C_ProjectLine l WHERE l.C_ProjectLine_ID=' + id)[0].values[0], wall)));

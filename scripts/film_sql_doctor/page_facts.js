@@ -3,6 +3,7 @@
 //   page's own § log; nothing is typed here. Sections: A as System (before / after the plugin start), B as GardenWorld Admin (the run, the finding, the opened record), C a mistake PLANTED on a copy in the page database
 //   (labelled planted: the doctor finds it), D the repair attempt through the ERP's own save. Each section writes `verdict` (PASS / INCONCLUSIVE with the reason): an INCONCLUSIVE beat is a beat the film cannot yet show, said here.
 'use strict';
+const TABS = require('../erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const fs = require('fs'), path = require('path'), http = require('http');
 const OOTB = process.env.OOTB, OUTF = path.resolve(process.argv[2] || 'page_facts.json'); if (!OOTB) { console.error('OOTB=<tree> required'); process.exit(1); }
 const PW = require(require(path.join(OOTB, 'witness_kit', 'paths.js')).nodeModule('playwright'));
@@ -46,7 +47,7 @@ const W = (ms) => new Promise((r) => setTimeout(r, ms)), F = { sections: {} }, L
   const D = F.sections.D = { attempted: false }; if (B.finding && B.finding.link && B.verdict === 'PASS') { try { D.attempted = true; const rid = B.finding.link.rid; D.record = rid; const pre = await runDoctor(pg, 'DOC-TOTALS'); D.before = pre.res && pre.res.summary; D.beforeFound = (/(\d+) findings/.exec(D.before || '') || [0, 0])[1];
     const n0 = logs.length; await pg.evaluate((rid) => { const a = [].find.call(document.querySelectorAll('.idmp-procresult a.pl-link'), (x) => Number(x.dataset.zoomRecord) === rid && /DOC-TOTALS/.test(x.textContent)); if (a) a.click(); }, rid); await W(2500);
     D.zoom = logs.slice(n0).map((x) => x.s).find((x) => /§ZOOM window=/.test(x)) || null;
-    await pg.evaluate(() => { const t = [].find.call(document.querySelectorAll('#idmp-tabstrip .idmp-adtab'), (e) => /^Order Line$/.test(e.textContent.trim())); if (t) t.click(); }); await W(2000);
+    await TABS.openTab(pg, 'Order Line'); await W(2000);
     await pg.evaluate(() => { const r = document.querySelector('#idmp-content tr[data-ad-record]'); if (r) r.click(); }); await W(1200);
     D.field = await pg.evaluate(() => { const i = document.querySelector('#idmp-inline-mount input[data-col="description"], #idmp-inline-mount textarea[data-col="description"]'); if (!i || i.disabled) return null; i.focus(); i.value = 'checked by the doctor run'; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); return { col: i.dataset.col, value: i.value }; }); await W(300);
     D.save = await pg.evaluate(() => { const b = document.querySelector('#idmp-toolbar [data-tb="save"]'); if (!b || b.disabled) return 'no save button'; b.click(); return 'clicked'; }); await W(2500);

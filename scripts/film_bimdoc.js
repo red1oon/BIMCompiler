@@ -8,6 +8,7 @@
 // Run:  OOTB=<read-only bim-ootb tree at origin/main> node scripts/film_bimdoc.js <outDir>      (env BEAT_MIN='{"b1":22.5,...}' = spoken length per beat, measured by the fitter; STOP_AFTER=<beat> to stop early)
 //   -> <outDir>/bimdoc_silent.mp4 + erp_film.log + erp_film.page.log. Never takes the GPU lock; never touches the shared bim-ootb checkout.
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const HOME = require('os').homedir();
 const { chromium } = require(process.env.PW || (HOME + '/bim-ootb/tests/node_modules/playwright'));
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), { execFileSync } = require('child_process');
@@ -151,9 +152,8 @@ const CARD_IDEA = CARDS.card, CARD_CH = CARDS.ch, CARD_END = CARDS.end;
       await page.evaluate(i => { const tr = document.querySelector('tr[data-ad-record="' + i + '"]'); const c = tr && tr.querySelector('.idmp-rowind'); if (c) c.click(); }, id); await sleep(1200); }
     return (await snap()).currentKey;
   }
-  const tabNames = () => page.evaluate(() => [...document.querySelectorAll('#idmp-tabstrip .idmp-adtab')].map(x => x.textContent.trim()));
-  const tabSel = (name) => '#idmp-tabstrip .idmp-adtab:text-is("' + name + '")';
-  const tabClickQ = async (name) => { await page.evaluate(n => { const t = [...document.querySelectorAll('#idmp-tabstrip .idmp-adtab')].find(x => x.textContent.trim() === n); if (t) t.click(); }, name); await sleep(1500); };
+  const tabNames = () => TABS.tabNames(page);
+  const tabClickQ = async (name) => { await TABS.openTab(page, name); await sleep(1500); };
   const mkOp = (t, f) => ({ key: t, table: t, verb: 'create', op_type: 'CRUD_CREATE', op_uuid: null, cas: null, fields: f, stdDefaults: null });
   const commitOps = (ops) => page.evaluate(o => new Promise(res => { const A = window.APP || {}, std = { actor: A.actor, clientId: A.clientId, orgId: A.orgId || 0 }; o.forEach(x => { if (x.stdDefaults === null) x.stdDefaults = std; }); window.__crud.applyOpGroup(o, r => res(r)); }), ops);
   const ID = {}; let PRJ = null; const PH = {}, TK = {}; let W_ID = 0, T_ID = 0; const PROJ_WIN = 130;
@@ -191,10 +191,10 @@ const CARD_IDEA = CARDS.card, CARD_CH = CARDS.ch, CARD_END = CARDS.end;
   async function ensureForm() { if (!(await page.$('.idmp-docfsm, #idmp-inline-mount .cfrow'))) { await hclick('#idmp-toolbar button[data-tb="toggle"]'); await page.waitForSelector('#idmp-inline-mount .cfrow, .idmp-docfsm', { timeout: 8000 }).catch(() => {}); await hold(700); } }
   async function formOf(id) { await pickRow(id); await ensureForm(); }   // the record's form (the BIM Document grid has no displayed columns in the dictionary, so the register is read through the form)
   async function walkTo(phaseName, taskName, tab, toLevel) {   // from the Project window with the project selected: Phase tab -> phase -> Task tab -> task -> (tab)
-    await hclick(tabSel('Phase')); await hold(600); await pickRow(PH[phaseName]);
+    await TABS.openTab(page, 'Phase', { click: hclick }); await hold(600); await pickRow(PH[phaseName]);
     if (toLevel === 'phase') return;
-    await hclick(tabSel('Task')); await hold(600); await pickRow(TK[taskName].id);
-    if (tab) { await hclick(tabSel(tab)); await hold(900); }
+    await TABS.openTab(page, 'Task', { click: hclick }); await hold(600); await pickRow(TK[taskName].id);
+    if (tab) { await TABS.openTab(page, tab, { click: hclick }); await hold(900); }
   }
   // v2 (ERP_IDEMPIERE_UX_PARITY.md §BIMDOC-ADPASS): progress and hours are COMPUTED COLUMNS of the Task/Phase grids; each grid load logs §AD-VIRTUAL tab= table= col= rows= values=[key:value,...]
   const virtLine = (n0, table, col) => lastLine(n0, new RegExp('^§AD-VIRTUAL tab=\\d+ table=' + table + ' col=' + col + ' rows='));
@@ -246,7 +246,7 @@ const CARD_IDEA = CARDS.card, CARD_CH = CARDS.ch, CARD_END = CARDS.end;
     await hold(3200);
     fact('before.ownStages', (await snap()).rows.length); fact('before.ownStages.sql', ownPh);
     await off(async () => { await tabClickQ('Task'); await selectRow(TK.Plans.id); await tabClickQ('BIM Document'); });
-    await hold(500); await hclick(tabSel('BIM Document')).catch(() => {}); await hold(2200);
+    await hold(500); await TABS.openTab(page, 'BIM Document', { click: hclick }).catch(() => {}); await hold(2200);
     const sn0 = await snap(); fact('before.registerRows', sn0.rows.length);
     if (sn0.rows.length !== 0) throw new Error('BEFORE is not empty: ' + sn0.rows.length);
     await hold(600); await endBeat(); await recOff();
@@ -269,7 +269,7 @@ const CARD_IDEA = CARDS.card, CARD_CH = CARDS.ch, CARD_END = CARDS.end;
     fact('b1.line', stLine); fact('b1.phasesCopied', kv(stLine, 'phases')); fact('b1.tasksCopied', kv(stLine, 'tasks')); fact('b1.category', kv(stLine, 'category')); fact('b1.ui', JSON.stringify(ures));
     await hclick('[data-procdlg-ok]').catch(() => {}); await hold(700);
     await beat('b1r', 'main', 'the project now has five phases');
-    await hclick(tabSel('Phase')); await hold(2000);
+    await TABS.openTab(page, 'Phase', { click: hclick }); await hold(2000);
     const phNow = Number((await rd("SELECT count(*) n FROM c_projectphase WHERE c_project_id=" + PRJ))[0].n);
     fact('b1.stagesNow', phNow); fact('b1.stagesBefore', ownPh);
     if (!stLine) { cut('b1', 'no §PROJECT-SETTYPE line'); }
@@ -304,12 +304,12 @@ const CARD_IDEA = CARDS.card, CARD_CH = CARDS.ch, CARD_END = CARDS.end;
     fact('b2.grid.columns', g2.th.join('|')); fact('b2.grid.filledCells', g2.rows.join('|'));
     await hold(1500);
     // the task itself counts its deliverables: the Task grid's computed column
-    const m2 = mark(); await hclick(tabSel('Task')); await hold(900); await toGrid();
+    const m2 = mark(); await TABS.openTab(page, 'Task', { click: hclick }); await hold(900); await toGrid();
     await showCol('BIM_Deliverables', 'b2'); await hold(1500);
     const regLine = virtLine(m2, 'C_ProjectTask', 'BIM_Deliverables');
     fact('b2.line', regLine); fact('b2.deliverables', virtOf(regLine, TK.Plans.id));
     if (!regLine) cut('b2', 'no §AD-VIRTUAL BIM_Deliverables line');
-    await hclick(tabSel('BIM Document')); await hold(900); await toGrid();   // back to the register: beat 3 attaches to a BIM Document, not to the task
+    await TABS.openTab(page, 'BIM Document', { click: hclick }); await hold(900); await toGrid();   // back to the register: beat 3 attaches to a BIM Document, not to the task
     if (STOP_AFTER === 'b2') { await endBeat(); await recOff(); throw STOP; }
 
     // ════════ beat 3 — the drawing attached (the generic Attachment dialog): name, size, fingerprint ════════
@@ -403,7 +403,7 @@ const CARD_IDEA = CARDS.card, CARD_CH = CARDS.ch, CARD_END = CARDS.end;
     await beat('b7', 'main', 'hours booked on the task');
     await hold(1500);
     const tabs7 = await tabNames(); fact('b7.tabs', tabs7.join('|'));
-    const lineTab = tabs7.find(t => /Line/i.test(t)); if (lineTab) { await hclick(tabSel(lineTab)); await hold(2200); }
+    const lineTab = tabs7.find(t => /Line/i.test(t)); if (lineTab) { await TABS.openTab(page, lineTab, { click: hclick }); await hold(2200); }
     const hq = await rd("SELECT qty FROM s_timeexpenseline WHERE c_projecttask_id=" + TK.Plans.id + " AND isactive<>'N'");
     fact('b7.lines.read', hq.length); fact('b7.total.read', hq.reduce((a, x) => a + Number(x.qty || 0), 0));
     await hold(1500);
@@ -422,7 +422,7 @@ const CARD_IDEA = CARDS.card, CARD_CH = CARDS.ch, CARD_END = CARDS.end;
     await showCol('BIM_Issued', 'b8'); await hold(900); await showCol('BIM_EarnedHours', 'b8'); await hold(1500);
     const tI = virtLine(m7, 'C_ProjectTask', 'BIM_Issued'), tN = virtLine(m7, 'C_ProjectTask', 'BIM_Deliverables'), tE = virtLine(m7, 'C_ProjectTask', 'BIM_EarnedHours');
     fact('b8.line.task', tI); fact('b8.task.issued', virtOf(tI, TK.Plans.id)); fact('b8.task.total', virtOf(tN, TK.Plans.id)); fact('b8.task.earned', virtOf(tE, TK.Plans.id));
-    const m8 = mark(); await hclick(tabSel('Phase')); await hold(900); await toGrid(); await showCol('BIM_Issued', 'b8p'); await hold(900); await showCol('BIM_EarnedHours', 'b8p'); await hold(1800);
+    const m8 = mark(); await TABS.openTab(page, 'Phase', { click: hclick }); await hold(900); await toGrid(); await showCol('BIM_Issued', 'b8p'); await hold(900); await showCol('BIM_EarnedHours', 'b8p'); await hold(1800);
     const pI = virtLine(m8, 'C_ProjectPhase', 'BIM_Issued'), pN = virtLine(m8, 'C_ProjectPhase', 'BIM_Deliverables'), pE = virtLine(m8, 'C_ProjectPhase', 'BIM_EarnedHours');
     fact('b8.line.phase', pI); fact('b8.phase.issued', virtOf(pI, PH.Concept)); fact('b8.phase.total', virtOf(pN, PH.Concept)); fact('b8.phase.earned', virtOf(pE, PH.Concept));
     fact('b8.stored.progress.columns', (await dq("SELECT count(*) FROM AD_Column c JOIN AD_Table t ON t.AD_Table_ID=c.AD_Table_ID WHERE c.ColumnName LIKE 'BIM\\_%' ESCAPE '\\' AND COALESCE(c.ColumnSQL,'')='' AND t.TableName IN ('C_ProjectTask','C_ProjectPhase')"))[0][0]);
@@ -474,7 +474,7 @@ const CARD_IDEA = CARDS.card, CARD_CH = CARDS.ch, CARD_END = CARDS.end;
       const shown = await page.evaluate(() => ({ docno: (document.querySelector('#idmp-inline-mount input[data-col="documentno"]') || {}).value, grand: (document.querySelector('#idmp-inline-mount input[data-col="grandtotal"]') || {}).value }));
       fact('b9.invoice.shown', JSON.stringify(shown)); fact('b9.invoice.current', sn9.currentKey);
       await hold(1500); const invTabs = await tabNames(); fact('b9.invoice.tabs', invTabs.join('|'));
-      if (invTabs.find(t => /^Invoice Line$/i.test(t))) { await hclick(tabSel(invTabs.find(t => /^Invoice Line$/i.test(t)))); await hold(2800); }
+      if (invTabs.find(t => /^Invoice Line$/i.test(t))) { await TABS.openTab(page, /^Invoice Line$/i, { click: hclick }); await hold(2800); }
     }
     if (STOP_AFTER === 'b9') { await endBeat(); await recOff(); throw STOP; }
 
@@ -495,10 +495,10 @@ const CARD_IDEA = CARDS.card, CARD_CH = CARDS.ch, CARD_END = CARDS.end;
     await recOn('after'); await beat('after', 'after', 'the same project: register and computed progress');
     await hold(900); await toGrid(); await hold(2200);
     const snA = await snap(); fact('after.registerRows.Plans', snA.rows.length);
-    const mA = mark(); await hclick(tabSel('Task')); await hold(900); await toGrid(); await showCol('BIM_Issued', 'after'); await hold(1500);
+    const mA = mark(); await TABS.openTab(page, 'Task', { click: hclick }); await hold(900); await toGrid(); await showCol('BIM_Issued', 'after'); await hold(1500);
     const aTI = virtLine(mA, 'C_ProjectTask', 'BIM_Issued'), aTN = virtLine(mA, 'C_ProjectTask', 'BIM_Deliverables');
     fact('after.line.task', aTI); fact('after.task.issued', virtOf(aTI, TK.Plans.id)); fact('after.task.total', virtOf(aTN, TK.Plans.id));
-    const mP = mark(); await hclick(tabSel('Phase')); await hold(900); await toGrid(); await showCol('BIM_Issued', 'afterp'); await hold(1500);
+    const mP = mark(); await TABS.openTab(page, 'Phase', { click: hclick }); await hold(900); await toGrid(); await showCol('BIM_Issued', 'afterp'); await hold(1500);
     const aPI = virtLine(mP, 'C_ProjectPhase', 'BIM_Issued'), aPN = virtLine(mP, 'C_ProjectPhase', 'BIM_Deliverables');
     fact('after.line.phase', aPI); fact('after.phase.issued', virtOf(aPI, PH.Concept)); fact('after.phase.total', virtOf(aPN, PH.Concept));
     await hold(2500); await endBeat(); await recOff();

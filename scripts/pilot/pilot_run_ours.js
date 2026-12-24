@@ -2,6 +2,7 @@
 // pilot_run_ours.js <scenario.json> <out.json> — run the SAME scenario steps through OUR ERP's UI (pilot_ours.js) and dump the
 // op-log delta (every signed op our ERP wrote) + per-step field set results. Fields the form cannot take are reported, not faked.
 'use strict';
+const TABS = require('../erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const fs = require('fs'), O = require('./pilot_ours');
 (async () => {
   const sc = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); const out = { steps: [], ops: [], fieldGaps: [], errs: [] };
@@ -16,7 +17,7 @@ const fs = require('fs'), O = require('./pilot_ours');
         if (ui.tab) {   // detail tab: select the parent record in the master grid first, then the tab
           await o.page.evaluate((pid) => { const tr = [...document.querySelectorAll('.idmp-grid tbody tr[data-ad-record]')].find(x => Number(x.getAttribute('data-ad-record')) === pid); if (tr) tr.click(); }, ids[ui.parent]);
           await o.page.waitForTimeout(900);
-          await o.page.click('#idmp-tabstrip >> text=' + ui.tab); await o.page.waitForTimeout(900);
+          await TABS.openTab(o.page, ui.tab); await o.page.waitForTimeout(900);
         }
         await O.clickNew(o);
         const res = {}; const order = Object.keys(s.fields);

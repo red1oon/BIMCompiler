@@ -1,5 +1,6 @@
 // ⚠ DO NOT REMOVE — twin sales-order gesture recorder (ERP_FRIENDLY_OPS_LENS §3 flow a). Derived from bim-ootb erp/tests/poc_depth_cycle_live.js (D1-D3). G = clicks+selects+typed, same unit as so_flow.js. READ THE LOG; verdict from §MODEL-DOCACTION + tables, not exit code.
 'use strict';
+const TABS = require('../erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 // Run: node tests/poc_depth_cycle_live.js 2>&1 | tee tests/poc_depth_cycle_live.log        (cwd = bim-ootb/erp)
 'use strict';
 const { chromium } = require(process.env.PW || (require('os').homedir() + '/bim-ootb/tests/node_modules/playwright'));
@@ -56,12 +57,12 @@ const ok = (id, name, cond, detail) => { console.log((cond ? '  ✅ ' : '  ❌ '
   ok('D1b', 'the sequence number is allocated at save (PO.saveNew)', s1.some(l => /§DOCNO table=c_order docno=\d+ .*via=ModelTrade\.MSequence/.test(l)), (s1.filter(l => /§DOCNO /.test(l)).pop() || '').slice(0, 130));
 
   // line: Mulch × 1
-  await hc('#idmp-tabstrip .idmp-adtab[title="TabLevel 1 · C_OrderLine"]'); await pg.waitForTimeout(1200);
+  await TABS.openTab(pg, 'TabLevel 1 · C_OrderLine', { click: hc }); await pg.waitForTimeout(1200);
   await hc(NEWB); await pg.waitForTimeout(900);
   await pick('m_product_id', new RegExp(process.env.PRODRE || 'Mulch')); await pg.waitForTimeout(800);
   GT.type++; await pg.fill(F('qtyentered'), '1'); await pg.locator(F('qtyentered')).first().blur().catch(() => {}); await pg.waitForTimeout(600);
   await hc('#idmp-toolbar [title^="Save"]'); await pg.waitForTimeout(2000);
-  await hc('#idmp-tabstrip .idmp-adtab[title="TabLevel 0 · C_Order"]'); await pg.waitForTimeout(1000);
+  await TABS.openTab(pg, 'TabLevel 0 · C_Order', { click: hc }); await pg.waitForTimeout(1000);
  
 
   // ── D2/D3 · Complete

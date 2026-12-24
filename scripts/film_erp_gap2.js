@@ -7,6 +7,7 @@
 // §-log first — READ <out>/erp_film.log (beats + facts) and <out>/erp_film.page.log before any conclusion. Exit code is not evidence.
 // Run:  [ERP_REPO=<worktree>] [ONLY_LANG=th_TH] [BEAT_MIN='{"n1":9.1,…}'] node scripts/film_erp_newclient.js <outDir>   → <outDir>/erp_film_nc.mp4 (24 fps, 1920×1080)
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const { chromium } = require(require('os').homedir() + '/bim-ootb/tests/node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 
@@ -102,7 +103,6 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await page.mouse.down(); await hold(60); await page.mouse.up(); await hold(280);
   }
   const NEWB = '#idmp-toolbar [data-tb="new"]';
-  const TAB = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
   const NEXT = '#idmp-toolbar button:text-is("▶")';
   async function openMenuById(menuId) {
     const chain = await page.evaluate(id => {
@@ -385,7 +385,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await unledger(); await beat('g9b', 'en', 'live: one swept case - new Product Category, Accounting tab');
     await hold(900); await hclick(NEWB); await hold(900);
     await htype(F('value'), 'FILM-PC1'); await htype(F('name'), 'Film Product Category'); await hold(800);
-    const n0 = PAGELOG.length; await hclick(TAB('M_Product_Category_Acct')); await hold(2000);
+    const n0 = PAGELOG.length; await TABS.openTab(page, { table: 'M_Product_Category_Acct' }, { click: hclick }); await hold(2000);
     fact('acct.rows', await page.$$eval('.idmp-grid tbody tr[data-ad-record]', e => e.length)); fact('acct.status', await status());
     fact('acct.log', (PAGELOG.slice(n0 - 5).filter(l => /§MASTER-ACCT m_product_category_acct/.test(l)).pop() || 'NO §MASTER-ACCT LINE').replace(/^.*§MASTER-ACCT/, '§MASTER-ACCT'));
     for (let i = 0; i < 2; i++) { await glide('.idmp-grid tbody tr[data-ad-record] >> nth=' + i); await hold(1500); }

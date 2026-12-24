@@ -6,6 +6,7 @@
 // §-log first — READ <out>/erp_film.log (beats + facts) and <out>/erp_film.page.log before any conclusion. Exit code is not evidence.
 // Run:  [ERP_REPO=<worktree>] [BEAT_MIN='{"s01":9.1,…}'] node scripts/film_erp_depthcycle.js <outDir>   → <outDir>/erp_film_depth.mp4 (24 fps, 1920×1080)
 'use strict';
+const TABS = require('./erp_tabs.js');   // the window's tabs: the pane and the path row (the tab strip is gone, bim-ootb #4337)
 const { chromium } = require(require('os').homedir() + '/bim-ootb/tests/node_modules/playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 
@@ -102,7 +103,6 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await page.mouse.down(); await hold(60); await page.mouse.up(); await hold(280);
   }
   const NEWB = '#idmp-toolbar [data-tb="new"]';
-  const TAB = (table) => '#idmp-tabstrip .idmp-adtab[title$="· ' + table + '"]';
   const NEXT = '#idmp-toolbar button:text-is("▶")';
   async function openMenuById(menuId) {
     const chain = await page.evaluate(id => {
@@ -201,7 +201,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     fact('docnoAllocated', last(n1, /§DOCNO table=c_order/)); await hold(800);
 
     await beat('s03', 'en', 'Order line: Mulch x 1');
-    await hclick('#idmp-tabstrip .idmp-adtab[title="TabLevel 1 · C_OrderLine"]'); await hold(1000);
+    await TABS.openTab(page, 'TabLevel 1 · C_OrderLine', { click: hclick }); await hold(1000);
     await hclick(NEWB); await hold(900);
     await hselect(F('m_product_id', 'select'), (await optBy('m_product_id', /Mulch/)).v); await hold(700);
     fact('line', JSON.stringify(await page.$$eval('#idmp-inline-mount input[data-col]', e => e.map(x => x.getAttribute('data-col') + '=' + x.value).filter(t => /^(qtyentered|priceentered|linenetamt)=/.test(t)))));
@@ -209,7 +209,7 @@ const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc'))
     await hclick(SAVEB); await page.waitForTimeout(1800);
 
     await beat('s04', 'en', 'Complete: one signed group');
-    await hclick('#idmp-tabstrip .idmp-adtab[title="TabLevel 0 · C_Order"]'); await hold(900);
+    await TABS.openTab(page, 'TabLevel 0 · C_Order', { click: hclick }); await hold(900);
     await hclick('#idmp-toolbar [data-tb="toggle"]'); await hold(900);
     fact('docActions', JSON.stringify(await page.$$eval('[data-doc-action]', e => e.map(x => x.getAttribute('data-doc-action')))));
     n1 = PAGELOG.length; await hclick('[data-doc-action="CO"]'); await page.waitForTimeout(4200);
