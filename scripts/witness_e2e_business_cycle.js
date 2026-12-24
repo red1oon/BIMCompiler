@@ -56,18 +56,18 @@ const WH = '103', PROD = '130', VENDOR = '120', results = [];
       if (Number(l.qtyordered) !== 2 || String(l.c_order_id) !== String(id.so)) r.result = 'FAIL'; return r;
     });
     await stage(2, [1], async () => {
-      const p = process.env.W5_BREAK ? { fills: {}, line: '§W5_BREAK not run', commit: '' } : await o.run(118, { M_Warehouse_ID: WH, C_BPartner_ID: '112' });
+      const p = process.env.W5_BREAK ? { fills: {}, line: '§W5_BREAK not run', commit: '' } : await o.process(118, { M_Warehouse_ID: WH, C_BPartner_ID: '112' });
       const s = await o.sql('SELECT m_inout_id, documentno, docstatus, movementtype FROM m_inout WHERE c_order_id=' + id.so), l = s.length ? await o.sql('SELECT m_product_id, movementqty, c_orderline_id FROM m_inoutline WHERE m_inout_id=' + s[0].m_inout_id) : [];
       return { result: s.length === 1 && s[0].docstatus === 'CO' && l.length === 1 && Number(l[0].movementqty) === 2 ? 'PASS' : 'FAIL', detail: 'Generate Shipments ' + J(p.fills) + ' shipment=' + J(s) + ' lines=' + J(l) + ' ' + p.line.slice(0, 220) + ' ' + p.commit.slice(0, 160) };
     });
     await stage(3, [1], async () => {
-      const p = await o.run(119, { C_Order_ID: String(id.so) });
-      const i = await o.sql('SELECT c_invoice_id, documentno, docstatus, grandtotal, issotrx FROM c_invoice WHERE c_order_id=' + id.so), l = i.length ? await o.sql('SELECT m_product_id, qtyinvoiced, priceactual FROM c_invoiceline WHERE c_invoice_id=' + i[0].c_invoice_id) : [];
-      return { result: i.length === 1 && i[0].docstatus === 'CO' && l.length === 1 && Number(l[0].qtyinvoiced) === 2 ? 'PASS' : 'FAIL', detail: 'Generate Invoices ' + J(p.fills) + ' invoice=' + J(i) + ' lines=' + J(l) + ' ' + p.line.slice(0, 220) + ' ' + p.commit.slice(0, 160) };
+      const p = await o.process(119, { C_Order_ID: String(id.so) });
+      const i = await o.sql('SELECT c_invoice_id, documentno, docstatus, grandtotal, issotrx FROM c_invoice WHERE c_order_id=' + id.so), l = i.length ? await o.sql('SELECT m_product_id, qtyinvoiced, priceactual, isdescription, description FROM c_invoiceline WHERE c_invoice_id=' + i[0].c_invoice_id) : [], g = l.filter((x) => x.isdescription !== 'Y');   // InvoiceGenerate also writes a comment line naming the shipment (:createLine), as legacy
+      return { result: i.length === 1 && i[0].docstatus === 'CO' && g.length === 1 && Number(g[0].qtyinvoiced) === 2 ? 'PASS' : 'FAIL', detail: 'Generate Invoices ' + J(p.fills) + ' invoice=' + J(i) + ' lines=' + J(l) + ' ' + p.line.slice(0, 220) + ' ' + p.commit.slice(0, 160) };
     });
     await stage(4, process.env.W5_BREAK ? [1] : [2], async () => { const now = await onHand(); return { result: now === stock0 - 2 ? 'PASS' : 'FAIL', detail: 'on hand product=' + PROD + ' warehouse=' + WH + ' before=' + stock0 + ' after=' + now + ' shipped=2' }; });
     await stage(5, [], async () => {
-      const p = await o.run(53267, { M_Warehouse_ID: WH }); if (!p.ok) return { result: p.line === 'not run' ? 'ABSENT' : 'FAIL', detail: 'Replenish Report ' + J(p.fills) + ' ' + p.line };
+      const p = await o.process(53267, { M_Warehouse_ID: WH }); if (!p.ok) return { result: p.line === 'not run' ? 'ABSENT' : 'FAIL', detail: 'Replenish Report ' + J(p.fills) + ' ' + p.line };
       const t = await o.sql('SELECT m_product_id AS p, qtyonhand AS h, qtyreserved AS r, qtyordered AS o, level_min AS mn, level_max AS mx, qtytoorder AS q, replenishtype AS t FROM t_replenish WHERE m_warehouse_id=' + WH), sig = t.filter((x) => Number(x.q) > 0);
       // type 1 = reorder below the minimum: such a product must be signalled, one at or above it must not
       const wrong = t.filter((x) => String(x.t) === '1' && (Number(x.h) - Number(x.r) + Number(x.o) <= Number(x.mn)) !== Number(x.q) > 0);
@@ -92,9 +92,9 @@ const WH = '103', PROD = '130', VENDOR = '120', results = [];
       const r = await complete('C_Invoice', null, id.vi), po = await o.sql('SELECT qty, m_inoutline_id FROM m_matchpo WHERE c_orderline_id=' + id.pol + ' AND m_inoutline_id=' + id.rcl), inv = await o.sql('SELECT qty, m_inoutline_id FROM m_matchinv WHERE m_inoutline_id=' + id.rcl);
       if (!po.length || inv.length !== 1 || Number(inv[0].qty) !== 5) r.result = 'FAIL';
       // the sales generator must not offer a purchase order (its parameter's own validation rule: IsSOTrx='Y')
-      await o.page.goto(o.base + '/erp/idempiere.html?login=GardenAdmin&process=119', { waitUntil: 'load' }); await o.page.waitForSelector('[data-proc-param="C_Order_ID"]', { timeout: 40000 }); await o.wait(800);
+      await o.fromMenu(119, 'P');
       const offered = await o.page.$$eval('[data-proc-param="C_Order_ID"] option', (e) => e.map((x) => x.value)), leak = offered.indexOf(String(id.po)) >= 0; if (leak) r.result = 'FAIL';
-      r.detail += ' M_MatchPO=' + J(po) + ' M_MatchInv=' + J(inv) + ' the purchase order offered by Generate Invoices=' + leak + ' of ' + offered.filter(Boolean).length; return r;
+      r.detail += ' M_MatchPO=' + J(po) + ' M_MatchInv=' + J(inv) + ' the purchase order offered by Generate Invoices=' + (offered.filter(Boolean).length ? leak + ' of ' + offered.filter(Boolean).length : 'not judged, the list is empty'); return r;
     });
   } catch (e) { threw = e.stack; console.log('🔴 HARNESS THREW: ' + threw); } finally { await o.close(); }
   console.log('\n═══ SUMMARY ═══\n'); results.forEach((r, n) => console.log('   Stage ' + n + ' (' + NAMES[n - 1] + '): ' + r.result));

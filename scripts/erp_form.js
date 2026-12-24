@@ -36,7 +36,7 @@ function on(page, lines) {
     else { await l.fill(String(v)); await l.blur(); }
     await page.waitForTimeout(350); return 'ok';
   };
-  o.fillAll = async (vals) => { const r = []; for (const c of Object.keys(vals)) r.push(c + '=' + (await o.fill(c, vals[c]))); console.log('   §ERP_FORM fills ' + r.join(' ')); return r; };
+  o.fillAll = async (vals) => { const r = []; for (const c of Object.keys(vals)) if (vals[c] !== undefined) r.push(c + '=' + (await o.fill(c, vals[c]))); console.log('   §ERP_FORM fills ' + r.join(' ')); return r; };
   o.openWindow = async (win, base) => { await page.goto(base + '/erp/idempiere.html?login=GardenAdmin&window=' + win, { waitUntil: 'load' }); await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 40000 }); await page.waitForTimeout(900); };
   // New. A tab without rows opens on an inserted record already (legacy: AbstractADWindowContent initQueryOnNew): then there is nothing to press.
   o.newRecord = async () => {
@@ -56,8 +56,9 @@ function on(page, lines) {
     console.log('   §ERP_FORM saved table=' + key + ' the form stands on id=' + r.id + ' documentno=' + r.documentno + ' status="' + r.status + '"'); return r;
   };
   // a header typed into its window and saved: the form must then show the number that was typed. -> the record's key
+  //   The number is typed last: choosing a numbered document type writes its own next number into the field (CalloutOrder.docType), as in legacy.
   o.document = async (win, table, vals, base) => {
-    await o.openWindow(win, base || o.base); await o.newRecord(); await o.fillAll(vals); const r = await o.save(table);
+    await o.openWindow(win, base || o.base); await o.newRecord(); await o.fillAll(Object.assign({}, vals, { documentno: undefined })); await o.fillAll({ documentno: vals.documentno }); const r = await o.save(table);
     if (!r.committed) throw new Error(table + ' did not save: ' + r.reason);
     if (r.id == null || r.documentno !== vals.documentno) throw new Error('after Save the form shows ' + table + ' ' + r.documentno + ' (key ' + r.id + '), not the one typed (' + vals.documentno + ')');
     return r.id;
@@ -72,9 +73,16 @@ function on(page, lines) {
     const r = { ran, ok: /CRUD process committed/.test(l || ''), shown: await o.value('docstatus'), line: l || 'no answer' };
     console.log('   §ERP_FORM action=' + code + ' table=' + key + ' offered=' + ran + ' documentStatus=' + r.shown + ' ' + (r.line || '').slice(0, 220)); return r;
   };
+  // a menu entry ('W' window, 'P' / 'R' process) by the one search box, as a user reaches it: the name typed, its row picked. The page is not reloaded.
+  o.fromMenu = async (id, action) => {
+    const col = action === 'W' ? 'AD_Window_ID' : 'AD_Process_ID', m = await page.evaluate(([k, i]) => { const r = window.__idmpDb.exec('SELECT AD_Menu_ID, Name FROM AD_Menu WHERE ' + k + '=' + Number(i) + " AND IsActive='Y'"); return (r.length ? r[0].values : []).filter((x) => document.querySelector('#idmp-tree .idmp-row.leaf[data-menu-id="' + x[0] + '"]'))[0]; }, [col, id]);
+    if (!m) throw new Error('the menu has no entry for ' + col + ' ' + id);
+    await page.fill('#idmp-search', m[1]); const row = '#idmp-gpop .gs-row[data-menu-id="' + m[0] + '"] .nm'; await page.waitForSelector(row, { timeout: 8000 }); await page.click(row);
+    await page.waitForSelector(action === 'W' ? '#idmp-toolbar [data-tb="new"]' : '[data-proc-param]', { timeout: 40000 }); await page.waitForTimeout(900); return m[0];
+  };
   // a menu process with its own parameter form: every value goes into the control the form shows. -> { ok, line, commit, fills }
-  o.process = async (id, base, params) => {
-    await page.goto(base + '/erp/idempiere.html?login=GardenAdmin&process=' + id, { waitUntil: 'load' }); await page.waitForSelector('[data-proc-param]', { timeout: 40000 }); await page.waitForTimeout(800);
+  o.process = async (id, params) => {
+    await o.fromMenu(id, 'P');
     const fills = {};
     for (const c of Object.keys(params)) { const l = page.locator('[data-proc-param="' + c + '"]').first(); if (!(await l.count())) { fills[c] = 'absent'; continue; }
       const op = await l.evaluate((e) => (e.options ? Array.from(e.options).map((x) => x.value) : null)); if (op && op.indexOf(String(params[c])) < 0) { fills[c] = 'no-option of ' + op.filter(Boolean).length; continue; }
@@ -103,8 +111,8 @@ async function start(opts) {
   const srv = http.createServer((q, r) => { const f = path.join(R, decodeURIComponent(q.url.split('?')[0])); fs.stat(f, (e, s) => { if (!f.startsWith(R) || e || s.isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Content-Length': s.size }); fs.createReadStream(f).pipe(r); }); });
   await new Promise((r) => srv.listen(0, r));
   const { chromium } = require(process.env.PW || os.homedir() + '/bim-ootb/tests/node_modules/playwright'), browser = await chromium.launch({ args: ['--no-sandbox', '--disable-gpu'] }), page = await browser.newPage({ viewport: { width: 1440, height: 900 } }), lines = [], errs = [];
-  page.on('console', (m) => { const t = m.text(); lines.push(t); if (/^§/.test(t)) console.log('   [' + tag + '] ' + t); }); page.on('pageerror', (e) => errs.push(e.message)); page.on('dialog', (d) => { console.log('   [' + tag + '] ALERT: ' + d.message()); d.accept(); });
-  const o = on(page, lines); o.errs = errs; o.base = 'http://localhost:' + srv.address().port; o.root = R; o.open = (win) => o.openWindow(win, o.base); o.run = (id, params) => o.process(id, o.base, params); o.close = async () => { await browser.close(); srv.close(); };
+  page.on('console', (m) => { const t = m.text(); lines.push(t); if (/^§/.test(t)) console.log('   [' + tag + '] ' + t); }); page.on('pageerror', (e) => { errs.push(e.message); console.log('   [' + tag + '] PAGEERROR ' + String(e.stack || e).split('\n').slice(0, 5).join(' | ')); }); page.on('dialog', (d) => { console.log('   [' + tag + '] ALERT: ' + d.message()); d.accept(); });
+  const o = on(page, lines); o.errs = errs; o.base = 'http://localhost:' + srv.address().port; o.root = R; o.open = (win) => o.openWindow(win, o.base); o.close = async () => { await browser.close(); srv.close(); };
   console.log('§ERP_FORM tree=' + R + ' base=' + o.base); return o;
 }
 module.exports = { root, on, start, docAction, today };

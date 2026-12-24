@@ -32,13 +32,8 @@ const ok = (id, name, cond, detail) => { console.log((cond ? '  ✅ ' : '  ❌ '
   const onhand = async () => (await tip('SELECT COALESCE(SUM(qtyonhand),0) AS n FROM m_storageonhand WHERE m_product_id=' + PROD))[0].n;
 
   // open Sales Order (window 143) through the menu
-  const mid = await pg.evaluate((WIN) => { const r = window.__idmpDb.exec("SELECT AD_Menu_ID FROM AD_Menu WHERE Action='W' AND AD_Window_ID=" + WIN + " AND IsActive='Y'");
-    return (r.length ? r[0].values.map(x => x[0]) : []).find(i => document.querySelector('#idmp-tree .idmp-row.leaf[data-menu-id="' + i + '"]')); }, process.env.WIN || 143);
-  const chain = await pg.evaluate(id => { const leaf = document.querySelector('#idmp-tree .idmp-row.leaf[data-menu-id="' + id + '"]'); const out = []; let n = leaf.parentElement.parentElement;
-    while (n && n.id !== 'idmp-tree') { if (n.classList.contains('idmp-node')) out.unshift(n.querySelector(':scope > .idmp-row').getAttribute('data-menu-id')); n = n.parentElement; } return out; }, mid);
-  for (const id of chain) { const open = await pg.evaluate(i => { const r = document.querySelector('#idmp-tree .idmp-row[data-menu-id="' + i + '"]'); return r && r.parentElement.classList.contains('open'); }, id);
-    if (!open) await hc('#idmp-tree .idmp-row[data-menu-id="' + id + '"]'); }
-  await hc('#idmp-tree .idmp-row.leaf[data-menu-id="' + mid + '"]');
+  const S = F.on(pg, logs), openMenu = async (id, act) => { GT.type++; GT.click++; await S.fromMenu(id, act); };   // the one search box: the name typed, its row picked (2 gestures)
+  await openMenu(process.env.WIN || 143, 'W');
   const NEWB = '#idmp-toolbar [data-tb="new"]'; await pg.waitForSelector(NEWB); await pg.waitForTimeout(800);
 
   const G0={...GT}; const oh0 = await onhand(), tx0 = (await tip('SELECT COUNT(*) AS n FROM m_transaction'))[0].n;
@@ -76,20 +71,11 @@ const ok = (id, name, cond, detail) => { console.log((cond ? '  ✅ ' : '  ❌ '
   let payOk = null; let GP0 = { ...GT };
   if (process.env.PAY) {
     GP0 = { ...GT };
-    const openMenu = async (mid2) => {
-      const ch = await pg.evaluate(id => { const leaf = document.querySelector('#idmp-tree .idmp-row.leaf[data-menu-id="' + id + '"]'); const out = []; let n = leaf.parentElement.parentElement; while (n && n.id !== 'idmp-tree') { if (n.classList.contains('idmp-node')) out.unshift(n.querySelector(':scope > .idmp-row').getAttribute('data-menu-id')); n = n.parentElement; } return out; }, mid2);
-      for (const id of ch) { const open = await pg.evaluate(i => { const r = document.querySelector('#idmp-tree .idmp-row[data-menu-id="' + i + '"]'); return r && r.parentElement.classList.contains('open'); }, id); if (!open) await hc('#idmp-tree .idmp-row[data-menu-id="' + id + '"]'); }
-      await hc('#idmp-tree .idmp-row.leaf[data-menu-id="' + mid2 + '"]'); };
-    const openWin = async (wid) => { const mid2 = await pg.evaluate((w) => { const r = window.__idmpDb.exec("SELECT AD_Menu_ID FROM AD_Menu WHERE Action='W' AND AD_Window_ID="+w+" AND IsActive='Y'"); return (r.length ? r[0].values.map(x => x[0]) : []).find(i => document.querySelector('#idmp-tree .idmp-row.leaf[data-menu-id="' + i + '"]')); }, wid);
-      const ch = await pg.evaluate(id => { const leaf = document.querySelector('#idmp-tree .idmp-row.leaf[data-menu-id="' + id + '"]'); const out = []; let n = leaf.parentElement.parentElement; while (n && n.id !== 'idmp-tree') { if (n.classList.contains('idmp-node')) out.unshift(n.querySelector(':scope > .idmp-row').getAttribute('data-menu-id')); n = n.parentElement; } return out; }, mid2);
-      for (const id of ch) { const open = await pg.evaluate(i => { const r = document.querySelector('#idmp-tree .idmp-row[data-menu-id="' + i + '"]'); return r && r.parentElement.classList.contains('open'); }, id); if (!open) await hc('#idmp-tree .idmp-row[data-menu-id="' + id + '"]'); }
-      await hc('#idmp-tree .idmp-row.leaf[data-menu-id="' + mid2 + '"]'); await pg.waitForSelector(NEWB); await pg.waitForTimeout(800); };
-
     console.log('§TWIN_ORDER_ROW ' + JSON.stringify(await tip('SELECT issotrx AS so, docstatus AS s, c_doctype_id AS dt, c_doctypetarget_id AS dtt, deliveryrule AS dr, invoicerule AS ir, m_warehouse_id AS wh FROM c_order WHERE c_order_id < 0')));
     if (process.env.CHAIN) {   // legacy chain after Complete: Generate Shipments -> Generate Invoices (record-scoped order pickers), counted
       const G1 = { ...GT };
-      for (const [mn, tag, procId] of [[193, 'ship', 118], [192, 'inv', 119]]) {   // both through the GENERIC parameter form (verbatim ports)
-        const m0 = GT.click; await openMenu(mn); await pg.waitForSelector('[data-proc-param]', { timeout: 15000 }); await pg.waitForTimeout(800);
+      for (const [tag, procId] of [['ship', 118], ['inv', 119]]) {   // both through the GENERIC parameter form (verbatim ports)
+        const m0 = GT.click; await openMenu(procId, 'P');
         const oo = (await tip('SELECT c_order_id AS i, m_warehouse_id AS w, c_bpartner_id AS b FROM c_order WHERE c_order_id < 0 ORDER BY c_order_id DESC LIMIT 1'))[0];
         const setP = async (name, v) => { const t2 = await pg.$eval('[data-proc-param="' + name + '"]', e => e.tagName).catch(() => null); if (!t2) return;
           if (t2 === 'SELECT') await pg.evaluate(([n, val]) => { const e = document.querySelector('[data-proc-param="' + n + '"]'); if (!Array.from(e.options).some(o => o.value === String(val))) { const o = document.createElement('option'); o.value = String(val); o.text = String(val); e.appendChild(o); } e.value = String(val); }, [name, v]);
@@ -103,7 +89,7 @@ const ok = (id, name, cond, detail) => { console.log((cond ? '  ✅ ' : '  ❌ '
       console.log('§TWIN_CHAIN_GESTURES ' + ((GT.click + GT.select + GT.type) - (G1.click + G1.select + G1.type)));
     }
     GP0 = { ...GT };
-    await openWin(195); const menuClicks = GT.click - GP0.click;
+    await openMenu(195, 'W'); const menuClicks = GT.click - GP0.click;
     await hc(NEWB); await pg.waitForSelector('#idmp-inline-mount .cfrow'); await pg.waitForTimeout(800);
     await pick('ad_org_id', /^HQ/); await pick('c_bpartner_id', new RegExp(process.env.BP || 'Joe Block'));
     const inv = (await opts('c_invoice_id')).find(o => o.v === '-45' || /\(-\d+\)$/.test(o.t));

@@ -32,15 +32,7 @@ async function open(root, opts) {
   h.opts = (col) => pg.$$eval('#idmp-inline-mount select[data-col="' + col + '"] option', o => o.map(x => ({ v: x.value, t: x.text }))).catch(() => []);
   h.F = (c, t) => '#idmp-inline-mount ' + (t || 'input') + '[data-col="' + c + '"]';
   h.pick = async (col, re) => { const o = (await h.opts(col)).find(x => x.v && re.test(x.t)); if (!o) throw new Error('no option ' + col + ' ' + re); await pg.selectOption(h.F(col, 'select'), o.v); await pg.waitForTimeout(450); return o.t; };
-  h.openWindow = async (windowId) => {                                                           // open a window through the menu tree, folder by folder (poc_depth_cycle_live.js:42-48)
-    const mid = await pg.evaluate(w => { const r = window.__idmpDb.exec("SELECT AD_Menu_ID FROM AD_Menu WHERE Action='W' AND AD_Window_ID=" + w + " AND IsActive='Y'");
-      return (r.length ? r[0].values.map(x => x[0]) : []).find(i => document.querySelector('#idmp-tree .idmp-row.leaf[data-menu-id="' + i + '"]')); }, windowId);
-    const chain = await pg.evaluate(id => { const leaf = document.querySelector('#idmp-tree .idmp-row.leaf[data-menu-id="' + id + '"]'); const out = []; let n = leaf.parentElement.parentElement;
-      while (n && n.id !== 'idmp-tree') { if (n.classList.contains('idmp-node')) out.unshift(n.querySelector(':scope > .idmp-row').getAttribute('data-menu-id')); n = n.parentElement; } return out; }, mid);
-    for (const id of chain) { const open = await pg.evaluate(i => { const r = document.querySelector('#idmp-tree .idmp-row[data-menu-id="' + i + '"]'); return r && r.parentElement.classList.contains('open'); }, id);
-      if (!open) await h.hc('#idmp-tree .idmp-row[data-menu-id="' + id + '"]'); }
-    await h.hc('#idmp-tree .idmp-row.leaf[data-menu-id="' + mid + '"]'); await pg.waitForSelector('#idmp-toolbar [data-tb="new"]'); await pg.waitForTimeout(800); return mid;
-  };
+  h.openWindow = (windowId) => require('../erp_form.js').on(pg, logs).fromMenu(windowId, 'W');       // through the page's one search box
   return h;
 }
 module.exports = { open };

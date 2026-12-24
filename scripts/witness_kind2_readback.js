@@ -79,7 +79,7 @@ function rawOpsFor(page, opType, table) {
 // driver. procId/selAttr/docTable/lineTable/docPk/linePk describe the one that differs.
 async function runGenerator(o, cfg, orderId, stageNo) {
   var page = o.page, f = { committedOps: 0, rawDocs: 0, rawLines: 0, readableDocs: 0, readableLines: 0, result: 'FAIL', detail: '' };
-  var r = await o.run(cfg.procId, cfg.params);
+  var r = await o.process(cfg.procId, cfg.params);
   log('§K2RB-RUN proc=' + cfg.procId + ' params=' + JSON.stringify(r.fills) + ' ' + r.line + ' | ' + r.commit);
   f.detail = r.line + ' ' + r.commit;
   if (r.line === 'not run') { f.result = 'INCONCLUSIVE'; f.detail = 'the parameter form does not take ' + JSON.stringify(r.fills) + ' — nothing was run, so nothing was judged'; return f; }
@@ -152,10 +152,12 @@ async function runGenerator(o, cfg, orderId, stageNo) {
       // Every value EXTRACTED from the served seed's own completed Sales Order 108 and its line 124 —
       // the row renderOrderPicker already offers — so nothing here is chosen or invented:
       //   c_order 108: bpartner 118, bp_location 113 (its ONLY location), warehouse 103, pricelist 103,
-      //                doctypetarget 133 ('Standard Order', DocBaseType SOO, IsSOTrx Y), org 11
+      //                org 11. Its document type 133 is the On Credit Order (DocSubTypeSO WI): since the model port, completing
+      //                one writes its own shipment and invoice, as legacy, and leaves the generators nothing. So the order is a
+      //                Standard Order (132, SO), whose form shows Delivery Rule and Invoice Rule: Force and Immediate are typed.
       //   c_orderline 124: product 128, uom 100, tax 105, warehouse 103
       newSoId = await o.document(143, 'C_Order', { documentno: uniqDoc, c_bpartner_id: '118', c_bpartner_location_id: '113', dateordered: today, datepromised: today,
-        m_warehouse_id: '103', m_pricelist_id: '103', c_doctypetarget_id: '133', deliveryrule: 'F', invoicerule: 'I' });
+        m_warehouse_id: '103', m_pricelist_id: '103', c_doctypetarget_id: '132', deliveryrule: 'F', invoicerule: 'I' });
       await o.addLine('Order Line', 'C_OrderLine', { line: '10', m_product_id: '128', qtyentered: '3', c_uom_id: '100', priceentered: '21.59', c_tax_id: '105' });
       await o.tab('Order');
       var co = await o.act('C_Order', 'CO'), ok1 = co.ok && co.shown === 'CO', chip = co.shown;
