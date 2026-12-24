@@ -114,21 +114,34 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
   its list values, the windows that show it, every code layer on it with its line), `q @code-of-window`, `@window-of`,
   `@unported`, `--ad <saved tenant>`; `§AD_REF_W … same_as_hand_sql=9971/9971 staged_seen=8/8 … copied_rows=0 … red=2/2 …
   verdict=PASS`. Guides: JASAD Developer Guide §4.5, Technical Guide §7.2 and two lines of §4.
+- **LATER THE SAME DAY (roadmap letter W, V1b, B1b).** The owner asked whether Parity's and Modeller 2D's recent work breaks the
+  code insights: **it does not** (letter W: every gate PASS on six commits and on the open 2D draft). What it showed is the TOOL
+  falling behind: statements it could not judge 461 → 524 → 540, because it judged ERP statements against the seed file (402
+  tables) while the started app has 897. **V1b, merged** (bim-ootb #4338): the dictionary asks the started kernel for its schema;
+  unjudged 540 → **288**, `unknown-table` lines in the editor on those lanes' files 92 → 2, three real faults of ERP code told to
+  the Parity lane (its G14 to G16). `q @unported`'s parity trap and W-CF-QUERY's trap are in the traps below.
 
 **▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first). **Merges are bunched at the
 close** (owner 2026-12-22; standing rule below): build and commit locally, merge together at the end.
-1. **Check first what the close left:** the four bim-ootb pull requests are MERGED (#4325, #4328, #4327, and #4330 the `check` verb's witness; main `3e7721fd7`),
-   `~/bim-ootb` is fast-forwarded, the shared dictionary rebuilt and the add-on reinstalled for it (the owner reloads the window).
-   BIMCompiler #2149 is merged too (`1f0338964`); the last pull request of the close is the one that carries this line.
-2. **For the owner: nothing waits.** THE DOCS ARE PUBLISHED (his "yes", 2026-12-24 01:40 UTC, master `8d7e7ec14`, gh-pages
-   `7e962ad64`; `§GUARD result=PASS` live=1326 new=1326, canaries 200, both PDFs equal the checked ones; fetched back:
-   `/JASADDeveloperGuide/` holds "Ask the business dictionary", `/JASADTechnicalGuide/` "The Application Dictionary, asked live",
-   `/JASAD_ROADMAP/` letter V; `glassbowl_data.db` is no longer on gh-pages, so that trap is gone). **His "do advice" on the open
-   items, given the same day (he has not said otherwise, so they stand):** the 4D schedule files' saves (G2b B4) are NOT moved
-   now: fenced files, 2 saves of 95; revisit when the 4D lane next opens them · FILM 11 in other languages waits for V2, one
-   film for both, Malay first · the release ZIP stays with the release lane · the two editor commands proved through the stub
-   only (the walkthrough, *Run the witnesses of my change*) are left for his own first use, no headless editor harness.
-3. **V2, the AD in the editor** (roadmap letter V; the owner's idea continued): hover on a column in a SQL string, a list's values
+1. **Check first what the close left:** every pull request of the session is MERGED. bim-ootb: #4325, #4328, #4327 (V1), #4330
+   (the `check` verb's witness), #4334 (the root `CLAUDE.md`), #4338 (V1b); main `2867c7134`. BIMCompiler: #2149, #2157 (the
+   films' scripts and the course), and the one that carries this line. `~/bim-ootb` is fast-forwarded, the shared dictionary
+   rebuilt (it was OVERWRITTEN at noon by another lane's worktree: roadmap B1b is the cure), the add-on reinstalled (the owner
+   reloads the window).
+2. **For the owner.** (a) THE DOCS: published once on his "yes" (2026-12-24 01:40 UTC, master `8d7e7ec14`; guard PASS,
+   canaries 200, fetched back). **Since then the course gained exercises 1.10 and 3.7, the films table and "Watch first" lines,
+   and the guides gained V1 / V1b lines: NOT published; the new films' last cards name those exercises. Ask once, plainly.**
+   (b) THE FILMS OF THE DAY (`prompts/FILM_IMMERSIVE_SOFTWARE.md`, its last sections; built by one Opus agent in the Modeller 2D
+   film's format: the user's hand in the top-left strip, close-ups, "what this means"): `JASAD_Tutorial_09_Ask_The_Business_
+   Dictionary…v1`, `JASAD_Tutorial_10_What_Did_My_Change_Break…v2`, and the slow RECUT of case study 1 in two parts,
+   `JASAD_Case_Study_01_Part_1_Change_It…v3` and `…Part_2_Prove_It…v4` (all `~/Videos`, each 13 checks PASS). He got ONE
+   combined phone cut (`JASAD_Lessons_09_10_and_Case_Study_01_Combined…v2_mobile.mp4`, endings cut but the last). Waiting for:
+   his view of them; then he uploads, and the addresses go into `scripts/jasad_course/films.json` (`address`), then
+   `node scripts/jasad_course/gen_course.js --render`. No independent screenplay review was made (the house style asks for one).
+   **Next lesson, named by the gap table: 11 "Keep the old statement, then prove old equals new"** (the case study's Keep and
+   Write steps stand on no lesson). `~/.cache/film_jasad_case` (306 MB, FILM 11's old work files) is no longer needed: his word
+   to delete. (c) His advice-given items stand: the 4D saves not moved now · the release ZIP with the release lane.
+3. **B1b first, small** (roadmap: a dictionary belongs to the checkout it was built from; the shared one was overwritten a fifth time). **Then V2, the AD in the editor** (roadmap letter V; the owner's idea continued): hover on a column in a SQL string, a list's values
    offered after `= '`, F12 to a reference's table. First V0c (where a column is named outside SQL). The kernel cannot start
    inside the add-on: ask the verb as a child process and keep the answers for the session. Then V4 (`context` says which windows
    a file serves; the touch panel asks the AD and the generated `erp_model.gen.json` is deleted); V3 only if V0c shows a wrong value.

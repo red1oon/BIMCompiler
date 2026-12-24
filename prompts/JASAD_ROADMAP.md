@@ -2776,7 +2776,7 @@ copied_rows= no_ad_said= planted= red= verdict=`:
 **Deletion budget:** none yet (V4 deletes the generated copy). **Guide:** JASAD Developer Guide §4, "Ask the business dictionary";
 Technical Guide: `--ad`, the one reader, what is not in the AD.
 
-### V1b — The Code Dictionary judges ERP statements against the APP'S OWN database, not the seed file   (✅ BUILT, bim-ootb #4338: STATUS — V; found by the review of 2026-12-24, letter W)
+### V1b — The Code Dictionary judges ERP statements against the APP'S OWN database, not the seed file   (✅ MERGED, bim-ootb #4338 → `2867c7134`: STATUS — V; found by the review of 2026-12-24, letter W)
 **Measured on bim-ootb main `3e7721fd7`** (`~/.cache/jasad_ad/review_2026-12-24/unknown_probe.log`; the probe is
 `scripts/code_arch/unknown_probe.js`): `§UNKNOWN_PROBE unknown_rows=648 by_app={"viewer":121,"modeller":39,"erp":466,"common":22}
 no_table_rows=400 of_those_table_in_booted_kernel=277 kernel_tables=897 seed_tables=402 kernel_only=495` · the tables most
@@ -2857,7 +2857,7 @@ developer names with `--db`. Left until V1 to V4 show what the pattern is worth.
 
 ### STATUS — V (the builder appends here)
 - 2026-12-23: the idea measured and specced by the lead (twenty-sixth session). Nothing built.
-- **V1b ✅ BUILT, PR bim-ootb #4338** (issue #4332; 8 files, +222 / −15, no app file; one Opus builder, cut once by the usage limit
+- **V1b ✅ MERGED, bim-ootb PR #4338 → main `2867c7134`** (CI three jobs green on the synced head; on that tree, after a new Parity commit had raised main's count: `unknown_before=540 unknown_after=288 newly_judged=253 newly_exact=247 newly_partial=6 newly_diff=0 … same_as_kernel_explain=253/253 … red=2/2 verdict=PASS`, contracts 4 / 4, `§RATCHET_GATE … worse=0`; issue #4332; 8 files, +222 / −15, no app file; one Opus builder, cut once by the usage limit
   and resumed). The Code Dictionary judges ERP statements against the STARTED kernel's database (`scripts/lib/erp_schema.js`: the
   kernel in a child process, its `sqlite_master` out; the seed file is the fallback and `§CODE_DICT_REF` says which answered).
   `§CODE_DICT_ERP_SCHEMA kernel_tables=897 seed_tables=402 kernel_only=495 unknown_before=524 unknown_after=288 newly_judged=237
