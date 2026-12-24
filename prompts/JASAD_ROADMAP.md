@@ -16,6 +16,7 @@ that day on that tree; re-measure before quoting (`CODE_ARCHITECTURE_DESIGN.md` 
 | A3 | `impact --changed`: the witnesses a change should run (report only) | 2 Trust | ✅ #4201 | A2 |
 | B1 | `code-facts dict` honours a private output path | 4 One door | ✅ #4205 | nothing |
 | B2 | Modeller and ERP writers contracts in CI | 2 Trust | ✅ #4205 | tell live sessions once |
+| B1b | A dictionary belongs to the checkout it was built from: a build in one tree cannot overwrite another tree's (the shared one was overwritten again on 2026-12-24, by another lane's worktree) | 4 One door | READY, small | nothing |
 | C1 | `code-facts ratchet` + one baseline file | 2 Trust | ✅ #4207 | nothing |
 | C2 | The ratchet in CI: the dictionary may not read less after a PR | 2 Trust | ✅ #4216 | C1; tell live sessions once |
 | D1 | The dictionary windows: read-only (the tables staged as views, legacy `GridTab.java:155`), plain titles, tabs for steps / calls / fields | 4 One door | ✅ bim-ootb #4234 | tell live sessions once |
@@ -186,6 +187,26 @@ three exceed the fast tier's limit, keep ERP local and say so in `tests/ci_fast_
 modeller/ or erp/ needs its line in `<app>/questions.json`; `node scripts/gen_code_dict.js --app <app> --declare` adds it".
 **Witness:** the runner's own `§TABLE_CONTRACT app=modeller …` and `app=erp …` lines, both PASS, quoted in the PR; **red** (local):
 a scratch file that writes a declared table, `git add`ed, fails with the UNDECLARED line and exit 1 (remove it after).
+
+## B1b — A dictionary belongs to the checkout it was built from: no command overwrites another tree's   (READY; small; found again 2026-12-24)
+**The incident, the fifth of its kind.** 2026-12-24 12:05 local: the owner's shared dictionary (`~/.cache/bim_code_facts/code_facts.db`)
+read `root=/tmp/wt-ootb-lf-formfields head=d5c01f26c`: another lane's worktree had built over it (a `dict`, a `ratchet` or
+`check --ci` with no private path). Until it was rebuilt, every `q`, hover and completion in the owner's editor answered for
+that lane's branch, with only a "stale" line to say so. B1 gave a private path (`CODE_FACTS_DICT`); it depends on every session of
+every lane remembering it. A rule that depends on a habit of other lanes is not a rule.
+**Decided (session).** The default path is keyed by the tree: `~/.cache/bim_code_facts/<key>/code_facts.db`, `<key>` = a short hash
+of the checkout's real path (`git rev-parse --show-toplevel`). The shared checkout keeps reading where it reads today through ONE
+compatibility rule: a tree whose key file is missing and whose path is the one recorded in the old file's `CF_Meta.root` adopts
+it (moved, not copied). `CODE_FACTS_DICT` still wins when set. Every reader (the verbs, the add-on, `dev.js`, the witnesses'
+`dictFile()`) goes through `lib/code_dict.js` `dictFile()`: change that ONE function and grep that nothing else spells the path.
+The add-on shows the tree's own dictionary, so a worktree opened in the editor is right too.
+**Housekeeping, the disk is small:** a key folder whose tree no longer exists is removed by `code-facts dict` when it runs
+(`git worktree list` of the same repository is the list of live trees; a folder of another repository's tree is left alone).
+**Witness** `§CODE_DICT_HOME trees=2 own_written=Y other_untouched=Y (bytes and mtime the same) adopted=Y env_wins=Y stale_folder_removed=Y
+readers_through_one_function=<n>/<n> red=<n>/<n> verdict=`: two temporary git trees; `dict` in the second leaves the first's file
+byte-identical · **red:** the old default (one file) changes it · a reader that spells the path itself is found by a parse of
+`devtools/` and `scripts/` (planted: one).
+**Guide:** JASAD Technical Guide §1 (where the dictionary lives); the README's `dict` line; the lane's traps lose a line.
 
 ## C1 — `code-facts ratchet` + ONE baseline file   (READY)
 **Source.** `prompts/SCALE_SUSTAIN_RATCHETS.md` §ASSESSMENT 2026-12-19 ("still unowned, and worth doing", three groups) and the
