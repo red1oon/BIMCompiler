@@ -166,7 +166,7 @@ question. A row is `EXACT` only when both say the same.
 4. **Name the tables.** The tokenizer gives each table and its mode, `R`, `W` or `DDL`. When the table's own name is a run-time part, the row is `DYNAMIC` and
    SQLite is not asked.
 5. **Ask SQLite.** The statement is prepared with `EXPLAIN`, never run, on reference schemas: the building databases and the apps' own small databases
-   found on your machine, the ERP seed `erp/ad_seed.db`, and every table the code itself creates. The first schema that accepts it judges it. `EXPLAIN` lists which tables SQLite would
+   found on your machine, **the ERP's own database as the app starts it** (the started kernel is asked for its tables: the seed `erp/ad_seed.db`, its patch file and the boot overlays, 897 tables and views where the seed file alone has 402; when the kernel cannot start, the seed file answers and the `Â§CODE_DICT_REF` line says so), and every table the code itself creates. The first schema that accepts it judges it. `EXPLAIN` lists which tables SQLite would
    open for reading and for writing.
 6. **Compare.** The same tables: `EXACT`, or `PARTIAL` when a run-time fragment had to be left out. Different: `DIFF`. Not accepted by any schema: `UNKNOWN`, with
    the reason in `Why`. For a `CREATE` / `ALTER` / `DROP`, SQLite only confirms that the statement is sound; the tokenizer names the table.
@@ -456,6 +456,7 @@ object's fields: for those use *Find All References* of [JASAD Developer Guide Â
 |---|---|
 | A table name built while the program runs | a `DYNAMIC` row, listed and not guessed. The ERP's generic engine writes most tables that way, on purpose |
 | A statement no reference schema accepts | an `UNKNOWN` row with its reason |
+| A table the page creates and the headless kernel does not (the context-help tables: 19 columns on the page, 12 headless) | the statement is judged on the headless kernel's table |
 | A function passed as a value, or wired to an event | no row: "not proven", never "nobody calls it" |
 | The body of an SQL trigger | the trigger's own table only |
 | A property-set name built at run time, or passed to a helper such as `pset(db, guid, name)` | no row, and `q @pset-flow` says so |

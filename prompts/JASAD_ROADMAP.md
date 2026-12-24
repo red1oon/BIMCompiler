@@ -2770,7 +2770,7 @@ copied_rows= no_ad_said= planted= red= verdict=`:
 **Deletion budget:** none yet (V4 deletes the generated copy). **Guide:** JASAD Developer Guide §4, "Ask the business dictionary";
 Technical Guide: `--ad`, the one reader, what is not in the AD.
 
-### V1b — The Code Dictionary judges ERP statements against the APP'S OWN database, not the seed file   (READY; ONE Opus builder; found by the review of 2026-12-24, letter W)
+### V1b — The Code Dictionary judges ERP statements against the APP'S OWN database, not the seed file   (✅ BUILT, bim-ootb #4338: STATUS — V; found by the review of 2026-12-24, letter W)
 **Measured on bim-ootb main `3e7721fd7`** (`~/.cache/jasad_ad/review_2026-12-24/unknown_probe.log`; the probe is
 `scripts/code_arch/unknown_probe.js`): `§UNKNOWN_PROBE unknown_rows=648 by_app={"viewer":121,"modeller":39,"erp":466,"common":22}
 no_table_rows=400 of_those_table_in_booted_kernel=277 kernel_tables=897 seed_tables=402 kernel_only=495` · the tables most
@@ -2851,6 +2851,30 @@ developer names with `--db`. Left until V1 to V4 show what the pattern is worth.
 
 ### STATUS — V (the builder appends here)
 - 2026-12-23: the idea measured and specced by the lead (twenty-sixth session). Nothing built.
+- **V1b ✅ BUILT, PR bim-ootb #4338** (issue #4332; 8 files, +222 / −15, no app file; one Opus builder, cut once by the usage limit
+  and resumed). The Code Dictionary judges ERP statements against the STARTED kernel's database (`scripts/lib/erp_schema.js`: the
+  kernel in a child process, its `sqlite_master` out; the seed file is the fallback and `§CODE_DICT_REF` says which answered).
+  `§CODE_DICT_ERP_SCHEMA kernel_tables=897 seed_tables=402 kernel_only=495 unknown_before=524 unknown_after=288 newly_judged=237
+  newly_exact=231 newly_partial=6 newly_diff=0 lost=0 now_other_reason=0 still_no_table=111 still_tables=54
+  same_as_kernel_explain=237/237 fallback_said=3/3 planted=4/4 red=2/2 verdict=PASS`.
+  - Before / after, four apps: unknown 524 → **288** (`no_table` 335 → 111) · exact 4,099 → 4,330 · partial 108 → 114 · `diff=0`
+    both · `dynamic` 422 both. `advise --rules all` on the review's files: `unknown-table` 92 → **2** (both `elements_rtree`,
+    Viewer). The gate: 9 of 9 SAME (no ratchet counts "unknown": nothing accepted); the four contracts did not move.
+  - **Decided by the builder, kept:** tables the seed has load first, then the code's own CREATEs, then the tables only the start
+    adds · a table only the start adds has `Source` `db:ad_seed.db+boot` and lights as an ERP table in the touch panel · the kernel's
+    answer is kept with a digest of the 120 files its start read (2 s to ask, 0.05 s kept).
+  - **Found on the way:** sql.js keeps stack space for every `exec` that throws, so a process that builds repeatedly runs out
+    (176 KB lost per Modeller build on main; 0 now); it may reach the add-on after many saves (inferred, not measured) ·
+    W-CODE-DICT-COMMON's hand-pinned lines for `common/model_views.js` went stale when bim-ootb #4321 merged (fixed in the PR; it
+    is not a CI step, so nothing said so) · W-CODEFACTS-PANEL's row check did not allow a `common/` file (fixed).
+  - **Three faults of app code the list of still-refused statements showed, told to the Parity lane, none edited here:**
+    `erp/model_master.js:468` reads `c_paymentschedule` (the table is `C_PaySchedule`; the error is caught, so the check always
+    passes) · `erp/callouts/sqlfn.js:32` / `:510` read `M_Product_BOM` and `erp/processes/PackageCreate.js:38` reads
+    `X_PackageLineWeight` (the started kernel has neither) · `ws_kernel.load()` does not run the context-help overlay the page runs
+    (`ad_ctxhelp`: 12 columns headless, 19 on the page).
+  - **Limits:** `broken --tables` judges both sides on the working tree's kernel: a table only the start creates that loses a
+    column shows as already unknown, not as broken · 288 is this machine's number; a runner with no building database reads more
+    Viewer statements as unknown, so the count is not a gate · the new witness is not a CI step.
 - **V0 MEASURED, 2026-12-23** (the lead; python `sqlite3` on a scratch copy; bim-ootb main `b43ff0492`).
   - **V0a, the app's AD against the seed file.** The patch file applied statement by statement (3,839 statements, 3,836 taken,
     3 refused: `ALTER … ADD COLUMN` of a column the seed already has): `AD_Ref_List` 1,500 → 1,546 (+46), `AD_Tab` 1,135 → 1,136
