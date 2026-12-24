@@ -72,7 +72,8 @@ for bi, b in enumerate(N.BEATS):
             else: looks.append(dict(t=tm, boxes=[], view=FULL, band=L.get('band'), n=L.get('n')))
     plan.append(dict(b=b, seq=seq, evs=evs, nf=nf, t0=t0, looks=looks, until=last_hand + 0.6, near=[(max(0, q[0] - 0.2), q[1]) for q in typed(evs)] if t and b.get('near') else [])); print('§CUT beat=%s kind=%s start=%.3f D=%.3f take_s=%.2f held_s=%.2f voice_at=%.2f voice_s=%.2f' % (b['id'], b.get('card') or b.get('draw') or 'shot', t0, D, len(seq) / FPS, max(0, D - len(seq) / FPS), t0 + vs, vd)); t0 += D
 TOT = t0
-if DRY: print('§COMPOSE_DRY film=%.0fs fails=%s' % (TOT, fails)); sys.exit()
+if DRY: print('§COMPOSE_DRY film=%.0fs fails=%s' % (TOT, fails)); 
+if DRY and not os.environ.get('STILLS'): sys.exit()   # STILLS=<folder>: with DRY, one picture for each line said, to read the cut before it is built
 if fails: sys.exit('§COMPOSE_FAIL looks not found: %s' % fails)
 def cursor(d, x, y): d.polygon([(x + a * 1.15, y + c * 1.15) for a, c in [(0, 0), (0, 25), (6, 19), (11, 29), (15, 27), (10, 17), (18, 17)]], fill=(255, 255, 255), outline=(0, 0, 0))
 def cap(d, x, y, s, hot):
@@ -117,7 +118,10 @@ def footnote(im, b):   # which lesson this step builds on, by number and title: 
     if b.get('see'):
         d = ImageDraw.Draw(im); t = 'builds on ' + b['see']; w = d.textlength(t, font=C.F(20)); d.text((1880, SH + PH + 11), t, font=C.F(20), fill=C.GREY, anchor='ra')
         if w > 1500: C.over(t, 'footnote')
-silent = f'{W}/silent{EP}.mp4'; ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', str(FPS), '-i', '-', '-threads', '4', '-c:v', 'libx264', '-preset', 'veryfast' if DRAFT else 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', silent], stdin=subprocess.PIPE)
+class Null:
+    def write(self, b): pass
+STILLS = os.environ.get('STILLS')
+silent = f'{W}/silent{EP}.mp4'; ff = None if STILLS else subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', str(FPS), '-i', '-', '-threads', '4', '-c:v', 'libx264', '-preset', 'veryfast' if DRAFT else 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', silent], stdin=subprocess.PIPE)
 src = {}
 def pic(tn, i):
     if (tn, i) not in src:
@@ -140,7 +144,9 @@ def screen(tn, i, view, boxes, a):
 total = 0; ease = lambda t: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, t)))
 for p in plan:
     b = p['b']; kind = b.get('card'); base = getattr(C, kind)(N.CARDS) if kind else None; drawn = {}
+    want = {min(p['nf'] - 1, int((l['t'] + 1.4) * FPS)) for l in p['looks']} | {p['nf'] - 1} | ({int((p['near'][0][0] + 1.5) * FPS)} if p['near'] else set()) if STILLS else None
     for i in range(p['nf']):
+        if want is not None and i not in want: continue
         t = i / FPS
         if kind:
             q = min(1, (i + 1) / 10); im = base if q == 1 else Image.blend(Image.new('RGB', base.size, C.BG), base, q)
@@ -158,7 +164,9 @@ for p in plan:
                 im.paste(screen(b['take'], fr['i'], view, cur['boxes'] if cur else [], round(ease((t - cur['t'] - 0.25) / 0.5), 1) if cur else 0), (0, SH)); q = 1920 / (view[2] - view[0]); x, y = (fr['x'] - view[0]) * q, (fr['y'] - view[1]) * q
                 if not cur and 0 <= x < 1920 and 0 <= y < PH - 30: cursor(ImageDraw.Draw(im), x, SH + y)
             strip(im, p, i); band(im, p, cur, i); footnote(im, b)
+        if STILLS: im.resize((960, 540)).save(f'{STILLS}/{EP}_{total:03d}_{b["id"]}.png'); total += 1; continue
         ff.stdin.write(im.tobytes()); total += 1
+if STILLS: sys.exit('§STILLS %d in %s' % (total, STILLS))
 ff.stdin.close(); ff.wait()
 json.dump({'keys': keys, 'voice': voices, 'total': TOT, 'shown': shown}, open(f'{W}/plan{EP}.json', 'w')); json.dump(keys, open(f'{W}/keys{EP}.json', 'w'))
 kr = subprocess.run([sys.executable, HERE + '/keys.py', f'{W}/keys{EP}.json', '%.3f' % TOT, f'{W}/keys{EP}.wav'], capture_output=True, text=True); print(kr.stdout.strip())
