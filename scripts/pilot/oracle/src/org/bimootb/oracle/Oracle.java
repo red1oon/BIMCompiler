@@ -320,9 +320,59 @@ public class Oracle implements Runnable {
 		}
 	}
 
+	// §G5 (prompts/SQLiteIDEMPIERE.md §G5-SPEC): post one document inside the caller's trx, every schema of its client, with the schema settings the request forces (costingMethod, commitmentType:
+	//   UPDATE C_AcctSchema in the SAME trx + fresh MAcctSchema objects; the caller rolls back, no stored schema row changes). The CommitmentType the schemas really carried is echoed.
+	private static void postInTrx(Properties ctx, JSONObject req, String table, int tid, int id, String trxName, JSONObject o) throws Exception {
+		int client = DB.getSQLValue(trxName, "SELECT AD_Client_ID FROM " + table + " WHERE " + table + "_ID=?", id);
+		org.compiere.model.MAcctSchema[] ass = org.compiere.model.MAcctSchema.getClientAcctSchema(ctx, client);
+		boolean forced = false;
+		for (String[] f : new String[][] { { "costingMethod", "CostingMethod" }, { "commitmentType", "CommitmentType" } })
+			if (req.has(f[0])) { forced = true; DB.executeUpdateEx("UPDATE C_AcctSchema SET " + f[1] + "=? WHERE AD_Client_ID=? AND IsActive='Y'", new Object[] { req.getString(f[0]), client }, trxName); }
+		if (forced) {
+			org.compiere.model.MAcctSchema[] fresh = new org.compiere.model.MAcctSchema[ass.length];
+			for (int a = 0; a < ass.length; a++) fresh[a] = new org.compiere.model.MAcctSchema(ctx, ass[a].getC_AcctSchema_ID(), trxName);
+			ass = fresh;
+		}
+		JSONObject ct = new JSONObject();
+		for (org.compiere.model.MAcctSchema as : ass) ct.put(String.valueOf(as.getC_AcctSchema_ID()), String.valueOf(as.getCommitmentType()));
+		o.put("commitmentType", ct);
+		String err;
+		try { err = org.compiere.acct.DocManager.postDocument(ass, tid, id, true, req.optBoolean("repost", true), trxName); }
+		catch (Throwable e) { err = "EXC " + e.getClass().getSimpleName() + ": " + String.valueOf(e.getMessage()); }
+		o.put("error", err == null ? JSONObject.NULL : err);
+		o.put("posted", String.valueOf(DB.getSQLValueString(trxName, "SELECT Posted FROM " + table + " WHERE " + table + "_ID=?", id)));
+		o.put("facts", DB.getSQLValue(trxName, "SELECT COUNT(*) FROM Fact_Acct WHERE AD_Table_ID=? AND Record_ID=?", tid, id));
+		if (!req.optBoolean("facts", false)) return;
+		JSONArray fa = new JSONArray(); boolean all = req.optBoolean("allCols", false);
+		try (PreparedStatement ps = DB.prepareStatement("SELECT " + (all ? "*" : "C_AcctSchema_ID, Account_ID, AmtSourceDr, AmtSourceCr, AmtAcctDr, AmtAcctCr, Qty, M_Product_ID, Line_ID, C_Currency_ID") + " FROM Fact_Acct WHERE AD_Table_ID=? AND Record_ID=? ORDER BY C_AcctSchema_ID, Fact_Acct_ID", trxName)) {
+			ps.setInt(1, tid); ps.setInt(2, id);
+			try (ResultSet rs = ps.executeQuery()) {
+				ResultSetMetaData md = rs.getMetaData();
+				while (rs.next()) {
+					if (all) { JSONObject r = new JSONObject(); for (int c = 1; c <= md.getColumnCount(); c++) r.put(md.getColumnLabel(c).toLowerCase(), toJson(rs.getObject(c))); fa.put(r); }
+					else fa.put(new JSONObject().put("s", rs.getInt(1)).put("a", rs.getInt(2)).put("sdr", rs.getBigDecimal(3).toPlainString()).put("scr", rs.getBigDecimal(4).toPlainString()).put("dr", rs.getBigDecimal(5).toPlainString()).put("cr", rs.getBigDecimal(6).toPlainString()).put("qty", rs.getBigDecimal(7) == null ? "0" : rs.getBigDecimal(7).toPlainString()).put("p", rs.getInt(8)).put("l", rs.getInt(9)));
+				}
+			}
+		}
+		o.put("factRows", fa);
+	}
+	// sets: [{"table":T,"id":n,"values":{Col:v,..}}] = a variant of a stored document, written by plain UPDATE in the caller's rolled-back trx (names are checked against the dictionary)
+	private static void applySets(Properties ctx, JSONArray sets, String trxName) throws Exception {
+		for (int i = 0; sets != null && i < sets.length(); i++) {
+			JSONObject st = sets.getJSONObject(i); MTable t = MTable.get(ctx, st.getString("table"));
+			if (t == null) throw new IllegalArgumentException("no table " + st.getString("table"));
+			JSONObject vs = st.getJSONObject("values"); PO po = t.getPO(0, trxName);
+			for (String k : vs.keySet()) {
+				if (po.get_ColumnIndex(k) < 0) throw new IllegalArgumentException("no column " + t.getTableName() + "." + k);
+				int n = DB.executeUpdateEx("UPDATE " + t.getTableName() + " SET " + k + "=" + (vs.isNull(k) ? "NULL" : "?") + " WHERE " + t.getTableName() + "_ID=?", vs.isNull(k) ? new Object[] { st.getInt("id") } : new Object[] { fromPlain(po, k, vs.get(k)) instanceof Boolean ? ("Y".equals(vs.getString(k)) ? "Y" : "N") : fromPlain(po, k, vs.get(k)), st.getInt("id") }, trxName);
+				if (n != 1) throw new IllegalStateException("sets: " + t.getTableName() + " " + st.getInt("id") + " rows=" + n);
+			}
+		}
+	}
+
 	// §UDP-7: post existing pilot documents through the REAL DocManager.postDocument inside ONE transaction that is ROLLED BACK (Posted, Fact_Acct and
 	// the document are untouched afterwards). MNote is saved by Doc.post OUTSIDE that trx (null trx), so the op reads the notes it made and deletes them.
-	// req: table (name), ids [..], optional repost (default true). Result per id: error (postDocument's return), posted (column read in the trx), facts, notes[{msg,text}].
+	// req: table (name), ids [..], optional repost (default true), costingMethod, commitmentType, sets, facts, allCols (§G5, postInTrx / applySets above postdoc). Result per id: error (postDocument's return), posted (column read in the trx), facts, notes[{msg,text}].
 	private static JSONObject postdoc(Properties ctx, JSONObject req) throws Exception {
 		String table = req.getString("table");
 		MTable mt = MTable.get(ctx, table);
@@ -334,29 +384,9 @@ public class Oracle implements Runnable {
 			Trx trx = Trx.get(trxName, true);
 			JSONObject o = new JSONObject().put("id", id);
 			try {
-				int client = DB.getSQLValue(null, "SELECT AD_Client_ID FROM " + table + " WHERE " + table + "_ID=?", id);
-				org.compiere.model.MAcctSchema[] ass = org.compiere.model.MAcctSchema.getClientAcctSchema(ctx, client);
-				if (req.has("costingMethod")) {   // §UDP-7 costing sweep: every schema of the client posts with this method, inside the rolled-back trx
-					DB.executeUpdateEx("UPDATE C_AcctSchema SET CostingMethod=? WHERE AD_Client_ID=? AND IsActive='Y'", new Object[] { req.getString("costingMethod"), client }, trxName);
-					org.compiere.model.MAcctSchema[] fresh = new org.compiere.model.MAcctSchema[ass.length];
-					for (int a = 0; a < ass.length; a++) fresh[a] = new org.compiere.model.MAcctSchema(ctx, ass[a].getC_AcctSchema_ID(), trxName);
-					ass = fresh;
-				}
+				applySets(ctx, req.optJSONArray("sets"), trxName);
 				long t0 = System.currentTimeMillis();
-				String err;
-				try { err = org.compiere.acct.DocManager.postDocument(ass, tid, id, true, req.optBoolean("repost", true), trxName); }
-				catch (Throwable e) { err = "EXC " + e.getClass().getSimpleName() + ": " + String.valueOf(e.getMessage()); }
-				o.put("error", err == null ? JSONObject.NULL : err);
-				o.put("posted", String.valueOf(DB.getSQLValueString(trxName, "SELECT Posted FROM " + table + " WHERE " + table + "_ID=?", id)));
-				o.put("facts", DB.getSQLValue(trxName, "SELECT COUNT(*) FROM Fact_Acct WHERE AD_Table_ID=? AND Record_ID=?", tid, id));
-				if (req.optBoolean("facts", false)) {
-					JSONArray fa = new JSONArray();
-					try (PreparedStatement ps = DB.prepareStatement("SELECT C_AcctSchema_ID, Account_ID, AmtSourceDr, AmtSourceCr, AmtAcctDr, AmtAcctCr, Qty, M_Product_ID, Line_ID, C_Currency_ID FROM Fact_Acct WHERE AD_Table_ID=? AND Record_ID=? ORDER BY C_AcctSchema_ID, Fact_Acct_ID", trxName)) {
-						ps.setInt(1, tid); ps.setInt(2, id);
-						try (ResultSet rs = ps.executeQuery()) { while (rs.next()) fa.put(new JSONObject().put("s", rs.getInt(1)).put("a", rs.getInt(2)).put("sdr", rs.getBigDecimal(3).toPlainString()).put("scr", rs.getBigDecimal(4).toPlainString()).put("dr", rs.getBigDecimal(5).toPlainString()).put("cr", rs.getBigDecimal(6).toPlainString()).put("qty", rs.getBigDecimal(7) == null ? "0" : rs.getBigDecimal(7).toPlainString()).put("p", rs.getInt(8)).put("l", rs.getInt(9))); }
-					}
-					o.put("factRows", fa);
-				}
+				postInTrx(ctx, req, table, tid, id, trxName, o);
 				JSONArray notes = new JSONArray();
 				try (PreparedStatement ps = DB.prepareStatement("SELECT n.AD_Note_ID, m.Value, n.TextMsg, n.Reference, n.AD_User_ID, n.AD_Client_ID, n.AD_Org_ID, n.Processed FROM AD_Note n LEFT JOIN AD_Message m ON m.AD_Message_ID=n.AD_Message_ID WHERE n.AD_Table_ID=? AND n.Record_ID=? AND n.Created>=?", null)) {
 					ps.setInt(1, tid); ps.setInt(2, id); ps.setTimestamp(3, new Timestamp(t0 - 1000));
@@ -564,6 +594,14 @@ public class Oracle implements Runnable {
 			if (acts != null) o.put("steps", steps);
 			JSONObject res = qs == null ? new JSONObject() : runQueries(qs, id, trxName);
 			o.put("rows", res);
+			JSONArray pj = req.optJSONArray("post"), pr = new JSONArray();   // §G5: post:[{table, idSql}] = documents made in THIS trx, posted in it (idSql: ? = the header id): rows a statement outside the trx cannot see
+			for (int i = 0; pj != null && i < pj.length(); i++) {
+				String pt = pj.getJSONObject(i).getString("table"); int pid = DB.getSQLValueEx(trxName, pj.getJSONObject(i).getString("idSql"), id);
+				JSONObject po = new JSONObject().put("table", pt).put("id", pid);
+				if (pid > 0) postInTrx(ctx, req, pt, MTable.getTable_ID(pt), pid, trxName, po);
+				pr.put(po);
+			}
+			if (pj != null) o.put("post", pr);
 		} catch (Throwable e) {
 			o.put("exception", e.getClass().getSimpleName() + ": " + String.valueOf(e.getMessage()));
 		} finally {
