@@ -121,6 +121,28 @@ Every READY item of the roadmap's letters A to L is ✅ (the roadmap's TRIAGE ta
   unjudged 540 → **288**, `unknown-table` lines in the editor on those lanes' files 92 → 2, three real faults of ERP code told to
   the Parity lane (its G14 to G16). `q @unported`'s parity trap and W-CF-QUERY's trap are in the traps below.
 
+**⏸ THE LANE IS PAUSED BY THE OWNER (2026-12-24, verbatim): *"Note this roadmap in JASAD prompt, we shall come to them in future session
+after some more dev finsihign on Modeller and parity."*** Nothing below is started until he says "resume JASAD". A session of another
+lane that finds a fault of the tools reports it here (roadmap STATUS), it does not build it.
+
+**THE ROADMAP HE WAS GIVEN, in the order advised (he asked for each to be explained; this is that explanation, kept in his terms).**
+| # | Item (spec) | Now | After | Size |
+|---|---|---|---|---|
+| 1 | **A dictionary per checkout** (roadmap **B1b**) | one dictionary file for the machine: a build from any lane's work folder replaces the owner's, and his editor answers for that lane's branch (five times; the last 2026-12-24 noon) | each work folder has its own, named from its path; nobody's build can touch another's | small |
+| 1b | **One prompt for typing** (resume item 2c; HIS YES FIRST: it changes the red1 shell) | two programs typed at a terminal: the **red1 shell** (do it in the ERP / the model) and **Code Facts** (what code is behind it) | the red1 shell forwards a word family to Code Facts (`code ad C_Order.DocStatus`), with its type assist on table and column names; then a few sentence shapes under the NL law | small, then medium |
+| 2 | **The AD inside the editor** (roadmap **V2**, then V4) | lesson 9's answers are typed commands in the terminal | hover a column in a SQL string: its AD name, help, list values or the table it points to, the windows that show it, the rules on it · `docstatus = '` offers the list's values · F12 on `C_BPartner_ID` lands on that table. iDempiere's Table and Column with Zoom, in the code editor | several days |
+| 3 | **Lesson 11, "Keep the old statement, then prove old equals new"** (a film + its course exercise) | the case study's Keep and Write steps stand on no lesson | the freeze of the old SQL, the save through the dictionary, the witness that runs both on the same rows; in the hand-band format WITH his correction (the band = exact input only) | a day |
+| 4 | **Ask first, and the `@answers` reader** (roadmap **T0**, **T1 + T2**) | a search by name misses the code that already does a thing (five producers of "a storey's floor", none found) | `code-facts about <word>`: the tables, the functions that WRITE them whatever their name, the tags, the witnesses · a tag `@answers` on a producer is read: each producer shows the others, a new one gets a hint | small, then medium |
+
+**THREE HOVERS, so they are not confused (he asked 2026-12-24 whether the editor's hover is the one over the canvas and the ERP panel).**
+| Hover | Where you point | What it says | Built |
+|---|---|---|---|
+| the canvas hover (`devtools/hover/dxf_hover.js`) | a body on the Modeller's canvas, in the running page | the line of code that built it and the layers behind it | yes (dev overlay, a bookmark) |
+| the ERP field hover (`devtools/hover/erp_hover.js`) | a field of an open ERP window, in the running page | every layer of code on that field, in the order it fires, with file and line | yes (dev overlay, a bookmark) |
+| the editor hover (the Code Facts add-on) | a name in the CODE's text, in VS Code | today: a shared-object field, a table, a § tag. **V2 adds a column**, with the ERP field hover's own answer | part; V2 is item 2 |
+The ERP field hover and V2's editor hover are ONE reader (`stackFor`) reached from two sides: from the screen to the code, and from the
+code to the screen. The canvas hover is a separate thing, for a building's bodies.
+
 **▶ NEXT SESSION, in order** (each is a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first). **Merges are bunched at the
 close** (owner 2026-12-22; standing rule below): build and commit locally, merge together at the end.
 1. **Check first what the close left:** every pull request of the session is MERGED. bim-ootb: #4325, #4328, #4327 (V1), #4330
@@ -128,19 +150,27 @@ close** (owner 2026-12-22; standing rule below): build and commit locally, merge
    films' scripts and the course), and the one that carries this line. `~/bim-ootb` is fast-forwarded, the shared dictionary
    rebuilt (it was OVERWRITTEN at noon by another lane's worktree: roadmap B1b is the cure), the add-on reinstalled (the owner
    reloads the window).
-2. **For the owner.** (a) THE DOCS: published once on his "yes" (2026-12-24 01:40 UTC, master `8d7e7ec14`; guard PASS,
-   canaries 200, fetched back). **Since then the course gained exercises 1.10 and 3.7, the films table and "Watch first" lines,
-   and the guides gained V1 / V1b lines: NOT published; the new films' last cards name those exercises. Ask once, plainly.**
-   (b) THE FILMS OF THE DAY (`prompts/FILM_IMMERSIVE_SOFTWARE.md`, its last sections; built by one Opus agent in the Modeller 2D
-   film's format: the user's hand in the top-left strip, close-ups, "what this means"): `JASAD_Tutorial_09_Ask_The_Business_
-   Dictionary…v1`, `JASAD_Tutorial_10_What_Did_My_Change_Break…v2`, and the slow RECUT of case study 1 in two parts,
-   `JASAD_Case_Study_01_Part_1_Change_It…v3` and `…Part_2_Prove_It…v4` (all `~/Videos`, each 13 checks PASS). He got ONE
-   combined phone cut (`JASAD_Lessons_09_10_and_Case_Study_01_Combined…v2_mobile.mp4`, endings cut but the last). Waiting for:
-   his view of them; then he uploads, and the addresses go into `scripts/jasad_course/films.json` (`address`), then
-   `node scripts/jasad_course/gen_course.js --render`. No independent screenplay review was made (the house style asks for one).
-   **Next lesson, named by the gap table: 11 "Keep the old statement, then prove old equals new"** (the case study's Keep and
-   Write steps stand on no lesson). `~/.cache/film_jasad_case` (306 MB, FILM 11's old work files) is no longer needed: his word
-   to delete. (c) His advice-given items stand: the 4D saves not moved now · the release ZIP with the release lane.
+2. **For the owner.** (a) THE DOCS ARE PUBLISHED, twice that day on his word (the second: *"yes publish"*, 2026-12-24 11:42 UTC,
+   master `3c653aedf`; `§GUARD result=PASS` live=1326 new=1343, canaries 200; fetched back: the course's films table, playlist,
+   13 "Watch first" lines, exercise 1.10). The guard had ABORTED on ONE picture, `img/jasad_course/ex3-5-s7.png` 11,525 → 9,642 B:
+   a real change (the exercise's command prints one line fewer), published with `ALLOW_SHRINK=1 paths="img/jasad_course/ex3-5-s7.png"`.
+   (b) THE FILMS OF THE DAY (`prompts/FILM_IMMERSIVE_SOFTWARE.md`, its last sections): `JASAD_Tutorial_09_Ask_The_Business_
+   Dictionary…v1`, `JASAD_Tutorial_10_What_Did_My_Change_Break…v2`, the slow recut of case study 1 in two parts (`…Part_1_Change_
+   It…v3`, `…Part_2_Prove_It…v4`), all `~/Videos`; he watched ONE combined phone cut (`JASAD_Lessons_09_10_and_Case_Study_01_
+   Combined…v2_mobile.mp4`). **His verdict (verbatim): *"it is impressive and a lot to unpack for me … As an iDempiere coder i feel
+   at home to pick this up. Good work."* and *"Now is accepted as prototype films."*** PROTOTYPES: not for upload until he says;
+   when he uploads, the addresses go into `scripts/jasad_course/films.json` (`address`), then `node scripts/jasad_course/gen_
+   course.js --render`. **His correction, binding from the next film:** the top-left hand band holds exact user input ONLY, no word
+   of the film (`prompts/FILM_NARRATION.md`, "THE OWNER'S CORRECTION" under the user's-hand house style). Next lesson by the gap
+   table: **11 "Keep the old statement, then prove old equals new"**. `~/.cache/film_jasad_case` (306 MB) waits for his word to delete.
+   (c) **ONE DOOR FOR TYPING (advice given, he has NOT answered; ask once).** He asked whether Code Facts absorbs the earlier
+   CLI: no (no door file names Code Facts; the dictionary reads the door's 24 files). The names confused him until "red1 shell"
+   was said: say **red1 shell** for the CLI lane's program and **Code Facts** for this one, never "the CLI". Advice: the red1 shell
+   forwards a small word family to Code Facts (`code ad C_Order.DocStatus`), calling the same library, so its type assist and
+   "nearest name" work on table and column names; then a few sentence shapes ("what is X", "where is X shown", "what runs when X
+   is saved") through the shell's word table, under the NL law. It changes the shell (the CLI lane's file, shipped behaviour):
+   his yes first. Proposed place: after B1b, before V2. (d) His advice-given items stand: the 4D saves not moved now · the
+   release ZIP with the release lane.
 3. **B1b first, small** (roadmap: a dictionary belongs to the checkout it was built from; the shared one was overwritten a fifth time). **Then V2, the AD in the editor** (roadmap letter V; the owner's idea continued): hover on a column in a SQL string, a list's values
    offered after `= '`, F12 to a reference's table. First V0c (where a column is named outside SQL). The kernel cannot start
    inside the add-on: ask the verb as a child process and keep the answers for the session. Then V4 (`context` says which windows

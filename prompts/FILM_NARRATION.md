@@ -325,6 +325,16 @@ The film: `~/Videos/Modeller_2D_The_Plan_Inside_The_Model_EN_v2_2026-12-24.mp4` 
 4. **Say it before it is done, or say it in the past.** The voice comes after the keys, so a line such as "now choose" over a picture where the choice was already made is a fault: give it its own held picture before the action.
 5. **Every row a close-up shows is held against the same command run apart from the take,** word for word (`checks.py` SCREEN), and every number said has its source (NUMBERS). On the first cut of case study 1 that check found two number words with no source.
 
+**THE OWNER'S CORRECTION (2026-12-24, after watching tutorials 09, 10 and case study 1 v3 / v4; binding from the next film):** *"If it is film
+explanation then it should not be hand gestured there as that is exact user input. Note for furture. Now is accepted as prototype films."*
+What he saw: in the top band, beside MY HAND and WHAT YOU TYPED, the film put its OWN words ("Your turn: exercise 1.10 in the course", the
+line that names what is on screen). He read them as something a user types, and asked whether one may type "What is ..?" in plain words there.
+**The rule:** the top band holds ONLY what the take's record holds: the keys pressed and the clicks made, on the frame they were made.
+No word of the film stands in it or beside it: not the scene's name, not "your turn", not a caption. The film's words have their own band
+(WHAT I DO / WHAT IT MEANS, below the screen) or a card. **Check it (a film is not done without it):** every text drawn inside the top band
+is a string of `take.json`'s key or click events; a planted caption in the band FAILS. The four films of 2026-12-24 stay as they are: he
+accepted them as PROTOTYPES; they are not re-cut for this unless he asks.
+
 ## ▶ PLAYBOOK — "make a narrated / dialogue film" (read this first; written 2026-10-03 after 7 films shipped)
 **What red1 likes (settled, don't re-ask):** a LIVELY two-voice DIALOGUE (F asks/reacts, M explains), not a monologue
 readout. Every pause filled where the picture allows. Questions must sound like questions (measured, §NARR_TONE).
