@@ -134,7 +134,7 @@ function render(J) {
   const T = fs.readFileSync(path.join(HERE, 'book_template.md'), 'utf8'), M = J.meta;
   const unitMin = u => J.exercises.filter(e => e.unit === u.id).reduce((a, e) => a + e.minutes, 0), total = J.units.reduce((a, u) => a + unitMin(u), 0);
   const hm = m => m >= 90 ? (Math.round(m / 6) / 10) + ' hours' : m + ' minutes';
-  const toc = ['- [About this course](#about)', '- [How to read this book](#how-to-read)', '- [The films of this course](#films)', '- [Progress sheet](#progress)'];
+  const toc = ['- [About this course](#about)', '- [The films of this course](#films)', '- [How to read this book](#how-to-read)', '- [Progress sheet](#progress)'];
   J.units.forEach(u => { toc.push('- [Unit ' + u.id + '. ' + u.title + '](#u' + u.id + ')'); J.exercises.filter(e => e.unit === u.id).forEach(e => toc.push('    - [Exercise ' + e.id + ' — ' + e.title + '](#ex-' + e.id.replace(/\./g, '-') + ')')); toc.push('    - [Unit ' + u.id + ' summary](#u' + u.id + '-summary)'); });
   toc.push('- [Appendix A. Answer key](#appx-a)', '- [Appendix B. Command reference](#appx-b)', '- [Appendix C. Troubleshooting](#appx-c)', '- [Appendix D. Glossary](#appx-d)');
   const path_ = ['| Unit | You start able to | You finish able to | Time | Then go to |', '|---|---|---|---|---|'].concat(J.units.map(u => '| ' + u.id + '. ' + u.title + ' | ' + u.start_able + ' | ' + u.finish_able + ' | ' + hm(unitMin(u)) + ' | ' + u.then + ' |'));

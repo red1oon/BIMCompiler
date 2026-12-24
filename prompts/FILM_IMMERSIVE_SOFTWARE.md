@@ -910,12 +910,13 @@ Planned total: kept stretches 417.042 s + series card 7 s + credits card 9 s = *
 | 3.2 the writers contract | T08 | yes |
 | the touch panel | T06, T07 | **no** |
 | the dictionary save; `ratchet` | CS1 | **no** |
+| keep the old statement, then prove old equals new (`dict_save_freeze.js`, W-DICT-SAVE) | CS1 only, **no lesson: the next one** | **no** |
 | `ad`, `q @code-of-window`, `@window-of`, `@list`, `@unported` (new 2026-12-24) | **none** | **no** |
 | `broken --tables`, `unread` and their editor buttons | **none** | **no** |
 | `advise` (CS1 uses it once), `complete`, `pattern`, `new`, `impact --changed --run`, the Quick Start as a walkthrough | **none** | **no** |
 
 **Lesson 9** (decided by the lead): *Ask the business dictionary*. **Lesson 10, picked from the table:** *What did my change break?*, asked of a TABLE change. Reason: of the rows that are in neither the films nor the course it is the only one that answers a question everybody who changes code has, every day; it has a button in the editor, so it is seen and not only typed; and with a renamed COLUMN (`broken --tables`) it starts, like lesson 9, from what an iDempiere person knows: a table and its status column. `unread`, `pattern` and `new` come after it: they matter to somebody who already writes here.
-**The lead's second candidate, weighed the same day:** *Keep the old statement, then prove old equals new* (`dict_save_freeze.js`, W-DICT-SAVE): the one part of case study 1 that no lesson prepares. **Overruled for now:** the case study's third cut (below) IS that lesson, slowly, on the same commands and the same file; a tutorial of it would show the same two minutes twice. If the owner finds part 2 still too fast, that lesson is the next one to build.
+**The lead's second candidate, weighed the same day:** *Keep the old statement, then prove old equals new* (`dict_save_freeze.js`, W-DICT-SAVE): the one part of case study 1 that no lesson prepares. **Overruled for now:** the case study's third cut (below) IS that lesson, slowly, on the same commands and the same file; a tutorial of it would show the same two minutes twice. **It stays the missing lesson: nothing in the series prepares the case study's *Keep* and *Write* steps, so it is the NEXT one to build** (lesson 11: keep the old statement, move the save, see old equal new).
 
 ## What the course gains first
 1. Exercise **1.10 Ask the business dictionary** (needs the dictionary; the same three questions as lesson 9, on other names) and **3.7 What did my change break?** (needs a worktree; a column renamed, the list read, put back). Rows in `scripts/jasad_course/exercises.json`, each run by the generator, the answers filled from that run.

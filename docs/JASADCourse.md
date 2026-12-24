@@ -102,8 +102,8 @@ details.lab-ans { margin: 2pt 0 4pt 12pt; }
 <div class="uat-toc" markdown="1">
 
 - [About this course](#about)
-- [How to read this book](#how-to-read)
 - [The films of this course](#films)
+- [How to read this book](#how-to-read)
 - [Progress sheet](#progress)
 - [Unit 1. Read: ask the code what it does](#u1)
     - [Exercise 1.1 — Who writes a table?](#ex-1-1)
@@ -157,21 +157,6 @@ details.lab-ans { margin: 2pt 0 4pt 12pt; }
 
 **The method.** For every exercise, answer from memory first and only then check. Read the step, say what you expect, then type it. Repeat the daily drill (exercise 1.8) on a new file every day. A unit is finished when its row on the progress sheet is ticked **without** opening the answer key in Appendix A.
 
-## How to read this book {#how-to-read}
-
-Every exercise is a table of single steps. The step is on the left, the picture of that step is on the right, and anything that is only a hint sits under the picture. This is one real step, so you see each convention once.
-
-<table class="lab-steps"><tbody>
-<tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>Step 2.</div><p>List your saved questions.</p><pre class="lab-type">cf q @</pre><p class="lab-see"><strong>You should see:</strong> A list of saved questions, each line starting with <code>@</code>, with what it answers and an example.</p></td><td class="lab-pic"><img src="../img/jasad_course/ex1-1-s2.png" alt="Step 2 of exercise 1.1, boxed: @writers"><p class="lab-cap">Step 2</p><div class="lab-note"><b>Why.</b> This list is your crib sheet. It is always there, so you never have to memorise the names.</div></td></tr>
-</tbody></table>
-
-- **Text you type** is in the grey box with a blue bar. Type it exactly, then press Enter. Everywhere the book says `cf` it means `node devtools/code-facts/code-facts.js`, typed from the root folder of your checkout. To type it short, once per terminal: `alias cf='node devtools/code-facts/code-facts.js'`.
-- **You should see** says what appears. A number marked "about" moves with the code: yours may differ by a little, and the method is still right. A line number is never an answer; the text to search for is.
-- **The box on a picture.** The red box marks the words the step is about.
-- **The pictures are real.** A terminal picture is a faithful drawing of the output this command really printed on the day of the measurement (the saved text is kept with the book); lines wider than the window are cut with "…". The editor pictures are of the real VS Code.
-- **Side notes** are grey boxes under the picture, in four kinds: **Note** (a fact), **Tip** (a shortcut), **Why** (the reason), **If it goes wrong** (the fix). A step reads correctly with every note covered.
-- **The tick box** before each step number is for you: tick it on paper when the step is done.
-
 ## The films of this course {#films}
 
 Short films show the same tools at work, one topic each. Where a film shows what an exercise asks, the exercise says **Watch first**. The course does not need them: every step is in this book. All the tutorials that are out are in one playlist: [JASAD](https://www.youtube.com/playlist?list=PLBhFUndvc2q4).
@@ -186,8 +171,26 @@ Short films show the same tools at work, one topic each. Where a film shows what
 | Tutorial 06 | [The touch panel: the building picture](https://www.youtube.com/watch?v=iJKCNmMsOuM&list=PLBhFUndvc2q4) | What a function would touch, drawn on a building | 1:24 |  |
 | Tutorial 07 | [The touch panel: the ERP picture](https://www.youtube.com/watch?v=i50-5o0h2Ls&list=PLBhFUndvc2q4) | What a function would touch, drawn on the trade cycle | 1:16 |  |
 | Tutorial 08 | [The writers contract: the safety net](https://www.youtube.com/watch?v=LFW6kDgjl44&list=PLBhFUndvc2q4) | How a second writer of a table is stopped | 1:23 | exercise [3.2](#ex-3-2); Case study 01, part 2: a check that refuses, and says why |
+| Tutorial 09 | Ask the business dictionary | From a window, a table or a column you know to the line of code behind it | 2:53 | exercise [1.10](#ex-1-10) |
+| Tutorial 10 | What did my change break? | One column renamed, and every statement that still uses the old name | 2:21 | exercise [3.7](#ex-3-7); Case study 01, part 1: a wrong column name, caught |
 | Tutorials 01 to 08 | The complete series in one film | The eight tutorials above, joined | 7:13 |  |
-| Case study 01 | Change it, and prove it | One change to a save, from the question to the proof | 6:16 | exercise [2.1](#ex-2-1) |
+| Case study 01, part 1 | Change it | One save, moved from places to names | 3:13 | exercise [2.1](#ex-2-1) |
+| Case study 01, part 2 | Prove it | The same save before and after, proved on the same rows | 3:30 |  |
+
+## How to read this book {#how-to-read}
+
+Every exercise is a table of single steps. The step is on the left, the picture of that step is on the right, and anything that is only a hint sits under the picture. This is one real step, so you see each convention once.
+
+<table class="lab-steps"><tbody>
+<tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>Step 2.</div><p>List your saved questions.</p><pre class="lab-type">cf q @</pre><p class="lab-see"><strong>You should see:</strong> A list of saved questions, each line starting with <code>@</code>, with what it answers and an example.</p></td><td class="lab-pic"><img src="../img/jasad_course/ex1-1-s2.png" alt="Step 2 of exercise 1.1, boxed: @writers"><p class="lab-cap">Step 2</p><div class="lab-note"><b>Why.</b> This list is your crib sheet. It is always there, so you never have to memorise the names.</div></td></tr>
+</tbody></table>
+
+- **Text you type** is in the grey box with a blue bar. Type it exactly, then press Enter. Everywhere the book says `cf` it means `node devtools/code-facts/code-facts.js`, typed from the root folder of your checkout. To type it short, once per terminal: `alias cf='node devtools/code-facts/code-facts.js'`.
+- **You should see** says what appears. A number marked "about" moves with the code: yours may differ by a little, and the method is still right. A line number is never an answer; the text to search for is.
+- **The box on a picture.** The red box marks the words the step is about.
+- **The pictures are real.** A terminal picture is a faithful drawing of the output this command really printed on the day of the measurement (the saved text is kept with the book); lines wider than the window are cut with "…". The editor pictures are of the real VS Code.
+- **Side notes** are grey boxes under the picture, in four kinds: **Note** (a fact), **Tip** (a shortcut), **Why** (the reason), **If it goes wrong** (the fix). A step reads correctly with every note covered.
+- **The tick box** before each step number is for you: tick it on paper when the step is done.
 
 <div class="uat-sheet" markdown="1">
 
@@ -457,6 +460,8 @@ Tick *Done* when you have finished the exercise, write the date, and tick the la
 
 <p class="lab-strip"><strong>Time</strong> 14 min · <strong>You need</strong> the dictionary built (<code>cf dict</code>) · <strong>Outcome</strong> You can start from a window, a table or a column you know and end on the line of code behind it.</p>
 
+<p class="lab-watch"><strong>Watch first:</strong> Tutorial 09, Ask the business dictionary (2:53)</p>
+
 <p class="lab-why"><strong>Why this matters.</strong> You know the business: the window, the column, the list of a status. You do not know the file. The ERP's Application Dictionary knows both ends: ask it about a column and it answers with the dictionary's own record first, then every piece of code that runs on it, with the file and the line.</p>
 
 <table class="lab-steps"><tbody>
@@ -513,7 +518,7 @@ Tick *Done* when you have finished the exercise, write the date, and tick the la
 
 <p class="lab-strip"><strong>Time</strong> 14 min · <strong>You need</strong> the dictionary built (<code>cf dict</code>) · <strong>Outcome</strong> You can list what a change reaches, and name two functions to re-check.</p>
 
-<p class="lab-watch"><strong>Watch first:</strong> Case study 01, Change it, and prove it (6:16)</p>
+<p class="lab-watch"><strong>Watch first:</strong> Case study 01, part 1, Change it (3:13)</p>
 
 <p class="lab-why"><strong>Why this matters.</strong> You are about to change <code>syncTables</code>. A text search finds its callers, but not the functions that read the tables it writes: they never mention it. <code>cf impact</code> follows the tables, the shared fields and the calls, and lists the witnesses that prove the files on the way.</p>
 
@@ -790,6 +795,8 @@ Tick *Done* when you have finished the exercise, write the date, and tick the la
 ### Exercise 3.7 — What did my change break? {#ex-3-7}
 
 <p class="lab-strip"><strong>Time</strong> 14 min · <strong>You need</strong> your own worktree and the dictionary (<code>cf dict</code>) · <strong>Outcome</strong> You can change a table and get the list of statements that no longer fit it, each with its file and line.</p>
+
+<p class="lab-watch"><strong>Watch first:</strong> Tutorial 10, What did my change break? (2:21)</p>
 
 <p class="lab-why"><strong>Why this matters.</strong> You rename a column in the line that creates a table. Every statement that still uses the old name is wrong from that moment, and nothing turns red: to JavaScript an SQL statement is only text. This question gives you the list before a user finds it.</p>
 

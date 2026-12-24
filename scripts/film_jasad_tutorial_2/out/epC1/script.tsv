@@ -1,0 +1,34 @@
+beat	line	spoken	means
+cover	0	F: One line of code saves the new name of a phase. I want to write that save a safer way. What must I do, in what order?	
+line	0	M: Here it is. When a user renames a phase of the work, this function runs.	renamePhase(tid, name) = a method: which task, and its new name
+line	1	F: And this is SQL. It changes the name in the tasks table.	UPDATE tasks SET name=? = an ordinary SQL update, typed by hand inside the code
+line	2	M: Each question mark is an empty place. The list at the end fills them, in that order.	[name, tid] = the first ? takes name, the second ? takes tid: paired by place only
+line	3	F: And if somebody puts them in the wrong order?	
+line	4	M: Nothing complains. The key goes in as the name.	
+why	0	M: In iDempiere you would not type that SQL. You set a column by its name, and save the record.	
+why	1	F: Yes. The model class writes the SQL for me.	
+why	2	M: Here that is the job of DictSave. You name the table and the columns. It writes the SQL.	
+impact	0	M: But first, before I touch it: who depends on this? Impact is our "where used".	cf impact <file> <function> = if I change this function, what else must I think of?
+impact	1	M: This function writes one table: tasks.	writes table  tasks = the table this function saves into
+impact	2	F: And sixty-three places read that table!	reads that table = other code that will read what we save
+impact	3	M: So what goes into the table must stay the same. Only the way we write it may change.	
+keep	0	M: Second: keep the old statement, while it is still there.	dict_save_freeze.js … :211 = write down what line 211 does today
+keep	1	M: Frozen. The exact SQL, and that it takes two values. It is written to a file.	FROZEN = the old statement is on record, before the change
+keep	2	F: Like the old value in the Change Log.	
+keep	3	M: Yes. Without it, there is nothing to compare with afterwards.	
+write	0	M: Now the new line, in place of the old one. First the table.	DictSave.update(d, 'tasks' = update a record of the table tasks
+write	1	M: Then what to change: the column, a colon, its value.	{ column: value } = what to set, by name
+write	2	M: And last, which record: the key.	{ task_id: tid } = the WHERE: the record with this key
+write	3	F: No question marks. Each value stands beside its column.	
+mark	0	F: I save. And a little wave appears under one word.	the wave = the tool has something to say about this word
+warn	0	F: So I open the list. What is wrong with it?	
+warn	1	M: The tool asked SQLite about every name on the line. The table tasks has no column of that name.	nam is not a column of tasks = a wrong ColumnName, found before anybody runs it
+warn	2	F: Oh! I left out the E.	
+warn	3	M: And it says which name comes nearest.	nearest = the real column whose name looks most like it
+warn	4	M: The other line only says that the page must get the file's new version code. That is for when you ship.	viewer.html still says … = a reminder for the day you ship this file, not a fault in it
+fix	0	F: One letter. Save again. And the wave is gone.	{ name: name } = on the left the column, on the right the value
+result	0	M: So the change is made. Before, a value found its column by its place.	
+result	1	M: Now it stands beside its name.	
+result	2	F: But is it still the same save?	
+result	3	M: That is part two. Prove it.	
+trial	0	M: Still on trial. Testers are welcome.	

@@ -119,6 +119,12 @@ details.lab-ans { margin: 2pt 0 4pt 12pt; }
 
 **The method.** For every exercise, answer from memory first and only then check. Read the step, say what you expect, then type it. Repeat the daily drill (exercise 1.8) on a new file every day. A unit is finished when its row on the progress sheet is ticked **without** opening the answer key in Appendix A.
 
+## The films of this course {#films}
+
+Short films show the same tools at work, one topic each. Where a film shows what an exercise asks, the exercise says **Watch first**. The course does not need them: every step is in this book. {{PLAYLIST}}
+
+{{FILMS}}
+
 ## How to read this book {#how-to-read}
 
 Every exercise is a table of single steps. The step is on the left, the picture of that step is on the right, and anything that is only a hint sits under the picture. This is one real step, so you see each convention once.
@@ -131,12 +137,6 @@ Every exercise is a table of single steps. The step is on the left, the picture 
 - **The pictures are real.** A terminal picture is a faithful drawing of the output this command really printed on the day of the measurement (the saved text is kept with the book); lines wider than the window are cut with "…". The editor pictures are of the real VS Code.
 - **Side notes** are grey boxes under the picture, in four kinds: **Note** (a fact), **Tip** (a shortcut), **Why** (the reason), **If it goes wrong** (the fix). A step reads correctly with every note covered.
 - **The tick box** before each step number is for you: tick it on paper when the step is done.
-
-## The films of this course {#films}
-
-Short films show the same tools at work, one topic each. Where a film shows what an exercise asks, the exercise says **Watch first**. The course does not need them: every step is in this book. {{PLAYLIST}}
-
-{{FILMS}}
 
 <div class="uat-sheet" markdown="1">
 

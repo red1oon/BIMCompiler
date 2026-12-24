@@ -31,5 +31,5 @@ window	4	M: Reads and Writes count only code that names the table. The engine's 
 recap	0	F: So: from a column, from a table, or from a window, to the code.	
 recap	1	M: And back, from a file to its windows.	
 recap	2	M: It is not yet in the editor's hover. That is the next step.	
-recap	3	M: Your turn: exercise 1.10 in the course.	Exercise 1.10 = JASAD course, "Ask the business dictionary": the same steps on another column
+recap	3	M: Your turn: exercise 1.10 in the course.	Exercise 1.10 = JASAD course, unit 1: the same questions, about an invoice
 trial	0	M: Still on trial. Testers are welcome.	

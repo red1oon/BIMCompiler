@@ -41,7 +41,8 @@ def typed(evs):
         if e['kind'] == 'return' and a is not None: out.append((a, e['t'])); a = None
     if a is not None: out.append((a, max(e['t'] for e in evs) + 0.5))
     return out
-NEAR = lambda q: (q[0], q[1], q[0] + 1280 / q[2], q[1] + 1280 / q[2] * PH / 1920)
+def NEAR(q, f=1.0):   # q = (x, y, zoom[, from when[, x at the last key]]): with the last one the camera goes along a long line as it is typed (f = how much of it is typed)
+    x = q[0] + (q[4] - q[0]) * f if len(q) > 4 else q[0]; return (x, q[1], x + 1280 / q[2], q[1] + 1280 / q[2] * PH / 1920)
 plan, t0 = [], 0.0; keys, clicks, voices, subs, shown = [], [], [], [], []
 for bi, b in enumerate(N.BEATS):
     v = VO.get(str(bi)); vd = v['dur'] if v else 0; seq, evs, mk = [], [], {}; t = take(b['take']) if b.get('take') else None
@@ -144,7 +145,7 @@ def screen(tn, i, view, boxes, a):
 total = 0; ease = lambda t: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, t)))
 for p in plan:
     b = p['b']; kind = b.get('card'); base = getattr(C, kind)(N.CARDS) if kind else None; drawn = {}
-    want = {min(p['nf'] - 1, int((l['t'] + 1.4) * FPS)) for l in p['looks']} | {p['nf'] - 1} | ({int((p['near'][0][0] + 1.5) * FPS)} if p['near'] else set()) if STILLS else None
+    want = {min(p['nf'] - 1, int((l['t'] + 1.4) * FPS)) for l in p['looks']} | {p['nf'] - 1} | ({int((p['near'][0][0] + (p['near'][-1][1] - p['near'][0][0]) * f) * FPS) for f in (.25, .6, .9)} if p['near'] else set()) if STILLS else None
     for i in range(p['nf']):
         if want is not None and i not in want: continue
         t = i / FPS
@@ -160,7 +161,7 @@ for p in plan:
                 fr = p['seq'][min(i, len(p['seq']) - 1)]; e = ease((t - cur['t']) / 0.7) if cur else 1; view = tuple(u + (v - u) * e for u, v in zip(prev, cur['view'])) if cur else FULL
                 if e >= 1 and cur: view = tuple(cur['view'])
                 if not cur and p['near']:   # near the line while it is typed, back for the answer
-                    a, z = b['near'][3] if len(b['near']) > 3 else p['near'][0][0], p['near'][-1][1]; g = ease((t - a) / 0.6) * (1 if stay else 1 - ease((t - z - 0.15) / 0.7)); view = tuple(u + (v - u) * g for u, v in zip(FULL, NEAR(b['near']))) if g > 0 else FULL
+                    a, z = b['near'][3] if len(b['near']) > 3 else p['near'][0][0], p['near'][-1][1]; g = ease((t - a) / 0.6) * (1 if stay else 1 - ease((t - z - 0.15) / 0.7)); view = tuple(u + (v - u) * g for u, v in zip(FULL, NEAR(b['near'], min(1, max(0, (t - p['near'][0][0]) / max(0.1, p['near'][-1][1] - 0.5 - p['near'][0][0])))))) if g > 0 else FULL
                 im.paste(screen(b['take'], fr['i'], view, cur['boxes'] if cur else [], round(ease((t - cur['t'] - 0.25) / 0.5), 1) if cur else 0), (0, SH)); q = 1920 / (view[2] - view[0]); x, y = (fr['x'] - view[0]) * q, (fr['y'] - view[1]) * q
                 if not cur and 0 <= x < 1920 and 0 <= y < PH - 30: cursor(ImageDraw.Draw(im), x, SH + y)
             strip(im, p, i); band(im, p, cur, i); footnote(im, b)
