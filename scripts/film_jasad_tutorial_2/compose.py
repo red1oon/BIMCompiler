@@ -22,10 +22,21 @@ def place(t, pic, L):
         if not r: fails.append(rx); print(f'§LOOK FAIL not on the screen: {rx} / {part}'); return None
         m = re.search(part, r['t']); boxes.append((r['x'][m.start()] - 3, r['y'], r['x'][m.end()] + 3, r['y'] + r['h'])); seen.append(m.group(0))
     if L.get('to'):   # one box from the first row named to the last
-        boxes = [(min(b[0] for b in boxes), boxes[0][1], max(b[2] for b in boxes), boxes[-1][3])]
+        mid = [r for r in S if boxes[0][1] - 1 <= r['y'] <= boxes[-1][1] + 1]; cols = L.get('cols')   # cols: how many of the row's columns belong to it (columns are two spaces apart)
+        end = lambda r: r['x'][len(r['t'])] if not cols else r['x'][(list(re.finditer(r'\S+(?: \S+)*', r['t'])) + [None] * 9)[cols - 1].end()]
+        boxes = [(min(b[0] for b in boxes), boxes[0][1], max(end(r) for r in mid) + 3, boxes[-1][3])]
     x0, y0, x1, y1 = min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes); px, py = L.get('pad', (22, 34)); w = max(x1 - x0 + 2 * px, (y1 - y0 + 2 * py) * 1920 / PH, 1280 / L.get('zoom', 2.4)); w = min(w, 1280); h = w * PH / 1920
     cx = x0 - px + w / 2 if x1 - x0 + 2 * px < w and L.get('left', 1) else (x0 + x1) / 2; vx = min(max(cx - w / 2, 0), 1280 - w); vy = min(max((y0 + y1) / 2 - h / 2, 0), FULL[3] - h)
     return boxes, (vx, vy, vx + w, vy + h), seen
+def typed(evs):
+    """the stretches where the hand types a command: (its first key, its return key), so that the camera can be near the line while it is typed"""
+    out, a = [], None
+    for e in evs:
+        if e['kind'] == 'key' and len(e['label']) == 1 and a is None: a = e['t']
+        if e['kind'] == 'return' and a is not None: out.append((a, e['t'])); a = None
+    if a is not None: out.append((a, max(e['t'] for e in evs)))
+    return out
+NEAR = lambda q: (q[0], q[1], q[0] + 1280 / q[2], q[1] + 1280 / q[2] * PH / 1920)
 plan, t0 = [], 0.0; keys, clicks, voices, subs, shown = [], [], [], [], []
 for bi, b in enumerate(N.BEATS):
     v = VO.get(str(bi)); vd = v['dur'] if v else 0; seq, evs, mk = [], [], {}; t = take(b['take']) if b.get('take') else None
@@ -54,7 +65,7 @@ for bi, b in enumerate(N.BEATS):
                 pi = seq[min(len(seq) - 1, int((tm + 0.3) * FPS))]['i'] if tm * FPS < len(seq) else seq[-1]['i']; q = place(t, pi, L)
                 if q: looks.append(dict(t=tm, boxes=q[0], view=q[1], band=L.get('band'))); print('§LOOK beat=%s line=%d at=%.2f zoom=%.2f text=%s' % (b['id'], i, t0 + tm, 1280 / (q[1][2] - q[1][0]), json.dumps(q[2], ensure_ascii=False)))
             else: looks.append(dict(t=tm, boxes=[], view=FULL, band=L.get('band'), n=L.get('n')))
-    plan.append(dict(b=b, seq=seq, evs=evs, nf=nf, t0=t0, looks=looks)); print('§CUT beat=%s kind=%s start=%.3f D=%.3f take_s=%.2f held_s=%.2f voice_at=%.2f voice_s=%.2f' % (b['id'], b.get('card') or b.get('draw') or 'shot', t0, D, len(seq) / FPS, max(0, D - len(seq) / FPS), t0 + vs, vd)); t0 += D
+    plan.append(dict(b=b, seq=seq, evs=evs, nf=nf, t0=t0, looks=looks, until=last_hand + 0.6, near=[(max(0, q[0] - 0.2), q[1]) for q in typed(evs)] if t and b.get('near') else [])); print('§CUT beat=%s kind=%s start=%.3f D=%.3f take_s=%.2f held_s=%.2f voice_at=%.2f voice_s=%.2f' % (b['id'], b.get('card') or b.get('draw') or 'shot', t0, D, len(seq) / FPS, max(0, D - len(seq) / FPS), t0 + vs, vd)); t0 += D
 TOT = t0
 if fails: sys.exit('§COMPOSE_FAIL looks not found: %s' % fails)
 def cursor(d, x, y): d.polygon([(x + a * 1.15, y + c * 1.15) for a, c in [(0, 0), (0, 25), (6, 19), (11, 29), (15, 27), (10, 17), (18, 17)]], fill=(255, 255, 255), outline=(0, 0, 0))
@@ -62,8 +73,9 @@ def cap(d, x, y, s, hot):
     w = max(60, int(d.textlength(s, font=C.F(28, 1))) + 30); d.rounded_rectangle([x, y, x + w, y + 62], 12, fill=C.CORAL if hot else (30, 38, 54), outline=C.CORAL if hot else C.LINE, width=3); d.text((x + w / 2, y + 31), s, font=C.F(28, 1), fill=C.BG if hot else C.OFFW, anchor='mm'); return x + w + 10
 def strip(im, p, i):
     d = ImageDraw.Draw(im); d.rectangle([0, 0, 1920, SH], fill=C.BG); d.line([0, SH - 1, 1920, SH - 1], fill=C.LINE, width=2); d.line([590, 24, 590, SH - 24], fill=C.LINE, width=2); t = i / FPS
+    if not p['evs'] and not p['b'].get('draw') and i == 0: q = plan[plan.index(p) - 1]; p['old'] = [dict(e, t=e['t'] - q['nf'] / FPS) for e in q['evs']] or q.get('old', [])   # nothing pressed in this beat: the corner keeps the last thing the hand did
     d.text((40, 20), 'MY HAND', font=C.F(20, 1), fill=C.CORAL); d.text((560, 20), p['b'].get('where', ''), font=C.F(20), fill=C.GREY, anchor='ra')
-    now = [e for e in p['evs'] if e['t'] <= t + 1e-6]; ks = [e for e in now if e['kind'] in ('key', 'return')]; ms = [e for e in now if e['kind'] not in ('key', 'return')]; x = 40
+    now = [e for e in (p['evs'] or p.get('old', [])) if e['t'] <= t + 1e-6]; ks = [e for e in now if e['kind'] in ('key', 'return')]; ms = [e for e in now if e['kind'] not in ('key', 'return')]; x = 40
     if ks and (not ms or ms[-1]['t'] < ks[-1]['t']):
         g = []; w = 0
         for e in reversed(ks):   # as many of the last keys as the corner holds
@@ -81,17 +93,24 @@ def strip(im, p, i):
         s = ns[-1]; tx = C.wrap(d, s[3], C.F(37), 1240); n = tx.count('\n'); f = C.F(37 if n < 2 else 32); tx = C.wrap(d, s[3], f, 1240); bb = d.multiline_textbbox((0, 0), tx, font=f, spacing=8)
         if bb[3] > SH - 16: C.over(tx, 'strip')
         d.multiline_text((630, (SH - bb[3]) / 2), tx, font=f, fill=C.YEL if s[2] == 'F' else (180, 230, 255), spacing=8)
-def band(im, p, L):
+def band(im, p, L, i):
     d = ImageDraw.Draw(im); y = SH + PH; d.rectangle([0, y, 1920, 1080], fill=C.BG); d.line([0, y, 1920, y], fill=C.LINE, width=2)
     if L and L.get('band'):
         a, m = L['band']; d.text((40, y + 14), 'WHAT IT MEANS', font=C.F(18, 1), fill=C.CORAL); w = d.textlength(a, font=C.F(30, 1, True)); d.text((40, y + 46), a, font=C.F(30, 1, True), fill=C.BLUE); d.text((40 + w + 24, y + 46), '=', font=C.F(30), fill=C.GREY)
         if 40 + w + 70 + d.textlength(m, font=C.F(30)) > 1890: C.over(a + ' = ' + m, 'band')
         d.text((40 + w + 66, y + 46), m, font=C.F(30), fill=C.OFFW)
+    elif not L and p['b'].get('doing') and i / FPS < p['until']:   # while the hand works: what the user is about to do, in one line
+        d.text((40, y + 14), 'WHAT I DO', font=C.F(18, 1), fill=C.YEL); d.text((40, y + 46), p['b']['doing'], font=C.F(30), fill=C.OFFW)
+        if 40 + d.textlength(p['b']['doing'], font=C.F(30)) > 1890: C.over(p['b']['doing'], 'band')
     else:
         x = 40; cur = p['b'].get('step')
         for k, s in enumerate(N.STEPS, 1):
             f = C.F(26, 1 if k == cur else 0); c = C.CORAL if k == cur else C.GREY; d.ellipse([x, y + 36, x + 38, y + 74], fill=c if k == cur else None, outline=c, width=3); d.text((x + 19, y + 55), str(k), font=C.F(20, 1), fill=C.BG if k == cur else c, anchor='mm'); d.text((x + 52, y + 55), s, font=f, fill=C.OFFW if k == cur else C.GREY, anchor='lm'); x += 52 + d.textlength(s, font=C.F(26, 1)) + 46
         if x - 46 > 1900: C.over(' '.join(N.STEPS), 'steps')
+def footnote(im, b):   # which lesson this step builds on, by number and title: small, in the band's upper right corner
+    if b.get('see'):
+        d = ImageDraw.Draw(im); t = 'builds on ' + b['see']; w = d.textlength(t, font=C.F(20)); d.text((1880, SH + PH + 11), t, font=C.F(20), fill=C.GREY, anchor='ra')
+        if w > 1500: C.over(t, 'footnote')
 silent = f'{W}/silent{EP}.mp4'; ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', str(FPS), '-i', '-', '-threads', '4', '-c:v', 'libx264', '-preset', 'veryfast' if DRAFT else 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', silent], stdin=subprocess.PIPE)
 src = {}
 def pic(tn, i):
@@ -128,9 +147,11 @@ for p in plan:
             else:
                 fr = p['seq'][min(i, len(p['seq']) - 1)]; e = ease((t - cur['t']) / 0.7) if cur else 1; view = tuple(u + (v - u) * e for u, v in zip(prev, cur['view'])) if cur else FULL
                 if e >= 1 and cur: view = tuple(cur['view'])
+                if not cur and p['near']:   # near the line while it is typed, back for the answer
+                    a, z = p['near'][0][0], p['near'][-1][1]; g = ease((t - a) / 0.6) * (1 - ease((t - z - 0.15) / 0.7)); view = tuple(u + (v - u) * g for u, v in zip(FULL, NEAR(b['near']))) if g > 0 else FULL
                 im.paste(screen(b['take'], fr['i'], view, cur['boxes'] if cur else [], round(ease((t - cur['t'] - 0.25) / 0.5), 1) if cur else 0), (0, SH)); q = 1920 / (view[2] - view[0]); x, y = (fr['x'] - view[0]) * q, (fr['y'] - view[1]) * q
-                if view == FULL and 0 <= x < 1920 and 0 <= y < PH - 30: cursor(ImageDraw.Draw(im), x, SH + y)
-            strip(im, p, i); band(im, p, cur)
+                if not cur and 0 <= x < 1920 and 0 <= y < PH - 30: cursor(ImageDraw.Draw(im), x, SH + y)
+            strip(im, p, i); band(im, p, cur, i); footnote(im, b)
         ff.stdin.write(im.tobytes()); total += 1
 ff.stdin.close(); ff.wait()
 json.dump({'keys': keys, 'voice': voices, 'total': TOT, 'shown': shown}, open(f'{W}/plan{EP}.json', 'w')); json.dump(keys, open(f'{W}/keys{EP}.json', 'w'))

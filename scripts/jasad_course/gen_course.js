@@ -51,7 +51,7 @@ const isVsc = ex => ex.needs === 'vscode';
 function expand(cmd, ctx) {
   let c = cmd.replace(/^cf(?=\s)/, CF);
   const verb = (/^node devtools\/code-facts\/code-facts\.js (\S+)/.exec(c) || [])[1];
-  if (verb === 'q' && !/--db\b/.test(c)) c += " --db '" + ctx.dict + "'";
+  // `q` reads the private dictionary from CODE_FACTS_DICT (runCmd sets it): with --db the questions that also ask the Application Dictionary (1.10) are refused by the tool
   if (verb === 'dict' && !/--out\b/.test(c)) c += " --out '" + ctx.dict + "'";
   if (verb === 'check' && !/ HEAD\b/.test(c)) c += ' HEAD';
   if (verb === 'impact' && /--changed/.test(c) && !/--base\b/.test(c)) c += ' --base HEAD';
@@ -139,8 +139,8 @@ function render(J) {
   toc.push('- [Appendix A. Answer key](#appx-a)', '- [Appendix B. Command reference](#appx-b)', '- [Appendix C. Troubleshooting](#appx-c)', '- [Appendix D. Glossary](#appx-d)');
   const path_ = ['| Unit | You start able to | You finish able to | Time | Then go to |', '|---|---|---|---|---|'].concat(J.units.map(u => '| ' + u.id + '. ' + u.title + ' | ' + u.start_able + ' | ' + u.finish_able + ' | ' + hm(unitMin(u)) + ' | ' + u.then + ' |'));
   const sheet = ['| Unit | Exercise | Time | Done ☐ | Date | Without the answer key ☐ |', '|---|---|---|---|---|---|'].concat(J.exercises.map(e => '| ' + e.unit + ' | ' + e.id + ' ' + e.title + ' | ' + e.minutes + ' min | ☐ | | ☐ |'));
-  const inBook = f => [...f.shows_units.map(u => 'Unit ' + u), ...f.shows.map(e => '[' + e + '](#ex-' + e.replace(/\./g, '-') + ')')].join(', ') || '';
-  const films = ['| Film | Title | What it shows | Length | In this book |', '|---|---|---|---|---|'].concat(FILMS().map(f => '| ' + f.kind + ' ' + f.id + ' | ' + (f.address ? '[' + f.title + '](' + f.address + ')' : f.title) + ' | ' + f.topic + ' | ' + f.length + ' | ' + inBook(f) + ' |'));
+  const inBook = f => [...f.shows_units.map(u => 'unit ' + u), ...f.shows.map(e => 'exercise [' + e + '](#ex-' + e.replace(/\./g, '-') + ')'), ...(f.used_in ? [f.used_in] : [])].join('; ');   // where the film helps: the units and exercises of this book, and the case study step that stands on it
+  const films = ['| Film | Title | What it shows | Length | Used in |', '|---|---|---|---|---|'].concat(FILMS().map(f => '| ' + f.kind + ' ' + f.id + ' | ' + (f.address ? '[' + f.title + '](' + f.address + ')' : f.title) + ' | ' + f.topic + ' | ' + f.length + ' | ' + inBook(f) + ' |'));
   const units = [];
   for (const u of J.units) {
     units.push('## Unit ' + u.id + '. ' + u.title + ' {#u' + u.id + '}', '');

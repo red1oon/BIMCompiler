@@ -10,7 +10,7 @@
     // the lines of code: down again, then open the one he knows
     await K.wheel(1400, 7); await K.mark('col_save', 6);
     let p = await K.find('term', /MOrder\.warehouseMandatory/, /erp\/ad_modelval\.js:\d+/); await K.to(p[0], p[1], 22); await K.mark('col_link', 4);
-    await K.click('Ctrl + click', { ctrl: true, wait: 2500 }); await K.mark('opened', 6); await K.cmd('F1'); await K.pg.keyboard.press('Escape'); await K.sleep(300);
+    await K.click('Ctrl + click', { ctrl: true, wait: 2500 }); await K.mark('opened', 10);
     await K.press('Control+j', 'Ctrl+J', 6); await K.mark('code', 8);
     // 2 the whole table
     await K.press('Control+Backquote', 'Ctrl+`', 6); await K.type('clear'); await K.enter(); await K.mark('t2', 4);

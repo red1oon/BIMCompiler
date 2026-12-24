@@ -8,7 +8,7 @@ K = os.path.expanduser('~/.local/share/film_narration/kokoro/')
 VOX = {'F': 'af_heart', 'M': 'am_michael'}; SR = 24000
 SPEED = {'F': float(os.environ.get('SPEED_F', 1.10)), 'M': float(os.environ.get('SPEED_M', 1.10))}   # fast documentary: +8 % on M, +2 % on F (PLAYBOOK fit allows <= 10 %)
 def gap(prev):   # beat between turns, set by how the last turn ended (FILM_NARRATION.md fitter rule)
-    p = prev.rstrip(); return 0.40 if p.endswith('?') else 0.35 if p.endswith('...') else 0.28 if p.endswith('!') else 0.24
+    p = prev.rstrip(); return float(os.environ.get('GAP', 0.0)) + (0.40 if p.endswith('?') else 0.35 if p.endswith('...') else 0.28 if p.endswith('!') else 0.24)   # GAP: more room between two lines, for a viewer who reads the screen as well
 def trim(a):
     n = len(a)
     while n > 0 and abs(a[n - 1]) < 0.01: n -= 1
@@ -22,7 +22,7 @@ def main():
         say = c.get('say') or []
         if not say: continue
         pron = c.get('pron', {})   # spoken-only respellings (e.g. letters said one by one); subtitles keep the written text
-        key = hashlib.sha1(json.dumps([say, VOX, SPEED, pron]).encode()).hexdigest()[:10]
+        key = hashlib.sha1(json.dumps([say, VOX, SPEED, pron, os.environ.get('GAP', '')]).encode()).hexdigest()[:10]
         wav = f'{work}/voice{i:02d}_{key}.wav'; js = wav[:-4] + '.json'
         if not os.path.exists(js):
             if k is None: k = Kokoro(K + 'kokoro-v1.0.onnx', K + 'voices-v1.0.bin')

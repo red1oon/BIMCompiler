@@ -1,0 +1,93 @@
+{
+ "link": "erp/ad_modelval.js:301",
+ "java_at": "MOrder.java, lines 1206 to 1215   (iDempiere, Java)",
+ "js_at": "erp/ad_modelval.js, from line 301   (ours, JavaScript)",
+ "pairs": [
+  {
+   "means": "1  Is there a warehouse on the order?",
+   "java": "if (getM_Warehouse_ID() == 0)",
+   "js": "if (idSet(db, 'm_warehouse_id', info.record.m_warehouse_id)) return null;"
+  },
+  {
+   "means": "2  If not: take the one from the login.",
+   "java": "int ii = Env.getContextAsInt(getCtx(), Env.M_WAREHOUSE_ID);  setM_Warehouse_ID(ii);",
+   "js": "if (ctx && Number(ctx.m_warehouse_id) > 0) { d(info).m_warehouse_id = Number(ctx.m_warehouse_id); return null; }"
+  },
+  {
+   "means": "3  None there either: refuse the save.",
+   "java": "throw new FillMandatoryException(COLUMNNAME_M_Warehouse_ID);",
+   "js": "return 'FillMandatory M_Warehouse_ID';"
+  }
+ ],
+ "last": [
+  [
+   "LEARNED FROM",
+   [
+    [
+     "iDempiere",
+     "Table and Column, Reference and List, the callout and model validator chain (MOrder.java, lines 1206 to 1215 on screen; GPL v2)"
+    ],
+    [
+     "IDE \"go to definition\"",
+     "a name on the screen leads to the line that makes it"
+    ]
+   ]
+  ],
+  [
+   "WHAT STANDS BEHIND IT",
+   [
+    [
+     "W-AD-REF",
+     "PASS: 9971/9971 columns answer as SQL written by hand; 8/8 new rows staged by a test answered with nothing rebuilt; copies kept of the dictionary: 0"
+    ],
+    [
+     "Built in",
+     "bim-ootb #4324, #4327; filmed on 5b39c805e"
+    ]
+   ]
+  ],
+  [
+   "NOT CLAIMED",
+   [
+    [
+     "The editor",
+     "the answer is not yet in the hover"
+    ],
+    [
+     "Reads and Writes",
+     "statements that name the table; the engine's own saves are not counted"
+    ]
+   ]
+  ],
+  [
+   "HOW IT WAS FILMED",
+   [
+    [
+     "The screen",
+     "the real VS Code and its terminal: each key and click shown is one it received; the waiting is cut; a line longer than the window is cut at its edge; the close-ups are the film's camera on the same picture"
+    ],
+    [
+     "The keys",
+     "real recorded presses by eklee, cut by qubodup, OpenGameArt, CC BY 3.0"
+    ],
+    [
+     "The voices",
+     "AI-generated (Kokoro, on this machine)"
+    ]
+   ]
+  ],
+  [
+   "READ MORE",
+   [
+    [
+     "The guide",
+     "red1oon.github.io/BIMCompiler/JASADDeveloperGuide/#45-ask-the-business-dictionary"
+    ],
+    [
+     "Practise it",
+     "JASAD course, unit 1, exercise 1.10: the same questions about an invoice"
+    ]
+   ]
+  ]
+ ]
+}

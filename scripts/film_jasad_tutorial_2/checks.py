@@ -66,7 +66,8 @@ for bid, kd, s0, D in seg:
     want = nm(' '.join(x.split(':', 1)[1] for x in say)); h = ' '.join(s.text for s in m.transcribe(a[int(s0 * 16000):int((s0 + D) * 16000)], beam_size=5, condition_on_previous_text=False)[0]); r = len(want & nm(h)) / len(want); low += [(bid, round(r, 2))] if r < 0.7 else []; print(f'§CHK_ASR beat={bid} words_heard={r:.2f} | {h.strip()}', flush=True)
 v('ASR', not low, f'under 0.70: {low}')
 T = tempfile.mkdtemp(dir=W); subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', F, '-vf', 'fps=1', T + '/o%04d.png']); fr = sorted(glob.glob(T + '/o*.png'))
-txt = [(i, run(['tesseract', p, '-', '--psm', '11']).stdout) for i, p in enumerate(fr)]; subprocess.run(['rm', '-r', T]); deny = ['pj' + 'am', 'mos' + 'que', 'res' + 'ave', 'mina' + 'ret', 'jela' + 'pang', 'jebe' + 'l', 'j' + 'kr', 'sys' + 'nova', 'cita' + 'global', 'red1@', 'wt-' + 'ootb']
-PV = re.compile(r'/home/|/tmp/|' + '|'.join(map(re.escape, deny)), re.I); hit = [(i, x[0]) for i, t in txt for x in PV.finditer(t)]; tk = [(t, i) for t in TT for i, s in TT[t]['screens'].items() for k in s for r in s[k] if PV.search(r['t'])]
+txt = [(i, run(['tesseract', p, '-', '--psm', '11']).stdout) for i, p in enumerate(fr)]; subprocess.run(['rm', '-r', T]); deny = ['pj' + 'am', 'mos' + 'que', 'res' + 'ave', 'mina' + 'ret', 'jela' + 'pang', 'jebe' + 'l', 'j' + 'kr', 'sys' + 'nova', 'cita' + 'global']
+PV = re.compile(r'/home/|/tmp/|red1@|wt-ootb|' + '|'.join(r'\b' + re.escape(w) + r'\b' for w in deny), re.I)   # whole words: "beforeSave" holds one of the names by its letters only
+assert PV.search('at the ' + deny[2] + ' site') and not PV.search('beforeSave'); hit = [(i, x[0]) for i, t in txt for x in PV.finditer(t)]; tk = [(t, i) for t in TT for i, s in TT[t]['screens'].items() for k in s for r in s[k] if PV.search(r['t'])]
 v('PRIVACY', None if len(txt) < 30 else not hit and not tk, f'frames_read={len(txt)} on_screen_hits={hit[:6]} in_the_takes_text={tk[:6]}')
 print('§FILM_CHECKS ep=' + EP + ' ' + ('PASS' if not fails else 'FAIL') + f' not_passed={fails}')

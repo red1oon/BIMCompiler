@@ -6,7 +6,7 @@
 set -e; H=$(cd "$(dirname "$0")" && pwd); EP=$1; V=${2:-v1}; W=${WORK:-~/.cache/film_jasad_tutorial_2}; PY=~/.local/share/film_narration/venv/bin/python; O=$H/out/ep$EP; mkdir -p $O; export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=4 PYTHONDONTWRITEBYTECODE=1
 OUT=${OUTMP4:-~/Videos/$(cd $H && python3 -c "import lesson$EP as N; print(N.STEM)")_EN_AFTER_${DT:-$(date +%F)}_$V.mp4}
 python3 $H/cues.py $EP $W | tee $O/cues.log
-SPEED_F=1.05 SPEED_M=1.05 $PY $H/voice.py $W/cues$EP.json $W/voice$EP > $O/voice.log 2>&1; tail -1 $O/voice.log
+GAP=${GAP:-0.5} SPEED_F=1.0 SPEED_M=1.0 $PY $H/voice.py $W/cues$EP.json $W/voice$EP > $O/voice.log 2>&1; tail -1 $O/voice.log
 python3 $H/compose.py $EP $W $OUT > $O/compose.log 2>&1 || { tail -5 $O/compose.log; exit 3; }; tail -1 $O/compose.log
 [ -n "$DRAFT" ] && exit 0
 $PY $H/checks.py $EP $W $OUT $O/compose.log $W/logs/facts${FACTS:-$EP}.log > $O/checks.log 2>&1 || true; grep -E '_VERDICT|§FILM_CHECKS' $O/checks.log
