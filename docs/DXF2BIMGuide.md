@@ -479,6 +479,8 @@ Grid labels that share a first letter (`AA`, `AB`, `A1`) form one family. On a s
 
 **Not done yet:** Convert does not build from rotated elevations (they place in Arrange only), walls and structure are not mixed in one set, a curved roof shows as lines, and a sheet holding several views in one file must be split into one file per view first. An architecture plan and a structure wall elevation can differ by more than the 1 mm the axis check allows: on that set, keep each discipline's plan with its own elevations.
 
+**The other direction.** How the plans drawn from a model compare with an author's own sheets, line by line, is measured in [The Rosetta Stone Strategy](TheRosettaStoneStrategy.md#a-second-use-judging-drawings). That work did not change how drawings are read here.
+
 ## A building drawn only in 2D: a farm shed
 
 ▶ Video: [BricsCAD 2D to BIM 5D in depth](https://youtu.be/TuTlhO8cCIY) (7:12): this shed, from the raw sheets to one more bay and its cost.

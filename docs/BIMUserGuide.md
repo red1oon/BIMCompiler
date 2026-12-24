@@ -462,6 +462,44 @@ the same rate pack, and the same copies, as the Viewer. Where each copy takes ef
 *load from file* yet, so on another browser or computer the changes are entered again (or the downloaded file is
 added to the project's `viewer/rates/` folder by whoever publishes the Viewer).
 
+### 2D plans
+
+A plan is drawn from the model each time you open it, so it always shows the model you have open.
+
+!!! note "Arriving with the 2D update"
+    The panel and its list of views are here today. The drawing described under *What you get* arrives with the 2D
+    update, which is built and checked but not yet released (2026-12-24).
+
+**What you do**
+
+1. Open a building on a desktop browser and press **2**. Close Measure or the Clash Matrix first.
+2. Pick a view in the panel: one plan per storey, lowest first, then **Top** (the whole model from above) and the four elevations.
+3. Press **2** again to go back to 3D.
+
+**What you get**
+
+- **The grid**, with its labels and the distances between its lines.
+- **What the plan cuts**, filled; **what lies below**, in thin lines; and what a floor hides, dashed.
+- **Type names** on columns, beams, slabs and footings, and **floor heights** on the plan. Elevations carry the storey names and heights.
+- **A caption** with the view's name and cut height. The drawing is fitted into the free part of the window.
+
+Where labels would lie on top of each other, some are held back until you zoom in.
+
+**What depends on your file**
+
+| Your IFC | The plan |
+|---|---|
+| states its grid | shows the author's own grid lines and labels |
+| states no grid | shows grid lines worked out from the elements; treat them as a guess |
+| gives its elements a type name | marks them with it; an element without one gets no mark |
+| states its length unit | shows the scale in the caption; otherwise no scale is claimed |
+
+**What it does not show:** notes, dimensions and tags that a person placed on the original drawing, and sections or sheets.
+On a large building the lines below the cut appear a little after the rest.
+
+How the plans were checked against an author's own sheets, and the limits of that check, is in
+[The Rosetta Stone Strategy](TheRosettaStoneStrategy.md#a-second-use-judging-drawings).
+
 ### Camera / View drawer
 
 The **Camera / View** drawer (camera icon) bundles three camera-control toggles, plus **GI Preview** (**Alt+G**,
@@ -1127,6 +1165,7 @@ Kernel-ERP; the Viewer does not carry the toggle.
 | **'** (apostrophe) | Toggle **Hover Name** — hovering (no click) shows the friendly name + room of whatever's under the cursor; also a checkbox in the Find panel. Dead key on some international keyboard layouts (US-International, Spanish, Portuguese, French-Canadian) — fails harmlessly there, use the checkbox instead. |
 | **Front / Back / Left / Right** | Elevation views |
 | **Roof** | Roof plan view |
+| **2** | [2D plans](#2d-plans) — on / off (desktop only) |
 | **Alt+Z** | Toggle X-ray mode |
 | **Alt+C** | [Film-Maker](#cinema-film-maker-altc-the-bim-ootb-film-maker) — derive a cinematic film, edit the flight, record |
 | **Alt+S** | [Photographic still](#sun-sky-and-shadow-while-the-film-records) — stages the sun/sky/shadow pass, then refines the frozen frame over 16 sub-pixel samples |

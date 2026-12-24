@@ -140,6 +140,7 @@ Built on [iDempiere](https://idempiere.org/) ERP conventions and [SQLite](https:
 | Compare to other tools | [Feature Comparison](FeatureComparison.md) · [Migrate & Compare (ERP)](MigrateComparisonPaper.md) |
 | See where this sits in the industry | [Strategic Positioning](StrategicIndustryPositioning.md) |
 | Understand how it was built | [Vibe Programming — AI + Domain Expertise](VibeProgramming.md) |
+| See how a result is proven against a known source | [The Rosetta Stone Strategy](TheRosettaStoneStrategy.md) |
 | Author geometry as a fold | [DAGeVu Modeller — Geometry as a Fold](ModellerKernelFold.md) |
 | Walk to any element indoors | [Find & Navigate — Indoor Wayfinding](RouteTemplate.md) |
 | Distributed / offline ERP | [Distributed ERP](DistributedERP.md) |
