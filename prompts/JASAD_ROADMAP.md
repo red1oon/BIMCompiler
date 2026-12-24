@@ -2351,8 +2351,11 @@ naming a command the add-on does not register FAILS.
   … failed=0 … verdict=PASS`.
   - `internal/APP_SURFACE.md` is behind main since bim-ootb #4310 and #4323 (10 lines, all `erp/idempiere.html`): left alone, as the
     Technical Guide says; told to the ERP lane as information.
-  - **W-CODEFACTS-CLI `same=9/10` is red on main `b70642dc2` too** (the `check` verb). The recorded cause ("one character") is
-    WRONG: the nine passing verbs differ by one character as well. The cause is not known: a small item for this lane.
+  - **W-CODEFACTS-CLI `same=9/10` was red on main `b70642dc2` too** (the `check` verb). The recorded cause ("one character") was
+    WRONG. **Cause found and fixed the same day (bim-ootb #4329, PR #4330 → main `3e7721fd7`):** the check writes the service workers before its
+    audit and prints how many it had to write; the witness asks it twice, so the first text says `§SHIP_SW … written=3` and the
+    second `written=0`. The witness sets that one count aside, with a red control (another difference on that line still fails):
+    `§CODEFACTS_CLI verbs=10 same=10/10 help_rows=28 pure=Y isolated=Y dict_private=Y red=4/4 verdict=PASS`.
   - Not seen in a real editor: the walkthrough and the *Run the witnesses of my change* command (the stub only).
 - **R1b + R2 + R9c ✅ MERGED, 2026-12-24** (bim-ootb PR #4328 → main `7a17b8f19`; CI three jobs green on the synced head; issue #4318; 18 files, +386 / −52; one Opus builder, resumed; the lead synced it
   with main after #4325 and re-measured: `§RATCHET_GATE ratchets=9 … same=9 … worse=0 … verdict=PASS`, manifest check PASS).
