@@ -8,7 +8,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'applica
 
 async function start(opts) {
   opts = opts || {};
-  const root = cfg.OOTB;
+  if (cfg.OOTB) process.env.WITNESS_ROOT = cfg.OOTB; const root = require('../erp_form.js').root();   // served tree = the tree whose test helpers are used
   const server = http.createServer((req, res) => { let p = decodeURIComponent(req.url.split('?')[0]);
     fs.readFile(path.join(root, p), (e, buf) => { if (e) { res.writeHead(404); res.end('404 ' + p); return; }
       res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream', 'Content-Length': buf.length }); res.end(buf); }); });
@@ -23,17 +23,17 @@ async function start(opts) {
     async close() { await browser.close(); server.close(); } };
   return o;
 }
-async function openWin(o, win) {
+async function openWin(o, win, record) {   // record: the page's own deep link lands on it
   const { page } = o;
-  await page.goto(o.base + '/idempiere.html?login=' + encodeURIComponent(o.login) + '&window=' + win, { waitUntil: 'load' });
-  await page.waitForSelector('#idmp-toolbar button[title^="New record"]', { timeout: 30000 });
+  await page.goto(o.base + '/idempiere.html?login=' + encodeURIComponent(o.login) + '&window=' + win + (record == null ? '' : '&record=' + record), { waitUntil: 'load' });
+  await page.waitForSelector('#idmp-toolbar [data-tb="new"]', { timeout: 30000 });
   await page.waitForTimeout(900);
 }
 async function clickNew(o) {
-  await o.page.click('#idmp-toolbar button[title^="New record"]');
+  if (!(await o.page.evaluate(() => (window.IdmpGridTab.snapshot() || {}).newMode))) await o.page.click('#idmp-toolbar [data-tb="new"]');   // a tab without rows is on an inserted record already
   await o.page.waitForSelector('#idmp-inline-mount .cfrow', { timeout: 10000 }); await o.page.waitForTimeout(700);
 }
-async function save(o) { await o.page.click('#idmp-toolbar button[title^="Save"]'); await o.page.waitForTimeout(1400); }
+async function save(o) { await o.page.click('#idmp-toolbar [data-tb="save"]'); await o.page.waitForTimeout(1400); }
 // set one field by AD column (lower-case data-col) the way a user would: select option / checkbox / text. Returns what happened.
 async function setField(o, col, val) {
   const { page } = o; const sel = '#idmp-inline-mount [data-col="' + col + '"]';
