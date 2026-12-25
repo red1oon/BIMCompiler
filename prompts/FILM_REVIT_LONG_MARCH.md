@@ -9,6 +9,7 @@ Read the log after every run.
 ```
 
 ## ▶ RESUME HERE — "resume film" (2026-12-15: Part VI "Normandy" **v3 SPLICED (phone only)**, awaiting red1's viewing; v1 + v2 kept)
+**2026-12-26: the next film of this series is PLANNED, not recorded: §"THE ENGINEERS" below (the frame follows the grid). Its gates come first; G6 is red.**
 **▶ PART VIII "REDEMPTION" v1 BUILT (2026-12-16), awaiting red1's viewing: `~/Videos/Revit_The_Long_March_Part_VIII_Redemption_EN_v1_2026-12-16.mp4` (3:37) + `_phone.mp4` (5.6 MB); every film check PASS; record = §PART VIII BUILD RESULT v1 at the end of this file (what is shown, what is not and why). Builder `scripts/film_long_march_p8/` (`run_takes.sh A B C D E` then `build.sh v1`).**
 **▶ NEXT FILM (2026-12-16): Part VIII "REDEMPTION" — the guide for Autodesk users ("Keep your Revit, not your prison."); spec §PART VIII "REDEMPTION"; GATE = RVT_LANE ▶ REDEMPTION GATE G1–G9, no take before it is green.**
 **Part VI v3 is a SPLICE of v2** (`~/Videos/Revit_The_Long_March_Part_VI_EN_v3_2026-12-15_phone.mp4`, 2:19, phone only): beat 3 re-taken on the app's own pair view (bim-ootb #4048), 2 s holds at 0:13 and 0:45; every film check PASS + the new SPLICE check; builder `scripts/film_long_march_p6v3/`; record: §PART VI BUILD RESULT v3 at the end of this file. v2 status, kept:
@@ -98,6 +99,43 @@ sha256[:16] 4f1e922110223cc6; cropped to the measured content box (0,36,1857,108
 to 1920x1080 → `s1_warden_hole_v2_crop.jpg`, sha256[:16] dab520a535807303). Placed BETWEEN chapter 3 (save back) and chapter 4 (reopen on
 Viewer): the discovery moment, the edited .rvt has come back out and is about to reopen; held ~2 s, no added words (coordinator's reading of
 "this" = the wide shot, said to the owner; the opening Warden card keeps the first, closer still `s1_warden_hole.jpg`).
+
+## "THE ENGINEERS" — FILM PLAN 2026-12-26 (owner, verbatim: *"It be amazing to show on film then. Quite a breakthru for our suite to now edit literally anything. Plan a film."*)
+**STATUS: PLAN ONLY. Nothing recorded; no take before every gate below is green.** It is the roadmap's Part XI theme (the Mulberry harbours), brought forward because its main act, the frame, is being built now. Its part number is given at release.
+**The one idea:** *a building somebody else drew, opened in a browser tab; you take hold of one line of its own grid, and the whole frame comes with it.* Length: 2:20 to 2:40.
+**What may be said, and what not (from the owner's "literally anything"):** SAY "the walls, the floors, the columns, the beams: everything that holds this building up". NOT "anything" / "everything": pipes, ducts and electrical read from a file are not edited (they stay as they are by the owner's decision of the same day), stairs are not drawn yet, curtain walls neither.
+"Breakthrough" is not said by us; whether it is one is what the prior-art pass answers (gate G7).
+
+| # | beat | about | on screen (split screen: the hand and exact input left, the app right) | voice (draft) |
+|---|---|---|---|---|
+| 0 | title | 4 s | Revit — The Long March · The Engineers | none |
+| 1 | the harbour | 14 s | archive still of a Mulberry harbour, slow push in, morph to the canvas (the series' style) | "They had no harbour. So they brought one across the sea, in pieces, and put it together on the beach." |
+| 2 | somebody else's building | 18 s | the Jebel Structure file opened; what the Modeller could edit BEFORE lit alone, then the rest lights up class by class | "This frame was drawn by other people, in another program. Until now we could touch its walls and floors. Now, all of it." + the ONE number: how many pieces |
+| 3 | its own grid | 12 s | the author's grid lines and labels come up | "These are not our lines. They are the ones its engineers drew." |
+| 4 | THE PULL (the film's peak) | 24 s | one line pressed and dragged, no words while it moves; the frame follows; hold 2 s | after the release: "One line. Everything standing on it came along." |
+| 5 | how it knew | 22 s | the same drag again, slowed, with a drawing over it: a column moves whole, a beam gets longer and keeps its thickness, a floor stretches | "A column moves. A beam gets longer, never fatter. That is the difference between a drawing and a building." |
+| 6 | too far | 16 s | the line dragged until something no longer fits: the red flag and its reason; Ctrl+Z, back in one press | "Pull too far, and it tells you. One key, and it never happened." |
+| 7 | your own pieces | 24 s | the Garage: a column section from its own Palette, a click; a beam, one click by each column, it finds both centres | "And what is missing, you add: with the sections this building already uses." |
+| 8 | up a floor | 12 s | a level's height typed; columns, beams and floor rise together | "Raise the floor, and the frame follows." |
+| 9 | it goes home | 16 s | exported, opened again in the Viewer: the moved line's columns and beams stand at the NEW place | "It leaves as an open file. What you moved, stays moved." |
+| 10 | not yet | 10 s | a card: pipes and ducts do not follow a line yet · stairs and curtain walls are next | read as written |
+| 11 | credits | 8 s | prior art and sources, the guide's address | none |
+
+**GATES (each from a witness, before its take):**
+| gate | needed for | state 2026-12-26 |
+|---|---|---|
+| G1 the file's structure is held and drawn with its own shapes; the walker's stand-ins not laid over them | 2, 4 | OPEN: measured, to build (MODELLER_MASTER, STRUCTURE HELD) |
+| G2 Move Grid on the file's stated grid | 3, 4 | OPEN (Q2) |
+| G3 everything on the line, not only near the hand; the lines at the angle the file gives them (10 of the model's 29 are not square to the page) | 4 | OPEN (Q3); the slanted lines are not in Q3 and need their own look: film a straight one if they are refused |
+| G4 a broken fit is flagged, a lost room included | 6 | overlaps today; the room OPEN (Q5). Without it the beat shows an overlap only |
+| G5 column, beam, column snap | 7 | BUILT: W-COLUMN-BEAM, W-COLUMN-PAGE, W-BEAM-PAGE (#4355, #4356) |
+| G5b a level carries columns and beams | 8 | BUILT for what is drawn and for an opened storey's architecture; re-prove on the file's own structure after G1 |
+| **G6 the export keeps the edit** | 9 | **RED, measured 2026-12-24: 44 moved columns left the Modeller at their OLD place. Beat 9 is false until this is fixed** |
+| G7 prior art: who else edits an imported IFC's frame by its grid, and in a browser; Revit's own columns and beams follow its grid lines in a native model, so the act is not new, the FILE is | the voice of 2, 4, 5 | OPEN: a search pass before the script is voiced |
+| G8 the drag is smooth enough to film on the owner's machine, unaltered in speed | 4 | not measured |
+**Materials.** Climax on the Jebel Structure model (name released for films 2026-11-18: no client or firm name, no coordinates on screen or in the voice; the file itself is never published). Beat 7 on the Garage (public). The harbour still: a photograph with a stated free licence, checked and recorded like Part VI's; none chosen yet.
+**House rules that bind it:** split screen and real key sounds, voice after the key; the left strip shows exact input only, explanations go to the labelled line at the bottom; at most one number a beat, generated from the take's own log; details go to the ModellerGuide, which needs its page on columns, beams and Move Grid first; films are never pushed, only scripts. A fresh builder, brief kept short.
+**Order:** G1, G2, G3 (the next Modeller step) → G6 → G4 → G7 and the guide page → storyboard frozen from real numbers → takes, with the owner's word before anything uses the GPU → his one viewing.
 
 ## SERIES ROADMAP — PROPOSAL 2026-12-15 (owner: *"Review our progress and Revit parity roadmap so we pose ongoing work into further film narratives."*)
 **Rule carried over:** a film claims only what is built and witnessed; each part below names its GATE (the work that must be green first). The
