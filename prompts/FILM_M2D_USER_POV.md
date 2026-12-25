@@ -81,7 +81,7 @@ Names only: the building's name and the levels' names (words that place the clie
 | 8 | exports; opens the plan (key `2`) | **the pay-off: the same plan as the first film, the same bay, now 9900** | F: Nine metres ninety. Nobody had to draw it again. | **G6** |
 | 9 | - | the honest line | M: The pipes and the cables do not follow yet. | - |
 | 10 | - | trial card, prior art, last card with the guide's address | F: They sent me a model. I sent back a better one. | G7 |
-Length: about 3 minutes (see the rule below). One number a beat at most; 9400 and 9900 carry the story.
+Length and pace: see THE SHAPE below. One number a beat at most; 9400 and 9900 carry the story.
 
 **"Literally anything", as far as it may be said:** walls, floors, columns, beams, footings, members: what holds the building up. NOT "anything": pipes, ducts and cables read from a file are not edited, by the owner's decision of the same day; stairs and curtain walls cannot be drawn yet. "Breakthrough" waits for G7.
 
@@ -95,6 +95,16 @@ Length: about 3 minutes (see the rule below). One number a beat at most; 9400 an
 7. **No view the user could not have:** no camera the hand did not move, no lit-up parts the page does not light. So beat 2 is done by clicking: a beam clicked before (nothing to take hold of) and the same beam clicked now (its handles and size), not by a colouring made for the film.
 8. **The drawing of beat 5 stays small and comes last,** beside the real shot and labelled as drawn; it explains what was just seen and replaces nothing.
 Length follows from this: about 3 minutes. If it must be shorter, beat 7 goes to a film of its own; beats 4, 4b, 6 and 8 are never trimmed. **For G8:** what the pull shows while the hand still moves (today: a line and tinted elements, the shapes change on release) is to be measured; if the frame only jumps at the release, that is the first thing to improve before filming, not to be covered by a cut.
+
+**THE SHAPE (owner, 2026-12-26, later the same day, verbatim: *"A first action elaborated to convince that it is really working intuitively and showcase the controls. The rest of the list can be simply fast snap thru with a summing narration saying that authoring is covering also.."*). This decides the length and the pace; where the table or rules 3 to 5 above say otherwise, this wins.**
+| part | about | what |
+|---|---|---|
+| Opening | 15 s | the plan, 9400; "the client wants nine ninety" |
+| **ACT 1, one action in full** | 80 s | pulling C1, elaborated, with its CONTROLS seen in the hand strip as they are used: turn the model · Move Grid · hover, the line answers · press and pull, the length running beside the pointer · Ctrl+click on one wall: this one stays, and again: it comes · let go · look round it (the beam, the wall, the floor, the footing) · Ctrl+Z, it all goes back · Ctrl+Y, it is there again. Rules 1, 2, 3, 4, 6, 7 above hold here without exception: no cut, true speed |
+| **ACT 2, the rest, snapped through** | 30 s | 2 to 4 s each, the result landing on the cut, real key sounds, no explaining: a column · a beam between two · a wall · a door into it · a floor · a roof over an L · furniture · a level raised · the 9900 on the plan. ONE summing voice over all of it, not one line per item: *"And it is not only changing what is there. Columns, beams, walls, doors, floors, roofs: you can author the building here too."* |
+| Close | 15 s | the honest line; they sent me a model, I sent back a better one; cards |
+About 2:20. What a snap shows is still a real take of the real page at its end state, each with its own gate; nothing in Act 2 is claimed beyond being there. The pull past the limit (beat 6) becomes one snap, or stays out if G4 is not built. The 9900 on the plan stays the LAST snap and is held 3 s: it answers the opening. Stairs and curtain walls join Act 2 only if they are built by then.
+**Gates change with it:** Act 1 needs G1, G2, G3, G8 and the frame moving WITH the hand (today it is only coloured until release); Act 2 needs G5 (built) and G6 (red) for its last snap. The walls, doors, floors, roofs and furniture are built and witnessed (Long March Parts I to V; W-ROOF-SKELETON; W-PALETTE-FURNITURE).
 
 **GATES (each proven by a witness before its take):**
 | gate | state 2026-12-26 |
