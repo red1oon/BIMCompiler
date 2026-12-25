@@ -3017,6 +3017,9 @@ merge with today's main (never pushed). With the lane's own tools on the shared 
 
 ---
 
+## X — THE AD-LAYER LAW AS FACTS: the window engine names no table, checked by the dictionary   (owner 2026-12-25; spec only, nothing built)
+Owner, to the parity lane: *"JASAD can institute the design and enforce it for code sanity during VSC work."* The spec is kept ONCE, in `prompts/ERP_IDEMPIERE_UX_PARITY.md` §AD-ALIGN SPEC, rows **J1 – J7**: `layer` as a column of `erp/modules.json`; the fact `engine_table_literals` (cited / ours / uncited); the ratchets `erp_engine_table_literals_uncited` and `legacy_methods_ported_twice`; an `advise` row while typing; `code-facts new hook`; `§ENGINE_DELTA`. Census at the time of writing: 30 comparisons and 4 hand lists, all in `erp/idempiere.html` and `erp/crud_overlay.js`. First slice = J1 – J3 with W-AD-ALIGN-CENSUS.
+
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
 - **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new
   failures only, 10-minute budget (§F.33). With A3 it could also run the witnesses of files that READ what the change WRITES.
