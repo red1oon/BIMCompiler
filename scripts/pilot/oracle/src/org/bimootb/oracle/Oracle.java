@@ -111,6 +111,13 @@ public class Oracle implements Runnable {
 			if ("callout".equals(op)) return callout(ctx, req);
 			if ("process".equals(op)) return process(ctx, req);
 			if ("sql".equals(op)) return sql(req);
+			// §CACHERESET (bim-compiler prompts/FILM_CIVILWORKS_ERP_LIBERO.md §12.5 (e3), 2026-12-19): a fixture changed by psql is invisible to the server while its rows sit in a cache
+			//   (MPPProductBOM lines, MProduct): reset the named tables' caches so the next model read sees the database. {"op":"cachereset","tables":["PP_Product_BOM",...]}
+			if ("cachereset".equals(op)) {
+				JSONObject o = new JSONObject(); JSONArray ts = req.getJSONArray("tables"); int total = 0;
+				for (int i = 0; i < ts.length(); i++) { int n = org.compiere.util.CacheMgt.get().reset(ts.getString(i)); o.put(ts.getString(i), n); total += n; }
+				o.put("ok", true).put("total", total); System.out.println("§CACHERESET " + o.toString()); return o;
+			}
 			if ("ctx".equals(op)) return ctxDump(ctx);
 			if ("pinstances".equals(op)) return pinstances(ctx, req);
 			if ("findquery".equals(op)) return findquery(ctx, req);
@@ -121,6 +128,8 @@ public class Oracle implements Runnable {
 			if ("postdoc".equals(op)) return postdoc(ctx, req);
 			if ("creditmemo".equals(op)) return creditmemo(ctx, req);
 			if ("makedoc".equals(op)) return makedoc(ctx, req);
+			if ("mfgchain".equals(op)) return mfgchain(ctx, req);
+			if ("packin".equals(op)) return packin(ctx, req);
 			if ("validactions".equals(op)) return validactions(ctx, req);
 			if ("userqueries".equals(op)) {   // §UDP-3: FindWindow's saved-query list (MUserQuery.get) + userCanSave per entry
 				JSONArray a = new JSONArray();
@@ -311,9 +320,59 @@ public class Oracle implements Runnable {
 		}
 	}
 
+	// §G5 (prompts/SQLiteIDEMPIERE.md §G5-SPEC): post one document inside the caller's trx, every schema of its client, with the schema settings the request forces (costingMethod, commitmentType:
+	//   UPDATE C_AcctSchema in the SAME trx + fresh MAcctSchema objects; the caller rolls back, no stored schema row changes). The CommitmentType the schemas really carried is echoed.
+	private static void postInTrx(Properties ctx, JSONObject req, String table, int tid, int id, String trxName, JSONObject o) throws Exception {
+		int client = DB.getSQLValue(trxName, "SELECT AD_Client_ID FROM " + table + " WHERE " + table + "_ID=?", id);
+		org.compiere.model.MAcctSchema[] ass = org.compiere.model.MAcctSchema.getClientAcctSchema(ctx, client);
+		boolean forced = false;
+		for (String[] f : new String[][] { { "costingMethod", "CostingMethod" }, { "commitmentType", "CommitmentType" } })
+			if (req.has(f[0])) { forced = true; DB.executeUpdateEx("UPDATE C_AcctSchema SET " + f[1] + "=? WHERE AD_Client_ID=? AND IsActive='Y'", new Object[] { req.getString(f[0]), client }, trxName); }
+		if (forced) {
+			org.compiere.model.MAcctSchema[] fresh = new org.compiere.model.MAcctSchema[ass.length];
+			for (int a = 0; a < ass.length; a++) fresh[a] = new org.compiere.model.MAcctSchema(ctx, ass[a].getC_AcctSchema_ID(), trxName);
+			ass = fresh;
+		}
+		JSONObject ct = new JSONObject();
+		for (org.compiere.model.MAcctSchema as : ass) ct.put(String.valueOf(as.getC_AcctSchema_ID()), String.valueOf(as.getCommitmentType()));
+		o.put("commitmentType", ct);
+		String err;
+		try { err = org.compiere.acct.DocManager.postDocument(ass, tid, id, true, req.optBoolean("repost", true), trxName); }
+		catch (Throwable e) { err = "EXC " + e.getClass().getSimpleName() + ": " + String.valueOf(e.getMessage()); }
+		o.put("error", err == null ? JSONObject.NULL : err);
+		o.put("posted", String.valueOf(DB.getSQLValueString(trxName, "SELECT Posted FROM " + table + " WHERE " + table + "_ID=?", id)));
+		o.put("facts", DB.getSQLValue(trxName, "SELECT COUNT(*) FROM Fact_Acct WHERE AD_Table_ID=? AND Record_ID=?", tid, id));
+		if (!req.optBoolean("facts", false)) return;
+		JSONArray fa = new JSONArray(); boolean all = req.optBoolean("allCols", false);
+		try (PreparedStatement ps = DB.prepareStatement("SELECT " + (all ? "*" : "C_AcctSchema_ID, Account_ID, AmtSourceDr, AmtSourceCr, AmtAcctDr, AmtAcctCr, Qty, M_Product_ID, Line_ID, C_Currency_ID") + " FROM Fact_Acct WHERE AD_Table_ID=? AND Record_ID=? ORDER BY C_AcctSchema_ID, Fact_Acct_ID", trxName)) {
+			ps.setInt(1, tid); ps.setInt(2, id);
+			try (ResultSet rs = ps.executeQuery()) {
+				ResultSetMetaData md = rs.getMetaData();
+				while (rs.next()) {
+					if (all) { JSONObject r = new JSONObject(); for (int c = 1; c <= md.getColumnCount(); c++) r.put(md.getColumnLabel(c).toLowerCase(), toJson(rs.getObject(c))); fa.put(r); }
+					else fa.put(new JSONObject().put("s", rs.getInt(1)).put("a", rs.getInt(2)).put("sdr", rs.getBigDecimal(3).toPlainString()).put("scr", rs.getBigDecimal(4).toPlainString()).put("dr", rs.getBigDecimal(5).toPlainString()).put("cr", rs.getBigDecimal(6).toPlainString()).put("qty", rs.getBigDecimal(7) == null ? "0" : rs.getBigDecimal(7).toPlainString()).put("p", rs.getInt(8)).put("l", rs.getInt(9)));
+				}
+			}
+		}
+		o.put("factRows", fa);
+	}
+	// sets: [{"table":T,"id":n,"values":{Col:v,..}}] = a variant of a stored document, written by plain UPDATE in the caller's rolled-back trx (names are checked against the dictionary)
+	private static void applySets(Properties ctx, JSONArray sets, String trxName) throws Exception {
+		for (int i = 0; sets != null && i < sets.length(); i++) {
+			JSONObject st = sets.getJSONObject(i); MTable t = MTable.get(ctx, st.getString("table"));
+			if (t == null) throw new IllegalArgumentException("no table " + st.getString("table"));
+			JSONObject vs = st.getJSONObject("values"); PO po = t.getPO(0, trxName);
+			for (String k : vs.keySet()) {
+				if (po.get_ColumnIndex(k) < 0) throw new IllegalArgumentException("no column " + t.getTableName() + "." + k);
+				int n = DB.executeUpdateEx("UPDATE " + t.getTableName() + " SET " + k + "=" + (vs.isNull(k) ? "NULL" : "?") + " WHERE " + t.getTableName() + "_ID=?", vs.isNull(k) ? new Object[] { st.getInt("id") } : new Object[] { fromPlain(po, k, vs.get(k)) instanceof Boolean ? ("Y".equals(vs.getString(k)) ? "Y" : "N") : fromPlain(po, k, vs.get(k)), st.getInt("id") }, trxName);
+				if (n != 1) throw new IllegalStateException("sets: " + t.getTableName() + " " + st.getInt("id") + " rows=" + n);
+			}
+		}
+	}
+
 	// §UDP-7: post existing pilot documents through the REAL DocManager.postDocument inside ONE transaction that is ROLLED BACK (Posted, Fact_Acct and
 	// the document are untouched afterwards). MNote is saved by Doc.post OUTSIDE that trx (null trx), so the op reads the notes it made and deletes them.
-	// req: table (name), ids [..], optional repost (default true). Result per id: error (postDocument's return), posted (column read in the trx), facts, notes[{msg,text}].
+	// req: table (name), ids [..], optional repost (default true), costingMethod, commitmentType, sets, facts, allCols (§G5, postInTrx / applySets above postdoc). Result per id: error (postDocument's return), posted (column read in the trx), facts, notes[{msg,text}].
 	private static JSONObject postdoc(Properties ctx, JSONObject req) throws Exception {
 		String table = req.getString("table");
 		MTable mt = MTable.get(ctx, table);
@@ -325,29 +384,9 @@ public class Oracle implements Runnable {
 			Trx trx = Trx.get(trxName, true);
 			JSONObject o = new JSONObject().put("id", id);
 			try {
-				int client = DB.getSQLValue(null, "SELECT AD_Client_ID FROM " + table + " WHERE " + table + "_ID=?", id);
-				org.compiere.model.MAcctSchema[] ass = org.compiere.model.MAcctSchema.getClientAcctSchema(ctx, client);
-				if (req.has("costingMethod")) {   // §UDP-7 costing sweep: every schema of the client posts with this method, inside the rolled-back trx
-					DB.executeUpdateEx("UPDATE C_AcctSchema SET CostingMethod=? WHERE AD_Client_ID=? AND IsActive='Y'", new Object[] { req.getString("costingMethod"), client }, trxName);
-					org.compiere.model.MAcctSchema[] fresh = new org.compiere.model.MAcctSchema[ass.length];
-					for (int a = 0; a < ass.length; a++) fresh[a] = new org.compiere.model.MAcctSchema(ctx, ass[a].getC_AcctSchema_ID(), trxName);
-					ass = fresh;
-				}
+				applySets(ctx, req.optJSONArray("sets"), trxName);
 				long t0 = System.currentTimeMillis();
-				String err;
-				try { err = org.compiere.acct.DocManager.postDocument(ass, tid, id, true, req.optBoolean("repost", true), trxName); }
-				catch (Throwable e) { err = "EXC " + e.getClass().getSimpleName() + ": " + String.valueOf(e.getMessage()); }
-				o.put("error", err == null ? JSONObject.NULL : err);
-				o.put("posted", String.valueOf(DB.getSQLValueString(trxName, "SELECT Posted FROM " + table + " WHERE " + table + "_ID=?", id)));
-				o.put("facts", DB.getSQLValue(trxName, "SELECT COUNT(*) FROM Fact_Acct WHERE AD_Table_ID=? AND Record_ID=?", tid, id));
-				if (req.optBoolean("facts", false)) {
-					JSONArray fa = new JSONArray();
-					try (PreparedStatement ps = DB.prepareStatement("SELECT C_AcctSchema_ID, Account_ID, AmtSourceDr, AmtSourceCr, AmtAcctDr, AmtAcctCr, Qty, M_Product_ID, Line_ID, C_Currency_ID FROM Fact_Acct WHERE AD_Table_ID=? AND Record_ID=? ORDER BY C_AcctSchema_ID, Fact_Acct_ID", trxName)) {
-						ps.setInt(1, tid); ps.setInt(2, id);
-						try (ResultSet rs = ps.executeQuery()) { while (rs.next()) fa.put(new JSONObject().put("s", rs.getInt(1)).put("a", rs.getInt(2)).put("sdr", rs.getBigDecimal(3).toPlainString()).put("scr", rs.getBigDecimal(4).toPlainString()).put("dr", rs.getBigDecimal(5).toPlainString()).put("cr", rs.getBigDecimal(6).toPlainString()).put("qty", rs.getBigDecimal(7) == null ? "0" : rs.getBigDecimal(7).toPlainString()).put("p", rs.getInt(8)).put("l", rs.getInt(9))); }
-					}
-					o.put("factRows", fa);
-				}
+				postInTrx(ctx, req, table, tid, id, trxName, o);
 				JSONArray notes = new JSONArray();
 				try (PreparedStatement ps = DB.prepareStatement("SELECT n.AD_Note_ID, m.Value, n.TextMsg, n.Reference, n.AD_User_ID, n.AD_Client_ID, n.AD_Org_ID, n.Processed FROM AD_Note n LEFT JOIN AD_Message m ON m.AD_Message_ID=n.AD_Message_ID WHERE n.AD_Table_ID=? AND n.Record_ID=? AND n.Created>=?", null)) {
 					ps.setInt(1, tid); ps.setInt(2, id); ps.setTimestamp(3, new Timestamp(t0 - 1000));
@@ -431,6 +470,50 @@ public class Oracle implements Runnable {
 	}
 
 
+	// §PACKIN-OVERRIDE (bim-compiler prompts/FILM_CIVILWORKS_ERP_LIBERO.md §12.8 LG10): the body of org.adempiere.pipo2.PackInProcess.doIt :76-150 without the attachment
+	//   step - the 2Pack zip is given by path; an AD_Package_Imp_Proc row is made as the Pack In window makes it (Name, AD_Override_Dict); PackIn.importXML with
+	//   setUpdateDictionary(AD_Override_Dict) :123-140; committed like the process (commitEx). req: zip, name, version, overrideDict (Y/N).
+	private static JSONObject packin(Properties ctx, JSONObject req) throws Exception {
+		File zip = new File(req.getString("zip"));
+		File target = new File(System.getProperty("java.io.tmpdir"), "oracle_packin_" + System.currentTimeMillis());
+		target.mkdirs();
+		String parentDir = org.adempiere.pipo2.Zipper.getParentDir(zip);
+		org.adempiere.pipo2.Zipper.unpackFile(zip, target);
+		String pkgDir = target.getPath() + File.separator + parentDir + File.separator;
+		String dictFile = pkgDir + "dict" + File.separator + "PackOut.xml";
+		boolean override = "Y".equals(req.optString("overrideDict", "N"));
+		String trxName = Trx.createTrxName("OraclePackIn");
+		Trx trx = Trx.get(trxName, true);
+		JSONObject o = new JSONObject();
+		try {
+			X_AD_Package_Imp_Proc proc = new X_AD_Package_Imp_Proc(ctx, 0, null);   // saved + committed first, as the window does; PackInProcess.doIt :78 reads it out of trx
+			proc.setName(req.getString("name"));
+			proc.setAD_Override_Dict(override);
+			proc.setAD_Package_Source_Type("File");   // the window default (AD_Column.DefaultValue 'File', list 50005)
+			proc.saveEx();
+			org.adempiere.pipo2.PackIn packIn = new org.adempiere.pipo2.PackIn();
+			packIn.setPackageDirectory(pkgDir);
+			packIn.setPackageName(req.getString("name"));
+			packIn.setPackageVersion(req.getString("version"));
+			packIn.setUpdateDictionary(override);
+			packIn.getNotifier().setFileName(zip.getName());
+			packIn.setAD_Package_Imp_Proc(proc);
+			String msg = packIn.importXML(dictFile, ctx, trxName);
+			proc.setDateProcessed(new java.sql.Timestamp(System.currentTimeMillis()));
+			proc.setP_Msg(msg);
+			proc.saveEx();
+			trx.commit(true);
+			o.put("ok", true).put("msg", msg).put("success", packIn.isSuccess()).put("procId", proc.getAD_Package_Imp_Proc_ID());
+		} catch (Throwable e) {
+			trx.rollback();
+			o.put("ok", false).put("exception", e.getClass().getSimpleName() + ": " + String.valueOf(e.getMessage()));
+		} finally {
+			trx.close();
+		}
+		System.out.println("§PACKIN-OVERRIDE " + o.toString());
+		return o;
+	}
+
 	// §MAKEDOC (ERP_FRIENDLY_OPS_LENS.md §54): a fixture document built through the REAL model classes inside one rolled-back trx - header PO + line POs (MTable.getPO, set_ValueOfColumn),
 	//   DocAction (processIt) on the header, then the rows of the asked queries (SQL with ? = the new header id), and a rollback. The twin builds the same document with the same field values.
 	private static JSONObject makedoc(Properties ctx, JSONObject req) throws Exception {
@@ -472,6 +555,20 @@ public class Oracle implements Runnable {
 				try {
 					PO cur = MTable.get(ctx, h.getString("table")).getPO(id, trxName);
 					JSONObject setObj = acts.optJSONObject(i);
+					if (setObj != null && setObj.has("on")) {   // {"on":{"table":T,"idSql":"SELECT .. ?"},"action":"VO"} = a doc action on a document the header GAVE RISE TO (? = the header id), e.g. the works order a sales order made (FILM_CIVILWORKS_ERP_LIBERO.md §14.11)
+						JSONObject on = setObj.getJSONObject("on");
+						int did = DB.getSQLValueEx(trxName, on.getString("idSql"), id);
+						st.put("action", setObj.getString("action")).put("on", on.getString("table")).put("onId", did);
+						if (did <= 0) throw new IllegalStateException("no " + on.getString("table") + " found for the header");
+						PO d = MTable.get(ctx, on.getString("table")).getPO(did, trxName);
+						org.compiere.process.DocAction dda = (org.compiere.process.DocAction) d;
+						boolean dok = dda.processIt(setObj.getString("action"));
+						d.saveEx();
+						st.put("processed", dok).put("docStatus", dda.getDocStatus()).put("processMsg", dda.getProcessMsg() == null ? JSONObject.NULL : dda.getProcessMsg());
+						if (qs != null && req.optBoolean("queriesEach")) st.put("rows", runQueries(qs, id, trxName));
+						steps.put(st);
+						continue;
+					}
 					if (setObj != null) {   // {"set":{"Col":v,..}} = an edit of the header (a window save), not a doc action
 						st.put("action", "set");
 						JSONObject sf = setObj.getJSONObject("set");
@@ -497,12 +594,105 @@ public class Oracle implements Runnable {
 			if (acts != null) o.put("steps", steps);
 			JSONObject res = qs == null ? new JSONObject() : runQueries(qs, id, trxName);
 			o.put("rows", res);
+			JSONArray pj = req.optJSONArray("post"), pr = new JSONArray();   // §G5: post:[{table, idSql}] = documents made in THIS trx, posted in it (idSql: ? = the header id): rows a statement outside the trx cannot see
+			for (int i = 0; pj != null && i < pj.length(); i++) {
+				String pt = pj.getJSONObject(i).getString("table"); int pid = DB.getSQLValueEx(trxName, pj.getJSONObject(i).getString("idSql"), id);
+				JSONObject po = new JSONObject().put("table", pt).put("id", pid);
+				if (pid > 0) postInTrx(ctx, req, pt, MTable.getTable_ID(pt), pid, trxName, po);
+				pr.put(po);
+			}
+			if (pj != null) o.put("post", pr);
 		} catch (Throwable e) {
 			o.put("exception", e.getClass().getSimpleName() + ": " + String.valueOf(e.getMessage()));
 		} finally {
 			trx.rollback();
 			trx.close();
 		}
+		return new JSONObject().put("ok", true).put("doc", o);
+	}
+	// §MFGCHAIN (bim-compiler prompts/FILM_CIVILWORKS_ERP_LIBERO.md §12.5 (g), 2026-12-19): a Libero works order WORKED inside ONE rolled-back trx, through Libero's own static entry points
+	//   (reflection on the bundle's classes, found from the PO the model factory returns): fixture SQL -> cache reset -> PP_Order saved (+ completed) -> steps in turn:
+	//   activity = MPPCostCollector.createCollector(type 160, the node's resource), issue = MPPOrder.createIssue per stocked BOM line with an open qty (getStorages, forceIssue false),
+	//   receipt = MPPOrder.createReceipt, close = processIt(CL). Each step reports ok or its exception; the asked queries (? = the order id) run at the end; rollback + a full cache reset.
+	private static JSONObject mfgchain(Properties ctx, JSONObject req) throws Exception {
+		String trxName = Trx.createTrxName("MfgChainProbe");
+		Trx trx = Trx.get(trxName, true);
+		JSONObject o = new JSONObject(); JSONArray steps = new JSONArray();
+		try {
+			JSONArray fx = req.optJSONArray("fixtureSql");
+			for (int i = 0; fx != null && i < fx.length(); i++) DB.executeUpdateEx(fx.getString(i), trxName);
+			CacheMgt.get().reset();
+			JSONObject of = req.getJSONObject("order").getJSONObject("fields");
+			PO ord = MTable.get(ctx, "PP_Order").getPO(0, trxName);
+			for (String k : of.keySet()) ord.set_ValueOfColumn(k, of.get(k) == JSONObject.NULL ? null : fromPlain(ord, k, of.get(k)));
+			ord.saveEx();
+			int id = ord.get_ID(); o.put("id", id);
+			Class<?> oc = ord.getClass(); ClassLoader cl = oc.getClassLoader();
+			Class<?> ccc = cl.loadClass("org.libero.model.MPPCostCollector");
+			java.lang.reflect.Method mCC = ccc.getMethod("createCollector", oc, int.class, int.class, int.class, int.class, int.class, int.class, int.class, String.class, Timestamp.class, BigDecimal.class, BigDecimal.class, BigDecimal.class, int.class, BigDecimal.class);
+			java.lang.reflect.Method mIssue = oc.getMethod("createIssue", oc, int.class, Timestamp.class, BigDecimal.class, BigDecimal.class, BigDecimal.class, MStorageOnHand[].class, boolean.class);
+			java.lang.reflect.Method mStor = oc.getMethod("getStorages", Properties.class, int.class, int.class, int.class, Timestamp.class, String.class);
+			java.lang.reflect.Method mRec = oc.getMethod("createReceipt", oc, Timestamp.class, BigDecimal.class, BigDecimal.class, BigDecimal.class, BigDecimal.class, int.class, int.class);
+			if (req.optBoolean("complete")) {
+				PO cur = MTable.get(ctx, "PP_Order").getPO(id, trxName); cur.set_ValueOfColumn("DocAction", "CO");
+				DocAction da = (DocAction) cur; boolean ok = da.processIt("CO"); cur.saveEx();
+				o.put("complete", new JSONObject().put("ok", ok).put("docStatus", da.getDocStatus()).put("processMsg", da.getProcessMsg() == null ? JSONObject.NULL : da.getProcessMsg()));
+			}
+			JSONArray st = req.optJSONArray("steps");
+			int mcc = MDocType.getDocType(MDocType.DOCBASETYPE_ManufacturingCostCollector);
+			for (int i = 0; st != null && i < st.length(); i++) {
+				JSONObject s0 = st.getJSONObject(i), r = new JSONObject(); String kind = s0.getString("kind"); r.put("kind", kind);
+				try {
+					PO cur = MTable.get(ctx, "PP_Order").getPO(id, trxName);
+					Timestamp ts = s0.has("date") ? Timestamp.valueOf(s0.getString("date")) : null;
+					int loc = s0.optInt("locator", 0), wh = cur.get_ValueAsInt("M_Warehouse_ID");
+					if ("activity".equals(kind)) {
+						int node = DB.getSQLValueEx(trxName, "SELECT PP_Order_Node_ID FROM PP_Order_Node WHERE PP_Order_ID=? AND Value=?", id, s0.getString("node"));
+						int res = DB.getSQLValueEx(trxName, "SELECT S_Resource_ID FROM PP_Order_Node WHERE PP_Order_Node_ID=?", node);
+						Object cc = mCC.invoke(null, cur, cur.get_ValueAsInt("M_Product_ID"), loc, 0, res, 0, node, mcc, "160", ts, new BigDecimal(s0.get("qty").toString()), BigDecimal.ZERO, BigDecimal.ZERO, s0.optInt("setup", 0), new BigDecimal(s0.opt("duration") == null ? "0" : s0.get("duration").toString()));
+						r.put("collector", ((PO) cc).get_ID());
+					} else if ("issue".equals(kind)) {
+						JSONArray done = new JSONArray();
+						try (PreparedStatement ps = DB.prepareStatement("SELECT PP_Order_BOMLine_ID, M_Product_ID, QtyRequiered - QtyDelivered, M_AttributeSetInstance_ID FROM PP_Order_BOMLine WHERE PP_Order_ID=? ORDER BY Line", trxName)) {
+							ps.setInt(1, id); java.util.List<Object[]> ls = new java.util.ArrayList<>();
+							try (ResultSet rs = ps.executeQuery()) { while (rs.next()) ls.add(new Object[] { rs.getInt(1), rs.getInt(2), rs.getBigDecimal(3), rs.getInt(4) }); }
+							for (Object[] l : ls) {
+								MProduct p = MProduct.get(ctx, (Integer) l[1]); BigDecimal open = (BigDecimal) l[2];
+								if (!p.isStocked() || open.signum() <= 0) { done.put(new JSONArray().put(l[0]).put("skipped")); continue; }
+								MStorageOnHand[] sto = (MStorageOnHand[]) mStor.invoke(null, ctx, (Integer) l[1], wh, (Integer) l[3], ts, trxName);
+								mIssue.invoke(null, cur, (Integer) l[0], ts, open, BigDecimal.ZERO, BigDecimal.ZERO, sto, false);
+								done.put(new JSONArray().put(l[0]).put(open.toPlainString()));
+								cur = MTable.get(ctx, "PP_Order").getPO(id, trxName);
+							}
+						}
+						r.put("lines", done);
+					} else if ("receipt".equals(kind)) {
+						mRec.invoke(null, cur, ts, (BigDecimal) cur.get_Value("QtyDelivered"), new BigDecimal(s0.get("qty").toString()), BigDecimal.ZERO, BigDecimal.ZERO, loc, 0);
+					} else if ("close".equals(kind)) {
+						cur.set_ValueOfColumn("DocAction", "CL"); DocAction da = (DocAction) cur; boolean ok = da.processIt("CL"); cur.saveEx();
+						r.put("processed", ok).put("docStatus", da.getDocStatus()).put("processMsg", da.getProcessMsg() == null ? JSONObject.NULL : da.getProcessMsg());
+					} else throw new IllegalArgumentException("unknown step kind " + kind);
+					r.put("ok", true);
+				} catch (Throwable e) {
+					Throwable c = e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null ? e.getCause() : e;
+					JSONArray at = new JSONArray(); StackTraceElement[] fr = c.getStackTrace(); for (int f = 0; f < Math.min(14, fr.length); f++) at.put(fr[f].toString());
+					r.put("ok", false).put("exception", c.getClass().getSimpleName() + ": " + String.valueOf(c.getMessage())).put("at", at);
+				}
+				steps.put(r);
+				if (!r.optBoolean("ok")) break;
+			}
+			o.put("steps", steps);
+			JSONObject qs = req.optJSONObject("queries");
+			o.put("rows", qs == null ? new JSONObject() : runQueries(qs, id, trxName));
+		} catch (Throwable e) {
+			Throwable c = e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null ? e.getCause() : e;
+			o.put("exception", c.getClass().getSimpleName() + ": " + String.valueOf(c.getMessage())).put("steps", steps);
+		} finally {
+			trx.rollback();
+			trx.close();
+			CacheMgt.get().reset();
+		}
+		System.out.println("§MFGCHAIN id=" + o.opt("id") + " steps=" + steps.length());
 		return new JSONObject().put("ok", true).put("doc", o);
 	}
 	// §VALIDACTIONS (LIBERO_DD_SPEC.md §5 D9): DocumentEngine.getValidActions for one table over a list of DocStatus values (period open + back-date allowed), the REAL static method.
