@@ -11,7 +11,18 @@ study deeply how to make the Modeller work", and "all the objectives of the Mode
 i have no time to sight, i rely on a good vibe coder to do so."
 ```
 
-## ⚖ §STRATEGY-ASSEMBLE-HANDOFF — the governing product direction (red1 2026-09-27). Ranks everything below.
+## ⚖ §STRATEGY-AUTHOR — CURRENT direction (owner 2026-12-25). Ranks everything below; the September text under it is history.
+**The Modeller AUTHORS, and aims to equal Autodesk.** Owner, 2026-12-25: *"It was revisited some sessions ago, when recent clean room FOSS projects landed likewise, (ChilliCAD etc)
+thus we following suite. Also the recent discovery of rvt-rs is changing the landscape."* The September direction was corrected twice: 2026-12-12 (drawing with a type is in scope) and
+2026-12-25 (authoring to equal Autodesk). So authoring gaps are valid gaps, stairs and curtain walls included. Import and hand-off work still counts; LOD400 or refuse still holds.
+**Order of authoring work (agreed 2026-12-25; the rule: finish what a person needs to draw a whole ordinary building before adding depth):**
+1 roofs over L / U / T outlines and the offset of slabs and roofs (row 14, SPEC_DESIGNER_PARITY §2c) · 2 columns, beams, furniture from the Palette (row 28) · 3 stairs · 4 curtain walls (row 15).
+Later: the shipped type library (row 23); family sizes from `.rvt` (row 2, waits for the rvt lane).
+**Move Grid is BUILT, not a gap** (owner asked 2026-12-25): dragging a line in the Modeller stretches walls and slabs and moves columns whole (measured in M2D-GRID-MOVE below). Adding a bay is a separate
+engine (`BayAdd`, W-DXF-ADD-BAY 18/0) with no button. What is left on Move Grid is its measured gaps (the file's own grid is not used, much of a steel frame is not held, rooms and services are not worked
+out again), with owner choices Q2 to Q8 open there.
+
+## 🗄 §STRATEGY-ASSEMBLE-HANDOFF — SUPERSEDED 2026-12-25 by §STRATEGY-AUTHOR above; kept as history (red1 2026-09-27)
 > *"Our strategy is to leave fine detail creative authoring to those models that users are familiar with but to bring to
 > us to assemble and hand off all the rest."*
 
@@ -49,7 +60,7 @@ the old sketch tool stays a placeholder (lifebelt).** So wall by line/arc, class
 placing, and "edit the type, every instance follows" as one row are IN scope (spec: bim-ootb `prompts/SPEC_DESIGNER_PARITY.md`, film
 gate (c)). The harvest stays at the centre: the palette is filled from the user's own authored models.
 **Out of scope (do not list as gaps):** ~~from-scratch wall drawing, type/family editing~~ (amended above), dimension constraints,
-stair/railing/curtain generators, documentation sheets, generative layout from constraints (red1 2026-10-02 — see row 40).
+~~stair/railing/curtain generators~~ (in scope since 2026-12-25), documentation sheets, generative layout from constraints (red1 2026-10-02 — see row 40).
 **Queue, in order (decided 2026-09-27):** (a) §SLIDE-REAL-WALLS Phase B (in progress) · (b) §IFC-EXPORT-DEPTH — the OUT half is
 thin today (products carry geometry + class only) · (c) IN-check: open a third-party IFC locally and measure that its
 openings/fills/storeys survive · (d) insert-with-opening · (e) §SLOPE-HANDLES · (f) row 14 catalog rebind from the restored
@@ -969,6 +980,7 @@ Witness `viewer/tests/witness_grid_move_today.js` on bim-ootb branch `feat/m2d-g
 
 ### ▶ SWEEP 2026-12-20 — the roadmap against bim-ootb main `259146a28` (owner: *"check on resume Modeller as the other side of Revit killer, if its roadmap is in synch with latest dev"*)
 Method: every open item of START HERE below checked by `git grep` / `git log --grep` / code read on bim-ootb origin/main, and by RUNNING the node-only witnesses that exist (logs read; browser witnesses NOT run, so a row that needs one says so). Since 2026-12-15 main has 29 commits under `modeller/`, nearly all the rvt lane (`prompts/RVT_LANE.md`) and the walker lanes; **no Modeller-lane item below was built in that time.** The "INSIDE MAN READY-LIST" and the film gate rows are STALE for the vault items: the rvt lane owns them now. States: DONE · OPEN · MOVED (another lane owns it) · ⛔ OWNER.
+**Update 2026-12-25: row 22 (Palette L0a) is DONE (bim-ootb #4349), so 12 DONE · 12 OPEN · 5 MOVED · 1 mixed. Next in this lane: row 14 from its spec, then row 23.**
 **Update 2026-12-22: rows 11, 12, 13, 16, 18 and 24 are DONE and row 14 has its spec, so 11 DONE · 13 OPEN · 5 MOVED · 1 mixed. All proven by node witnesses (new harness bim-ootb `modeller/tests/node_page.js`: the real page modules, solid kernel and three.js without a browser); no browser witness was run.**
 **Score: 30 rows = 5 DONE (row 30 closed the same day by fix 1) · 19 OPEN · 5 MOVED · 1 mixed (row 29: 3 parts DONE, 5 parts OPEN). ⛔ OWNER questions: row 1 (promote the instrument rc.2 to a release) and row 23 (two words still unasked: may Duplex and SampleHouse enter the shipped library); row 3 is held by an earlier owner decision, not a new question.**
 **⚖ OWNER ANSWERS to the sweep's two questions (2026-12-20, late; put to him by the lead session with its advice; his words: *"On your two questions, do advice and proceed."* So the advice below IS the decision):**
@@ -997,7 +1009,7 @@ Method: every open item of START HERE below checked by `git grep` / `git log --g
 | 19 | First-click clipping stall in the Viewer clash panel | OPEN | 0 hits for a prepare-on-open fix; unmeasured | a `§` timing line first (browser) |
 | 20 | `rule_checklist.js` zoom, "same bug as #4048" | OPEN, not node-provable | `viewer/rule_checklist.js:435,447,730` call `A.zoomToGuid(s)`; `viewer/diff.js:187,241` look up a plain mesh by GlobalId, the exact miss #4048 fixed in `clash_versions.js` (the batched scene holds only InstancedMesh: `§ZOOM_MISS` / `§ZOOM_SET_MISS`). The defect depends on the real batched scene, so it can only be MEASURED in a browser | owner of the Viewer lane or a session with a browser slot: log the miss on Duplex, then route the rows through `NF._zoomToGuids` / `A._flyToClashPair` (the generic owners) |
 | 21 | Re-shoot the stale ModellerGuide pictures | OPEN | not re-measured; the shots script is bim-compiler's | one browser session |
-| 22 | Palette L0a: Add on a big model (Hospital 58 s) | OPEN | 0 hits for `§PALETTE-ADD-PHASE` or `W-PALETTE-SCALE` | step 0 = the per-phase timing line (browser) |
+| 22 | Palette L0a: Add on a big model (Hospital 58 s) | ✅ DONE 2026-12-25 (W-PALETTE-SCALE, bim-ootb #4349) | measured first: the planner's whole context was built again for each of 571 door / window occurrences (101 ms each). Now built once per Add. node: Hospital 59,067 → 216 ms, SampleCastle 7,736 → 95, Clinic 2,903 → 37, Duplex 81 → 21; stored entries byte-identical; `pass=16 fail=0 inconclusive=0 verdict=PASS`; red on main: `fail=11`. Real page (headless, real IndexedDB): 246 ms, `store=12` | Terminal is not timed: Add refuses it, it states no types (row 23) |
 | 23 | Palette: Terminal has no type section; L1 shipped library; L4 fitness badge | OPEN | `patches/Terminal_ARC.db.sql` holds 0 `element_type_def`; no `modeller/library/`, no `palette_library.json` | in SPEC_PALETTE_LIBRARY §7 order (owner words on Duplex / SampleHouse still unasked) |
 | 24 | Palette P1: slab / roof / covering types into the Slab and Roof tools | ✅ DONE 2026-12-22 (W-SLAB-TYPE, bim-ootb #4273) | measured first: the tools took no type (the Palette said "not built yet"). Now one type list serves the three tools. node: `pass=8 fail=0 inconclusive=0 verdict=PASS`; red on main: `reason=no-thickness`. Spec `SPEC_PALETTE_LIBRARY.md` §6a | the click on a Palette entry was not run in a browser |
 | 25 | Palette P2: windows from the palette (witness) | DONE | `witness_designer_chain.js:38` `§FAM-WINDOW` "P2 of SPEC_PALETTE_LIBRARY" (PART=3, a browser witness: not re-run today) | none |
@@ -1010,7 +1022,7 @@ Other carried reds are unchanged and still need a browser to re-run: W-E2E-SEL-T
 
 **What a resume Modeller session should do first**
 1. Take the rvt items off this lane's list: rows 1–5 and 10 live in `RVT_LANE.md` / the relay lane; the INSIDE MAN READY-LIST below is superseded by this table for them.
-2. Work the palette order (SPEC_PALETTE_LIBRARY §7) from L0a: the per-phase timing line on Hospital (row 22) is the first measured step, and it needs the one browser slot.
+2. ✅ Row 22 (L0a) done 2026-12-25. The palette order (SPEC_PALETTE_LIBRARY §7) goes on with L1 (row 23). **Browser witnesses:** Puppeteer's own Chrome is not on this machine; run them with `PUPPETEER_EXECUTABLE_PATH=~/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome` (without it they crash on main too). **Found the same day:** six Modeller boot scripts (BCF export, history, cut) were in no offline list, so W-PALETTE PART=page Q3c failed on main; fix on bim-ootb branch `fix/modeller-bcf-offline`, and the CI precache audit now judges the Modeller too.
 3. ✅ Done 2026-12-22: opened-storey level move (16), 4-view sheet (18), curved-wall openings (11), three-way / arc joins and T-trim (12, 13), slab and roof types (24). Next here: row 14 from its spec.
 
 **LOW FRUIT (small, no owner decision, touches no other lane's files)**
