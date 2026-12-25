@@ -71,18 +71,30 @@ Names only: the building's name and the levels' names (words that place the clie
 |---|---|---|---|---|
 | 0 | - | cover card | F: They sent me a model. Now they want it changed. | - |
 | 1 | - | the last film's own shot: the bay C1–C2, 9400 | F: Nine metres forty. The client wants nine ninety. | - |
-| 2 | opens it in the Modeller | the frame in 3D; first only what could be edited before is lit, then the beams, columns and footings light up too | F: Somebody else drew this. Can I even touch it? M: The walls and floors, always. The frame, since this week. | G1 |
+| 2 | opens it in the Modeller | the frame in 3D; a beam clicked as it was before (nothing to take hold of), then the same beam clicked now: its handles, its size | F: Somebody else drew this. Can I even touch it? M: The walls and floors, always. The frame, since this week. | G1 |
 | 3 | presses Move Grid | the author's lines and bubbles, C1 among them | F: The same names as on my plan. | G2 |
 | 4 | takes C1 and pulls | **the peak: no words while it moves**; the frame follows; released at 0.5 m; held 2 s | F: One line. And everything on it came along. | G1 G2 G3 G8 |
-| 5 | - (the same pull, slowed) | a drawing over the real frames: a beam gets longer and keeps its thickness, a wall stretches, a footing moves whole | M: A beam gets longer. It never gets fatter. | G3 |
+| 4b | walks up and along C1 | one shot, no cut: the longer beam, the wall, the floor's edge, the footing, each held | F: The beam. The wall. The floor. Even the footing underneath. | G1 G3 |
+| 5 | stops at the beam | a small drawing beside it, labelled as drawn: longer, the same thickness | M: A beam gets longer. It never gets fatter. | G3 |
 | 6 | pulls much too far; Ctrl+Z | red, and the reason; one press, back | F: And if I go too far? M: It says so. One key, and it never happened. | G4 |
 | 7 | picks the building's own section in the Palette; a column; a beam between two columns, a click by each | the column stands, the beam finds both centres | F: I need one more frame here. It already knows the sizes this building uses. | G5 |
 | 8 | exports; opens the plan (key `2`) | **the pay-off: the same plan as the first film, the same bay, now 9900** | F: Nine metres ninety. Nobody had to draw it again. | **G6** |
 | 9 | - | the honest line | M: The pipes and the cables do not follow yet. | - |
 | 10 | - | trial card, prior art, last card with the guide's address | F: They sent me a model. I sent back a better one. | G7 |
-Length: about the same as the film above (2:10 to 2:40). One number a beat at most; 9400 and 9900 carry the story.
+Length: about 3 minutes (see the rule below). One number a beat at most; 9400 and 9900 carry the story.
 
 **"Literally anything", as far as it may be said:** walls, floors, columns, beams, footings, members: what holds the building up. NOT "anything": pipes, ducts and cables read from a file are not edited, by the owner's decision of the same day; stairs and curtain walls cannot be drawn yet. "Breakthrough" waits for G7.
+
+**THE USER'S EYES, NOTHING IMPORTANT JUMPED (owner, 2026-12-26, verbatim: *"Truly show the user POV, not to jump important effects"*).** This binds the takes and the cut:
+1. **Every change is seen whole:** the hand goes to it, takes it, the thing changes, it comes to rest. No cut between the press and the rest. The film above cut there because the page could not animate; here the change IS the film.
+2. **The pull (beat 4) is one unbroken shot at its true speed,** from the pointer reaching C1 to the frame at rest, wide enough to see the whole bay.
+3. **Then the user walks up and looks (beat 4b, new), as a person would,** in one moving shot along C1 with no cut: a beam that got longer · the wall that went with it · the floor's new edge · the footing underneath, moved whole. Each is held 2 s, the length read off the screen before and after where the page shows it.
+4. **Undo is watched too:** the frame goes back in view; the red stays on screen long enough to read its reason (3 s).
+5. **The way home is not skipped (beat 8):** Export pressed, the file named, the Viewer opening it, key `2`, the plan drawing itself, the eye going to the bay: 9900.
+6. **A wait is shown or told:** a long one may be shortened, with its real seconds written on the picture; never hidden in a cut.
+7. **No view the user could not have:** no camera the hand did not move, no lit-up parts the page does not light. So beat 2 is done by clicking: a beam clicked before (nothing to take hold of) and the same beam clicked now (its handles and size), not by a colouring made for the film.
+8. **The drawing of beat 5 stays small and comes last,** beside the real shot and labelled as drawn; it explains what was just seen and replaces nothing.
+Length follows from this: about 3 minutes. If it must be shorter, beat 7 goes to a film of its own; beats 4, 4b, 6 and 8 are never trimmed. **For G8:** what the pull shows while the hand still moves (today: a line and tinted elements, the shapes change on release) is to be measured; if the frame only jumps at the release, that is the first thing to improve before filming, not to be covered by a cut.
 
 **GATES (each proven by a witness before its take):**
 | gate | state 2026-12-26 |
