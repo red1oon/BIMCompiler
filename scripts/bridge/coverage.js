@@ -9,6 +9,7 @@ const extra = process.argv.slice(3).map(f => fs.readFileSync(f, 'utf8').split('\
 const DRIVES = {   // scenario id prefix → document tables it completes on both sides (witness_m3_gap.js / witness_fa_gap.js / cycle_o2c.js descriptors)
   S: ['C_Order', 'M_InOut', 'C_Invoice'], F: ['C_Order', 'M_InOut', 'C_Invoice'] /* the F9 back-date family: PO + receipt steps, then POS sales (witness_m3_gap.js:1331) */, T1: ['C_Order', 'M_InOut', 'C_Invoice'], MV: ['M_Movement'], PAY: ['C_Payment', 'C_AllocationHdr'], INV: ['C_Invoice'], PI: ['M_Inventory'],
   FA: ['A_Asset_Addition', 'A_Depreciation_Entry'], REQ: ['M_Requisition'], CASH: ['C_Cash', 'C_Invoice', 'C_AllocationHdr'], O2C: ['C_Order', 'M_InOut', 'C_Invoice', 'C_Payment', 'C_AllocationHdr'], P2P: ['C_Order', 'M_InOut', 'C_Invoice', 'C_Payment', 'C_AllocationHdr'],
+  RMA0: ['C_Order', 'M_InOut', 'C_Invoice'], RMA: ['M_RMA', 'M_InOut'],   // the return cycle (cycle_rma.js): RMA, Customer Return, Vendor Return
   SD16: ['M_RMA', 'M_InOut', 'C_Invoice', 'C_AllocationHdr'],   // §SD16 customer return (shop-day step SD-16, SHOPDAY=1 runs): RMA, return receipt, AR credit memo, allocation
   GLJ: ['GL_Journal'], BS: ['C_BankStatement'], PJI: ['C_ProjectIssue'], DDO: ['DD_Order'], FAD: ['A_Asset_Addition', 'A_Asset_Disposed'], FAR: ['A_Asset_Addition', 'A_Depreciation_Entry', 'A_Asset_Reval'], FAT: ['A_Asset_Addition', 'A_Asset_Transfer'] };   // §69-§72, §74, §75, §77
 const CYCLES = ['O2C', 'P2P'];   // cycles DEFINED in the spec (§64, §65)
@@ -42,7 +43,7 @@ const KEYTABLE = { postings_shipment: 'M_InOut', books_receipt_after: 'M_InOut' 
 // scenario families whose SQLite side is still the FORK engine (witness_fa_gap.js:13-14 requires scripts/erp_engine.js + doc_poster.js), not the engine users run: counted apart, never in an X
 const FORK = ['FA', 'FAD', 'FAR', 'FAT'];
 const onFork = id => FORK.includes(prefixOf(id));
-const STEP = { SO: 'C_Order', PO: 'C_Order', SHIP: 'M_InOut', RCPT: 'M_InOut', INV: 'C_Invoice', PAY: 'C_Payment' };   // the last token of a cycle step id (cycle_o2c.js, cycle_p2p.js)
+const STEP = { SO: 'C_Order', PO: 'C_Order', SHIP: 'M_InOut', RCPT: 'M_InOut', RETURN: 'M_InOut', INV: 'C_Invoice', PAY: 'C_Payment' };   // the last token of a cycle step id (cycle_o2c.js, cycle_p2p.js)
 const booksTable = (id, key) => {
   const k = key.replace(/_euro$/, '').replace(/^(books_(?:add|dep|rev|tr|dis))_\d+$/, '$1'), mt = meta[id] && meta[id].table, step = STEP[(/-([A-Z]+)\d*$/.exec(id) || [])[1]];
   if (KEYTABLE[k]) return KEYTABLE[k];
