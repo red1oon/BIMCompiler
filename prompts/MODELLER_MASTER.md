@@ -11,7 +11,18 @@ study deeply how to make the Modeller work", and "all the objectives of the Mode
 i have no time to sight, i rely on a good vibe coder to do so."
 ```
 
-## ⚖ §STRATEGY-ASSEMBLE-HANDOFF — the governing product direction (red1 2026-09-27). Ranks everything below.
+## ⚖ §STRATEGY-AUTHOR — CURRENT direction (owner 2026-12-25). Ranks everything below; the September text under it is history.
+**The Modeller AUTHORS, and aims to equal Autodesk.** Owner, 2026-12-25: *"It was revisited some sessions ago, when recent clean room FOSS projects landed likewise, (ChilliCAD etc)
+thus we following suite. Also the recent discovery of rvt-rs is changing the landscape."* The September direction was corrected twice: 2026-12-12 (drawing with a type is in scope) and
+2026-12-25 (authoring to equal Autodesk). So authoring gaps are valid gaps, stairs and curtain walls included. Import and hand-off work still counts; LOD400 or refuse still holds.
+**Order of authoring work (agreed 2026-12-25; the rule: finish what a person needs to draw a whole ordinary building before adding depth):**
+1 roofs over L / U / T outlines and the offset of slabs and roofs (row 14, SPEC_DESIGNER_PARITY §2c) · 2 columns, beams, furniture from the Palette (row 28) · 3 stairs · 4 curtain walls (row 15).
+Later: the shipped type library (row 23); family sizes from `.rvt` (row 2, waits for the rvt lane).
+**Move Grid is BUILT, not a gap** (owner asked 2026-12-25): dragging a line in the Modeller stretches walls and slabs and moves columns whole (measured in M2D-GRID-MOVE below). Adding a bay is a separate
+engine (`BayAdd`, W-DXF-ADD-BAY 18/0) with no button. What is left on Move Grid is its measured gaps (the file's own grid is not used, much of a steel frame is not held, rooms and services are not worked
+out again), with owner choices Q2 to Q8 open there.
+
+## 🗄 §STRATEGY-ASSEMBLE-HANDOFF — SUPERSEDED 2026-12-25 by §STRATEGY-AUTHOR above; kept as history (red1 2026-09-27)
 > *"Our strategy is to leave fine detail creative authoring to those models that users are familiar with but to bring to
 > us to assemble and hand off all the rest."*
 
@@ -49,7 +60,7 @@ the old sketch tool stays a placeholder (lifebelt).** So wall by line/arc, class
 placing, and "edit the type, every instance follows" as one row are IN scope (spec: bim-ootb `prompts/SPEC_DESIGNER_PARITY.md`, film
 gate (c)). The harvest stays at the centre: the palette is filled from the user's own authored models.
 **Out of scope (do not list as gaps):** ~~from-scratch wall drawing, type/family editing~~ (amended above), dimension constraints,
-stair/railing/curtain generators, documentation sheets, generative layout from constraints (red1 2026-10-02 — see row 40).
+~~stair/railing/curtain generators~~ (in scope since 2026-12-25), documentation sheets, generative layout from constraints (red1 2026-10-02 — see row 40).
 **Queue, in order (decided 2026-09-27):** (a) §SLIDE-REAL-WALLS Phase B (in progress) · (b) §IFC-EXPORT-DEPTH — the OUT half is
 thin today (products carry geometry + class only) · (c) IN-check: open a third-party IFC locally and measure that its
 openings/fills/storeys survive · (d) insert-with-opening · (e) §SLOPE-HANDLES · (f) row 14 catalog rebind from the restored
