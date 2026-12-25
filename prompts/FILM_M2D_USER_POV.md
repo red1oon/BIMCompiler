@@ -60,3 +60,64 @@ Names only: the building's name and the levels' names (words that place the clie
 - The privacy list is built from the title blocks of the issued sheets; the IFC itself was not on this machine, so its header names could not be added. Digit runs read on screen: none is one of the private model's own numbers.
 - **Gap (house style, guide link):** no published guide page describes the Viewer's 2D plans yet, so the last card carries no guide link. Write that section before the film is posted.
 - **Seen while filming (reported, not patched):** leaving 2D turned the 3D background white (on `e4739d66b`, not re-checked); the Hospital's Level 3 plan sits at the right of the window, not in the middle of the free space beside the list.
+
+# ▶ THE SEQUEL — FILM PLAN 2026-12-26: "Move One Line" (working title). PLAN ONLY, nothing recorded
+**The owner's words (verbatim, 2026-12-26):** *"It be amazing to show on film then. Quite a breakthru for our suite to now edit literally anything. Plan a film."* · *"The best last film to follow is the Modeller 2D grid"*. So it follows the film above: the same model, the same two voices and form, the same builder copied (`scripts/film_m2d_user_pov/`), and its story goes on where that one stopped.
+**The link (checked in the model 2026-12-26):** beat 4 above ends on the bay C1–C2, 9400 mm: *"I can set out from that."* Both are straight lines of the author's own grid, 9,400 mm apart. On C1 lie 57 beams, 6 walls and 3 footings; walls, slabs and beams end at it (boxes in plan, to be proven on the take). No column stands on C1 or C2.
+
+**Who, and the one feeling.** The same user, a week later: the client wants that bay half a metre wider. They have the model, not the program it was drawn in. At the end they feel: **"I changed it myself, and the building stayed a building."**
+
+| # | what the user does | what the screen shows | spoken (draft; F = the user, M = the colleague) | gate |
+|---|---|---|---|---|
+| 0 | - | cover card | F: They sent me a model. Now they want it changed. | - |
+| 1 | - | the last film's own shot: the bay C1–C2, 9400 | F: Nine metres forty. The client wants nine ninety. | - |
+| 2 | opens it in the Modeller | the frame in 3D; a beam clicked as it was before (nothing to take hold of), then the same beam clicked now: its handles, its size | F: Somebody else drew this. Can I even touch it? M: The walls and floors, always. The frame, since this week. | G1 |
+| 3 | presses Move Grid | the author's lines and bubbles, C1 among them | F: The same names as on my plan. | G2 |
+| 4 | takes C1 and pulls | **the peak: no words while it moves**; the frame follows; released at 0.5 m; held 2 s | F: One line. And everything on it came along. | G1 G2 G3 G8 |
+| 4b | walks up and along C1 | one shot, no cut: the longer beam, the wall, the floor's edge, the footing, each held | F: The beam. The wall. The floor. Even the footing underneath. | G1 G3 |
+| 5 | stops at the beam | a small drawing beside it, labelled as drawn: longer, the same thickness | M: A beam gets longer. It never gets fatter. | G3 |
+| 6 | pulls much too far; Ctrl+Z | red, and the reason; one press, back | F: And if I go too far? M: It says so. One key, and it never happened. | G4 |
+| 7 | picks the building's own section in the Palette; a column; a beam between two columns, a click by each | the column stands, the beam finds both centres | F: I need one more frame here. It already knows the sizes this building uses. | G5 |
+| 8 | exports; opens the plan (key `2`) | **the pay-off: the same plan as the first film, the same bay, now 9900** | F: Nine metres ninety. Nobody had to draw it again. | **G6** |
+| 9 | - | the honest line | M: The pipes and the cables do not follow yet. | - |
+| 10 | - | trial card, prior art, last card with the guide's address | F: They sent me a model. I sent back a better one. | G7 |
+Length and pace: see THE SHAPE below. One number a beat at most; 9400 and 9900 carry the story.
+
+**"Literally anything", as far as it may be said:** walls, floors, columns, beams, footings, members: what holds the building up. NOT "anything": pipes, ducts and cables read from a file are not edited, by the owner's decision of the same day; stairs and curtain walls cannot be drawn yet. "Breakthrough" waits for G7.
+
+**THE USER'S EYES, NOTHING IMPORTANT JUMPED (owner, 2026-12-26, verbatim: *"Truly show the user POV, not to jump important effects"*).** This binds the takes and the cut:
+1. **Every change is seen whole:** the hand goes to it, takes it, the thing changes, it comes to rest. No cut between the press and the rest. The film above cut there because the page could not animate; here the change IS the film.
+2. **The pull (beat 4) is one unbroken shot at its true speed,** from the pointer reaching C1 to the frame at rest, wide enough to see the whole bay.
+3. **Then the user walks up and looks (beat 4b, new), as a person would,** in one moving shot along C1 with no cut: a beam that got longer · the wall that went with it · the floor's new edge · the footing underneath, moved whole. Each is held 2 s, the length read off the screen before and after where the page shows it.
+4. **Undo is watched too:** the frame goes back in view; the red stays on screen long enough to read its reason (3 s).
+5. **The way home is not skipped (beat 8):** Export pressed, the file named, the Viewer opening it, key `2`, the plan drawing itself, the eye going to the bay: 9900.
+6. **A wait is shown or told:** a long one may be shortened, with its real seconds written on the picture; never hidden in a cut.
+7. **No view the user could not have:** no camera the hand did not move, no lit-up parts the page does not light. So beat 2 is done by clicking: a beam clicked before (nothing to take hold of) and the same beam clicked now (its handles and size), not by a colouring made for the film.
+8. **The drawing of beat 5 stays small and comes last,** beside the real shot and labelled as drawn; it explains what was just seen and replaces nothing.
+Length follows from this: about 3 minutes. If it must be shorter, beat 7 goes to a film of its own; beats 4, 4b, 6 and 8 are never trimmed. **For G8:** what the pull shows while the hand still moves (today: a line and tinted elements, the shapes change on release) is to be measured; if the frame only jumps at the release, that is the first thing to improve before filming, not to be covered by a cut.
+
+**THE SHAPE (owner, 2026-12-26, later the same day, verbatim: *"A first action elaborated to convince that it is really working intuitively and showcase the controls. The rest of the list can be simply fast snap thru with a summing narration saying that authoring is covering also.."*). This decides the length and the pace; where the table or rules 3 to 5 above say otherwise, this wins.**
+| part | about | what |
+|---|---|---|
+| Opening | 15 s | the plan, 9400; "the client wants nine ninety" |
+| **ACT 1, one action in full** | 80 s | pulling C1, elaborated, with its CONTROLS seen in the hand strip as they are used: turn the model · Move Grid · hover, the line answers · press and pull, the length running beside the pointer · Ctrl+click on one wall: this one stays, and again: it comes · let go · look round it (the beam, the wall, the floor, the footing) · Ctrl+Z, it all goes back · Ctrl+Y, it is there again. Rules 1, 2, 3, 4, 6, 7 above hold here without exception: no cut, true speed |
+| **ACT 2, the rest, snapped through** | 30 s | 2 to 4 s each, the result landing on the cut, real key sounds, no explaining: a column · a beam between two · a wall · a door into it · a floor · a roof over an L · furniture · a level raised · the 9900 on the plan. ONE summing voice over all of it, not one line per item: *"And it is not only changing what is there. Columns, beams, walls, doors, floors, roofs: you can author the building here too."* |
+| Close | 15 s | the honest line; they sent me a model, I sent back a better one; cards |
+About 2:20. What a snap shows is still a real take of the real page at its end state, each with its own gate; nothing in Act 2 is claimed beyond being there. The pull past the limit (beat 6) becomes one snap, or stays out if G4 is not built. The 9900 on the plan stays the LAST snap and is held 3 s: it answers the opening. Stairs and curtain walls join Act 2 only if they are built by then.
+**Gates change with it:** Act 1 needs G1, G2, G3, G8 and the frame moving WITH the hand (today it is only coloured until release); Act 2 needs G5 (built) and G6 (red) for its last snap. The walls, doors, floors, roofs and furniture are built and witnessed (Long March Parts I to V; W-ROOF-SKELETON; W-PALETTE-FURNITURE).
+
+**GATES (each proven by a witness before its take):**
+| gate | state 2026-12-26 |
+|---|---|
+| G1 the file's structure is held with its own shapes, the walker's stand-ins not laid over it | OPEN: measured (MODELLER_MASTER, STRUCTURE HELD), to build |
+| G2 Move Grid lays the file's own lines and labels | OPEN (Q2) |
+| G3 everything on the line follows, not only near the hand | OPEN (Q3) |
+| G4 what no longer fits is flagged | overlaps: today. A lost room: OPEN (Q5); the beat then shows an overlap only |
+| G5 column, beam, column snap | BUILT: W-COLUMN-BEAM, W-COLUMN-PAGE, W-BEAM-PAGE (#4355, #4356) |
+| **G6 the export keeps the edit AND the grid** | **RED, measured 2026-12-24: moved columns were written at their OLD place (44 of 44) and 0 rows of the file's grid came through. Beat 8, the pay-off, is false until both are fixed** |
+| G7 prior art: grid lines that carry columns and beams are old in the programs that draw the model (Revit; to be checked and credited); the question is who does it on an imported IFC, and in a browser | OPEN: search before the script is voiced |
+| G8 the pull is smooth enough to be filmed at its true speed | not measured; the film above drew in software at seconds a frame, so this one take needs the graphics card, with the owner's word first |
+| G9 the ModellerGuide has its page: Move Grid on the file's grid, columns, beams | OPEN; the film above went out with no guide link, this one should not |
+
+**Material rules, as above:** on screen only "Structure"; the names-only copy (`mk_db.py`), no coordinates; the OCR privacy check. Beat 7 may move to the Garage (public) if the frame of "Structure" leaves no clear place for a new column. The strip shows exact input only; what explains goes to its own labelled line (owner 2026-12-24).
+**Order:** G1, G2, G3 (the next Modeller step) → G6 → G4 → G7, G9 → the words frozen from the takes' own logs → takes → cut → the owner's one viewing.
