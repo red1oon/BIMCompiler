@@ -11,6 +11,30 @@ study deeply how to make the Modeller work", and "all the objectives of the Mode
 i have no time to sight, i rely on a good vibe coder to do so."
 ```
 
+## ⚖ §JASAD — KEEP THESE MARKS IN MODELLER CODE (owner 2026-12-25; read at every "resume Modeller")
+**Why** (owner, verbatim): *"As JASAD is a VSC tooling layer specific to our domain, it should likewise cover Modelling software in case of AI shutdown where i have to manually pick up where vibe coding left off."*
+The same day: the Modeller's aim is now to equal Autodesk authoring (rvt-rs and clean-room FOSS CAD changed the field), which **replaces** the "authoring stays in Revit/ArchiCAD" line of §STRATEGY-ASSEMBLE-HANDOFF below; its import and hand-off work still counts.
+Rule text: bim-ootb `devtools/code-facts/README.md` §"The JASAD rule" (read it before changing `modeller/` or `common/`).
+
+**On bim-ootb `main` today: keep these.**
+| Mark / act | Where | What catches a miss |
+|---|---|---|
+| `// PROVES: <file> <what>` (no comma in the words) | head of every witness | the proof map lists it as unproven; not gated |
+| a plain row save through `DictSave` (`common/dict_save.js`), no hand-written `INSERT` / `UPDATE` | `modeller/`, `viewer/` | CI, gated ratchet `hand_written_row_saves` |
+| declare a new `DictSave` call: `node scripts/dict_save_freeze.js --new <file>:<line>` | after writing it | CI step W-DICT-SAVE |
+| a new table writer listed in `modeller/questions.json` (`node scripts/gen_code_dict.js --app modeller --declare`) | the writers contract | CI step W-TABLE-CONTRACT |
+| `// KEEP: <why>` on a field written on purpose and never read | the line of the write | `code-facts unread` (reported) |
+| a new file has its row in `modeller/modules.json` | the manifest | `node scripts/gen_manifest.js --check` |
+| `<Class>.java:<line>` on a function that ports legacy behaviour | its comment | not gated |
+| a § tag on what a run must prove | `console.log` | the witness that reads it |
+| no SQL built at run time where a literal works; no new name for `A` / `APP` or for a database handle | the code | gated ratchets `code_dict_dynamic`, `code_dict_handles` |
+
+Before a push: `node devtools/code-facts/code-facts.js check --ci`, `broken`, `contract`, `ratchet --gate`. From a work folder, set `CODE_FACTS_DICT` to a private path on every dictionary command, or it overwrites the owner's dictionary (until B1b merges).
+
+**Only after `feat/jasad-s27-integration` merges (not yet):** `// @answers "<fact>"` on the producer of a shared fact · `code-facts about <word>` before writing a new function · `code-facts review` before asking for review · a dictionary per checkout.
+
+---
+
 ## ⚖ §STRATEGY-ASSEMBLE-HANDOFF — the governing product direction (red1 2026-09-27). Ranks everything below.
 > *"Our strategy is to leave fine detail creative authoring to those models that users are familiar with but to bring to
 > us to assemble and hand off all the rest."*

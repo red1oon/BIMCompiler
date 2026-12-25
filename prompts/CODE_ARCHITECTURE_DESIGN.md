@@ -9,6 +9,14 @@
 
 ---
 
+## ▶▶▶ 2026-12-25 CLOSE (twenty-eighth session): READ THIS BEFORE THE BLOCK BELOW
+The pause of session 27 ended and the nine slices are now ONE branch, bim-ootb **`feat/jasad-s27-integration`** (pushed, head `873429bbf`, `[skip ci]`; worktree `/tmp/wt-ootb-jasad-int`). **No pull request yet; nothing on main.**
+- **Done:** R6, R5b, R3 finished and green alone (R6: PORTS in the query witness, a fifth hover; R3: the ratchet kind failed on a BETTER row, gate numbers compared on both sides); T1, T4 read. All merged with main (through #4349); x's layer column applied, its two gating ratchets added (108 / 108: **tell the parity lane these two names when merged**). `about`'s witness now counts T1's facts.
+- **FIRST on resume:** (1) two witnesses red on the merged tree only: `witness_codefacts_ad_editor` / `witness_ad_editor` (`addon_same=3/6 staged_seen=3/6 never_waits=N`) and `witness_code_dict_home` (`readers_through_one_function=13/14`). (2) Run the 22 witnesses not reached: list `~/.cache/jasad_s27/int/witnesses.txt`, done `…/summary.txt`, runner `~/.cache/jasad_s27/int_wit.sh`. (3) `check --ci`, `gen_manifest.js --check`, one issue, one PR (its head commit without `[skip ci]`), merge. (4) `witness_ratchet`'s four WORSE are other lanes' app files (boot bytes modeller and ERP, files over 2,000 lines, the longest file): tell those lanes, do not accept them here.
+- **Then:** fast-forward `~/bim-ootb`, rebuild the shared dictionary, reinstall the add-on; paste each slice's GUIDE and STATUS blocks (`~/.cache/jasad_s27/<prefix>/RESULT.md`) and letters Y (`review/RESULT.md`) and Z (`z0/SPEC_Z.md`) into the roadmap; drop the "only after it merges" line of `MODELLER_MASTER.md` §JASAD; docs publish on the owner's yes.
+- **The owner's new requirement (2026-12-25):** JASAD must cover the Modeller well enough that he can carry on by hand without AI. Checklist: `MODELLER_MASTER.md` §JASAD. Still to study: what the tools miss for Modeller authoring work (mesh buffers and typed arrays are in no dictionary row).
+- Still not answered by him: one prompt for typing (red1 shell forwards words to Code Facts).
+
 ## ▶▶ RESUME HERE FIRST
 
 ### KEYWORDS (rebuild the context from these before thinking; each names a rule written elsewhere, none is new)
