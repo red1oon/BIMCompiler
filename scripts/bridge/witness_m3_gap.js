@@ -1396,6 +1396,28 @@ const quirks = [
   if (o2cNeg) out('§M3_O2C_NEGATIVE_CONTROL', o2cNeg[0].verdict === 'MATCH' && o2cNeg[1].verdict === 'MATCH' && o2cNeg[2].verdict === 'SQLITE-GAP' && ['inv_lines', 'grand_total', 'books', 'bp_delta'].every(k => o2cNeg[2].gaps.some(g => g.key === k)),
     `+1¢ on the SQLite invoice price ⇒ SO=${o2cNeg[0].verdict} SHIP=${o2cNeg[1].verdict} INV=${o2cNeg[2].verdict} gaps=${o2cNeg[2].gaps.map(g => g.key).join(',')}`);
   tick('P2P');
+  // THE RETURN CYCLE (M_RMA, Customer Return, Vendor Return; cycle_rma.js) - kernel only, the fork never had it. Setup = a receipt and a sale of the same product, compared like every other row
+  if (!only || only.startsWith('RMA')) {
+    const kernelR = await kernelOnce(), RP = C.prod.rake;
+    log(`§M3_ENGINE arm=RMA side=kernel ootb=${kernelR.sha}`);
+    const buy = require('./cycle_p2p')({ cfg, query, createLink, gb, seed, E, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, locStock, taxRows, taxById, taxChildren, log, kernel: kernelR, product: RP, qty: 4, price: 8, idBase: 92000, adopt: { warehouse: C.wh } });
+    // the Fifo cost element reads M_CostQueue, which adoptProduct does not carry (the other arms compare Average PO only): the pilot's queue of the product, so every cost element starts equal
+    kernelR.adopt('m_costqueue', `m_product_id=${RP} AND ad_client_id=${C.client}`, await query(cfg, 'QueryMCostQueue', `M_Product_ID=${RP} AND AD_Client_ID=${C.client}`));
+    for (const [i, st] of ['PO', 'RCPT'].entries()) rows.push(...await R.run([{ ...buy.scenario(st, i), id: 'RMA0-' + st }], { keys: buy.KEYS[st], notCompared: {} }, quirks, { log }));
+    const sale = { id: 'RMA0-SALE', facts: { doctype: POSDT, lines: [{ product: RP, qty: 3 }] }, legacy: legacyRun, local: kernelRun(0) }, srow = (await R.run([sale], spec, quirks, { log }))[0]; rows.push(srow);
+    const RMA = require('./cycle_rma')({ cfg, query, createLink, kernel: kernelR, KR: kernelR.readers({ fmtPostings, cents, SCHEMA, SCHEMA2 }), legacyFactsOf, SCHEMA, SCHEMA2, TODAY, cents, lc, log });
+    if (srow.legacy._order && srow.sqlite._order && buy.L.rcpt && buy.Kt.rcpt && await RMA.source('receipt', `M_InOut_ID=${buy.L.rcpt}`, `M_InOut_ID=${buy.Kt.rcpt}`) && await RMA.source('shipment', `C_Order_ID=${srow.legacy._order}`, `C_Order_ID=${srow.sqlite._order}`)) {
+      const by = {}; for (const st of RMA.STEPS) { const r = (await R.run([RMA.scenario(st)], { keys: st.keys, notCompared: {} }, quirks, { log }))[0]; rows.push(r); by[st.id.split('-')[0]] = r; }
+      // a row whose legacy side did not complete judges nothing about completion (RMA5 is the refusal: there legacy must refuse)
+      const want = r => (/REJ/.test(r.id) ? 'REJECTED' : 'COMPLETED'), vac = rows.filter(r => /^RMA/.test(r.id) && (r.legacy.outcome !== want(r) || (/RETURN/.test(r.id) && r.legacy.docstatus !== 'CO')));
+      out('§M3_RMA_NOT_VACUOUS', vac.length ? 'INCONCLUSIVE' : true, `legacy answered as each row needs: ${vac.length ? 'NOT ' + vac.map(r => r.id + '=' + r.legacy.outcome + '/' + r.legacy.docstatus).join(',') : 'all ' + rows.filter(r => /^RMA/.test(r.id)).length + ' rows'}`);
+      const ans = by.RMA4 && by.RMA4.legacy, ctl = async (id, mut) => (await R.run([RMA.control(id, ans, mut)], { keys: RMA.CONTROL, notCompared: {} }, quirks, { log }))[0];
+      const same = await ctl('NEG-rma-unperturbed', 0), plus = await ctl('NEG-rma-control', 1);
+      out('§M3_RMA_NEGATIVE_CONTROL', (unjudged(same) || unjudged(plus)) || (same.verdict === 'MATCH' && plus.verdict === 'SQLITE-GAP' && ['lines', 'stock_delta', 'books'].every(k => plus.gaps.some(g => g.key === k))),
+        `against legacy's own RMA4 answer: unperturbed ⇒ ${same.verdict} gaps=${same.gaps.map(g => g.key).join(',') || 'none'}; +1 qty on the kernel return ⇒ ${plus.verdict} gaps=${plus.gaps.map(g => g.key).join(',')}`);
+    } else out('§M3_RMA_NOT_VACUOUS', 'INCONCLUSIVE', 'no receipt or no shipment to return on one side');
+  }
+  tick('RMA');
   await docArm('REQ');
   // MODEL Purchase Requisition (spec §66)
   rows.push(...await R.run(keepOnly([{ id: 'REQ1-purchase-requisition', facts: { id: 'REQ1', lines: [{ product: 139, qty: 3 }] }, legacy: legacyReq, local: DOC_KERNEL ? kernelReq(0) : localReq(0) },
@@ -1551,6 +1573,6 @@ const quirks = [
   log(`§M3_INCONCLUSIVE_KEYS ${incKeys.join(',') || 'none'}`);
   log(`§M3_FINDINGS sqlite_gaps=${gaps.length} (${[...new Set(rows.filter(r => r.verdict === 'SQLITE-GAP').map(r => r.id))].join(',') || 'none'}) — these are the parallel-run product, not harness failures`);
   tick('harness-checks');
-  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['S-corpus', 'S12-void', 'O2C', 'F9', 'P2P', 'MOVE', 'PAY', 'INV', 'PI', 'REQ', 'CASH', 'GLJ', 'BS', 'PJI', 'DDO'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.join(',') || 'none'}`);
+  log(`§M3_VERDICT HARNESS-${fails ? 'FAIL' : incon ? 'PASS-with-INCONCLUSIVE' : 'PASS'} fails=${fails} inconclusive=${incon} findings=${gaps.length} inconclusive_keys=${incKeys.length} kernel_arms=${['S-corpus', 'S12-void', 'O2C', 'F9', 'P2P', 'RMA', 'MOVE', 'PAY', 'INV', 'PI', 'REQ', 'CASH', 'GLJ', 'BS', 'PJI', 'DDO'].filter(a => !forkArms.includes(a)).join(',') || 'none'} fork_arms=${forkArms.join(',') || 'none'}`);
   process.exit(fails ? 1 : 0);
 })().catch(e => { log('§M3_VERDICT HARNESS-FAIL exception ' + e.stack); process.exit(2); });
