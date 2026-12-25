@@ -978,6 +978,19 @@ Witness `viewer/tests/witness_grid_move_today.js` on bim-ootb branch `feat/m2d-g
 
 ## ▶ START HERE — "resume modeller" (the ONE entry point; consolidated 2026-12-12 evening)
 
+### ▶▶ RESUME HERE — session close 2026-12-26 (read this first; then §STRATEGY-AUTHOR at the top for the direction, §JASAD for the marks to keep)
+**Built this session (bim-ootb):** Palette Add 59 s → 0.2 s (#4349) · offline boot scripts + their CI audit (#4350) · L / U / T roofs and `o=` on slabs and roofs (#4352) · furniture from the Palette (#4353) · the column tool (#4355: open at the close,
+set to merge by itself; **check it merged**). All specs carry their results: SPEC_DESIGNER_PARITY §2c, §2d; SPEC_PALETTE_LIBRARY §1 L0a, §6b.
+**▶ NEXT, in this order (owner agreed the order 2026-12-25; he then asked for the column tool and for this close):**
+1. **The beam**, SPEC_DESIGNER_PARITY §2d: `GEOM_BEAM`, two clicks, on the same section entries. `sectionEntries` (designer_palette.js) reads IfcColumn only: add IfcBeam. `section_geom.js` already cuts beams. The column's commit shows every list a new drawn row must be in.
+2. Stairs (no spec yet). 3. Curtain walls (no spec yet).
+**Small and open:** the clipboard does not copy columns (`clipboard.js` CREATING) · 31 Garage pieces give no closed section, 30 of them the `8" x 8"w` beam: cause not looked at, and it matters for step 1 · wall-hung and ceiling furniture · the ModellerGuide does not
+describe the roofs, `o=`, furniture or columns · one page error not traced: `Cannot read properties of null (reading 'exec')`, seen in W-ROOM-AREA and W-CLASSED-OPS at load average 55, never when run alone.
+**Not a gap:** Move Grid is built. **Held for the owner:** grid choices Q2 to Q8 (§MODELLER-2D).
+**How to run:** browser witnesses need `PUPPETEER_EXECUTABLE_PATH=~/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome`, two at a time at most; code-facts from a work folder needs a private `CODE_FACTS_DICT` and `CODE_FACTS_CACHE`.
+A witness that builds the drawing toolbar by hand needs every field of `designer_wall.js` `_ui` (a new field broke two).
+
+
 ### ▶ SWEEP 2026-12-20 — the roadmap against bim-ootb main `259146a28` (owner: *"check on resume Modeller as the other side of Revit killer, if its roadmap is in synch with latest dev"*)
 Method: every open item of START HERE below checked by `git grep` / `git log --grep` / code read on bim-ootb origin/main, and by RUNNING the node-only witnesses that exist (logs read; browser witnesses NOT run, so a row that needs one says so). Since 2026-12-15 main has 29 commits under `modeller/`, nearly all the rvt lane (`prompts/RVT_LANE.md`) and the walker lanes; **no Modeller-lane item below was built in that time.** The "INSIDE MAN READY-LIST" and the film gate rows are STALE for the vault items: the rvt lane owns them now. States: DONE · OPEN · MOVED (another lane owns it) · ⛔ OWNER.
 **Update 2026-12-25 (evening): rows 22 (#4349) and 14 (#4352) are DONE; row 28's furniture is built (bim-ootb PR "Palette: furniture and fixture types", check it merged). Columns and beams: spec written, SPEC_DESIGNER_PARITY §2d on bim-ootb branch `feat/columns-beams`. ▶ NEXT: §2d step A (sections into the Palette), the column tool, the beam tool; then stairs, then curtain walls.**
