@@ -13,6 +13,7 @@ WITNESS-FIRST, spec-first, oracle = pristine extracted.db / raw extraction (neve
 ```
 
 ## 🔒 §VISION-LOCK — the product, in five sentences (READ FIRST, every session; do NOT drift from this)
+**⚖ AMENDED by the owner 2026-12-26 (`MODELLER_MASTER.md` ▶▶ RESUME HERE, decisions table): structure that is IN the file is edited like the architecture; the STR walker fills only a file that has none. Where sentences 1 and 4 below say otherwise, this line wins. MEP is unchanged.**
 **THIS IS THE NORTH STAR. If a session's work does not serve one of these five, it is drift.** (Hardened 2026-06-25 c.)
 1. **OPEN = a whole ARC building, and you EDIT it.** `extracted.db` opens as a *complete* building (SH / DX / SC, or
    complex like Terminal) — never a fragment. **ARC is the SOLE edited substrate**; the import RosettaStone
