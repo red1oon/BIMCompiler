@@ -1401,6 +1401,8 @@ const quirks = [
     const kernelR = await kernelOnce(), RP = C.prod.rake;
     log(`§M3_ENGINE arm=RMA side=kernel ootb=${kernelR.sha}`);
     const buy = require('./cycle_p2p')({ cfg, query, createLink, gb, seed, E, DP, SCHEMA, SCHEMA2, TODAY, cents, lc, fmtPostings, legacyFactsOf, locStock, taxRows, taxById, taxChildren, log, kernel: kernelR, product: RP, qty: 4, price: 8, idBase: 92000, adopt: { warehouse: C.wh } });
+    // the Fifo cost element reads M_CostQueue, which adoptProduct does not carry (the other arms compare Average PO only): the pilot's queue of the product, so every cost element starts equal
+    kernelR.adopt('m_costqueue', `m_product_id=${RP} AND ad_client_id=${C.client}`, await query(cfg, 'QueryMCostQueue', `M_Product_ID=${RP} AND AD_Client_ID=${C.client}`));
     for (const [i, st] of ['PO', 'RCPT'].entries()) rows.push(...await R.run([{ ...buy.scenario(st, i), id: 'RMA0-' + st }], { keys: buy.KEYS[st], notCompared: {} }, quirks, { log }));
     const sale = { id: 'RMA0-SALE', facts: { doctype: POSDT, lines: [{ product: RP, qty: 3 }] }, legacy: legacyRun, local: kernelRun(0) }, srow = (await R.run([sale], spec, quirks, { log }))[0]; rows.push(srow);
     const RMA = require('./cycle_rma')({ cfg, query, createLink, kernel: kernelR, KR: kernelR.readers({ fmtPostings, cents, SCHEMA, SCHEMA2 }), legacyFactsOf, SCHEMA, SCHEMA2, TODAY, cents, lc, log });

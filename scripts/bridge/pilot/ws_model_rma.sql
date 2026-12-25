@@ -1,5 +1,5 @@
 -- PILOT-ONLY. The READ types the return-cycle arm (cycle_rma.js, M3_ONLY=RMA) needs beside ws_shopday_rma.sql (M_RMA / M_RMALine) and ws_port_four.sql (M_InOutConfirm doc action).
---   QueryMInOutConfirm, QueryMInOutLineMA, QueryMRMATax: Read, every non-virtual column. WebService configuration only (D6), no core row. Idempotent.
+--   QueryMInOutConfirm, QueryMInOutLineMA, QueryMRMATax, QueryMCostQueue: Read, every non-virtual column. WebService configuration only (D6), no core row. Idempotent.
 --   Apply:  docker exec -i postgres psql -U postgres -d idempiere_pilot -v ON_ERROR_STOP=1 < ws_model_rma.sql ; then
 --           curl -X POST http://127.0.0.1:8097/ -d '{"op":"cachereset","tables":["WS_WebServiceType","WS_WebServiceTypeAccess"]}'
 SET search_path=adempiere;
@@ -7,7 +7,7 @@ DO $$
 DECLARE d record; tid int; t int; col record;
 BEGIN
   FOR d IN SELECT * FROM (VALUES
-      ('QueryMInOutConfirm','M_InOutConfirm','queryData'), ('QueryMInOutLineMA','M_InOutLineMA','queryData'), ('QueryMRMATax','M_RMATax','queryData')) AS v(val,tbl,m) LOOP
+      ('QueryMInOutConfirm','M_InOutConfirm','queryData'), ('QueryMInOutLineMA','M_InOutLineMA','queryData'), ('QueryMRMATax','M_RMATax','queryData'), ('QueryMCostQueue','M_CostQueue','queryData')) AS v(val,tbl,m) LOOP
     IF EXISTS (SELECT 1 FROM ws_webservicetype WHERE value=d.val) THEN CONTINUE; END IF;
     t := (SELECT ad_table_id FROM ad_table WHERE tablename=d.tbl);
     IF t IS NULL THEN RAISE NOTICE 'skip % (no AD_Table)', d.val; CONTINUE; END IF;
@@ -27,4 +27,4 @@ BEGIN
     END IF;
   END LOOP;
 END $$;
-SELECT value FROM ws_webservicetype WHERE value IN ('QueryMInOutConfirm','QueryMInOutLineMA','QueryMRMATax') ORDER BY 1;
+SELECT value FROM ws_webservicetype WHERE value IN ('QueryMInOutConfirm','QueryMInOutLineMA','QueryMRMATax','QueryMCostQueue') ORDER BY 1;
