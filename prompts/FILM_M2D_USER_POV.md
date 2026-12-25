@@ -106,6 +106,9 @@ Length follows from this: about 3 minutes. If it must be shorter, beat 7 goes to
 About 2:20. What a snap shows is still a real take of the real page at its end state, each with its own gate; nothing in Act 2 is claimed beyond being there. The pull past the limit (beat 6) becomes one snap, or stays out if G4 is not built. The 9900 on the plan stays the LAST snap and is held 3 s: it answers the opening. Stairs and curtain walls join Act 2 only if they are built by then.
 **Gates change with it:** Act 1 needs G1, G2, G3, G8 and the frame moving WITH the hand (today it is only coloured until release); Act 2 needs G5 (built) and G6 (red) for its last snap. The walls, doors, floors, roofs and furniture are built and witnessed (Long March Parts I to V; W-ROOF-SKELETON; W-PALETTE-FURNITURE).
 
+**GATES, STATE 2026-12-26 evening (replaces the states in the table):** G1, G2, G3, G5, G6 BUILT and witnessed; the frame moves with the hand (a step 21 ms, the release 0.4 s, measured in software drawing); the whole story run once on the Structure model: open, pull C1, one undo, export, the Viewer's plan reads "C1–C2 9900 mm". On C1 nine pieces move whole and twenty change length (walls, floors, four beams, footings; no column): compare the other lines before the storyboard is frozen.
+Open: G4 (a lost room), G7 (prior art), G8 on the graphics card, G9 (the guide page). The export takes about 30 s on that model with the machine busy: time it alone; the film tells the wait.
+
 **GATES (each proven by a witness before its take):**
 | gate | state 2026-12-26 |
 |---|---|
