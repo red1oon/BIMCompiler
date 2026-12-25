@@ -1001,6 +1001,18 @@ Q2 and Q3 are built after the beam; Q4 to Q8 and the two removals follow as step
 describe the roofs, `o=`, furniture or columns · one page error not traced: `Cannot read properties of null (reading 'exec')`, seen in W-ROOM-AREA and W-CLASSED-OPS at load average 55, never when run alone.
 **Not a gap:** Move Grid is built; its choices are decided (table above).
 **How to run:** browser witnesses need `PUPPETEER_EXECUTABLE_PATH=~/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome`, two at a time at most; code-facts from a work folder needs a private `CODE_FACTS_DICT` and `CODE_FACTS_CACHE`.
+
+### ▶ STRUCTURE HELD, MEASURED 2026-12-26 (before any code; bim-ootb main + the beam; nothing switched on)
+The whole of the file's STR rows read as editable, against today. Node seeding, one process each; then the real page (headless, software drawing: compare the two columns, not with a real screen).
+| model | elements held | read + seed (node) | heap + buffers (node) | page: draw calls | page: heap | page: one frame, CPU |
+|---|---|---|---|---|---|---|
+| Garage | 496 → 1,252 | 0.25 → 0.36 s | 13 → 19 MB | 981 → 1,369 | 60 → 83 MB | about the same (8 to 16 ms) |
+| Structure | 153 → 4,020 | 0.5 → 1.2 s | 18 → 128 MB | not run in the page | | |
+| Hospital | 6,929 → 14,400 | 2.7 → 4.0 s | 414 → 491 MB | 8,315 → 15,845 | 628 → 701 MB | 75 → 108 ms |
+- No structural element is refused: every STR row of the three has its real mesh. The page's settle time (Hospital 15 → 27 s) was one run each, two pages at once: not reliable, measure again on the built code.
+- **Reading:** opening and memory are cheap. The cost is DRAWING on Hospital: 7,122 of its 7,471 structural rows are IfcMember, one draw call each. Garage and Structure can go on as they are; Hospital's frame cost has to be answered in the build (members that share a mesh drawn together, or the like), and measured again.
+- **What else changes:** `arc_editable.js` `buildSeedOps` `where` is the ONE owner of which rows are held; `{rest: true}` (the export's carried rows) is its complement and follows by itself. The walker's skeleton (`_seedStrWalk`: Hospital 433, Structure 41 drawn stand-ins) must not be laid over the file's own columns and beams, but the walker's reading of the columns must stay (the span gate and the derived grid use it).
+  A saved model keeps the seed it was saved with (seed groups are idempotent by name): say so to the user, never mix the two.
 A witness that builds the drawing toolbar by hand needs every field of `designer_wall.js` `_ui` (a new field broke two).
 
 
