@@ -982,7 +982,7 @@ Witness `viewer/tests/witness_grid_move_today.js` on bim-ootb branch `feat/m2d-g
 **Built this session (bim-ootb):** Palette Add 59 s → 0.2 s (#4349) · offline boot scripts + their CI audit (#4350) · L / U / T roofs and `o=` on slabs and roofs (#4352) · furniture from the Palette (#4353) · the column tool (#4355: open at the close,
 MERGED). All specs carry their results: SPEC_DESIGNER_PARITY §2c, §2d; SPEC_PALETTE_LIBRARY §1 L0a, §6b.
 **▶ NEXT, in this order (owner agreed the order 2026-12-25; he then asked for the column tool and for this close):**
-1. **The beam**, SPEC_DESIGNER_PARITY §2d: `GEOM_BEAM`, two clicks, on the same section entries. `sectionEntries` (designer_palette.js) reads IfcColumn only: add IfcBeam. `section_geom.js` already cuts beams. The column's commit shows every list a new drawn row must be in.
+1. ✅ **The beam is BUILT** (bim-ootb #4356, check it merged; result in SPEC_DESIGNER_PARITY §2d). It was: SPEC_DESIGNER_PARITY §2d: `GEOM_BEAM`, two clicks, on the same section entries. `sectionEntries` (designer_palette.js) reads IfcColumn only: add IfcBeam. `section_geom.js` already cuts beams. The column's commit shows every list a new drawn row must be in.
 2. **Move Grid, decisions Q2 and Q3** (block below), with the hole they stand on: on a steel frame it holds 194 of 4,020 elements, no beam among the 3,748 it misses. 3. Stairs (no spec yet). 4. Curtain walls (no spec yet).
 **⚖ OWNER DECISIONS on the grid, 2026-12-26 (put to him in one table with advice; his word to taking all of it and to this order: *"Yes"*). They close Q2 to Q8 of §MODELLER-2D "THE OWNER'S CHOICES". The principle: a grid line carries everything that stands on it, and the program says what no longer fits.**
 | | decision |
@@ -995,6 +995,8 @@ MERGED). All specs carry their results: SPEC_DESIGNER_PARITY §2c, §2d; SPEC_PA
 | Q7 the document canvas (`viewer/doc_canvas.js`, `grid_kinematics.js`) | REMOVE (no control calls it; it changed the size of 42 of 446 doors and windows). Check first who else loads its files |
 | Q8 a wing's line | acts only along its own length: nothing in another wing moves |
 | the Viewer's hidden grid drag (`viewer/grid_drag.js`) | REMOVE, with W-GRID-DRAG and W-2D-GRID-DRAG-STATED; `modeller.html` loads the file too: check what it uses first |
+| the file's own structure (STR) | EDITED like the architecture: columns, beams, footings, members in the file are held by the Modeller and follow a grid line. The STR walker generates structure only where the file has none. Changes VISION-LOCK sentences 1 and 4 (2026-06-25). MEP unchanged. Asked with the reasons and the cost; his words: *"I am no expert and agree with your explanation"* |
+**Before it is switched on: MEASURE opening time and memory** on Hospital (+7,471 elements), Garage (+756) and the Structure model (+3,867), promised to him with the question.
 Q2 and Q3 are built after the beam; Q4 to Q8 and the two removals follow as steps of their own, not yet placed in the order.
 **The Rosetta Stone paper (BIMCompiler #2152, draft), same "Yes":** its four older sections ("the only tool that…", "Why Nobody Else Can Self-Verify", the lines on other products) stay OUT; the two failed results (the architect's set 7 of 12, the `.rvt` route 6 of 13) go IN.
 **Small and open:** the clipboard does not copy columns (`clipboard.js` CREATING) · 31 Garage pieces give no closed section, 30 of them the `8" x 8"w` beam: cause not looked at, and it matters for step 1 · wall-hung and ceiling furniture · the ModellerGuide does not
