@@ -11,7 +11,7 @@ if os.path.exists(OUT): sys.exit('§COMPOSE_FAIL the output exists: ' + OUT)
 VO = json.load(open(W + '/voice/voice_index.json')); TK = {}; SN = N.OLD
 def take(n):
     if n not in TK:
-        t = json.load(open(f'{W}/take/{n}/take_{n}.json')); t['ts'] = [f['ts'] for f in t['frames']]; t['mt'] = [m[0] for m in t.get('mouse', [])]; t['mk'] = {m['name']: m['t'] for m in t['marks']}; TK[n] = t
+        t = json.load(open(f'{W}/take/{os.environ.get("TAKE", "main")}/take_{n}.json')); t['ts'] = [f['ts'] for f in t['frames']]; t['mt'] = [m[0] for m in t.get('mouse', [])]; t['mk'] = {m['name']: m['t'] for m in t['marks']}; TK[n] = t
     return TK[n]
 def when(t, v): a, _, d = v.partition('+'); return t['mk'][a] + float(d or 0)
 plan, t0 = [], 0.0; keys, clicks, voices, subs = [], [], [], []
@@ -48,11 +48,12 @@ for bi, b in enumerate(N.BEATS):
         else: voices.append([t0 + vs, v['wav'], b['id'], 0, vd]); subs += [(t0 + vs + u['start'], t0 + vs + u['end'], u['spk'], u['text']) for u in v['turns']]
     plan.append(dict(b=b, segs=segs, nf=nf, t0=t0, evs=sorted(evs))); print('§CUT beat=%s kind=%s start=%.3f D=%.3f shot_s=%.2f held_s=%.2f voice_s=%.2f' % (b['id'], b['kind'], t0, D, L, max(0, D - L), vd)); t0 += D
 TOT = t0; C_ = {}
+print('§TIMES ' + ' '.join('%s=%s/%s' % (s['name'], s['read'], s['secs']) for _, s in C.READY[:7]))
 def frame(tn, ts):
     t = take(tn); i = max(0, bisect.bisect_right(t['ts'], ts) - 1); k = (tn, i)
     if k not in C_:
         if len(C_) > 2: C_.clear()
-        C_[k] = Image.open(f"{W}/take/{tn}/frames/{t['frames'][i]['file']}").convert('RGB')
+        C_[k] = Image.open(f"{W}/take/{os.environ.get('TAKE', 'main')}/frames/{t['frames'][i]['file']}").convert('RGB')
     return C_[k]
 def mouse(tn, ts):
     t = take(tn); i = bisect.bisect_right(t['mt'], ts) - 1; return None if i < 0 else t['mouse'][i]
