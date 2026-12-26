@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # ⚠ DO NOT REMOVE — THE CLOSER's sound (owner 2026-12-26: "a good background sound effect building tension during the last beats"). Made here by arithmetic: no sample, no licence, except the
 # mouse click (CC0 recording). The times are closer.py's own. ISSUE it answers: does the level really climb to the collapse, drop to a hush, and does the hit land on the click? Read the §TENSION lines.
-# usage: python3 tension.py <silent closer.mp4> <out.mp4> [seconds the card stays, default 3]
+# usage: python3 tension.py <silent closer.mp4> <out.mp4> [seconds the card stays, default 5]
 import sys, os, subprocess, wave, tempfile
 import numpy as np
-V, OUT = sys.argv[1:3]; LAST = float(sys.argv[3]) if len(sys.argv) > 3 else 3.0; SR = 48000
+V, OUT = sys.argv[1:3]; LAST = float(sys.argv[3]) if len(sys.argv) > 3 else 5.0; SR = 48000
 if os.path.exists(OUT): sys.exit('§TENSION_FAIL the output exists: ' + OUT)
 t2 = 4.5; t3 = t2 + 2.0; t4 = t3 + 1.0; t5 = t4 + 1.4; press = t5 - .3; TOT = t5 + 1 + LAST
 n = int(TOT * SR); t = np.arange(n) / SR; rng = np.random.default_rng(7); mix = np.zeros((n, 2))

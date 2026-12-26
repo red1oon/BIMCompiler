@@ -15,9 +15,18 @@ Software rendering costs about 20 s a drawn frame on the merged scene (night 44 
 ## THE TRAILER (owner, 2026-12-26, later; it ranks above the beat table where they differ)
 His words: *"Film, you decide on what is best as my idea is like a trailer promo of 'Revit Outside - read it beyond an open book' <-- mor catchy contrarian to the'Intel inside' meme. You may flash all the goodie snapshots of rest of what it can do in per sec flashes. Wonder if u can make them into a revolving collage collapsing to the opening screen revolving matrix. Then a big mouse pointer clicking on the centre to fade to the last prior art/credits card."*
 **Title: "Revit Outside", under it "Read it beyond an open book".** It replaces "Revit Fully Open". Words only: no swirl, logo or jingle that copies Intel's; the last card says the project is independent of Autodesk.
+**The opening (owner, 2026-12-26, later, verbatim):** *"Reminder the start of clip is on the empty Viewer canvas, with user pov clicking on the three dots to open the rvt one by one, cutting off the waiting time, but displaying the timings with a sum voice 'its response times as shown'"* · *"5 secs for the last card."*
+- Frame 1 is the empty Viewer canvas. No landing page, no terminal beat before it. The title lies over the empty canvas for about two seconds, not on a card of its own.
+- Every one of the seven opens starts with the pointer on the three dots, then Open, then the file (not Ctrl+O, which the 2026-12-19 take used for files 2 and 3). Merge is clicked when the page asks. Inner disciplines first, architecture last.
+- The take holds the page's drawing while the hand moves (`quietly`), so a click on a loaded scene is still a fresh click when the file dialog opens (on 2026-12-19 it expired).
+- Waits are cut. Each file's seconds come from that take's own `§RVT_OPEN_CONVERT secs=` and page-ready mark, and stay on screen in a list that grows to seven rows and a total. The list stands beside the picture: never in the hand strip, which holds only his keys and clicks.
+- One voice line for all seven, over the finished list: "Its response times, as shown." No spoken number per file.
+- The small local helper that reads the big files is running before frame 1: the last card says so.
+- The last card stays 5 seconds.
+
 **Builder's cut (my decisions, on his "you decide"):**
 - Trailer pace: each beat below is one picture and one short line. Waits are cut, seconds stay captioned. How it works belongs to the guide.
-- Order: title, seven .rvt opening inner first, the shell closing, Find with the pointer resting on "> ERP", rooms and path, night, Time Machine scrub, clash pair, the phone snip, parity card, then the ending.
+- Order: the empty canvas with the title, seven .rvt opening inner first, the shell closing, Find with the pointer resting on "> ERP", rooms and path, night, Time Machine scrub, clash pair, the phone snip, parity card, then the ending.
 - Ending = THE CLOSER (FILM_NARRATION.md, HOUSE STYLE — THE CLOSER). The one-second flashes before it are dropped (owner: *"The first 16 sec is not needed"*).
 - The big pointer is the film's drawing, so it is not entered in the user's-hand strip.
 
@@ -29,8 +38,8 @@ The reader turns the .rvt into IFC on this machine and the page builds its datab
 ## Beats
 | # | the viewer sees | proof (the take's own line) |
 |---|---|---|
-| 1 | cover: Revit Fully Open. On Linux. No Revit, no Windows | card |
-| 2 | the instrument starts; blank Viewer | `§VAULT_LISTEN` |
+| 1 | the empty Viewer canvas; the title over it: Revit Outside. Read it beyond an open book | `§BLANK_MODE` |
+| 2 | the three dots, Open, the first file | the take's click events; `§VAULT_LISTEN` logged before frame 1 |
 | 3 | plumbing, electrical, ELV, mechanical, structure, signage open one by one and merge; waits cut, seconds captioned | `§RVT_OPEN_CONVERT secs=`, `§MERGE_DONE` |
 | 4 | architecture last: the shell closes over them | same, `§MERGE_CONTRACT verdict=COMPLETE` |
 | 5 | Find: each discipline row chosen in turn, solid, the rest ghosted | `§DISC_SELECT solid=` equals the count shown |

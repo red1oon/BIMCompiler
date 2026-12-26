@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ⚠ DO NOT REMOVE — THE CLOSER of every film (owner 2026-12-26: "make that as the repeating closer for future reuse"; FILM_NARRATION.md HOUSE STYLE — THE CLOSER): revolving collage -> collapse into the landing page's own matrix -> a big pointer clicks its centre -> fade to the last card.
 # ISSUE it answers: does the collage end INSIDE the matrix, and does the pointer hit the centre icon? Read the § lines; the exit code is not evidence. Pictures only: tension.py adds the sound. CPU only.
-# usage: python3 closer.py <kit dir: tiles/*.png (16:9, 8 or more), round01.jpg, icons.png (the real page, vortex hidden); kept in ~/.local/share/film_narration/closer> <last card.png | -> <out.mp4> [height, default 1080] [seconds the card stays, default 3]
+# usage: python3 closer.py <kit dir: tiles/*.png (16:9, 8 or more), round01.jpg, icons.png (the real page, vortex hidden); kept in ~/.local/share/film_narration/closer> <last card.png | -> <out.mp4> [height, default 1080] [seconds the card stays, default 5]
 import sys, os, glob, math, subprocess
 from PIL import Image, ImageDraw, ImageChops, ImageFont
 D, CARD, OUT = sys.argv[1:4]; H = int(sys.argv[4]) if len(sys.argv) > 4 else 1080; W = H * 16 // 9; FPS = 24; CX, CY = W / 2, H / 2; BG = (0, 0, 0)
@@ -10,7 +10,7 @@ T = [Image.open(p).convert('RGB') for p in sorted(glob.glob(D + '/tiles/*.png'))
 if N < 8: sys.exit('§END_FAIL tiles=%d (needs 8 or more)' % N)
 TW = int(W * .27); SM = [t.resize((TW, TW * 9 // 16), Image.LANCZOS) for t in T]
 VS = int(min(1.5 * W, 1600 * H / 1080)); VOR = Image.open(D + '/round01.jpg').convert('RGB').resize((VS, VS), Image.LANCZOS); ICO = Image.open(D + '/icons.png').convert('RGB').resize((W, H), Image.LANCZOS)
-SPIN, FALL, REST, POINT, FADE, LAST = 4.5, 2.0, 1.0, 1.4, 1.0, float(sys.argv[5]) if len(sys.argv) > 5 else 3.0
+SPIN, FALL, REST, POINT, FADE, LAST = 4.5, 2.0, 1.0, 1.4, 1.0, float(sys.argv[5]) if len(sys.argv) > 5 else 5.0
 ease = lambda u: (lambda v: v * v * (3 - 2 * v))(min(1, max(0, u)))
 def matrix(t, a):
     im = Image.new('RGB', (W, H), BG); r = VOR.rotate(-t * 360 / 48, Image.BICUBIC); im.paste(r, (int(CX - VS / 2), int(CY - VS / 2))); im = ImageChops.lighter(im, ICO); return Image.blend(Image.new('RGB', (W, H), BG), im, a) if a < 1 else im
