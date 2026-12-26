@@ -24,4 +24,4 @@ Sales Rep Info                          Sales Rep Info                          
 5 row(s)
 
 the code on it: code-facts q @writers c_invoice · q @readers c_invoice · one column: code-facts ad C_Invoice.<Column>
-§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=2922 tables=1004 columns=26161 list_values=1546 windows=375 sites=331
+§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=2854 tables=1004 columns=26162 list_values=1546 windows=375 sites=330

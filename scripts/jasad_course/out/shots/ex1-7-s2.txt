@@ -1,4 +1,4 @@
 $ cf q 'new Query("CF_Function","1=1").setOrderBy("Name").list()' --limit 1
 CF_Function_ID  CF_Module_ID  Name  Line  EndLine
-2017            88            $     584   584
-23364 row(s), 23363 more not shown (--limit 23364, or --json)
+1940            87            $     584   584
+23841 row(s), 23840 more not shown (--limit 23841, or --json)

@@ -1,6 +1,6 @@
 $ cf q @most-written viewer --limit 3
 Name            Apps                           Writers  Readers
-kernel_ops      common, erp, modeller, viewer  86       142
+kernel_ops      common, erp, modeller, viewer  84       142
 tasks           modeller, viewer               37       63
 task_sequences  modeller, viewer               29       11
 15 row(s), 12 more not shown (--limit 15, or --json)

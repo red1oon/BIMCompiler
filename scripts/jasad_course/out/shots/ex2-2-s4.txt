@@ -1,5 +1,4 @@
-$ cf q @proofs-of viewer/grid_drag.js
-WitnessFile                                 Strength  Rules  LastVerdict
-common/tests/witness_dict_save.js           PROVES           no run recorded
-scripts/tests/witness_code_dict_witness.js  NAMES            no run recorded
-2 row(s)
+$ cf q @proofs-of viewer/grid_views.js
+WitnessFile                         Strength  Rules  LastVerdict
+viewer/tests/witness_2d_rosetta.js  NAMES            no run recorded
+1 row(s)

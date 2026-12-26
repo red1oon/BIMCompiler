@@ -12,5 +12,5 @@ c_payment  on save  11      Payment and Receipt                     Payment
 c_invoice  on save  9       Business Partner Info                   Partner Invoices
 c_invoice  on save  9       Invoice Payment Schedule                Invoice
 c_invoice  on save  9       Purchase Invoice and Credit/Debit Note  Invoice
-87 row(s), 75 more not shown (--limit 87, or --json)
-§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=2821 tables=1004 columns=26161 list_values=1546 windows=375 sites=331
+80 row(s), 68 more not shown (--limit 80, or --json)
+§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=3396 tables=1004 columns=26162 list_values=1546 windows=375 sites=330

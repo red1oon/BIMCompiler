@@ -1,6 +1,7 @@
 $ cf q @proofs-of modeller/clipboard.js
-WitnessFile                          Strength  Rules  LastVerdict
-modeller/tests/witness_clipboard.js  PROVES           no run recorded
-modeller/tests/node_page.js          NAMES            no run recorded
-modeller/tests/witness_bay_ride.js   NAMES            no run recorded
-3 row(s)
+WitnessFile                          Strength  Rules                     LastVerdict
+modeller/tests/witness_beam.js       PROVES    a copied column and beam  no run recorded
+modeller/tests/witness_clipboard.js  PROVES                              no run recorded
+modeller/tests/node_page.js          NAMES                               no run recorded
+modeller/tests/witness_bay_ride.js   NAMES                               no run recorded
+4 row(s)

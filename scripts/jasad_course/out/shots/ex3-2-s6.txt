@@ -4,20 +4,20 @@ $ cf contract --app viewer
   run-time table name, not judged: viewer/blue_fold.js:38 ${}
   run-time table name, not judged: viewer/foreign_schedule.js:440 ${}
   run-time table name, not judged: viewer/foreign_schedule.js:451 ${}
-  run-time table name, not judged: viewer/import_db_builder.js:297 ${}
-  run-time table name, not judged: viewer/import_db_builder.js:326 ${}
+  run-time table name, not judged: viewer/import_db_builder.js:298 ${}
+  run-time table name, not judged: viewer/import_db_builder.js:327 ${}
   run-time table name, not judged: viewer/lod400_upgrade.js:62 ${}
   run-time table name, not judged: viewer/lod400_upgrade.js:63 ${}
   run-time table name, not judged: viewer/proj_fold.js:62 ${}
   run-time table name, not judged: viewer/scene.js:1023 ${}
-  run-time table name, not judged: viewer/scene.js:1207 ${}
-  PASS population-nonempty (112 rows)
-  PASS schema-valid (all 112 rows)
+  run-time table name, not judged: viewer/scene.js:1241 ${}
+  PASS population-nonempty (110 rows)
+  PASS schema-valid (all 110 rows)
   FAIL T1 every writer is declared
   PASS T2 every written table has its question
   PASS every declared writer file exists
   PASS redControl-detected (witness can fail)
-§WITNESS_TABLE_CONTRACT pass=5 fail=1 ran=112
+§WITNESS_TABLE_CONTRACT pass=5 fail=1 ran=110
   FAIL red: a planted undeclared writer of bom_tree is caught and named
   PASS red: a planted write to a new table is caught and named
-§TABLE_CONTRACT app=viewer written_tables=50 writers=112 declared=111/112 (lines in the file: 50 tables, 111 owners) undeclared=1 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=2/3 verdict=FAIL
+§TABLE_CONTRACT app=viewer written_tables=50 writers=110 declared=109/110 (lines in the file: 50 tables, 109 owners) undeclared=1 new_tables=0 stale=0 dynamic=11 same_without_schema=Y red=2/3 verdict=FAIL
