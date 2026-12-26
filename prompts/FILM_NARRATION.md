@@ -230,6 +230,24 @@ Every film ends on ONE last card with what the "Immersive Software" films' last 
 3. **Measured cost where it applies** (memory with / without the feature after a forced GC, time of the slow step), never estimated; and the key-sound credit; and "translated by the build session, not reviewed by a native speaker" on a translated cut.
 Fonts and width checked by `cards.js` (no overflow: the card check measures width and height). **Films already built need not be redone** (owner): Fast Script ERP EN/ZH/MS/TH rc2 (2026-11-16) keep their end card; the rule applies from the next film or the next rebuild.
 
+## ▶ HOUSE STYLE — THE CLOSER (owner, 2026-12-26: *"i think use 0:16 sec onwards and make that as the repeating closer for future reuse. The first 16 sec is not needed."* · on it: *"closing clip is nice"* · *"the sound effects should get more bass"*)
+Every new film ends with the same closer, then its own last card: a revolving collage of what the software does, collapsing into the landing page's matrix, a big pointer clicking the centre, the fade to the card. Bass pulse and rise, silence, a deep hit on the click.
+1. `python3 scripts/film_closer/closer.py ~/.local/share/film_narration/closer <last card.png> <silent.mp4> [height] [seconds the card stays]`, then `python3 scripts/film_closer/tension.py <silent.mp4> <out.mp4> [the same seconds]`. All `§END_*` lines and `§TENSION_VERDICT` must PASS.
+2. The last card is that film's own (THE LAST CARD rule above); 5 seconds (owner, 2026-12-26: *"5 secs for the last card"*).
+3. The kit folder holds 16 stills, the vortex and the landing page's icons. It stays out of git, as all film pictures do. To refresh a still, replace a file in `tiles/` (16:9). Never a client's name, a private model or a drawn mock-up.
+4. The pointer is the film's drawing: it is not an entry in the user's-hand strip.
+
+## ▶ HOUSE STYLE — SHOW IT WORKING: what "Author On The Fly" taught (owner, 2026-12-26: *"Very nice. Make note that this is one more good film making."*)
+Builder to copy: `scripts/film_author_on_the_fly/` (`build.sh` holds the whole route). The form, each point from his own words that day:
+1. **What is already known goes first and fast:** 7 clips of earlier films in 14 s, each found through that film's own build log, nothing filmed again (*"do the snap shots from those already done log pointing to"*).
+2. **What is new lingers on how it works** (*"linger longer on their workings in rather efficient way"*): one unbroken take from the pick to the result, about 10 s, one thing to notice in each.
+3. **Then one action in full detail,** on one opened model, well framed: the panels, the view, the information, nobody speaking while the thing moves.
+4. **The end answers the beginning** with one number: 9400 becomes 9900.
+5. **A card of what is DONE, no "not yet" list** (*"just list What is done and remove Not Yet"*), each row resting on a recorded pass; then the closer and the thanks, people by name.
+6. **A comparison is said as a fact the film has just shown,** never as "better than others".
+7. **Any time shown carries the caveat:** "Perf times vary: filmed on an HP Victus laptop, NVIDIA RTX 4060" (his words: *"add a caveat 'Perf times vary, we are using a HP Victus NVIDIA..'"*).
+How: the page recorded on the graphics card at 45 to 60 pictures a second with its mouse track (`take_common.js`); no line spoken over a key (`turns` in `narration.py`); a check whose line is missing from the log has NOT passed (the silence check was once switched off by a comment and the total still read PASS).
+
 ## ▶ HOUSE STYLE — THE OWNER'S EMAIL ON THE LICENCE BLOCK; AN INVITATION CARD WHILE ON TRIAL (owner, 2026-12-01)
 Owner, verbatim: *"Make a closing statement in own card, 'Masih dalam pecubaan. Penguji dipelawa. Sila hubungi <my email>' Credentials card should have my email at the license part (note for future films)."*
 1. **Every future film's last card** carries the owner's contact **red1org@gmail.com in its LICENCE block** (under the MIT line and its source), in the film's own language around it.
