@@ -51,7 +51,7 @@ const num = (l, re) => { const m = re.exec(l || ''); return m ? +m[1] : null; };
       const cv = await line(/§RVT_OPEN_CONVERT|§RVT_OPEN_FAIL/, m, 600e3); o.read = num(cv, /secs=([\d.]+)/);
       if (i) { await card(); if (!(await wait(() => { const e = document.querySelector('#merge-modal #merge-btn'); return e && e.getBoundingClientRect().width > 0; }, 600e3))) throw new Error('no merge question, file ' + n); const t1 = Date.now(); await R.mark('o' + n + '_ask'); await go('#merge-modal #merge-btn', 500); await R.mark('o' + n + '_merge'); o.hand = (Date.now() - t1) / 1000; }
       if (!(await drawn(n))) throw new Error('not drawn, file ' + n); o.secs = +((Date.now() - t0) / 1000 - (o.hand || 0)).toFixed(1); o.elements = await pg.evaluate(() => APP.db.exec('SELECT COUNT(*) FROM elements_meta')[0].values[0][0]);
-      await sleep(700); await card(); await frame(.95, .5, 900); await card(); await R.mark('o' + n + '_ready', o); await sleep(1800); await R.mark('o' + n + '_end'); out.files.push(o);
+      await sleep(700); await card(); await frame(.95, .5, 900); await card(); await sleep(1200); await card(); await R.mark('o' + n + '_ready', o); await sleep(1800); A('no_card_' + n, !(await centre('#rvt-yellow')), 'the caution card is not in the marked shot'); await R.mark('o' + n + '_end'); out.files.push(o);
       A('open' + n, o.read > 0 && o.secs > 0, JSON.stringify(o)); }
     const mc = M.filter(l => /§MERGE_CONTRACT buildings=/.test(l)).pop(); A('merged', FILES.length < 2 || (/verdict=COMPLETE/.test(mc) && num(mc, /buildings=(\d+)/) === FILES.length), (mc || '').slice(0, 80));
     // ── the outside, turned slowly by the hand ──
@@ -73,7 +73,7 @@ const num = (l, re) => { const m = re.exec(l || ''); return m ? +m[1] : null; };
     // ── Find: a discipline at a time; the pointer rests on "> ERP", no press ──
     const m0 = M.length; await key('f'); await wait(() => !!document.querySelector('.find-tree-row'), 60e3); for (let i = 0; i < 6; i++) { if (await pg.evaluate(() => document.getElementById('find-axis-toggle').getAttribute('data-axis')) === 'disc') break; await go('#find-axis-toggle', 300); await sleep(900); }
     const rows = await pg.evaluate(() => [...document.querySelectorAll('.find-tree-row[data-find-parent]')].map(r => r.getAttribute('data-find-parent'))); console.log('§TAKE_ROWS ' + rows.join(','));
-    let k = 0; for (const d of ['ACMV', 'ELEC', 'STR', 'ARC'].filter(d => rows.includes(d))) { const m = M.length; k++; await R.mark('f' + k, { disc: d });
+    let k = 0; for (const d of ['ACMV', 'ELEC', 'STR'].filter(d => rows.includes(d))) { const m = M.length; k++; await R.mark('f' + k, { disc: d });
       await pg.evaluate(v => { const r = [...document.querySelectorAll('.find-tree-row[data-find-parent]')].find(x => x.getAttribute('data-find-parent') === v); [...r.children].pop().id = 'film-row'; }, d); await go('#film-row', 500); await pg.evaluate(() => document.getElementById('film-row').removeAttribute('id'));
       const l = await line(/§DISC_SELECT /, m, 60e3), c = await line(/§FIND_COST /, m, 60e3); await still(12e3); await sleep(900); A('disc_' + d, num(l, /solid=(\d+)/) > 0 && num(l, /solid=(\d+)/) === num(l, /focus=(\d+)/) && !!c, (l || '') + ' | ' + (c || '').slice(0, 90)); if (k === 1) await notch('find');
       if (k === 2) { await R.mark('erp'); await go('#find-erp-btn', 900, false); await sleep(3200); await R.mark('erp_end', { cost: await pg.evaluate(() => document.getElementById('find-selected-cost').textContent) }); }

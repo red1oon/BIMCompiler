@@ -36,7 +36,7 @@ for bi, b in enumerate(N.BEATS):
     for sg in segs:
         if sg[0] == 'take':
             for mn, mt in take(sg[1][0])['mk'].items():
-                a0 = when(take(sg[1][0]), sg[1][1]); MK.setdefault(mn, sg[2] + (mt - a0) / sg[1][3]) if a0 - .01 <= mt < a0 + sg[3] * sg[1][3] + .01 else None
+                a0 = sg[1][1]; MK.setdefault(mn, sg[2] + (mt - a0) / sg[1][3]) if a0 - .01 <= mt < a0 + sg[3] * sg[1][3] + .01 else None
     vs = b.get('voice', .4); at = [x if not isinstance(x, str) else MK[x.replace('-', '+').split('+')[0]] + float(x[len(x.replace('-', '+').split('+')[0]):] or 0) for x in b['turns']] if b.get('turns') else None
     if at and v:   # never one line over another
         for q in range(1, len(at)): at[q] = max(at[q], at[q - 1] + v['turns'][q - 1]['end'] - v['turns'][q - 1]['start'] + .15)
