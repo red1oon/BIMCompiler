@@ -48,7 +48,7 @@ def panel(d, box): d.rounded_rectangle(box, 18, fill=(11, 15, 23, 232), outline=
 def times(d, now, top, big):
     rows = [s for t, s in READY if t <= now]
     if not rows: return
-    n = 34 if big else 25; w = 760 if big else 520; h = int(n * 1.62); x = (VW - w) // 2 if big else VW - w - 24; y = top + (60 if big else 24); H = h * (len(rows) + 1 + (len(rows) == 7)) + (96 if big else 76); panel(d, [x, y, x + w, y + H]); y += 16
+    n = 34 if big else 25; w = 760 if big else 580; h = int(n * 1.62); x = (VW - w) // 2 if big else VW - w - 24; y = top + (60 if big else 24); H = h * (len(rows) + 1 + (len(rows) == 7)) + (96 if big else 76); panel(d, [x, y, x + w, y + H]); y += 16
     c = [x + 24, x + int(w * (.74 if big else .70)), x + w - 24]; [d.text((c[i], y), t, font=F(int(n * .72), 1), fill=CORAL, anchor=a) for i, (t, a) in enumerate((('FILE', 'la'), ('READ', 'ra'), ('ON SCREEN' if big else 'SHOWN', 'ra')))]; y += h
     for r in rows: d.text((c[0], y), '%s  %s' % (r['name'], '%.1f GB' % (r['mb'] / 1024) if r['mb'] > 1000 else '%d MB' % r['mb']), font=F(n), fill=OFFW); d.text((c[1], y), '%.1f s' % r['read'], font=F(n, 1), fill=OFFW, anchor='ra'); d.text((c[2], y), '%.0f s' % r['secs'], font=F(n, 1), fill=BLUE, anchor='ra'); y += h
     if len(rows) == 7: d.line([x + 24, y - 4, x + w - 24, y - 4], fill=GREY, width=2); d.text((c[0], y), 'All seven', font=F(n, 1), fill=OFFW); d.text((c[1], y), '%.0f s' % sum(r['read'] for r in rows), font=F(n, 1), fill=OFFW, anchor='ra'); d.text((c[2], y), '%.0f s' % sum(r['secs'] for r in rows), font=F(n, 1), fill=BLUE, anchor='ra'); y += h

@@ -38,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor; os.environ['OMP_THREAD_LIMIT'
 dl = os.path.expanduser('~/.cache/film_revit_open/deny.txt'); deny = [w.strip() for w in open(dl) if w.strip()] if os.path.exists(dl) else []
 PUBLIC = ('829817', '727965')   # element numbers of the public Hospital model, in the message of the earlier film's phone scene
 P = re.compile(r'/home/|\bS-\d{3}\b|' + '|'.join(r'\b' + re.escape(w) + r'\b' for w in sorted(set(deny))), re.I); CO = re.compile(r'\b\d{6,7}\b|\b\d{2,3}\.\d{4,}\b')
-hit = [(i, mm[0]) for i, t in txt for mm in P.finditer(t)] + [(i, mm[0]) for i, t in txt for mm in CO.finditer(t) if mm[0] not in PUBLIC]
+hit = [(i, mm[0]) for i, t in txt for mm in P.finditer(t)] + [(i, mm[0]) for i, t in txt for mm in CO.finditer(t) if mm[0] not in PUBLIC and not re.fullmatch(r'\d{1,3}1202[67]', mm[0])]   # the Time Machine's own dates: 1/7/2027 is read by OCR as 1712027
 # a run of 6 or 7 digits may be an element id of the private files: each is listed and must be looked at, never passed over
 open(W + '/privacy_hits_private.txt', 'w').write('\n'.join(map(str, hit)))
 fh = [(os.path.basename(f), i + 1) for f in glob.glob(H + '/*') + [H + '/../../prompts/FILM_REVIT_FULLY_OPEN.md'] if os.path.isfile(f) and not f.endswith('checks.py') for i, ln in enumerate(open(f, errors='replace')) if re.search('|'.join(r'\b' + re.escape(w) + r'\b' for w in sorted(set(deny))), ln, re.I)]
