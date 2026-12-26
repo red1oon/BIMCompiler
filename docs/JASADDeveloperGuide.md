@@ -380,7 +380,7 @@ viewer/grid_overlay.js  1836  A.toggleTheme              same file  EXACT      v
 viewer/grid_overlay.js  2013  A.replayGridMove           same file  EXACT      viewer/grid_overlay.js  1265
 ```
 
-(three of its 8 rows.) How a call is followed, what `How` and `Certainty` say, and why an empty answer is not "nobody calls it":
+(three of its 9 rows; one of the others is the Modeller's own `buildPanel`: `TargetFile` tells two functions of one name apart.) How a call is followed, what `How` and `Certainty` say, and why an empty answer is not "nobody calls it":
 [Technical Guide §3](JASADTechnicalGuide.md#3-the-coded-values-and-how-sure-a-row-is).
 
 ### 4.2 See it on a model, and in VS Code
