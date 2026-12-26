@@ -34,6 +34,8 @@ His words: *"Film, you decide on what is best as my idea is like a trailer promo
 **The caveat on times (owner, 2026-12-26, passed on by the Modeller session, verbatim):** *"add a caveat 'Perf times vary, we are using a HP Victus NVIDIA..'"*. Wherever a time is on screen (the growing list, the finished list) and on the last card: "Perf times vary: filmed on an HP Victus laptop, NVIDIA RTX 4060". Same words as the Modeller film.
 **Graphics card:** the Modeller session finished its takes on 2026-12-26 and asks before any retake; ours go under `/tmp/claude-1000/gpu.lock` and `browser.lock`, one at a time.
 
+**The one floor (owner, 2026-12-26, accepting the new reader's exceptions on condition, verbatim):** *"If they are not visible and we are attending to it as part of our lane."* In the film's models that is ONE spot: a 0.30 x 0.30 m notch not cut at the edge of a ground-floor slab in Architecture (bim-ootb RVT_LANE.md §RVT-PIN-BA1790F, L1). **Film check NOTCH:** for every held view the take logs the spot's place on screen: off the frame, covered (a ray from the camera meets something else first), or under 6 pixels wide. Any other answer = FAIL, and the shot is framed again. No beat isolates or walks into that room.
+
 **Builder's cut (my decisions, on his "you decide"):**
 - Trailer pace: each beat below is one picture and one short line. Waits are cut, seconds stay captioned. How it works belongs to the guide.
 - Order: the empty canvas with the title, seven .rvt opening inner first, the shell closing, Find with the pointer resting on "> ERP", rooms and path, night, Time Machine scrub, clash pair, the phone snip, parity card, then the ending.
