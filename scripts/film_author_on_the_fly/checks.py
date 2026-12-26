@@ -18,7 +18,8 @@ n = int(run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v',
 b = re.findall(r'black_start:\S+ black_end:\S+', run(['ffmpeg', '-i', F, '-vf', 'blackdetect=d=0.5:pix_th=0.03', '-an', '-f', 'null', '-']).stderr); v('BLACK', not b, str(b))
 l = re.findall(r'I:\s+(-?[\d.]+) LUFS', run(['ffmpeg', '-i', F, '-af', 'ebur128', '-vn', '-f', 'null', '-']).stderr); v('LOUD', abs(float(l[-1]) + 16) <= 1.5, f'I={l[-1]} LUFS')
 o = run(['ffmpeg', '-i', F, '-af', 'silencedetect=n=-45dB:d=2', '-vn', '-f', 'null', '-']).stderr; ss = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', o)]; se = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', o)] + [end]
-runs = [(round(a, 1), round(z, 1)) for a, z in zip(ss, se)]; bad = [r for r in runs if r[1] - r[0] > 7 and r[0] < seg[-1][2] - 1.5 and not any(i == 'pull' and r[0] >= a0 - 3 and r[1] <= a0 + d0 + 3 for i, _, a0, d0 in seg)]   # nobody speaks while the line is pulled: by design; v('SILENCE', not bad, f'runs over 2 s={runs} over 7 s in the story={bad}')
+# nobody speaks while the line is pulled: by design, so the beat 'pull' is let through
+runs = [(round(a, 1), round(z, 1)) for a, z in zip(ss, se)]; bad = [r for r in runs if r[1] - r[0] > 7 and r[0] < seg[-1][2] - 1.5 and not any(i == 'pull' and r[0] >= a0 - 3 and r[1] <= a0 + d0 + 3 for i, _, a0, d0 in seg)]; v('SILENCE', not bad, f'runs over 2 s={runs} over 7 s in the story={bad}')
 from faster_whisper import WhisperModel
 a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', W + '/voice_only.mp4', '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
 m = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=6); cue = {c['id']: c['say'] for c in json.load(open(W + '/cues.json'))['beats']}
