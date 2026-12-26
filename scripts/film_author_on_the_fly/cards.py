@@ -47,7 +47,7 @@ def last():
     block('BIM ENGINEERS, SHARING VALUABLE PROJECT WORK EXPERIENCE', [('Adithya S', 'India'), ('Syafiee MF', 'Malaysia')])
     block('LEARNED FROM', [('Autodesk Revit', 'columns that move with their grid line'), ('Bonsai, IfcOpenShell', 'Dion Moult and contributors: authoring straight on IFC'), ('buildingSMART', 'IFC and its IfcGrid')])
     block('BUILT WITH', [('Open CASCADE', 'solid shapes · LGPL-2.1'), ('FreeCAD planegcs', 'sketch solver · LGPL-2.0+'), ('three.js · web-ifc · sql.js', '3D view · IFC reader · database · MIT, MPL-2.0, MIT')])
-    text(d, (110, y), 'Key sounds: eklee, qubodup, CC BY 3.0   ·   voices are synthetic', F(26), GREY); y += 52
+    text(d, (110, y), 'Perf times vary: filmed on an HP Victus laptop, NVIDIA RTX 4060   ·   key sounds: eklee, qubodup, CC BY 3.0   ·   voices are synthetic', F(23), GREY); y += 50
     d.line([110, y, 1810, y], fill=LINE, width=2); text(d, (110, y + 24), 'BIM OOTB  ·  MIT licence  ·  red1org@gmail.com  ·  testers are welcome', F(32, 1), OFFW); return im
 if __name__ == '__main__':
     import sys

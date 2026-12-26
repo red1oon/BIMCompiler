@@ -1,4 +1,4 @@
-// ⚠ DO NOT REMOVE — film "Author On The Fly": what every take shares; copied from scripts/film_long_march_p5/take_common.js, not changed below this line.
+// ⚠ DO NOT REMOVE — film "Author On The Fly": what every take shares; copied from scripts/film_long_march_p5/take_common.js, with one thing added: the mouse track.
 // The REAL Modeller (bim-ootb worktree OO, served from disk), headless Chrome on the NVIDIA GPU (EGL, as scripts/film_german_house/ps_fly.js) or SwiftShader
 // (GL=sw), recorded as ONE CDP screencast whose frame times are the browser's own wall clock; every mark / typed key is stamped on the same clock (Date.now()/1000).
 // Every state the film shows is a § line from the page (the app's own commit lines) or a number read off the page state — never typed here.
@@ -31,7 +31,9 @@ function launch(opts) {
 async function rig(br, base, out, tag) {
   fs.mkdirSync(path.join(out, 'frames'), { recursive: true });
   const pg = await br.newPage(); await pg.setViewport({ width: VW, height: VH, deviceScaleFactor: 1 });
-  const R = { pg, out, tag, slog: [], logs: [], errs: [], outside: [], failed: [], frames: [], marks: [], keys: [], n: 0, lastTs: 0 };
+  const R = { pg, out, tag, slog: [], logs: [], errs: [], outside: [], failed: [], frames: [], marks: [], keys: [], mouse: [], n: 0, lastTs: 0 };
+  // this film: every place of the mouse and every press, on the same clock (a headless page draws no pointer; the cut draws it from these)
+  { const M = pg.mouse, mv = M.move.bind(M), dn = M.down.bind(M), up = M.up.bind(M); let at = [VW / 2, VH / 2]; const log = k => R.mouse.push([Date.now() / 1000, Math.round(at[0] * 10) / 10, Math.round(at[1] * 10) / 10, k]); M.move = (x, y, o) => { at = [x, y]; log('m'); return mv(x, y, o); }; M.down = o => { log('d'); return dn(o); }; M.up = o => { log('u'); return up(o); }; }
   pg.on('console', m => { const x = m.text(); R.logs.push(x); if (/^§/.test(x)) R.slog.push(x); });
   pg.on('pageerror', e => R.errs.push(String(e).slice(0, 200)));
   pg.on('request', r => { const u = r.url(); if (!u.startsWith(base) && !/^(data|blob|chrome-extension):/.test(u)) R.outside.push(u.slice(0, 160)); });
@@ -58,7 +60,7 @@ async function rig(br, base, out, tag) {
   R.cur = [VW / 2, VH / 2];
   R.glide = async (x, y, ms) => { const [x0, y0] = R.cur, n = Math.max(4, Math.round((ms || 700) / 40)); for (let i = 1; i <= n; i++) { const u = i / n, e = u * u * (3 - 2 * u); await pg.mouse.move(x0 + (x - x0) * e, y0 + (y - y0) * e); await R.hold(30); } R.cur = [x, y]; };
   R.press = async () => { await pg.mouse.down(); await sleep(40); await pg.mouse.up(); await R.hold(200); };
-  R.save = (extra) => { fs.writeFileSync(path.join(out, 'take_' + tag + '.json'), JSON.stringify(Object.assign({ frames: R.frames, marks: R.marks, keys: R.keys, viewport: [VW, VH] }, extra || {})));
+  R.save = (extra) => { fs.writeFileSync(path.join(out, 'take_' + tag + '.json'), JSON.stringify(Object.assign({ frames: R.frames, marks: R.marks, keys: R.keys, mouse: R.mouse, viewport: [VW, VH] }, extra || {})));
     console.log('§TAKE ' + tag + ' frames=' + R.frames.length + ' span_s=' + (R.frames.length ? (R.frames[R.frames.length - 1].ts - R.frames[0].ts).toFixed(1) : 0) + ' marks=' + R.marks.length + ' keys=' + R.keys.length); };
   return R;
 }
