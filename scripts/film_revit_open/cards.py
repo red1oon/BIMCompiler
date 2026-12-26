@@ -61,7 +61,7 @@ def over(im, b, t, now, D, top):
     if b['id'] in ('open1', 'open2', 'legal', 'back', 'arch'): times(d, now, top, False)
     if o == 'times': times(d, now, top, True)
     if o == 'legal' and t > 1.4: low('Not legal advice. United States only.')
-    if o == 'build': low("Build order generated from each element's type, level and support. These Revit files hold no construction sequence.", 24)
+    if o == 'build': low("Build order generated from each element's type, level and support. These Revit files hold no construction sequence. Storey names withheld.", 22)
     if o == 'earlier': low('From our earlier film, another building')
 if __name__ == '__main__':
     import sys

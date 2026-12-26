@@ -55,6 +55,12 @@ def frame(tn, ts):
         if len(C_) > 2: C_.clear()
         C_[k] = Image.open(f"{W}/take/{os.environ.get('TAKE', 'main')}/frames/{t['frames'][i]['file']}").convert('RGB')
     return C_[k]
+def withheld(src, b, tn):   # the chart's name column and the status line can say what kind of building this is: covered in the beat that shows them, and the film says so
+    if b['id'] != 'build': return src
+    st = next(m['state'] for m in take(tn)['marks'] if m['name'] == 'tm_open'); src = src.copy(); d = ImageDraw.Draw(src)
+    if st.get('gantt'): x, y, w, h = st['gantt']; d.rectangle([x, y + 24, x + 88, y + h], fill=(24, 28, 44))
+    if st.get('status'): x, y, w, h = st['status']; d.rectangle([x, y, x + w, y + h], fill=(24, 28, 44))
+    return src
 def mouse(tn, ts):
     t = take(tn); i = bisect.bisect_right(t['mt'], ts) - 1; return None if i < 0 else t['mouse'][i]
 def cursor(d, x, y, down):
@@ -92,7 +98,7 @@ for p in plan:
                 if r['id'] not in OF: OF = {r['id']: old_frames(r)}
                 a = OF[r['id']]; im.paste(Image.fromarray(a[min(int(u * FPS), len(a) - 1)]), (0, SH))
             else:
-                tn, a, win, rate = s[1]; u *= rate; src = frame(tn, a + u); x0, y0, w = win if len(win) == 3 else [win[k] + (win[k + 3] - win[k]) * (lambda q: q * q * (3 - 2 * q))(min(1, u / rate / max(.1, s[3]))) for k in range(3)]; h = w * PH / 1920; k = 1920 / w; im.paste(src.resize((1920, PH), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h)), (0, SH)); d = ImageDraw.Draw(im)
+                tn, a, win, rate = s[1]; u *= rate; src = frame(tn, a + u); x0, y0, w = win if len(win) == 3 else [win[k] + (win[k + 3] - win[k]) * (lambda q: q * q * (3 - 2 * q))(min(1, u / rate / max(.1, s[3]))) for k in range(3)]; h = w * PH / 1920; k = 1920 / w; src = withheld(src, b, tn); im.paste(src.resize((1920, PH), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h)), (0, SH)); d = ImageDraw.Draw(im)
                 m = mouse(tn, a + u)
                 if m and x0 <= m[1] <= x0 + w and y0 <= m[2] <= y0 + h: cursor(d, (m[1] - x0) * k, (m[2] - y0) * k + SH, m[3] == 'd' or any(0 <= t - e[0] < .22 and e[1] == 'd' for e in p['evs']))
             C.over(im, b, t, p['t0'] + t, p['nf'] / FPS, SH); strip(im, p, t)
