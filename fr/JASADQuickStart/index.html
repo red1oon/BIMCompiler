@@ -3991,25 +3991,25 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 </tr>
 <tr>
 <td>40</td>
-<td><code>cf q @outline viewer/grid_drag.js onPointerUp</code>; then in VS Code, cursor inside <code>onPointerUp</code>, Ctrl+Shift+P → "Outline of the function"</td>
-<td>about 39 rows Line / Step / Calls / Touches, a dot (·) per level of depth; the row <code>A.db.run('UPDATE element_transforms …</code> with <code>W table element_transforms</code>, inside <code>if &gt; for &gt; try</code>; the same list in VS Code, Enter jumps</td>
+<td><code>cf q @outline viewer/grid_overlay.js A.replayGridMove</code>; then in VS Code, cursor inside <code>A.replayGridMove</code>, Ctrl+Shift+P → "Outline of the function"</td>
+<td>about 22 rows Line / Step / Calls / Touches, a dot (·) per level of depth; the row <code>DictSave.update(A.db, 'element_transforms', …</code> with <code>W table element_transforms</code>, inside <code>forEach &gt; function &gt; try</code>; the same list in VS Code, Enter jumps</td>
 <td>"no such table: CF_Step": an old dictionary, run step 31 again · "is in no named function": the cursor is on top-level code</td>
 </tr>
 <tr>
 <td>41</td>
-<td><code>cf q @callers cascadeElements</code>; <code>cf q @calls-of viewer/grid_drag.js onPointerUp</code>; in VS Code inside <code>cascadeElements</code>: "Who calls the function"</td>
-<td>2 rows, <code>onPointerMove</code> and <code>onPointerUp</code> of <code>viewer/grid_drag.js</code>, How = same file, Certainty = EXACT; about 13 rows, each naming the function the call lands on; the same 2 places in VS Code</td>
+<td><code>cf q @callers buildPanel</code>; <code>cf q @calls-of viewer/grid_overlay.js A.replayGridMove</code>; in VS Code inside <code>buildPanel</code>: "Who calls the function"</td>
+<td>about 9 rows, How = same file, Certainty = EXACT: 8 in <code>viewer/grid_overlay.js</code> (<code>A.toggleGridOverlay</code> and <code>A.replayGridMove</code> among them) and one in <code>modeller/lod/lod_ui.js</code>, which has a <code>buildPanel</code> of its own (TargetFile tells the two apart); about 12 rows, each naming the function the call lands on (<code>A.markDirty</code> has several rows, Certainty = AMBIGUOUS: more than one file sets it); the same places in VS Code</td>
 <td>no row means "not proven by the text", not "nobody calls it": a function passed as a value or wired to an event has no row</td>
 </tr>
 <tr>
 <td>42</td>
-<td>Pack and install the add-on again (step 0b), Reload Window; in <code>viewer/grid_drag.js</code>, cursor inside <code>onPointerUp</code>, Ctrl+Shift+P → "Show what this function touches"</td>
+<td>Pack and install the add-on again (step 0b), Reload Window; in <code>viewer/grid_overlay.js</code>, cursor inside <code>A.replayGridMove</code>, Ctrl+Shift+P → "Show what this function touches"</td>
 <td>a panel beside the code: the rows of step 40's function, 20 tiles (one per kind of element, all lit orange "writes: moves": it writes <code>element_transforms</code>), its steps; a click on a row jumps there; the panel follows the cursor</td>
 <td>nothing is run; rows with no place on the building are under "Not on the picture"</td>
 </tr>
 <tr>
 <td>43</td>
-<td>The panel of step 42, cursor inside <code>onPointerUp</code></td>
+<td>The panel of step 42, cursor inside <code>A.replayGridMove</code></td>
 <td>a third picture, "On the app": one tile per FILE that sets a field this function uses (blue reads, orange sets, green calls), e.g. a tile <code>city.js</code> "reads: db"</td>
 <td>"(2 by name only)" on a tile: tied by the name <code>A</code> alone, not by its declaration; a field no file sets is under "Not on the picture"</td>
 </tr>
@@ -4022,9 +4022,9 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 <!-- check step=36: cf q 'new Query("elements_meta","ifc_class=?").setParameters("IfcDoor").count()' --db starter => out=14 -->
 <!-- check step=38: cf contract => has(/^§TABLE_CONTRACT_ALL apps=3\/3 viewer=PASS modeller=PASS erp=PASS verdict=PASS/) -->
 <!-- check step=39: browser -->
-<!-- check step=40: cf q @outline viewer/grid_drag.js onPointerUp => rows~39 -->
-<!-- check step=41: cf q @callers cascadeElements => rows=2 has(/onPointerMove/) has(/onPointerUp/) -->
-<!-- check step=41: cf q @calls-of viewer/grid_drag.js onPointerUp => rows~13 -->
+<!-- check step=40: cf q @outline viewer/grid_overlay.js A.replayGridMove => rows~22 -->
+<!-- check step=41: cf q @callers buildPanel => rows~9 has(/A\.toggleGridOverlay/) has(/A\.replayGridMove/) -->
+<!-- check step=41: cf q @calls-of viewer/grid_overlay.js A.replayGridMove => rows~12 -->
 <!-- check step=42: vscode -->
 <!-- check step=43: vscode -->
 

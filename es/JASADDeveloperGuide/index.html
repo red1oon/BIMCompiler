@@ -4529,48 +4529,49 @@ End a query with <code>.getSQL()</code> to see the statement instead of running 
 memory, and it hangs on different things in each app: in the Viewer on the fields of one shared object (<code>APP</code>, written <code>A.x</code> inside modules); in the Modeller
 and the ERP on named modules (<code>Bonsai</code>, <code>AdProcess</code>, <code>ModelTrade</code>); in all three on the <code>§</code> lines a step prints. The dictionary holds all of these, so one
 question gives a function's whole profile and its kind:</p>
-<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @touches viewer/grid_drag.js onPointerUp
-node devtools/code-facts/code-facts.js q @kinds viewer/grid_drag.js
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @touches viewer/grid_overlay.js A.replayGridMove
+node devtools/code-facts/code-facts.js q @kinds viewer/grid_overlay.js
 node devtools/code-facts/code-facts.js q @field-writers camera
 node devtools/code-facts/code-facts.js q @uses-of ModelTrade
-node devtools/code-facts/code-facts.js q @who-prints §DRAG_PERSIST
+node devtools/code-facts/code-facts.js q @who-prints §GRID_REPLAY
 </code></pre></div>
 <p><code>Kind</code> is the first that applies: <em>writes data</em>, <em>reads data</em>, <em>sets shared state</em>, <em>reads shared state</em>, <em>calls other modules</em>, <em>prints only</em>. A function that
 touches none of the four has no row there: it computes or draws, or works only on what it is handed.</p>
 <p><strong>The steps inside a function (the outline).</strong> About two functions in three touch none of the four kinds, so the dictionary also keeps every named function's
 STEPS in order (<code>CF_Step</code>): each condition, loop, <code>try</code>, <code>return</code>, each statement that calls something, with the real source text, the names it calls and what
 that step touches. Read a function this way before you open it:</p>
-<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @outline viewer/grid_drag.js onPointerUp
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @outline viewer/grid_overlay.js A.replayGridMove
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>Line  Step                                                          Calls             Touches
-649   if (!dragging)
-649   · return;
-656   if (Math.abs(delta) &gt; 0.001)                                  Math.abs
-658   · var cascadeMoves = cascadeElements( dragAxis, dragIdx, dr…  cascadeElements
-678   · if (A.db &amp;&amp; cascadeMoves.length)
-679   · · for (var ci = 0; ci &lt; cascadeMoves.length; ci++)
-681   · · · try
-682   · · · · A.db.run(&#39;UPDATE element_transforms SET center_x = …  A.db.run          W table element_transforms
-684   · · · catch (e)
-686   · · log(&#39;§DRAG_PERSIST updated &#39; + cascadeMoves.length + &#39; …  log               P §DRAG_PERSIST
-716   else
-717   · log(&#39;§GRID_DRAG cancel label=&#39; + dragLabel + &#39; (no moveme…  log               P §GRID_DRAG
+<div class="highlight"><pre><span></span><code>Line  Step                                                          Calls                   Touches
+2000  cascade.forEach(function(cm)                                  cascade.forEach
+2000  · function(cm)
+2001  · · try
+2002  · · · DictSave.update(A.db, &#39;element_transforms&#39;, { center_…  DictSave.update         W table element_transforms; R field db; C DictSave.update
+2003  · · catch (e)
+2003  · · · log(&#39;§REPLAY_PERSIST_ERR guid=&#39; + cm.guid + &#39; &#39; + e.m…  log                     P §REPLAY_PERSIST_ERR
+2005  if (cascade.length)
+2005  · moveSceneMeshes(cascade, direction);                        moveSceneMeshes
+2008  if (line)
+2010  · shiftLine(label, axis, delta);                              shiftLine
+2013  · buildPanel(gridData);                                       buildPanel
+2018  log(&#39;§GRID_REPLAY label=&#39; + label + &#39; axis=&#39; + axis + &#39; dir…  log, targetPos.toFixed  P §GRID_REPLAY
 </code></pre></div>
-<p>(a cut from its 39 rows). <code>·</code> marks the depth. The kinds of step: <code>if</code> / <code>else if</code> / <code>else</code>, <code>loop</code>, <code>switch</code> / <code>case</code>, <code>try</code> / <code>catch</code> / <code>finally</code>, <code>return</code> /
+<p>(a cut from its 22 rows). <code>·</code> marks the depth. The kinds of step: <code>if</code> / <code>else if</code> / <code>else</code>, <code>loop</code>, <code>switch</code> / <code>case</code>, <code>try</code> / <code>catch</code> / <code>finally</code>, <code>return</code> /
 <code>throw</code>, <code>call</code>, <code>set</code> (a plain statement a touch sits on), <code>callback</code> (an unnamed function written inside a statement: its body follows one level deeper),
 <code>defines</code> (a named inner function: ask for its own outline). <code>q @steps-of-kind &lt;file&gt; throw</code> lists one kind across a file. In VS Code the same rows come from
 <strong>Code Facts: Outline of the function under the cursor</strong>: nothing to type, and Enter on a step jumps to its line.
 What it does not do: a step is a statement, so a condition inside an expression (<code>a &amp;&amp; b()</code>, <code>x ? y : z</code>) stays in the text of its step; a plain statement that
 calls nothing and touches nothing (<code>var i = 0;</code>) is left out; code outside any named function has no outline.</p>
 <p><strong>Where a call lands, and who calls a function.</strong> The outline's <code>Calls</code> are names as written. <code>CF_Call</code> adds where each one goes, when the text proves it:</p>
-<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @calls-of viewer/grid_drag.js onPointerUp
-node devtools/code-facts/code-facts.js q @callers cascadeElements
+<div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js q @calls-of viewer/grid_overlay.js A.replayGridMove
+node devtools/code-facts/code-facts.js q @callers buildPanel
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>File                 Line  FunctionName   How        Certainty  TargetFile           TargetLine
-viewer/grid_drag.js  635   onPointerMove  same file  EXACT      viewer/grid_drag.js  126
-viewer/grid_drag.js  658   onPointerUp    same file  EXACT      viewer/grid_drag.js  126
+<div class="highlight"><pre><span></span><code>File                    Line  FunctionName               How        Certainty  TargetFile              TargetLine
+viewer/grid_overlay.js  1785  A.toggleGridOverlay        same file  EXACT      viewer/grid_overlay.js  1265
+viewer/grid_overlay.js  1836  A.toggleTheme              same file  EXACT      viewer/grid_overlay.js  1265
+viewer/grid_overlay.js  2013  A.replayGridMove           same file  EXACT      viewer/grid_overlay.js  1265
 </code></pre></div>
-<p>How a call is followed, what <code>How</code> and <code>Certainty</code> say, and why an empty answer is not "nobody calls it":
+<p>(three of its 9 rows; one of the others is the Modeller's own <code>buildPanel</code>: <code>TargetFile</code> tells two functions of one name apart.) How a call is followed, what <code>How</code> and <code>Certainty</code> say, and why an empty answer is not "nobody calls it":
 <a href="../JASADTechnicalGuide/#3-the-coded-values-and-how-sure-a-row-is">Technical Guide §3</a>.</p>
 <h3 id="42-see-it-on-a-model-and-in-vs-code">4.2 See it on a model, and in VS Code<a class="headerlink" href="#42-see-it-on-a-model-and-in-vs-code" title="Permanent link">&para;</a></h3>
 <p><strong>See it on a model: the touch panel.</strong> In VS Code run <strong>Code Facts: Show what this function touches</strong>. A side panel opens and follows the cursor. Nothing is run: the
