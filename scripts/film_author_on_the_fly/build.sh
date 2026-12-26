@@ -2,7 +2,7 @@
 # ⚠ DO NOT REMOVE — film "Author On The Fly" (prompts/FILM_M2D_USER_POV.md): the whole route, each step re-runnable alone. READ each log; the exit code is not evidence. Films are never pushed, only their scripts.
 #  1 the private model for the picture: python3 -I mk_ids.py <names-only Structure.db> ~/.cache/film_author_on_the_fly/Structure.db
 #  2 the takes on the graphics card, one at a time: OO=<bim-ootb worktree> bash run_takes.sh roof frame chair hospital ; SCRIPT=take_line.js bash run_takes.sh line
-#  3 the plan of the exported file (software drawing): SDB=$W/take/line/Structure.db TREE=<bim-ootb worktree> WORK=$W node take_plan.js > $W/logs/take_plan.log
+#  3 the plan of the exported file : SDB=$W/take/line/Structure.db TREE=<bim-ootb worktree> WORK=$W node take_plan.js > $W/logs/take_plan.log
 #  4 this file: cues -> voice (Kokoro, local) -> cards -> cut -> the closer with this film's credits card -> join -> checks -> phone copy.   usage: bash build.sh v1
 set -e
 H=$(cd "$(dirname "$0")" && pwd); W=~/.cache/film_author_on_the_fly; PY=~/.local/share/film_narration/venv/bin/python; V=${1:-v1}; L=$W/logs; N="nice -n 15"; export PYTHONDONTWRITEBYTECODE=1

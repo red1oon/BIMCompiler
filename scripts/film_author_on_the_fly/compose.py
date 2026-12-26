@@ -17,7 +17,7 @@ def when(t, v): a, _, d = v.partition('+'); return t['mk'][a] + float(d or 0)
 plan, t0 = [], 0.0; keys, clicks, voices, subs = [], [], [], []
 for bi, b in enumerate(N.BEATS):
     if b['kind'] == 'closer': continue
-    v = VO.get(str(bi)); vd = v['dur'] if v else 0; segs = []; evs = []; L = 0.0
+    v = VO.get(str(bi)); vd = v['dur'] if v else 0; segs = []; evs = []; L = b.get('pre', 0.0)   # pre: the first picture held while a line is said, before the hand moves
     if b['id'] == 'snaps':
         for r in SN: segs.append(('old', r, L, float(r['use']))); L += float(r['use'])
     elif b['kind'] == 'old': r = next(x for x in SN if x['id'] == b['snap']); segs.append(('old', r, 0, float(r['use']))); L = float(r['use'])
@@ -30,9 +30,12 @@ for bi, b in enumerate(N.BEATS):
                 if m[3] == 'd' and a <= m[0] < z: evs.append((L + m[0] - a, 'd')); clicks.append(t0 + L + m[0] - a)
                 if m[3] == 'u' and a <= m[0] < z: evs.append((L + m[0] - a, 'u'))
             L += z - a
-    vs = b.get('voice', .4); D = max(L, vs + vd + TAIL if v else 0, b.get('hold', b['secs'] if b['kind'] == 'card' else 0)); nf = round(D * FPS); D = nf / FPS
+    vs = b.get('voice', .4); at = b.get('turns'); ends = ([a + u['end'] - u['start'] for a, u in zip(at, v['turns'])] if at else [vs + vd]) if v else [0]; D = max(L, ends[-1] + TAIL if v else 0, b.get('hold', b['secs'] if b['kind'] == 'card' else 0)); nf = round(D * FPS); D = nf / FPS
     if v:
-        voices.append([t0 + vs, v['wav'], b['id']]); subs += [(t0 + vs + u['start'], t0 + vs + u['end'], u['spk'], u['text']) for u in v['turns']]
+        if at:   # each line placed by itself, so that none is spoken over a key
+            assert len(at) == len(v['turns']) and all(x >= y + .1 for x, y in zip(at[1:], ends)), (b['id'], at, ends)
+            for a, u in zip(at, v['turns']): voices.append([t0 + a, v['wav'], b['id'], max(0, u['start'] - .01), u['end'] + .04]); subs.append((t0 + a, t0 + a + u['end'] - u['start'], u['spk'], u['text']))
+        else: voices.append([t0 + vs, v['wav'], b['id'], 0, vd]); subs += [(t0 + vs + u['start'], t0 + vs + u['end'], u['spk'], u['text']) for u in v['turns']]
     plan.append(dict(b=b, segs=segs, nf=nf, t0=t0, evs=sorted(evs))); print('§CUT beat=%s kind=%s start=%.3f D=%.3f shot_s=%.2f held_s=%.2f voice_s=%.2f' % (b['id'], b['kind'], t0, D, L, max(0, D - L), vd)); t0 += D
 TOT = t0; C_ = {}
 def frame(tn, ts):
@@ -71,15 +74,15 @@ for p in plan:
         t = i / FPS
         if base is not None: q = min(1, (i + 1) / 10); im = base if q == 1 else Image.blend(Image.new('RGB', base.size, C.BG), base, q)
         else:
-            s = next((x for x in reversed(p['segs']) if x[2] <= t + 1e-6), p['segs'][0]); u = min(t - s[2], s[3] - 1e-3); im = Image.new('RGB', (1920, 1080), C.BG)
+            s = next((x for x in reversed(p['segs']) if x[2] <= t + 1e-6), p['segs'][0]); u = max(0, min(t - s[2], s[3] - 1e-3)); im = Image.new('RGB', (1920, 1080), C.BG)
             if s[0] == 'old':
                 r = s[1]
                 if r['id'] not in OF: OF = {r['id']: old_frames(r)}
                 a = OF[r['id']]; im.paste(Image.fromarray(a[min(int(u * FPS), len(a) - 1)]), (0, SH))
             else:
                 tn, a, win = s[1]; src = frame(tn, a + u); x0, y0, w = win if len(win) == 3 else [win[k] + (win[k + 3] - win[k]) * (lambda q: q * q * (3 - 2 * q))(min(1, u / max(.1, s[3]))) for k in range(3)]; h = w * PH / 1920; k = 1920 / w; im.paste(src.resize((1920, PH), Image.LANCZOS, box=(x0, y0, x0 + w, y0 + h)), (0, SH)); d = ImageDraw.Draw(im)
-                if b.get('lens'):   # one line of the page, enlarged (its own pixels)
-                    lx, ly, lw, lh = b['lens']; g = src.crop((lx, ly, lx + lw, ly + lh)); z = 1780 / lw; g = g.resize((1780, int(lh * z)), Image.LANCZOS); im.paste(g, (70, 1080 - g.height - 24)); d.rectangle([66, 1080 - g.height - 28, 1854, 1080 - 20], outline=C.CORAL, width=4)
+                if b.get('says'):   # the page's own status line at that moment (the take's log: held: ...), set larger; the page prints it small at its bottom edge
+                    d.rounded_rectangle([60, 968, 1330, 1056], 14, fill=(18, 24, 36), outline=C.CORAL, width=3); d.text((92, 1012), b['says'], font=C.F(44, 1), fill=C.OFFW, anchor='lm')
                 m = mouse(tn, a + u)
                 if m and x0 <= m[1] <= x0 + w and y0 <= m[2] <= y0 + h: cursor(d, (m[1] - x0) * k, (m[2] - y0) * k + SH, m[3] == 'd' or any(0 <= t - e[0] < .22 and e[1] == 'd' for e in p['evs']))
             strip(im, p, t)
@@ -95,7 +98,7 @@ def lay(items):
     return tr[:n]
 def save(tr, f):
     w = wave.open(f, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(tr, -1, 1) * 32767).astype('<i2').tobytes()); w.close()
-save(lay([(t, pcm(f)) for t, f, _ in voices]), W + '/voice_raw.wav'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', W + '/voice_raw.wav', '-af', 'loudnorm=I=-16:TP=-2:LRA=11', '-ar', str(SR), '-ac', '1', W + '/voice.wav'], check=True)
+save(lay([(t, pcm(f)[int(a * SR):int(z * SR) + 1]) for t, f, _, a, z in voices]), W + '/voice_raw.wav'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', W + '/voice_raw.wav', '-af', 'loudnorm=I=-16:TP=-2:LRA=11', '-ar', str(SR), '-ac', '1', W + '/voice.wav'], check=True)
 m = pcm(os.path.expanduser('~/.local/share/film_narration/mouse_cc0/mouseclick.wav')); m = m / (np.abs(m).max() or 1) * .25; mix = fit(pcm(W + '/voice.wav')); kk = fit(pcm(W + '/keys.wav'))
 save(mix, W + '/voice_only.wav'); save(np.clip(mix + kk * .8 + lay([(t, m) for t in clicks]), -.98, .98), W + '/mix.wav')
 for a, o in ((W + '/voice_only.wav', W + '/voice_only.mp4'), (W + '/mix.wav', OUT)): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', a, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', o], check=True)

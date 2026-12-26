@@ -1,4 +1,4 @@
-// ⚠ DO NOT REMOVE — film "Author On The Fly": the frame-stepped take kit for the Viewer plan shot (software drawing), copied from scripts/film_m2d_user_pov/lib.js.
+// ⚠ DO NOT REMOVE — film "Author On The Fly": the frame-stepped take kit for the Viewer plan shot, copied from scripts/film_m2d_user_pov/lib.js.
 // A take writes frames (JPEG) + take.json: every frame's mouse place, every key / click with the frame it happened on, and the page's own § lines. READ take.log after every run.
 // The product tree filmed is a fixed commit: TREE (default /tmp/wt-film-m2d, detached at bim-ootb 5ff4df4f6). Nothing in it is written.
 'use strict';
@@ -15,7 +15,7 @@ async function open(name, { db, serve, url, quiet, vw = VW, vh = VH, dsf = DSF }
     r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream', 'content-length': fs.statSync(f).size }); fs.createReadStream(f).pipe(r);
   });
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
-  const br = await chromium.launch({ args: ['--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const br = await chromium.launch(process.env.GL === 'sw' ? { args: ['--disable-gpu', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] } : { executablePath: process.env.PUPPETEER_EXECUTABLE_PATH, args: ['--headless=new', '--ignore-gpu-blocklist', '--use-angle=gl-egl'], env: Object.assign({}, process.env, { __EGL_VENDOR_LIBRARY_FILENAMES: '/usr/share/glvnd/egl_vendor.d/10_nvidia.json' }) });
   const pg = await (await br.newContext({ serviceWorkers: 'block', viewport: { width: vw, height: vh }, deviceScaleFactor: dsf })).newPage();
   const lf = fs.createWriteStream(path.join(dir, 'take.log')), LOG = [], T = { name, tree: TREE, vw, vh, dsf, frames: [], events: [], marks: {} };
   const say = s => { LOG.push(s); lf.write(s + '\n'); if (/§/.test(s) && !/§LOAD|§STREAM/.test(s) && process.env.VERBOSE) console.log(s.slice(0, 200)); };

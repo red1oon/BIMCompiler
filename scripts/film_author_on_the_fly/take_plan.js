@@ -1,5 +1,5 @@
 // ⚠ DO NOT REMOVE — film "Author On The Fly": the closing plan. The file the Modeller exported after the line was pulled (take/line/Structure.db), opened in the real Viewer: key 2, the ground floor, the row C1–C2. Copied from take S4 of scripts/film_m2d_user_pov. READ take.log.
-// usage: SDB=<exported db> TREE=<bim-ootb worktree> WORK=<work dir> node take_plan.js     software drawing only
+// usage: SDB=<exported db> TREE=<bim-ootb worktree> WORK=<work dir> node take_plan.js     on the graphics card (GL=sw: without it)
 'use strict';
 const L = require('./lib_plan.js'), fs = require('fs'), path = require('path'), DB = process.env.SDB, W = process.env.WORK;
 const hold = async (K, n) => { for (let i = 0; i < n; i++) await K.shot(); };

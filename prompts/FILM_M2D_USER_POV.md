@@ -61,9 +61,9 @@ Names only: the building's name and the levels' names (words that place the clie
 - **Gap (house style, guide link):** no published guide page describes the Viewer's 2D plans yet, so the last card carries no guide link. Write that section before the film is posted.
 - **Seen while filming (reported, not patched):** leaving 2D turned the 3D background white (on `e4739d66b`, not re-checked); the Hospital's Level 3 plan sits at the right of the window, not in the middle of the free space beside the list.
 
-# ▶ AUTHOR ON THE FLY — the sequel, PREPARED 2026-12-26, NOTHING RECORDED OR CUT (read this first; the plan below it is its source, and where they differ this wins)
+# ▶ AUTHOR ON THE FLY — the sequel, RECORDED AND CUT 2026-12-26 (read this first; the plan below it is its source, and where they differ this wins)
 **The owner's words (verbatim, 2026-12-26):** *"You can prepare but hold off cutting as another session is using the GPU. It has prepared a closing which u can reuse here too. Title should be more promo, "Author On The Fly - from moving a grid, add bays, to moving a single line.."* · *"This author film is focussing on the newly added capabilities. It may snap thru quickly from previous films"*
-**HOLD: no take, no cut, no graphics card until he says so.** Two words are needed: the cut may start; the one take on the graphics card (G8).
+**His go for the card** (verbatim, 2026-12-26): *"You may go ahead as rvt is taking some time, and ask it to wait for u while u finish them"*. **The caveat, his words:** *"add a caveat 'Perf times vary, we are using a HP Victus NVIDIA..'"*: on the credits card; the Revit film's session is told to say the same wherever it shows a time.
 **Builder folder:** `scripts/film_author_on_the_fly/`: `narration.py` (beats, words, evidence; run it: `§PLAN verdict=PASS`), `snaps.tsv` (clips of earlier films, start times read from their own build logs and looked at once), `cards.py` (cover and last card). The rest of the builder is copied from `scripts/film_m2d_user_pov/` when the cut starts.
 **The shape (his words, later the same day, verbatim):** *"It then begins with an opened model in Modeller canvas, properly famed to begin the moving a line in detail, explaining its panels, view, info etc, then closing.. may squeeze in narrative 'We can now handle what others can in better way..' u may suggest your own."*
 | part | about | what |
@@ -90,6 +90,13 @@ Names only: the building's name and the levels' names (words that place the clie
 **G7, prior art (2026-12-26):** Revit has had it for years: columns with "Moves With Grids" follow their line (Autodesk help, "Lock Columns to a Grid", READ). Tekla Structures: objects bound to grid lines follow (its support pages, seen in search extracts only: the page did not open here, so it is NOT on the card until read). Bonsai authors natively on IFC (its page READ); no statement found that elements follow a grid axis. usBIM.editor edits IFC online (page READ); no grid found there. IfcSheet and IFClite edit properties, not geometry (search extracts). **So: never "first", never "only we"; "breakthrough" is not said.** What the card says is only what this does: in a browser tab, on a model somebody sent, with no constraints set in it beforehand.
 **Gates:** G1, G2, G3, G5, G6 built and witnessed · G7 done but for Tekla's page · G4 (a lost room) not used · **G8 open** (the graphics card) · **G9 drafted** (ModellerGuide, its own draft pull request; pictures come from the takes) · the export's wait on Structure (about 30 s, machine busy) to be timed alone and told on screen.
 **Takes to make:** the four of `takes_new.js` · A (Structure, one take, everything of ONE LINE) · P (export, the Viewer, key `2`, C1–C2 9900). Structure is PRIVATE: the names-only copy, its rules above; its Properties panel and Outliner are on screen in this film, so the privacy check reads every second of them.
+
+**HOW IT WAS FILMED (say it as it is):**
+- Real page, real mouse and keys, on the graphics card at 45 to 60 pictures a second, true speed: column, beam, roof, its edge, furniture, the one line. Between two views the camera is moved for the film, eased, never while the line is held.
+- Hospital's turn is drawn picture by picture and played at 24 a second (live it ran at about 12 on this machine); the pick of one of its members is a real click.
+- The closing plan is the file the Modeller exported at the end of that same take, opened in the Viewer, software drawing.
+- The Structure model on screen is the names-only copy with every element id replaced (`mk_ids.py`: 0 old ids, 0 element numbers left).
+- **Found while filming, fixed in the app:** the panel "What this edit did" called the line `gx4` (bim-ootb #4361); cropped out of this cut.
 
 **DONE LIST (the card WHAT IT DOES TODAY), each row with the recorded pass it rests on:**
 | row | recorded in |

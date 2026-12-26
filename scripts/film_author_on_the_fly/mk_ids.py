@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ⚠ DO NOT REMOVE — film "Author On The Fly": the private Structure model for the picture: the names-only copy (scripts/film_m2d_user_pov/mk_db.py) with every element id replaced (a new 22-letter id made from the old one) and the element numbers taken off the names.
-# No element, axis, height or type is touched. usage: python3 -I mk_ids.py <Structure.db> <out.db>     READ the § lines.
+# No element, axis or type is touched. usage: python3 -I mk_ids.py <Structure.db> <out.db>     READ the § lines.
 import sqlite3, sys, shutil, hashlib, re, os
 A, B = sys.argv[1:3]; assert os.path.realpath(A) != os.path.realpath(B); shutil.copyfile(A, B); d = sqlite3.connect(B); AB = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$'
 def new(g):
@@ -22,6 +22,7 @@ d.create_function('nm', 1, lambda s: re.sub(r':\d{4,}(?=\D|$)', '', s) if isinst
 for (t,) in d.execute("select name from sqlite_master where type='table'").fetchall():
     for c in d.execute(f'pragma table_info("{t}")').fetchall():
         if c[1] in ('element_name', 'name', 'task_name'): d.execute(f'update "{t}" set "{c[1]}"=nm("{c[1]}")')
+z = d.execute('update storey_elevation set placement_z_m = elevation_attr_m where placement_z_m is null and elevation_attr_m is not null').rowcount; print('§IDS storeys given their stated height as position (an older conversion left it empty; the Modeller writes no storey without it): %d' % z)
 d.commit(); left = 0
 for (t,) in d.execute("select name from sqlite_master where type='table'").fetchall():
     for c in d.execute(f'pragma table_info("{t}")').fetchall():
