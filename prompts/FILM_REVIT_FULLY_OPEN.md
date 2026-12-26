@@ -31,6 +31,13 @@ His words: *"Film, you decide on what is best as my idea is like a trailer promo
 
 **Tempo (owner, 2026-12-26, latest, verbatim):** *"U may speed up any part as your POV deems fit, like a good demo trailer"*. Pointer travel, camera moves, the scrub and the file dialogs may run faster than life; voices at 1.15. The seconds in the list are always the recorded ones, and the last card says "some parts are sped up". Held at normal speed: the finished list of times, the legal small print, the clash the camera lands on.
 
+**The caveat on times (owner, 2026-12-26, passed on by the Modeller session, verbatim):** *"add a caveat 'Perf times vary, we are using a HP Victus NVIDIA..'"*. Wherever a time is on screen (the growing list, the finished list) and on the last card: "Perf times vary: filmed on an HP Victus laptop, NVIDIA RTX 4060". Same words as the Modeller film.
+**Graphics card:** the Modeller session finished its takes on 2026-12-26 and asks before any retake; ours go under `/tmp/claude-1000/gpu.lock` and `browser.lock`, one at a time.
+
+**The one floor (owner, 2026-12-26, accepting the new reader's exceptions on condition, verbatim):** *"If they are not visible and we are attending to it as part of our lane."* In the film's models that is ONE spot: a 0.30 x 0.30 m notch not cut at the edge of a ground-floor slab in Architecture (bim-ootb RVT_LANE.md §RVT-PIN-BA1790F, L1). **Film check NOTCH:** for every held view the take logs the spot's place on screen: off the frame, covered (a ray from the camera meets something else first), or under 6 pixels wide. Any other answer = FAIL, and the shot is framed again. No beat isolates or walks into that room.
+
+**The build-up shot (owner, 2026-12-26, verbatim):** *"Also the TimeMachine buildup ensure it gives a glimpse sufficient to see construction buildup and can cut off when the dramatic starting part is covered by facade."* Two seconds of the drawers, then they are shut and the building rises from day 0, slowly, seen from above. The take measures how much the picture still changes over the whole programme and ends the shot where nine tenths of it is done (`§TAKE_BUILD_SCAN`; 32 % in the fourth rehearsal).
+
 **Builder's cut (my decisions, on his "you decide"):**
 - Trailer pace: each beat below is one picture and one short line. Waits are cut, seconds stay captioned. How it works belongs to the guide.
 - Order: the empty canvas with the title, seven .rvt opening inner first, the shell closing, Find with the pointer resting on "> ERP", rooms and path, night, Time Machine scrub, clash pair, the phone snip, parity card, then the ending.
@@ -63,3 +70,6 @@ The reader turns the .rvt into IFC on this machine and the page builds its datab
 - Build-up: "Build order generated from each element's type, level and support. These Revit files hold no construction sequence." Never "Revit phases".
 - No database save / reopen beat, no save-back beat.
 - The storey list and original file names stay off screen; OCR of the final cut against the deny list must read 0.
+
+## BUILD RESULT v1 (2026-12-26)
+Owner on draft 3, verbatim: *"It's good enough. Just splice the scorecard before the closing card."* So the fourth rehearsal (`reh4`, §TAKE_RESULT PASS 40 / 40, graphics card) IS the film's take; no other take is made. Built with `FINAL=1 TAKE=reh4 bash scripts/film_revit_open/build.sh v1` -> `~/Videos/Revit_Outside_EN_v1_2026-12-26.mp4` + `_phone`. The scorecard card reads its rows from `scripts/film_long_march_roadmap/revit_gap_chart.py` and stands before the closer.

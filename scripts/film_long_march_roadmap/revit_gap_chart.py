@@ -9,18 +9,19 @@ import sys
 
 # layer, weight (design firm), now % (built + witnessed), target % when the work in build lands (None = nothing in build), what the now-score rests on, the witness(es)
 # that must be GREEN before the orange part may turn blue (None = nothing in build)
-ROWS = [   # RE-SCORED 2026-12-15 from MODELLER_MASTER §VS-REVIT (consolidated): blue = built + witnessed; orange = the next film parts' gates (FILM SERIES ROADMAP)
- ("Modelling", 20, 74, 82, "§VS-REVIT model rows: types, levels, rooms, L/T joins, trim/extend/offset/copy/mirror/split (#3968–#4041)", "Part XI gates: curved-wall doors, all join kinds, T-trim, stairs / curtain walls"),
- ("Drawings & sheets", 20, 82, 88, "sheet-grade sheets #4006–#4017 + polish #4042–#4046; W-ROUNDTRIP-CLOSED Duplex ALL PASS", "section views / templates, the 4-view A1 sheet"),
- ("Families & parametric parts", 15, 42, 58, "W-FAMILY-BOM*, yellow ladder #4002; .rvt family parameters READ (65/65 doors)", "Part VIII rung (resize by real parameters) + Part IX (formulas, switches, nesting; census falling)"),
- ("Content libraries", 10, 15, 30, "palette harvested from the user's IFCs (#3976 #3977 #4031)", "Part X: content route + 'Add types from a file'"),
- ("Exchange with Revit", 10, 62, 75, ".rvt read in the tab (EQUAL 8/8), local instrument (1.1 GB), one value written back (W-RVT-A0 + RvtIO check), round trip Duplex", "Part VIII: numeric write-back + 'Hand back to Revit'; Part XII: instrument released"),
- ("Collaboration", 8, 65, None, "BCF round trip, clash diff, IDS in app, ISO names, two-locks badge (#4005–#4016)", None),
- ("MEP, structure, analysis", 7, 50, None, "W-E2E-WALK-ALL (MEP walkers)", None),
- ("Large models", 5, 40, 60, "~63K elements, the largest measured", "Part X: streaming + evict-behind on a 100k+ model, heap per M verts logged"),
- ("Ecosystem", 5, 10, None, "— (none)", None),
+ROWS = [   # RE-SCORED 2026-12-26 from what main holds (bim-ootb pull requests named per row). Blue = built + witnessed; orange = named work, not built or not proven. The 2026-12-15 scores are in LAST and in git (a7dbf65cb).
+ ("Modelling", 20, 79, 87, "joins of turned / arc walls, corners of three, T-trim, doors in curved walls #4271; roofs over L / U / T #4352; columns and beams by section #4355 #4356; Move Grid on the building's own lines #4358 #4364 #4366; storey levels move #4270", "stairs and curtain walls as tools; the rest of Move Grid"),
+ ("Drawings & sheets", 20, 75, 84, "the 4-view sheet fits A1 #4270; plans from IFC with the stated grid, dimensions, marks #4321; a view is a row #4301. MARKED DOWN from 82: view templates, sheet sets and detail drafting do not exist here", "section views, view templates, sheet sets"),
+ ("Families & parametric parts", 15, 44, 58, "furniture and fixture types #4353; slab and roof types #4273", "formulas, visibility switches, nesting; resize by the .rvt's own parameters"),
+ ("Content libraries", 10, 18, 30, "types from the user's own models, furniture included #4353; fast on a big model #4349", "'Add types from a file'"),
+ ("Exchange with Revit", 10, 77, 85, "read: 49,924 of 56,088 elements match Revit's own export, 19 models #4365; seven .rvt merged, rooms kept #4362; write into a copy: move / retype / delete / one inserted kind #4086 #4146, read back by Revit 2026.1 on a public sample", "the instrument released with this reader; the 28 lost elements; more kinds of edit; cloud files stay refused"),
+ ("Collaboration", 8, 65, None, "BCF round trip, clash diff, IDS in app, ISO names (#4005-#4016): nothing new since", None),
+ ("MEP, structure, analysis", 7, 53, None, "MEP walkers; the file's own structure held and editable #4357 (no structural analysis)", None),
+ ("Large models", 5, 48, 62, "Hospital holds its structure in the Modeller #4359, a grid drag step 853 -> 27 ms #4364; seven Revit files, 13,702 elements, in one tab", "streaming with release of what is off screen, on a model over 100,000 elements"),
+ ("Ecosystem", 5, 10, None, "none: no add-in market, no training, no office has run a whole project on it", None),
 ]
-SOURCE = "MODELLER_MASTER §VS-REVIT, 2026-12-15"
+LAST = [74, 82, 42, 15, 62, 65, 50, 40, 10]   # the scores of 2026-12-15, drawn as a thin mark
+SOURCE = "bim-ootb main, 2026-12-26; MODELLER_MASTER §VS-REVIT"
 BLUE, ORANGE = "#257de0", "#f47230"
 
 def totals():
@@ -72,14 +73,15 @@ def chart_png(out):   # the coordinator's standalone chart, unchanged look
         ax.add_patch(FancyBboxPatch((0, y - H / 2), 100, H, boxstyle="round,pad=0,rounding_size=0.12", fc=TRACK, ec="none", mutation_aspect=0.02))
         if t: ax.add_patch(FancyBboxPatch((n + 0.5, y - H / 2), t - n - 0.5, H, boxstyle="round,pad=0,rounding_size=0.12", fc=ORANGE, ec="none", mutation_aspect=0.02))
         ax.add_patch(FancyBboxPatch((0, y - H / 2), n, H, boxstyle="round,pad=0,rounding_size=0.12", fc=BLUE, ec="none", mutation_aspect=0.02))
+        ax.plot([LAST[i]] * 2, [y - H / 2 - .05, y + H / 2 + .05], color=INK, lw=2, solid_capstyle='butt')
         ax.text(-2, y + 0.07, name, ha="right", va="center", fontsize=12.5, color=INK)
         ax.text(-2, y - 0.27, f"weight {w}", ha="right", va="center", fontsize=9.5, color=INK2)
-        ax.text((t or n) + 1.5, y, f"{n}%" + (f"  →  {t}%" if t else ""), ha="left", va="center", fontsize=12, color=INK, fontweight="bold")
+        ax.text(102, y, f"{n}%" + (f"  →  {t}%" if t else ""), ha="left", va="center", fontsize=12, color=INK, fontweight="bold")
     ax.axvline(100, color=INK2, lw=1, ls=(0, (3, 3))); ax.text(100, len(ROWS) - 0.42, "Revit", ha="center", va="bottom", fontsize=10.5, color=INK2)
-    ax.set_xlim(0, 112); ax.set_ylim(-0.7, len(ROWS) - 0.3); ax.axis("off")
-    fig.text(0.02, 0.955, f"How close to Revit?  ~{now_tot:.0f}% now  →  ~{tgt_tot:.0f}% after Parts VIII–XI", fontsize=17, fontweight="bold", color=INK, ha="left")
-    fig.text(0.02, 0.915, "Design firm view (Revit = 100% per layer). Re-scored 2026-12-15 from the consolidated comparison map.", fontsize=11.5, color=INK2, ha="left")
-    ax.legend(handles=[Patch(color=BLUE, label="Built and witnessed"), Patch(color=ORANGE, label="Next: Parts VIII–XI (target, not yet proven)"), Patch(color=TRACK, label="Gap to Revit")],
+    ax.set_xlim(0, 124); ax.set_ylim(-0.7, len(ROWS) - 0.3); ax.axis("off")
+    fig.text(0.02, 0.955, f"How close to Revit?  ~{now_tot:.0f}% now  →  ~{tgt_tot:.0f}% when the orange is built", fontsize=17, fontweight="bold", color=INK, ha="left")
+    fig.text(0.02, 0.915, "Design firm view (Revit = 100% per layer). Re-scored 2026-12-26. Black mark = the score of 2026-12-15.", fontsize=11.5, color=INK2, ha="left")
+    ax.legend(handles=[Patch(color=BLUE, label="Built and witnessed"), Patch(color=ORANGE, label="On the roadmap (target, not yet proven)"), Patch(color=TRACK, label="Gap to Revit")],
               loc="upper left", frameon=False, fontsize=10.5, ncol=3, bbox_to_anchor=(-0.36, 1.10), handlelength=1.4, columnspacing=1.6)
     fig.text(0.02, 0.015, f"Estimates: weights and scores are judgment from what is built and witnessed, not a measurement. Source: {SOURCE}.", fontsize=8.5, color=INK2, ha="left")
     plt.subplots_adjust(left=0.27, right=0.97, top=0.83, bottom=0.07); fig.savefig(out, facecolor="white")
