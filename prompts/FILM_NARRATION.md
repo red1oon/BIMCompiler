@@ -230,6 +230,13 @@ Every film ends on ONE last card with what the "Immersive Software" films' last 
 3. **Measured cost where it applies** (memory with / without the feature after a forced GC, time of the slow step), never estimated; and the key-sound credit; and "translated by the build session, not reviewed by a native speaker" on a translated cut.
 Fonts and width checked by `cards.js` (no overflow: the card check measures width and height). **Films already built need not be redone** (owner): Fast Script ERP EN/ZH/MS/TH rc2 (2026-11-16) keep their end card; the rule applies from the next film or the next rebuild.
 
+## ▶ HOUSE STYLE — THE CLOSER (owner, 2026-12-26: *"i think use 0:16 sec onwards and make that as the repeating closer for future reuse. The first 16 sec is not needed."* · on it: *"closing clip is nice"* · *"the sound effects should get more bass"*)
+Every new film ends with the same closer, then its own last card: a revolving collage of what the software does, collapsing into the landing page's matrix, a big pointer clicking the centre, the fade to the card. Bass pulse and rise, silence, a deep hit on the click.
+1. `python3 scripts/film_closer/closer.py ~/.local/share/film_narration/closer <last card.png> <silent.mp4> [height] [seconds the card stays]`, then `python3 scripts/film_closer/tension.py <silent.mp4> <out.mp4> [the same seconds]`. All `§END_*` lines and `§TENSION_VERDICT` must PASS.
+2. The last card is that film's own (THE LAST CARD rule above); give it the seconds it needs to be read.
+3. The kit folder holds 16 stills, the vortex and the landing page's icons. It stays out of git, as all film pictures do. To refresh a still, replace a file in `tiles/` (16:9). Never a client's name, a private model or a drawn mock-up.
+4. The pointer is the film's drawing: it is not an entry in the user's-hand strip.
+
 ## ▶ HOUSE STYLE — THE OWNER'S EMAIL ON THE LICENCE BLOCK; AN INVITATION CARD WHILE ON TRIAL (owner, 2026-12-01)
 Owner, verbatim: *"Make a closing statement in own card, 'Masih dalam pecubaan. Penguji dipelawa. Sila hubungi <my email>' Credentials card should have my email at the license part (note for future films)."*
 1. **Every future film's last card** carries the owner's contact **red1org@gmail.com in its LICENCE block** (under the MIT line and its source), in the film's own language around it.
