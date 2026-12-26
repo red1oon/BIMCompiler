@@ -10,7 +10,7 @@ SCOPE: one film, seven discipline models of one project opened from their own .r
 
 ## Form
 The user's hand (FILM_NARRATION, "THE USER'S HAND, EXACT") over the real page. The top band holds only keys and clicks from the take's own record; the film's words go below or on a card. Real key sounds, voice after the return key.
-Software rendering costs about 20 s a drawn frame on the merged scene (night 44 s), so the takes are frame-stepped (`scripts/film_m2d_user_pov/lib.js`, `quietly`). A graphics-card take needs the owner's word.
+Software rendering costs about 20 s a drawn frame on the merged scene (night 44 s), so the takes are frame-stepped (`scripts/film_m2d_user_pov/lib.js`, `quietly`). The owner gave the graphics card on 2026-12-26 (below), so frames are cheap; re-measure in the rehearsal.
 
 ## THE TRAILER (owner, 2026-12-26, later; it ranks above the beat table where they differ)
 His words: *"Film, you decide on what is best as my idea is like a trailer promo of 'Revit Outside - read it beyond an open book' <-- mor catchy contrarian to the'Intel inside' meme. You may flash all the goodie snapshots of rest of what it can do in per sec flashes. Wonder if u can make them into a revolving collage collapsing to the opening screen revolving matrix. Then a big mouse pointer clicking on the centre to fade to the last prior art/credits card."*
@@ -20,9 +20,14 @@ His words: *"Film, you decide on what is best as my idea is like a trailer promo
 - Every one of the seven opens starts with the pointer on the three dots, then Open, then the file (not Ctrl+O, which the 2026-12-19 take used for files 2 and 3). Merge is clicked when the page asks. Inner disciplines first, architecture last.
 - The take holds the page's drawing while the hand moves (`quietly`), so a click on a loaded scene is still a fresh click when the file dialog opens (on 2026-12-19 it expired).
 - Waits are cut. Each file's seconds come from that take's own `§RVT_OPEN_CONVERT secs=` and page-ready mark, and stay on screen in a list that grows to seven rows and a total. The list stands beside the picture: never in the hand strip, which holds only his keys and clicks.
-- One voice line for all seven, over the finished list: "Its response times, as shown." No spoken number per file.
+- One voice line about the times, over the finished list: "Its response times, as shown." No spoken number per file.
 - The small local helper that reads the big files is running before frame 1: the last card says so.
 - The last card stays 5 seconds.
+
+**The voices, and the graphics card (owner, 2026-12-26, latest, verbatim):** *"Use the GPU card, should not be awkward silence, let the usual narrative, title card/subtitle, begins narrating ie 'You can now access your Revit files directly, merging each discipline, while female voice may ask lay user questions to such a big breakthrough, such as 'is this illegal?' Can i open it back in Revit?.. which u know the answers."*
+- The dialogue is `scripts/film_revit_open/narration.py` (M explains, F asks as a lay user). It runs from the first frame through the seven opens; the one line on the times keeps its place over the finished list. No gap over about two seconds before the closer.
+- "Is this illegal?" and "Can I open it back in Revit?" are answered as docs/ModellerGuide.md states it, never stronger. On screen, small: "Not legal advice. United States only."
+- The takes use the graphics card. Before each take: read `nvidia-smi`; if his own browser is baking or holds a model, wait.
 
 **Builder's cut (my decisions, on his "you decide"):**
 - Trailer pace: each beat below is one picture and one short line. Waits are cut, seconds stay captioned. How it works belongs to the guide.
