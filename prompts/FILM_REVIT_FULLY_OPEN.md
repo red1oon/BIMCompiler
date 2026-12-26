@@ -36,6 +36,8 @@ His words: *"Film, you decide on what is best as my idea is like a trailer promo
 
 **The one floor (owner, 2026-12-26, accepting the new reader's exceptions on condition, verbatim):** *"If they are not visible and we are attending to it as part of our lane."* In the film's models that is ONE spot: a 0.30 x 0.30 m notch not cut at the edge of a ground-floor slab in Architecture (bim-ootb RVT_LANE.md §RVT-PIN-BA1790F, L1). **Film check NOTCH:** for every held view the take logs the spot's place on screen: off the frame, covered (a ray from the camera meets something else first), or under 6 pixels wide. Any other answer = FAIL, and the shot is framed again. No beat isolates or walks into that room.
 
+**The build-up shot (owner, 2026-12-26, verbatim):** *"Also the TimeMachine buildup ensure it gives a glimpse sufficient to see construction buildup and can cut off when the dramatic starting part is covered by facade."* Two seconds of the drawers, then they are shut and the building rises from day 0, slowly, seen from above. The take measures how much the picture still changes over the whole programme and ends the shot where nine tenths of it is done (`§TAKE_BUILD_SCAN`; 32 % in the fourth rehearsal).
+
 **Builder's cut (my decisions, on his "you decide"):**
 - Trailer pace: each beat below is one picture and one short line. Waits are cut, seconds stay captioned. How it works belongs to the guide.
 - Order: the empty canvas with the title, seven .rvt opening inner first, the shell closing, Find with the pointer resting on "> ERP", rooms and path, night, Time Machine scrub, clash pair, the phone snip, parity card, then the ending.
