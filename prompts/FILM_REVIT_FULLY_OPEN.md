@@ -29,6 +29,8 @@ His words: *"Film, you decide on what is best as my idea is like a trailer promo
 - "Is this illegal?" and "Can I open it back in Revit?" are answered as docs/ModellerGuide.md states it, never stronger. On screen, small: "Not legal advice. United States only."
 - The takes use the graphics card. Before each take: read `nvidia-smi`; if his own browser is baking or holds a model, wait.
 
+**Tempo (owner, 2026-12-26, latest, verbatim):** *"U may speed up any part as your POV deems fit, like a good demo trailer"*. Pointer travel, camera moves, the scrub and the file dialogs may run faster than life; voices at 1.15. The seconds in the list are always the recorded ones, and the last card says "some parts are sped up". Held at normal speed: the finished list of times, the legal small print, the clash the camera lands on.
+
 **Builder's cut (my decisions, on his "you decide"):**
 - Trailer pace: each beat below is one picture and one short line. Waits are cut, seconds stay captioned. How it works belongs to the guide.
 - Order: the empty canvas with the title, seven .rvt opening inner first, the shell closing, Find with the pointer resting on "> ERP", rooms and path, night, Time Machine scrub, clash pair, the phone snip, parity card, then the ending.
