@@ -3,18 +3,25 @@
 PRON = {'IFC': 'I F C', '2D': 'two D'}
 BEATS = [
  dict(id='cover', kind='card', secs=3.5, say=[]),
- # PART 1: the quick run: only shots of earlier films that their own build logs point to (owner, 2026-12-26); no new take. One voice over all, the real key and mouse sounds of the clips kept low
- dict(id='snaps', kind='old', secs=24.2, snap='ALL', say=['M: We have done a lot to author on the fly, right here in our Modeller. Walls. Doors. Roofs.', 'F: Types that change every wall. Doors that stretch, railings that grow.', 'M: Rooms, levels, drawings. Even a whole new bay.', 'F: And now, we are showing you the latest.', 'M: One single line.'], src='snaps.tsv, column log'),
- # PART 2: ONE opened model, well framed, one line in full detail; the canvas explained as it is used. One take, true speed, no cut from the press to the rest
- dict(id='open', kind='new', take='A', secs=10, say=['F: Somebody sent me this. It was drawn in another program.', 'M: Now it is open in a browser tab.'], src='§OPEN-FIT size= dist_over_radius= : the whole building in view, clear of the panels'),
- dict(id='panels', kind='new', take='A', secs=17, say=['M: On the left, every piece by name. On the right, the tools. Along the bottom, your history.', 'F: And when I click a beam?', 'M: What it is, its size, its level, all from the file.'],
-      src='the Outliner, the rail, the slider, the Properties panel of a clicked beam; each panel is pointed at by the hand, never lit by the film'),
- dict(id='lines', kind='new', take='A', secs=9, say=['M: Move Grid.', 'F: Those are the names on my plan. C one, C two. Nine metres forty.'], src='§GRID-OWN source=stated'),
- dict(id='pull', kind='new', take='A', secs=12, say=[], src='nobody speaks while it moves; the pull runs beside the pointer; §GRIDMOVE commit; the bay 9,900.0'),
- dict(id='info', kind='new', take='A', secs=12, say=['F: What do the colours say?', 'M: Blue moves along. Orange gets longer. And the line below counts them: nine move, twenty stretch.'], src='the status line: "9 move, 20 stretch"; gmTint 0x1e66c8 / 0xc8731e; shown while the line is still held, before the release'),
- dict(id='walk', kind='new', take='A', secs=12, say=['F: The beam. The wall. The floor. Even the footing underneath.', 'M: Longer, never fatter.'], src='§GRIDMOVE commit; the size in the Properties panel before and after'),
- dict(id='undo', kind='new', take='A', secs=8, say=['F: And if I change my mind?', 'M: One key, it goes back. One more, it returns.'], src='the slider one step back, one forward'),
- dict(id='better', kind='new', take='A', secs=11, say=['M: The big programs move a grid too, in models made with them.', 'F: This one came from somewhere else. And it just moved.'], src='G7: Revit "Moves with Grids" (read)'),
+ # PART 1: what is already there, 15 s: shots of earlier films that their own build logs point to (owner, 2026-12-26)
+ dict(id='snaps', kind='old', secs=14.2, snap='ALL', say=['M: We have done a lot to author on the fly, right here in our Modeller. Walls. Doors. Railings.', 'F: Rooms. Levels. Drawings. Even a whole new bay.', 'M: Now, here is the latest.'], src='snaps.tsv, column log'),
+ # PART 2: the latest, never filmed before: each shown WORKING, from the pick to the result, one unbroken take each (owner: "linger longer on their workings in rather efficient way"). One thing to notice in each.
+ dict(id='column', kind='new', take='frame', secs=13, say=['F: I need one more frame. What size?', "M: Ask the building. It lists its own columns, measured from their real shapes.", 'F: Pick one. Click. It stands, up to the next floor.'], src='§PALETTE-ADD; the row 24 x 24; §COLUMN commit; 0.6096 square, top = the next level'),
+ dict(id='beam', kind='new', take='frame', secs=10, say=['M: Now the beam. Click near a column...', 'F: And it finds the centre. Both ends.'], src='§BEAM commit, line = the two column centres to 5 mm'),
+ dict(id='roof', kind='new', take='roof', secs=12, say=['F: A house shaped like an L. Usually, that is two roofs and a headache.', 'M: Go round the corners. Enter. One roof, and it makes its own valley.'], src='§ROOF commit, 6 corners'),
+ dict(id='edge', kind='new', take='roof', secs=9, say=['F: A bit more shade, please.', 'M: Type it. Half a metre, all the way round.'], src='§PARAM commit o=0.5, both sides out 0.5'),
+ dict(id='chair', kind='new', take='chair', secs=11, say=['M: Furniture comes from your own models too. The real shapes, not boxes.', 'F: Click the floor, and it stands on it.'], src='§PALETTE-PART commit; underside on the floor to 2 mm'),
+ dict(id='hospital', kind='new', take='hospital', secs=10, say=['F: And when the building is big?', 'M: A whole hospital, frame and all. Fourteen thousand pieces, and every one can still be picked.'], src='§STR-HELD held=7471, 14,400 pieces; orbit only'),
+ # PART 3: ONE opened model, well framed, one line in full detail; the canvas explained as it is used. One take, true speed, no cut from the press to the rest
+ dict(id='open', kind='new', take='A', secs=9, say=['F: Now the big one. This was drawn in another program, and sent to me.', 'M: One single line.'], src='§OPEN-FIT : the whole building in view, clear of the panels'),
+ dict(id='panels', kind='new', take='A', secs=16, say=['M: On the left, every piece by name. On the right, the tools. Along the bottom, your history.', 'F: And when I click a beam?', 'M: What it is, its size, its level.'],
+      src='the Outliner, the rail, the slider, the Properties panel of a clicked beam; pointed at by the hand, never lit by the film'),
+ dict(id='lines', kind='new', take='A', secs=8, say=['M: Move Grid.', 'F: The names on my plan. C one, C two. Nine metres forty.'], src='§GRID-OWN source=stated'),
+ dict(id='pull', kind='new', take='A', secs=11, say=[], src='nobody speaks while it moves; the pull runs beside the pointer; §GRIDMOVE commit; the bay 9,900.0'),
+ dict(id='info', kind='new', take='A', secs=11, say=['F: What do the colours say?', 'M: Blue moves along. Orange gets longer. And below, it counts them: nine move, twenty stretch.'], src='the status line; shown while the line is still held, before the release'),
+ dict(id='walk', kind='new', take='A', secs=9, say=['F: The beam. The wall. The floor. Even the footing underneath.', 'M: Longer, never fatter.'], src='§GRIDMOVE commit; the size in the Properties panel before and after'),
+ dict(id='undo', kind='new', take='A', secs=7, say=['F: And if I change my mind?', 'M: One key, it goes back. One more, it returns.'], src='the slider one step back, one forward'),
+ dict(id='better', kind='new', take='A', secs=10, say=['M: The big programs move a grid too, in models made with them.', 'F: This one came from somewhere else. And it just moved.'], src='G7: Revit "Moves with Grids" (read)'),
  # the closing
  dict(id='plan9900', kind='new', take='P', secs=9, say=['F: And my plan?', 'F: Nine metres ninety. Nobody had to draw it again.'], src='the exported file opened in the Viewer: C1–C2 9900 mm'),
  dict(id='close', kind='new', take='P', secs=7, say=['F: They sent me a model. I sent back a better one.']),
