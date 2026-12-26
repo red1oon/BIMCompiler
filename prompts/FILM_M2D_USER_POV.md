@@ -61,7 +61,29 @@ Names only: the building's name and the levels' names (words that place the clie
 - **Gap (house style, guide link):** no published guide page describes the Viewer's 2D plans yet, so the last card carries no guide link. Write that section before the film is posted.
 - **Seen while filming (reported, not patched):** leaving 2D turned the 3D background white (on `e4739d66b`, not re-checked); the Hospital's Level 3 plan sits at the right of the window, not in the middle of the free space beside the list.
 
-# ▶ THE SEQUEL — FILM PLAN 2026-12-26: "Move One Line" (working title). PLAN ONLY, nothing recorded
+# ▶ AUTHOR ON THE FLY — the sequel, PREPARED 2026-12-26, NOTHING RECORDED OR CUT (read this first; the plan below it is its source, and where they differ this wins)
+**The owner's words (verbatim, 2026-12-26):** *"You can prepare but hold off cutting as another session is using the GPU. It has prepared a closing which u can reuse here too. Title should be more promo, "Author On The Fly - from moving a grid, add bays, to moving a single line.."* · *"This author film is focussing on the newly added capabilities. It may snap thru quickly from previous films"*
+**HOLD: no take, no cut, no graphics card until he says so.** Two words are needed: the cut may start; the one take on the graphics card (G8).
+**Builder folder:** `scripts/film_author_on_the_fly/`: `narration.py` (beats, words, evidence; run it: `§PLAN verdict=PASS`), `snaps.tsv` (clips of earlier films, start times read from their own build logs and looked at once), `cards.py` (cover and last card). The rest of the builder is copied from `scripts/film_m2d_user_pov/` when the cut starts.
+| part | about | what |
+|---|---|---|
+| opening | 10 s | cover; the last film's own shot, 9400 (old clip); the client wants 9900 |
+| ACT 1, new, in full | 50 s | the frame can be touched; the file's own lines; C1 pulled, nobody speaks; the walk along it; undo, redo |
+| ACT 2, new, a line each | 34 s | a column and a beam from the building's own sections; a roof over an L; its edge out by a typed 0.5; furniture; Hospital with its frame |
+| ACT 3, from earlier films | 13 s | add a bay (Long March Part V, 0:14), walls, door, roof, a resize, the railing, a room; one voice over all |
+| answer and close | 20 s | the same plan, 9900; pipes and cables do not follow; "I sent back a better one" |
+| the closer | 15 s | the owner's repeating closer (`scripts/film_closer/`, branch `film/revit-fully-open`, not merged on this day: check), ending on this film's last card, 5 s |
+**Decided here, with the reason:**
+- **The line stays C1.** All 19 straight stated lines were tried by the shipped rule (`grid_carry.js`, +0.5 and −0.5 m; nothing refused on any). C1 moves 9 and stretches 20 (walls, slabs, four beams, footings), carries the 9400 of the last film, and is the one run from end to end. CD moves more (87, a column among them, and stretches 12), but 83 of those are short bars of one lattice and its bay is no round number: the spare.
+- **"Add bays" is true on a shed converted from drawings only** (two buttons in the 2D Drawings panel). A model opened from IFC has no such button, so the beat is the old clip of the shed, and the last card says it.
+- **Earlier clips are cropped to the middle** (about 72 % of the width): their burned-in captions and chips lie at the edges. Parts II to IV are kept as 1280-wide copies only: good for 1.6 s snaps, not for a held shot.
+- **Hospital: still or orbit only.** A drag step there takes 0.5 to 0.7 s (SPEC_MOVE_GRID §6).
+**G7, prior art (2026-12-26):** Revit has had it for years: columns with "Moves With Grids" follow their line (Autodesk help, "Lock Columns to a Grid", READ). Tekla Structures: objects bound to grid lines follow (its support pages, seen in search extracts only: the page did not open here, so it is NOT on the card until read). Bonsai authors natively on IFC (its page READ); no statement found that elements follow a grid axis. usBIM.editor edits IFC online (page READ); no grid found there. IfcSheet and IFClite edit properties, not geometry (search extracts). **So: never "first", never "only we"; "breakthrough" is not said.** What the card says is only what this does: in a browser tab, on a model somebody sent, with no constraints set in it beforehand.
+**Gates:** G1, G2, G3, G5, G6 built and witnessed · G7 done but for Tekla's page · G4 (a lost room) not used · **G8 open** (the graphics card) · **G9 drafted** (ModellerGuide, its own draft pull request; pictures come from the takes) · the export's wait on Structure (about 30 s, machine busy) to be timed alone and told on screen.
+**Takes to make:** A1 (one unbroken take of Act 1, Structure) · A2 column and beam · A3 roof over an L and `o=` · A4 furniture (Duplex) · A5 Hospital opened · A6 export, the Viewer, key `2`, C1–C2 9900. Structure is PRIVATE: the names-only copy, its rules above.
+**To ask him:** does "a single line" mean one grid line (taken so here), or one wall drawn as a line on the plan?
+
+# ▶ THE SEQUEL — FILM PLAN 2026-12-26 (superseded where the part above differs): "Move One Line" (working title). PLAN ONLY, nothing recorded
 **The owner's words (verbatim, 2026-12-26):** *"It be amazing to show on film then. Quite a breakthru for our suite to now edit literally anything. Plan a film."* · *"The best last film to follow is the Modeller 2D grid"*. So it follows the film above: the same model, the same two voices and form, the same builder copied (`scripts/film_m2d_user_pov/`), and its story goes on where that one stopped.
 **The link (checked in the model 2026-12-26):** beat 4 above ends on the bay C1–C2, 9400 mm: *"I can set out from that."* Both are straight lines of the author's own grid, 9,400 mm apart. On C1 lie 57 beams, 6 walls and 3 footings; walls, slabs and beams end at it (boxes in plan, to be proven on the take). No column stands on C1 or C2.
 
