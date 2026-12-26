@@ -981,7 +981,10 @@ Witness `viewer/tests/witness_grid_move_today.js` on bim-ootb branch `feat/m2d-g
 ### ▶▶ RESUME HERE — session close 2026-12-26, fourth (read this first; then §STRATEGY-AUTHOR at the top for the direction, §JASAD for the marks to keep)
 **Since then (fifth session, 2026-12-26): item 1 below is DONE and live, bim-ootb #4374.** The Viewer's hidden grid drag is gone. Moves saved with it are not lost (they live in the building's own saved copy, so he was not asked): they open where they were left and can be undone and redone
 (`A.replayGridMove`, `viewer/grid_overlay.js`). W-GRID-SAVED-MOVES 5 / 0 on a move made by the old program; SPEC_MOVE_GRID §11. Two older faults mended on the way: an undone move came back when the plans were next opened; and in the shared kernel, after the log was pruned, one undo made the tab refuse
-every later save, silently (W-KERNEL-OWN-PAST 4 / 0). W-GRID-DRAG and W-2D-GRID-DRAG-STATED are retired. **NEXT = item 2 (lines turned or slanted against the page), spec first.**
+every later save, silently (W-KERNEL-OWN-PAST 4 / 0). W-GRID-DRAG and W-2D-GRID-DRAG-STATED are retired. **Item 2 below is DONE and live too (#4382, #4383; SPEC_MOVE_GRID §12):** a turned building gets its lines turned with it (Garage: 140 of 140 columns on a line, 124 on none before), and a file's slanted lines are pulled along their own direction, with preview, undo, reopen and export.
+W-GRID-TURNED 7 / 0, W-GRID-TURNED-PAGE 12 / 0. On the Garage some pulls are now refused by name (0.5 m: 3 of 92, 1.5 m: 24 of 92): the line meets the doors and short walls it used to miss, and the rule is the square buildings' own.
+**CORRECTED: Hospital does not stand square; it is a fan of five wings (-20, -12.5, -5, 2.5, 10 degrees).** Its live grid is page-square lines that run through no wing. **NEXT = SPEC_MOVE_GRID §13, lines wing by wing (spec written, measured, nothing built); then item 3 (the default grid).**
+Open from §12: furniture and rooms do not follow a turned line; "shift everything beyond" is refused in words on a slanted one. JASAD guides: Quick Start steps 31, 32 and 38 are out of date (not touched, he was told).
 Learned: a change under `erp/` makes `bump.js` run the iDempiere parity gate (about 12 min): `docker start postgres`, `~/idempiere-pilot/start.sh` first, stop both after; all six FAIL within a second = the pilot is off, not a verdict. After `git merge` look for conflict marks before `commit -a`.
 `viewer/tests/poc_redpill_governed_drag.js` cannot run since #4369 (it loads the removed `grid_kinematics.js`).
 **Nothing is running, no open PR, no work folder left. All of it merged and live (bim-ootb), this session:**
@@ -996,7 +999,7 @@ Learned: a change under `erp/` makes `bump.js` run the iDempiere parity gate (ab
 
 **▶ NEXT, in this order (his agreed order):**
 1. ✅ DONE (#4374, above). **The Viewer's hidden grid drag** (`viewer/grid_drag.js`), agreed to go, with W-GRID-DRAG and W-2D-GRID-DRAG-STATED. **First** find what becomes of moves already saved: `viewer/universal_history.js:342-345` replays `GRID_MOVE` rows through `GridDrag.applyReplayedMove`, `viewer/grid_overlay.js:1993` wires it. If anyone's saved moves would be lost, ASK him before removing (promised). `modeller.html` only names the file in a comment.
-2. Lines turned or slanted against the page (SPEC_MOVE_GRID §3b: the Garage stands at 2 degrees).
+2. ✅ DONE (#4382, #4383, above). Lines turned or slanted against the page; left of it: Hospital's wings (SPEC_MOVE_GRID §13).
 3. The app's default grid (A–D × 1–3) and its old engine (`modeller/grid_kinematics.js`).
 Then the numbered 4 and 5 below: stairs, curtain walls.
 **Small, any time:** `viewer/verb_expand.js` and `viewer/bom_walker.js` have no user left in the app · the ModellerGuide does not yet tell of the furniture, the lost room, "Walk them again" and "stated height".
