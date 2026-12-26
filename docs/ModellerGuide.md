@@ -272,13 +272,34 @@ outline that does not close, crosses itself or has no area is refused with the r
 *Commits one `GEOM_ROOF` row.*
 
 1. Tap **Roof**, type the **thickness**, the **pitch** (degrees, up to 75), the **overhang** and the **eaves height**.
-2. Draw a convex outline (**Outline**, **Rectangle** or **Pick walls**, as for a slab).
+2. Draw the outline (**Outline**, **Rectangle** or **Pick walls**, as for a slab). It may be an L, a U or a T: one roof covers it, with its valleys.
 3. Every edge starts as a slope. Click an edge to make it a **gable** (click again: slope).
 4. Press **Enter**: the roof is placed — hip, gable or shed, named from the edges you marked.
 
 ![A hip roof on the same chain of walls](img/modeller/roof-hip.png)
 
-On export it is an `IfcRoof` with its type (HIP_ROOF, GABLE_ROOF, SHED_ROOF). Non-convex roofs are not supported.
+On export it is an `IfcRoof` with its type (HIP_ROOF, GABLE_ROOF, SHED_ROOF).
+
+**Known limits:** one pitch for the whole roof; no dormers; no gable on an edge beside an inward corner (the click says so and the drawing goes on).
+
+**Move the edge of a floor, ceiling or roof.** Select one you drew and type `o=0.5`: its whole outline moves out by half a metre
+(`o=-0.5`: in). The number counts from the outline as you drew it, so typing the same value twice changes nothing. One **Ctrl+Z** puts it back.
+
+### Column and Beam — by section
+*Commits one `GEOM_COLUMN` or `GEOM_BEAM` row.*
+
+The sections come from the building itself: **Palette ▸ Add this model's types** lists its column and beam sections, one line for each
+family and size, measured on the real shapes. A line in yellow means that walls or floors cut most of those pieces, so fewer of them
+agree on the size (`31 of 167 agree`). You can also type a section: `0.3x0.5` (width x depth), `0.4` (square) or `d0.4` (round).
+
+- **Column:** tap **Column**, pick or type the section, click where it stands. **R** turns the next one by 90°. It stands on the
+  active level and reaches the level above; with no level chosen, type the height.
+- **Beam:** tap **Beam**, pick or type the section, click its two ends. A click on or beside a column takes that column's **centre**.
+  Its top is at the active level, or the typed height above it.
+
+Raise the level later and they follow. On export they are an `IfcColumn` or `IfcBeam` with their type.
+
+**Known limits:** a round section is drawn with 64 sides; a beam ends at the column's centre and is not trimmed at its face; no sloped beams.
 
 ### Room — a room and its area from your walls
 *Commits one `GEOM_SLAB` row of kind room; it leaves the file as an `IfcSpace`.*
@@ -374,6 +395,9 @@ in any model, offline too.
    its own real shape, and its opening is cut, in **one** step (one Ctrl+Z). **Esc** cancels.
 
 ![A palette door placed into a wall drawn with a palette wall type, on an empty model; the opening is cut](img/modeller/palette-door.png)
+
+5. **Place furniture:** click a furniture type row, then a floor, a table top or empty ground. It stands on the point you clicked;
+   **R** turns it by 90° before the click, **Esc** stops. A click on a wall or a slope is refused: wall-hung parts are not built yet.
 
 **Find on…** — the row under the Palette's title opens a free online library in a new tab: choose door, window or wall
 type, type a size if you like (`900 x 2100`), and press **NBS Source** or **BIMobject**. Sign in and download there, with
@@ -768,6 +792,19 @@ exactly (not silently widened by the stretch's own scale factor), and it survive
 rotated a multiple of 90° after the cut. The status line names it directly: `N hole(s) held`, with a
 `(Δw ±x.xxm)` suffix only on the rare axis this can't correct (the wall's own thickness direction, where
 holding the width could stop the cut from reaching all the way through).
+
+**On an opened building the lines are its own.** If the file states a grid, **Move Grid** shows those lines with the author's own names.
+If it states none, the lines are worked out from the columns. Then:
+
+- **Everything that stands on the line comes along**, the structure too: columns, beams, footings, walls and slabs, wherever they are along
+  that line. A piece with both ends on it moves whole; a piece with one end on it gets longer or shorter and keeps its section.
+- **It moves with your hand:** you see the building change while you drag. Nothing is written until you let go; **Esc** drops it.
+- **Another wing stays.** A line acts only along its own length.
+- **One Ctrl+Z** puts all of it back. The exported IFC file carries the moved line and the moved pieces, under their own ids and names.
+
+Points 1 and 2 above, and their limit to the bay near your hand, describe the app's own practice grid (A to D, 1 to 3).
+**Known limits:** a line at an angle to the page is shown faint and cannot be dragged; pipes, ducts and cables read from a file do not follow;
+on a very large model (Hospital, 14,400 elements) the drag is not smooth yet.
 
 ![Before — a wall spanning two gridlines](img/modeller/gridstretch-before.png)
 ![After — dragging the gridline stretched the attached wall by exactly the drag distance](img/modeller/gridstretch-after.png)
