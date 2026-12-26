@@ -31,6 +31,9 @@ His words: *"Film, you decide on what is best as my idea is like a trailer promo
 
 **Tempo (owner, 2026-12-26, latest, verbatim):** *"U may speed up any part as your POV deems fit, like a good demo trailer"*. Pointer travel, camera moves, the scrub and the file dialogs may run faster than life; voices at 1.15. The seconds in the list are always the recorded ones, and the last card says "some parts are sped up". Held at normal speed: the finished list of times, the legal small print, the clash the camera lands on.
 
+**The caveat on times (owner, 2026-12-26, passed on by the Modeller session, verbatim):** *"add a caveat 'Perf times vary, we are using a HP Victus NVIDIA..'"*. Wherever a time is on screen (the growing list, the finished list) and on the last card: "Perf times vary: filmed on an HP Victus laptop, NVIDIA RTX 4060". Same words as the Modeller film.
+**Graphics card:** the Modeller session finished its takes on 2026-12-26 and asks before any retake; ours go under `/tmp/claude-1000/gpu.lock` and `browser.lock`, one at a time.
+
 **Builder's cut (my decisions, on his "you decide"):**
 - Trailer pace: each beat below is one picture and one short line. Waits are cut, seconds stay captioned. How it works belongs to the guide.
 - Order: the empty canvas with the title, seven .rvt opening inner first, the shell closing, Find with the pointer resting on "> ERP", rooms and path, night, Time Machine scrub, clash pair, the phone snip, parity card, then the ending.
