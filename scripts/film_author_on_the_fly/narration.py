@@ -4,7 +4,7 @@ PRON = {'IFC': 'I F C', '2D': 'two D'}
 BEATS = [
  dict(id='cover', kind='card', secs=3.5, say=[]),
  # PART 1: the quick run: only shots of earlier films that their own build logs point to (owner, 2026-12-26); no new take. One voice over all, the real key and mouse sounds of the clips kept low
- dict(id='snaps', kind='old', secs=24.2, snap='ALL', say=['M: Draw a wall. Drop in a door. Raise a roof.', 'F: Change a type, stretch a door, grow a railing.', 'M: Cut a plan. Make a room. Copy it. Lift a whole level.', 'F: Even add a bay.', 'M: And now, one single line.'], src='snaps.tsv, column log'),
+ dict(id='snaps', kind='old', secs=24.2, snap='ALL', say=['M: We have done a lot to author on the fly, right here in our Modeller. Walls. Doors. Roofs.', 'F: Types that change every wall. Doors that stretch, railings that grow.', 'M: Rooms, levels, drawings. Even a whole new bay.', 'F: And now, we are showing you the latest.', 'M: One single line.'], src='snaps.tsv, column log'),
  # PART 2: ONE opened model, well framed, one line in full detail; the canvas explained as it is used. One take, true speed, no cut from the press to the rest
  dict(id='open', kind='new', take='A', secs=10, say=['F: Somebody sent me this. It was drawn in another program.', 'M: Now it is open in a browser tab.'], src='§OPEN-FIT size= dist_over_radius= : the whole building in view, clear of the panels'),
  dict(id='panels', kind='new', take='A', secs=17, say=['M: On the left, every piece by name. On the right, the tools. Along the bottom, your history.', 'F: And when I click a beam?', 'M: What it is, its size, its level, all from the file.'],
