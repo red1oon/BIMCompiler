@@ -1,10 +1,11 @@
 $ cf impact modeller/clipboard.js build
 build writes no table, sets no field of the shared object, and no call to it is proven: a change to it reaches no other function the dictionary can see (its own file's witnesses are listed)
-Level  Kind              Name                                 File                   Line  Function  Certainty  Why    LastVerdict
-0      function          build                                modeller/clipboard.js  35    build     EXACT
-3      proved by         modeller/tests/witness_clipboard.js  modeller/clipboard.js                  PROVES     build  no run recorded
-3      proved by         modeller/tests/node_page.js          modeller/clipboard.js                  NAMES      build  no run recorded
-3      proved by         modeller/tests/witness_bay_ride.js   modeller/clipboard.js                  NAMES      build  no run recorded
+Level  Kind              Name                                 File                   Line  Function  Certainty  Why                                     LastVerdict
+0      function          build                                modeller/clipboard.js  43    build     EXACT
+3      proved by         modeller/tests/witness_beam.js       modeller/clipboard.js                  PROVES     build · rules a copied column and beam  no run recorded
+3      proved by         modeller/tests/witness_clipboard.js  modeller/clipboard.js                  PROVES     build                                   no run recorded
+3      proved by         modeller/tests/node_page.js          modeller/clipboard.js                  NAMES      build                                   no run recorded
+3      proved by         modeller/tests/witness_bay_ride.js   modeller/clipboard.js                  NAMES      build                                   no run recorded
 3      reaches users as  boot                                 modeller/clipboard.js                             build
-5 row(s)
-§IMPACT file=modeller/clipboard.js function=build line=35 writes=0 readers=0 summarised=0 callers=0 proves=1 names=2
+6 row(s)
+§IMPACT file=modeller/clipboard.js function=build line=43 writes=0 readers=0 summarised=0 callers=0 proves=2 names=2

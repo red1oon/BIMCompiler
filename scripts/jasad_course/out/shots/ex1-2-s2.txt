@@ -1,6 +1,6 @@
 $ cf q @readers c_project --limit 300
 File                              Line  FunctionName                    Certainty
-erp/ad_views_overlay.js           10    (top level)                     EXACT
+erp/ad_views_overlay.js           11    (top level)                     EXACT
 erp/doc_poster.js                 570   deriveAssetAddition             EXACT
 erp/plugins/bim_document.mjs      281   registerRows                    EXACT
 erp/processes/ImportGLJournal.js  201   ImportGLJournal.prototype.doIt  EXACT
@@ -12,7 +12,7 @@ viewer/erp_push_plan.js           18    planFromDb                      EXACT
 viewer/find_erp_push.js           103   _foldClassTwin                  EXACT
 viewer/find_erp_push.js           174   _surfaceExistingOrder           EXACT
 viewer/find_erp_push.js           488   _pushToErpNow                   EXACT
-viewer/find_erp_push.js           493   _pushToErpNow                   UNKNOWN
+viewer/find_erp_push.js           493   _pushToErpNow                   EXACT
 viewer/mission_processor.js       180   A.prepareMission                EXACT
 viewer/mission_processor.js       466   A.applyMissionReport            EXACT
 viewer/mission_processor.js       722   A.draftConstructionProject      EXACT

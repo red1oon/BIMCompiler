@@ -1,12 +1,12 @@
 $ cf q @code-of-window "Purchase Order"
 Tab                               Level  Table                        Reads  Writes  Files  TopWriter            OnChange  OnSave  Buttons
-Purchase Order                    0      C_Order                      37     9       24     viewer/blue_fold.js  8         17      3
-PO Line                           1      C_OrderLine                  14     4       14     viewer/blue_fold.js  7         1       2
-Matching                          2      M_MatchPO                    5      0       4                           0         2       1
-Requisition Lines                 2      M_RequisitionLine            1      0       1                           2         1       0
+Purchase Order                    0      C_Order                      35     9       24     viewer/blue_fold.js  8         17      3
+PO Line                           1      C_OrderLine                  16     4       15     viewer/blue_fold.js  7         1       2
+Matching                          2      M_MatchPO                    7      0       5                           0         2       1
+Requisition Lines                 2      M_RequisitionLine            2      0       2                           2         1       0
 Order Tax                         1      C_OrderTax                   1      0       1                           0         0       0
 Payment Schedule                  1      C_OrderPaySchedule           1      0       1                           0         0       0
 Estimated Landed Cost             1      C_OrderLandedCost            0      0       0                           0         0       0
 Estimated Landed Cost Allocation  2      C_OrderLandedCostAllocation  2      0       1                           0         0       0
 8 row(s)
-§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=2791 tables=1004 columns=26161 list_values=1546 windows=375 sites=331
+§AD_REF source="the app's own (seed + patch file + boot overlays)" boot_ms=2822 tables=1004 columns=26162 list_values=1546 windows=375 sites=330

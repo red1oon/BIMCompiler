@@ -325,11 +325,11 @@ and the ERP on named modules (`Bonsai`, `AdProcess`, `ModelTrade`); in all three
 question gives a function's whole profile and its kind:
 
 ```
-node devtools/code-facts/code-facts.js q @touches viewer/grid_drag.js onPointerUp
-node devtools/code-facts/code-facts.js q @kinds viewer/grid_drag.js
+node devtools/code-facts/code-facts.js q @touches viewer/grid_overlay.js A.replayGridMove
+node devtools/code-facts/code-facts.js q @kinds viewer/grid_overlay.js
 node devtools/code-facts/code-facts.js q @field-writers camera
 node devtools/code-facts/code-facts.js q @uses-of ModelTrade
-node devtools/code-facts/code-facts.js q @who-prints §DRAG_PERSIST
+node devtools/code-facts/code-facts.js q @who-prints §GRID_REPLAY
 ```
 
 `Kind` is the first that applies: *writes data*, *reads data*, *sets shared state*, *reads shared state*, *calls other modules*, *prints only*. A function that
@@ -340,26 +340,26 @@ STEPS in order (`CF_Step`): each condition, loop, `try`, `return`, each statemen
 that step touches. Read a function this way before you open it:
 
 ```
-node devtools/code-facts/code-facts.js q @outline viewer/grid_drag.js onPointerUp
+node devtools/code-facts/code-facts.js q @outline viewer/grid_overlay.js A.replayGridMove
 ```
 
 ```
-Line  Step                                                          Calls             Touches
-649   if (!dragging)
-649   · return;
-656   if (Math.abs(delta) > 0.001)                                  Math.abs
-658   · var cascadeMoves = cascadeElements( dragAxis, dragIdx, dr…  cascadeElements
-678   · if (A.db && cascadeMoves.length)
-679   · · for (var ci = 0; ci < cascadeMoves.length; ci++)
-681   · · · try
-682   · · · · A.db.run('UPDATE element_transforms SET center_x = …  A.db.run          W table element_transforms
-684   · · · catch (e)
-686   · · log('§DRAG_PERSIST updated ' + cascadeMoves.length + ' …  log               P §DRAG_PERSIST
-716   else
-717   · log('§GRID_DRAG cancel label=' + dragLabel + ' (no moveme…  log               P §GRID_DRAG
+Line  Step                                                          Calls                   Touches
+2000  cascade.forEach(function(cm)                                  cascade.forEach
+2000  · function(cm)
+2001  · · try
+2002  · · · DictSave.update(A.db, 'element_transforms', { center_…  DictSave.update         W table element_transforms; R field db; C DictSave.update
+2003  · · catch (e)
+2003  · · · log('§REPLAY_PERSIST_ERR guid=' + cm.guid + ' ' + e.m…  log                     P §REPLAY_PERSIST_ERR
+2005  if (cascade.length)
+2005  · moveSceneMeshes(cascade, direction);                        moveSceneMeshes
+2008  if (line)
+2010  · shiftLine(label, axis, delta);                              shiftLine
+2013  · buildPanel(gridData);                                       buildPanel
+2018  log('§GRID_REPLAY label=' + label + ' axis=' + axis + ' dir…  log, targetPos.toFixed  P §GRID_REPLAY
 ```
 
-(a cut from its 39 rows). `·` marks the depth. The kinds of step: `if` / `else if` / `else`, `loop`, `switch` / `case`, `try` / `catch` / `finally`, `return` /
+(a cut from its 22 rows). `·` marks the depth. The kinds of step: `if` / `else if` / `else`, `loop`, `switch` / `case`, `try` / `catch` / `finally`, `return` /
 `throw`, `call`, `set` (a plain statement a touch sits on), `callback` (an unnamed function written inside a statement: its body follows one level deeper),
 `defines` (a named inner function: ask for its own outline). `q @steps-of-kind <file> throw` lists one kind across a file. In VS Code the same rows come from
 **Code Facts: Outline of the function under the cursor**: nothing to type, and Enter on a step jumps to its line.
@@ -369,17 +369,18 @@ calls nothing and touches nothing (`var i = 0;`) is left out; code outside any n
 **Where a call lands, and who calls a function.** The outline's `Calls` are names as written. `CF_Call` adds where each one goes, when the text proves it:
 
 ```
-node devtools/code-facts/code-facts.js q @calls-of viewer/grid_drag.js onPointerUp
-node devtools/code-facts/code-facts.js q @callers cascadeElements
+node devtools/code-facts/code-facts.js q @calls-of viewer/grid_overlay.js A.replayGridMove
+node devtools/code-facts/code-facts.js q @callers buildPanel
 ```
 
 ```
-File                 Line  FunctionName   How        Certainty  TargetFile           TargetLine
-viewer/grid_drag.js  635   onPointerMove  same file  EXACT      viewer/grid_drag.js  126
-viewer/grid_drag.js  658   onPointerUp    same file  EXACT      viewer/grid_drag.js  126
+File                    Line  FunctionName               How        Certainty  TargetFile              TargetLine
+viewer/grid_overlay.js  1785  A.toggleGridOverlay        same file  EXACT      viewer/grid_overlay.js  1265
+viewer/grid_overlay.js  1836  A.toggleTheme              same file  EXACT      viewer/grid_overlay.js  1265
+viewer/grid_overlay.js  2013  A.replayGridMove           same file  EXACT      viewer/grid_overlay.js  1265
 ```
 
-How a call is followed, what `How` and `Certainty` say, and why an empty answer is not "nobody calls it":
+(three of its 8 rows.) How a call is followed, what `How` and `Certainty` say, and why an empty answer is not "nobody calls it":
 [Technical Guide §3](JASADTechnicalGuide.md#3-the-coded-values-and-how-sure-a-row-is).
 
 ### 4.2 See it on a model, and in VS Code

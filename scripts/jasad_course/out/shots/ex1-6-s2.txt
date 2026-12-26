@@ -1,6 +1,6 @@
 $ cf q @field-writers camera --limit 300
 File                  Line  FunctionName
-viewer/grid_views.js  76    swapCamera
-viewer/grid_views.js  338   unlockView
+viewer/grid_views.js  77    swapCamera
+viewer/grid_views.js  370   unlockView
 viewer/scene.js       165   setupScene
 3 row(s)

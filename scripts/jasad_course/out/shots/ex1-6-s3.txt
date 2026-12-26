@@ -1,4 +1,4 @@
-$ cf q @who-prints §DRAG_PERSIST
-File                 Line  FunctionName
-viewer/grid_drag.js  685   onPointerUp
+$ cf q @who-prints §GRID_REPLAY
+File                    Line  FunctionName
+viewer/grid_overlay.js  2018  A.replayGridMove
 1 row(s)
