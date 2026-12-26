@@ -69,21 +69,38 @@ Names only: the building's name and the levels' names (words that place the clie
 | part | about | what |
 |---|---|---|
 | cover | 3.5 s | AUTHOR ON THE FLY |
-| the quick run | 25 s | earlier films, 7 clips, ending on the shed's new bay; then what is new since them, 2 s each: column, beam, roof over an L, a chair, Hospital with its frame |
+| the quick run | 24 s | 14 clips of earlier films, each pointed to by its film's own log (`snaps.tsv`), ending on the shed's new bay; no new take (owner: *"do the snap shots from those already done log pointing to"*) |
 | **ONE LINE, in detail** | 91 s | one opened model, framed whole and clear of the panels · the panels, named as the hand goes to them · Move Grid, the author's own names, 9400 · C1 pulled, nobody speaks · while it is still held: what the colours and the count say · the walk along it · undo, redo · the comparison, said once |
-| closing | 20 s | the plan, 9900; pipes and cables do not follow; "I sent back a better one" |
+| closing | 24 s | the plan, 9900 · "I sent back a better one" · the card WHAT IT DOES TODAY, 8 s |
 | the closer | 15 s | the owner's repeating closer (`scripts/film_closer/`, branch `film/revit-fully-open`, not merged on this day: check), ending on this film's last card, 5 s |
 **The comparison line he offered** ("We can now handle what others can in better way") is suggested as: *"The big programs move a grid too, in models made with them."* / *"This one came from somewhere else. And it just moved."* Reason: Revit has moved columns with their grid for years, so "better" would be challenged; that ours does it on a file made elsewhere is what the film has just shown.
 **Found while preparing (code read):** beside the pointer and in the status line the held line was called by its inner id (`gx3`), not C1. Fixed in bim-ootb, branch `fix/gridmove-line-name`: check it merged before take A.
 **Decided here, with the reason:**
 - **The line stays C1.** All 19 straight stated lines were tried by the shipped rule (`grid_carry.js`, +0.5 and −0.5 m; nothing refused on any). C1 moves 9 and stretches 20 (walls, slabs, four beams, footings), carries the 9400 of the last film, and is the one run from end to end. CD moves more (87, a column among them, and stretches 12), but 83 of those are short bars of one lattice and its bay is no round number: the spare.
-- **"Add bays" is true on a shed converted from drawings only** (two buttons in the 2D Drawings panel). A model opened from IFC has no such button, so the beat is the old clip of the shed, and the last card says it.
+- **"Not yet" is out, on the card and in the voice** (owner: *"adding a bay is done in Shed, it is NOT not yet"* · *"just list What is done and remove Not Yet"*). Add a bay was wrongly put there by this session: it is built, W-DXF-ADD-BAY judged=18 fail=0, run again 2026-12-26 on the shed's nine sheets (now under `~/Videos/_recipes_kept/dxf2bim_film_work/why/cli/marked`).
+- **The credits name the two BIM engineers** in his final spelling: Adithya S (India), Syafiee MF (Malaysia), "BIM engineers, sharing valuable project work experience".
+- **No test is run again where its log is there to read** (owner: *"need not do tests if their logs are present to infer success from"*).
+- **No picture exists yet of the newest tools** (column, beam, roof over an L, furniture, Hospital with its frame): they are named on the done card, not shown.
 - **Earlier clips are cropped to the middle** (about 72 % of the width): their burned-in captions and chips lie at the edges. Parts II to IV are kept as 1280-wide copies only: good for 1.6 s snaps, not for a held shot.
 - **The colours are explained while the line is still held:** they go at the release.
 - **Hospital: still or orbit only.** A drag step there takes 0.5 to 0.7 s (SPEC_MOVE_GRID §6).
 **G7, prior art (2026-12-26):** Revit has had it for years: columns with "Moves With Grids" follow their line (Autodesk help, "Lock Columns to a Grid", READ). Tekla Structures: objects bound to grid lines follow (its support pages, seen in search extracts only: the page did not open here, so it is NOT on the card until read). Bonsai authors natively on IFC (its page READ); no statement found that elements follow a grid axis. usBIM.editor edits IFC online (page READ); no grid found there. IfcSheet and IFClite edit properties, not geometry (search extracts). **So: never "first", never "only we"; "breakthrough" is not said.** What the card says is only what this does: in a browser tab, on a model somebody sent, with no constraints set in it beforehand.
 **Gates:** G1, G2, G3, G5, G6 built and witnessed · G7 done but for Tekla's page · G4 (a lost room) not used · **G8 open** (the graphics card) · **G9 drafted** (ModellerGuide, its own draft pull request; pictures come from the takes) · the export's wait on Structure (about 30 s, machine busy) to be timed alone and told on screen.
-**Takes to make:** A (Structure, one take, everything of ONE LINE) · N1 column, N2 beam, N3 roof over an L, N4 a chair (Duplex), N5 Hospital opened · P (export, the Viewer, key `2`, C1–C2 9900). Structure is PRIVATE: the names-only copy, its rules above; its Properties panel and Outliner are on screen in this film, so the privacy check reads every second of them.
+**Takes to make:** A (Structure, one take, everything of ONE LINE) · P (export, the Viewer, key `2`, C1–C2 9900). Structure is PRIVATE: the names-only copy, its rules above; its Properties panel and Outliner are on screen in this film, so the privacy check reads every second of them.
+
+**DONE LIST (the card WHAT IT DOES TODAY), each row with the recorded pass it rests on:**
+| row | recorded in |
+|---|---|
+| Move a grid line | W-GRID-CARRY 10 / 0, W-GRID-OWN-PAGE 10 / 0, W-GRID-EXPORT-PAGE 4 / 0 |
+| Add a bay (shed) | W-DXF-ADD-BAY 18 / 0, W-BAY-RIDE 6 / 0 |
+| Columns, beams | W-COLUMN 24 / 0, W-BEAM 54 / 0 and their page runs |
+| Walls: line, rectangle, arc; join, split, mirror, offset, copy | W-WALL-DRAW 23 / 0, W-WALL-JOINS 19 / 0, bim-ootb #4032 #4034 #4038 with their witnesses |
+| Doors, windows: place, resize, slide | W-INSERT-OPENING 5 / 0, W-FAMILY-FLEX 30 / 0, W-SLIDE-REAL-WALL 9 / 0 |
+| Floors, ceilings, roofs, L / U / T | W-CLASSED-OPS 23 / 0, W-ROOF-SKELETON + W-OUTLINE-OFFSET 28 / 0 |
+| Rooms, furniture | W-ROOM-AREA 10 / 0, W-ROOM-MOVE 11 / 0, W-PALETTE-FURNITURE 24 / 0 |
+| Levels, types | W-LEVELS 35 / 0, W-OPENED-LEVEL 12 / 0, W-TYPE-EDIT 60 / 0 |
+| Big models | W-DRAW-TOGETHER 20 / 0, W-STRUCTURE-HELD 15 / 0 |
+| IFC in, IFC out | W-GRID-EXPORT-PAGE 4 / 0: 215 of 215 elements by their own ids |
 
 # ▶ THE SEQUEL — FILM PLAN 2026-12-26 (superseded where the part above differs): "Move One Line" (working title). PLAN ONLY, nothing recorded
 **The owner's words (verbatim, 2026-12-26):** *"It be amazing to show on film then. Quite a breakthru for our suite to now edit literally anything. Plan a film."* · *"The best last film to follow is the Modeller 2D grid"*. So it follows the film above: the same model, the same two voices and form, the same builder copied (`scripts/film_m2d_user_pov/`), and its story goes on where that one stopped.

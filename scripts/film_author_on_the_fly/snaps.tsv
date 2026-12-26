@@ -1,8 +1,15 @@
-id	group	file	start	use	shows
-walls	act3	Revit_The_Long_March_Part_II_EN_v1_2026-12-13_phone.mp4	40.0	1.6	four walls by a palette type
-door	act3	Revit_The_Long_March_Part_II_EN_v1_2026-12-13_phone.mp4	44.8	1.6	a palette door, its opening cut
-hip	act3	Revit_The_Long_March_Part_II_EN_v1_2026-12-13_phone.mp4	49.8	1.6	the hip roof lands
-resize	act3	Revit_The_Long_March_Part_III_EN_v1_2026-12-13_phone.mp4	35.4	1.6	a door grows, its frame does not
-rail	act3	Revit_The_Long_March_Part_IV_EN_v1_2026-12-14_phone.mp4	25.0	1.6	13 to 17 balusters
-room	act3	Revit_The_Long_March_Part_IV_EN_v1_2026-12-14_phone.mp4	55.0	1.6	a room from its walls
-bay	act3	Revit_The_Long_March_Part_V_EN_v3_2026-12-14.mp4	14.2	3.4	the shed gains a bay
+id	group	file	start	use	shows	log	crop
+snap	run	Revit_The_Long_March_Part_I_EN_v1_2026-12-13_phone.mp4	24.6	1.6	a new wall snaps to the building	film_long_march beat 1: W-WALL-SNAP	middle
+walls	run	Revit_The_Long_March_Part_II_EN_v1_2026-12-13_phone.mp4	40.0	1.6	four walls by a type	film_long_march_p2 beat 5: §DP-WALLS	middle
+door	run	Revit_The_Long_March_Part_II_EN_v1_2026-12-13_phone.mp4	44.8	1.6	a door, its opening cut	p2 beat 6: §DP-DOOR	middle
+hip	run	Revit_The_Long_March_Part_II_EN_v1_2026-12-13_phone.mp4	49.8	1.6	floor and roof	p2 beat 7: §DP-ROOF	middle
+type	run	Revit_The_Long_March_Part_II_EN_v1_2026-12-13_phone.mp4	57.2	1.6	edit a type, four walls follow	p2 beat 9: §DP-TYPE	middle
+resize	run	Revit_The_Long_March_Part_III_EN_v1_2026-12-13_phone.mp4	35.4	1.6	a door grows, its frame does not	p3 beat 3: §FAM-FLEX	middle
+rail	run	Revit_The_Long_March_Part_IV_EN_v1_2026-12-14_phone.mp4	25.0	1.6	13 to 17 balusters	p4 beat 2: §TAKE_C_GROW	middle
+section	run	Revit_The_Long_March_Part_IV_EN_v1_2026-12-14_phone.mp4	49.6	1.6	the model cut by a plan	p4 beat 7: §TAKE_D_SECTION	middle
+room	run	Revit_The_Long_March_Part_IV_EN_v1_2026-12-14_phone.mp4	55.0	1.6	a room with its area	p4 beat 8: §TAKE_D_ROOM	middle
+copy	run	Revit_The_Long_March_Part_IV_EN_v1_2026-12-14_phone.mp4	59.6	1.6	walls copied with their door	p4 beat 9: §TAKE_D_WALLCOPY	middle
+level	run	Revit_The_Long_March_Part_IV_EN_v1_2026-12-14_phone.mp4	80.2	1.6	a level raised, all follows	p4 beat 13: §TAKE_D_LEVELSET	middle
+join	run	Revit_The_Long_March_Part_IV_EN_v1_2026-12-14_phone.mp4	91.6	1.6	a corner closes by itself	p4 beat 16: JOIN_L	middle
+sheet	run	Revit_The_Long_March_Part_VI_EN_v2_2026-12-15.mp4	54.6	1.6	a drawing cut from the model	p6v2 beat 6: §TAKE_M_SHEET	middle
+bay	run	Revit_The_Long_March_Part_V_EN_v3_2026-12-14.mp4	14.2	3.4	the shed gains a bay	p5 beat 2: §TAKE_S_BAY; W-DXF-ADD-BAY 18 / 0 on 2026-12-26	right

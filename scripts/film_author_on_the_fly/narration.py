@@ -3,10 +3,8 @@
 PRON = {'IFC': 'I F C', '2D': 'two D'}
 BEATS = [
  dict(id='cover', kind='card', secs=3.5, say=[]),
- # PART 1: the quick run. Earlier films first, then what is new since them, 2 s each, one voice over all; real key and mouse sounds
- dict(id='snaps', kind='old', secs=13, snap='ALL', say=['M: Draw walls, drop in a door, raise a roof. Resize, grow a railing, make a room. Add a whole bay.']),
- dict(id='newsnaps', kind='new', take='N', secs=12, say=["F: And new: a column. A beam. A roof over an L. A chair. A hospital, with its frame.", 'M: And now, one single line.'],
-      src='N1 GEOM_COLUMN · N2 GEOM_BEAM · N3 GEOM_ROOF on an L outline · N4 GEOM_INSERT typeRef · N5 §STR-HELD building=Hospital held=7471 (still or orbit only)'),
+ # PART 1: the quick run: only shots of earlier films that their own build logs point to (owner, 2026-12-26); no new take. One voice over all, the real key and mouse sounds of the clips kept low
+ dict(id='snaps', kind='old', secs=24.2, snap='ALL', say=['M: Draw a wall. Drop in a door. Raise a roof.', 'F: Change a type, stretch a door, grow a railing.', 'M: Cut a plan. Make a room. Copy it. Lift a whole level.', 'F: Even add a bay.', 'M: And now, one single line.'], src='snaps.tsv, column log'),
  # PART 2: ONE opened model, well framed, one line in full detail; the canvas explained as it is used. One take, true speed, no cut from the press to the rest
  dict(id='open', kind='new', take='A', secs=10, say=['F: Somebody sent me this. It was drawn in another program.', 'M: Now it is open in a browser tab.'], src='§OPEN-FIT size= dist_over_radius= : the whole building in view, clear of the panels'),
  dict(id='panels', kind='new', take='A', secs=17, say=['M: On the left, every piece by name. On the right, the tools. Along the bottom, your history.', 'F: And when I click a beam?', 'M: What it is, its size, its level, all from the file.'],
@@ -19,7 +17,8 @@ BEATS = [
  dict(id='better', kind='new', take='A', secs=11, say=['M: The big programs move a grid too, in models made with them.', 'F: This one came from somewhere else. And it just moved.'], src='G7: Revit "Moves with Grids" (read)'),
  # the closing
  dict(id='plan9900', kind='new', take='P', secs=9, say=['F: And my plan?', 'F: Nine metres ninety. Nobody had to draw it again.'], src='the exported file opened in the Viewer: C1–C2 9900 mm'),
- dict(id='close', kind='new', take='P', secs=11, say=['M: The pipes and the cables do not follow yet.', 'F: They sent me a model. I sent back a better one.']),
+ dict(id='close', kind='new', take='P', secs=7, say=['F: They sent me a model. I sent back a better one.']),
+ dict(id='done', kind='card', secs=8, say=['M: Everything on this page works today. Try it.']),
  dict(id='closer', kind='closer', secs=14.9, say=[]),   # scripts/film_closer (the owner's repeating closer); its last 5 s = this film's last card
 ]
 if __name__ == '__main__':
@@ -28,5 +27,5 @@ if __name__ == '__main__':
     for b in BEATS:
         w = sum(len(x.split()) - 1 for x in b['say']); need = w / 2.6 + .3 * len(b['say']); tot += b['secs']; ok = need <= b['secs'] and (b.get('snap') in (None, 'ALL') or b['snap'] in S); bad += not ok
         print('§BEAT %-9s %-6s %5.1fs words=%2d speech~%.1fs %s' % (b['id'], b['kind'], b['secs'], w, need, 'ok' if ok else 'TOO_LONG or no clip'))
-    act = sum(float(r['use']) for r in S.values() if r['group'] == 'act3'); fit = abs(act - next(b['secs'] for b in BEATS if b['id'] == 'snaps')) < .6
-    print('§PLAN beats=%d total=%.1fs new_takes=%s act3_clips=%.1fs verdict=%s' % (len(BEATS), tot, ','.join(sorted({b['take'] for b in BEATS if b.get('take')})), act, 'PASS' if not bad and fit else 'FAIL'))
+    act = sum(float(r['use']) for r in S.values() if r['group'] == 'run'); fit = abs(act - next(b['secs'] for b in BEATS if b['id'] == 'snaps')) < .6
+    print('§PLAN beats=%d total=%.1fs new_takes=%s run_clips=%.1fs verdict=%s' % (len(BEATS), tot, ','.join(sorted({b['take'] for b in BEATS if b.get('take')})), act, 'PASS' if not bad and fit else 'FAIL'))
