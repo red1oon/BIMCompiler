@@ -22,10 +22,11 @@ log, so **every edit is exact, can be undone, and can be checked**. The same log
 
 ## The big idea — open a building and edit it
 
-Don't draw a model up from a blank grid. **📂 Open** a real building's **ARC** (architectural) model — its
-*digital twin* — and edit *that*. The other disciplines and dimensions aren't re-drawn; they **follow**:
-structure, MEP, the 4D schedule, the 5D cost and the ERP auto-complete by *crawling* against your ARC
-(the **Walk** tools), and every edit and every follow is one signed operation the enterprise folds from.
+You can draw from an empty grid, but you rarely need to. **📂 Open** a real building's model — its *digital twin* — and edit
+*that*: its architecture, and its own columns, beams, footings and members where the file has them. The rest isn't
+re-drawn; it **follows**: the services (MEP), a structure the file does not have, the 4D schedule, the 5D cost and the ERP
+auto-complete by *crawling* against the building (the **Walk** tools), and every edit and every follow is one signed operation
+the enterprise folds from.
 
 <svg viewBox="0 0 820 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The modelling inversion: open a ready ARC twin, edit it, and the rest auto-completes from one signed op-log." style="max-width:100%;height:auto;font-family:system-ui,-apple-system,sans-serif">
   <rect x="0" y="0" width="820" height="320" fill="#fbfcfe"/>
@@ -57,7 +58,7 @@ structure, MEP, the 4D schedule, the 5D cost and the ERP auto-complete by *crawl
   <text x="20" y="250" font-size="12" fill="#16324a" font-weight="700">Why it's faster</text>
   <text x="20" y="270" font-size="11.5" fill="#5b6473">Speed — you start complete (a real building), not a blank canvas.   ·   Completion — open a bare ARC and the rest fills itself in.</text>
   <text x="20" y="288" font-size="11.5" fill="#5b6473">Reuse — the real building is the substrate; you edit batches, never reconstruct.   ·   Trust — a verified twin, so editing starts from truth.</text>
-  <text x="20" y="310" font-size="10.5" fill="#8a93a0">Open = ARC only (the single editable substrate). Structure / MEP / 4D / 5D / ERP are shown but derived — they regenerate against your ARC edits.</text>
+  <text x="20" y="310" font-size="10.5" fill="#8a93a0">Open = the architecture and the file's own structure, both editable. MEP / 4D / 5D / ERP are derived: they regenerate against your edits.</text>
 </svg>
 
 ---
@@ -71,8 +72,11 @@ structure, MEP, the 4D schedule, the 5D cost and the ERP auto-complete by *crawl
 - **Outliner** (left) — the BOM tree of the opened building (`Building → Level → Room → ARC → element`), plus the **Walk** rows and a live **find** filter. Collapse it with its chevron to free the canvas.
 - **Properties panel** — select a part of an opened building and the panel shows what its IFC carries: class, name, type, material and its property sets (for a converted 2D set, also where it came from and its size basis). A raw `.ifc` is read once to fill it.
 - **Canvas** (centre) — the 3D building on the construction grid. Click an element to select it; **Shift-drag** marquee-selects many. Elements cast real shadows onto each other and the ground, so massing and floor-to-floor relationships read correctly at a glance — not a flat, shadowless render.
+  A large building opens whole: Hospital, with its own structure, is 14,400 pieces, and each one can still be picked, hidden and edited.
 - **Pill toolbar** (right edge) — an icon rail. The rail is open by default and stays open; tap **⋯** (bottom-right) to fold or unfold it; hover a pill for its name; **? Help** lists every tool + shortcut. `Esc` cancels any active mode.
 - **History scrubber** (bottom) — the signed op-log *is* the timeline. Drag it to travel through every edit. The status line beneath it echoes what each op did (e.g. `scaled #183 X ×1.50  verify=true`).
+
+![Hospital in the Modeller with its own structure: 14,400 pieces](img/modeller/hospital-structure.png)
 
 **How to read it:** the op-log is the model, the 3D is a fold of it, and the slider is the single honest
 retreat across every tool below.
@@ -251,7 +255,7 @@ starts on the other's face (see [Levels and corners](#levels-and-corners-draw-on
 - New walls stand on the **active level** (the Level list, below). With "no level" chosen they stand on height 0 of
   the model, as before.
 - Two walls that simply cross (an X, with no corner) still overlap and **Save** names them: that is a real clash, kept on purpose. An L or a T drawn as above is a corner, not a clash.
-- No doors in curved walls: a door put into an arc wall is refused (`target-curved`).
+- In a curved wall a door or window goes in with its opening cut, but it cannot then be slid along the curve.
 
 ### Slab — floors, ceilings and flat roofs
 *Commits one `GEOM_SLAB` row; the kind is a field of the row, so each leaves the file as what it is.*
@@ -272,13 +276,40 @@ outline that does not close, crosses itself or has no area is refused with the r
 *Commits one `GEOM_ROOF` row.*
 
 1. Tap **Roof**, type the **thickness**, the **pitch** (degrees, up to 75), the **overhang** and the **eaves height**.
-2. Draw a convex outline (**Outline**, **Rectangle** or **Pick walls**, as for a slab).
+2. Draw the outline (**Outline**, **Rectangle** or **Pick walls**, as for a slab). It may be an L, a U or a T: one roof covers it, with its valleys.
 3. Every edge starts as a slope. Click an edge to make it a **gable** (click again: slope).
 4. Press **Enter**: the roof is placed — hip, gable or shed, named from the edges you marked.
 
 ![A hip roof on the same chain of walls](img/modeller/roof-hip.png)
 
-On export it is an `IfcRoof` with its type (HIP_ROOF, GABLE_ROOF, SHED_ROOF). Non-convex roofs are not supported.
+![An L-shaped house: the outline round its walls, then one roof over the whole L, with its valley](img/modeller/roof-l-outline.png)
+
+On export it is an `IfcRoof` with its type (HIP_ROOF, GABLE_ROOF, SHED_ROOF).
+
+**Known limits:** one pitch for the whole roof; no dormers; no gable on an edge beside an inward corner (the click says so and the drawing goes on).
+
+**Move the edge of a floor, ceiling or roof.** Select one you drew and type `o=0.5`: its whole outline moves out by half a metre
+(`o=-0.5`: in). The number counts from the outline as you drew it, so typing the same value twice changes nothing. One **Ctrl+Z** puts it back.
+
+![The same roof before and after o=0.5: half a metre further out on every side](img/modeller/outline-offset.png)
+
+### Column and Beam — by section
+*Commits one `GEOM_COLUMN` or `GEOM_BEAM` row.*
+
+The sections come from the building itself: **Palette ▸ Add this model's types** lists its column and beam sections, one line for each
+family and size, measured on the real shapes. A line in yellow means that walls or floors cut most of those pieces, so fewer of them
+agree on the size (`31 of 167 agree`). You can also type a section: `0.3x0.5` (width x depth), `0.4` (square) or `d0.4` (round).
+
+- **Column:** tap **Column**, pick or type the section, click where it stands. **R** turns the next one by 90°. It stands on the
+  active level and reaches the level above; with no level chosen, type the height.
+- **Beam:** tap **Beam**, pick or type the section, click its two ends. A click on or beside a column takes that column's **centre**.
+  Its top is at the active level, or the typed height above it.
+
+Raise the level later and they follow. **Ctrl+C / Ctrl+V** copies them. On export they are an `IfcColumn` or `IfcBeam` with their type.
+
+![Two columns and a beam in the Garage's own sections, drawn beside it: the beam runs from column centre to column centre](img/modeller/column-beam.png)
+
+**Known limits:** a round section is drawn with 64 sides; a beam ends at the column's centre and is not trimmed at its face; no sloped beams.
 
 ### Room — a room and its area from your walls
 *Commits one `GEOM_SLAB` row of kind room; it leaves the file as an `IfcSpace`.*
@@ -321,6 +352,9 @@ so they hold when you move a wall: its neighbour grows or shrinks to meet it.
 - **T junction** — start a wall on another wall's face: it stops at that face.
 - **Trim / Extend to a corner (`J`)** — select two walls and press **J**: both run to their meeting point and join as
   an L. One row, one **Ctrl+Z**. Two parallel walls are refused with the reason.
+- **Trim / Extend to a wall (`Shift+J`)** — select the wall to stop at first, then the wall to change, and press **Shift+J**: the
+  second is cut back or extended to the first one's face, a T. If the first wall moves, the second follows it.
+- **Turned and curved walls, and corners where three walls meet,** join in the same way.
 - **Offset (`o=`)** — select a drawn wall and type `o=0.5` in the dimension field: the wall moves 0.5 m along its own
   normal, its doors ride it and its corners follow. A rotated or a mirrored wall is refused, with the reason.
 - **Offset as a copy (`oc=`)** — type `oc=0.5` instead: a copy of the wall at that distance, of the same type, with copies
@@ -339,9 +373,10 @@ so they hold when you move a wall: its neighbour grows or shrinks to meet it.
   like a single drawn rectangle does. Walls moved together (a room move, or a grid translate) keep their corners; a wall you
   rotate keeps the corner it had.
 
-**Not yet:** offset of slabs and roofs; trimming a wall to a T (J makes an L); split of slabs or roofs; corners of rotated
-or curved walls and three-way corners (a turned wall keeps its own corner); moving a storey of an opened model (refused
-`level-from-model`).
+**A storey of an opened building** can be raised or renamed the same way (`z=`, `name=`): what the file places on that storey moves
+with it. On Hospital, Level 3 is 1,035 elements, moved in about 2 seconds.
+
+**Not yet:** split of slabs or roofs; copying a drawn slab or roof.
 
 ### Copy into wall — a door or window with its own opening
 *Commits ONE gesture: `GEOM_INSERT` (the copy) + `GEOM_CUT` (its opening) + `GEOM_LINK` (the copy belongs to the wall).*
@@ -359,7 +394,7 @@ anything that is not a wall. On export it adds its own `IfcOpeningElement`, `Ifc
 ### Palette — draw and place with your own models' types
 *Adds nothing to the model by itself; drawing with a type writes the type (`GEOM_TYPE`) in the same gesture as its first element.*
 
-The types already in your models (wall build-ups, doors, windows) become a palette you draw and place with,
+The types already in your models (wall, floor, ceiling and roof build-ups, doors, windows, furniture, column and beam sections) become a palette you draw and place with,
 in any model, offline too.
 
 1. Open a model you have (**📂 Open**, a resident or your own `.ifc`).
@@ -368,12 +403,17 @@ in any model, offline too.
 
 ![Palette ▸ Add this model's types on Duplex: 27 types, grouped by kind, each with its thickness, layers and count](img/modeller/palette-add.png)
 
-3. **Draw with a wall type:** click a wall type row. The Wall tool turns on with that type; draw as usual. Each wall is
+3. **Draw with a wall, floor, ceiling or roof type:** click its row. The matching tool turns on with that type and takes its thickness from it. For a wall type: The Wall tool turns on with that type; draw as usual. Each wall is
    as thick as its layers add up to, and the type remembers which model it came from.
 4. **Place a door or window:** click a door or window type row, then click a wall. The door goes in at that point with
    its own real shape, and its opening is cut, in **one** step (one Ctrl+Z). **Esc** cancels.
 
 ![A palette door placed into a wall drawn with a palette wall type, on an empty model; the opening is cut](img/modeller/palette-door.png)
+
+5. **Place furniture:** click a furniture type row, then a floor, a table top or empty ground. It stands on the point you clicked;
+   **R** turns it by 90° before the click, **Esc** stops. A click on a wall or a slope is refused: wall-hung parts are not built yet.
+
+![Two sofas and a table from Duplex, placed on a new floor; the second sofa was turned with R](img/modeller/palette-furniture.png)
 
 **Find on…** — the row under the Palette's title opens a free online library in a new tab: choose door, window or wall
 type, type a size if you like (`900 x 2100`), and press **NBS Source** or **BIMobject**. Sign in and download there, with
@@ -404,8 +444,7 @@ Measured on Duplex (2026-12-13, the film's recording run): **Add** took 27 types
 1 roof, 6 door, 6 window); four walls of *Basic Wall:Interior - Plumbing (152mm Stud)* came out 0.184 m, the sum of its
 three layers; the door *0762 x 2032mm* went into one of them in 22 ms.
 
-**Not yet:** **Add types from a file…** (bringing the types of a file you downloaded from **Find on…** into the palette) is specified, not built, so a downloaded file does not come back through the palette yet; slab, roof and covering types are listed but cannot be drawn with (the Slab and Roof tools take a
-typed thickness); a door or window cannot stand free of a wall; a type whose openings were never authored in the
+**Not yet:** **Add types from a file…** (bringing the types of a file you downloaded from **Find on…** into the palette) is specified, not built, so a downloaded file does not come back through the palette yet; a door or window cannot stand free of a wall; a type whose openings were never authored in the
 source model is greyed with the reason (on Duplex, one window type: `entry-no-opening`).
 
 ### Sketch → Extrude — a free-form solid (placeholder)
@@ -768,6 +807,32 @@ exactly (not silently widened by the stretch's own scale factor), and it survive
 rotated a multiple of 90° after the cut. The status line names it directly: `N hole(s) held`, with a
 `(Δw ±x.xxm)` suffix only on the rare axis this can't correct (the wall's own thickness direction, where
 holding the width could stop the cut from reaching all the way through).
+
+**On an opened building the lines are its own.** If the file states a grid, **Move Grid** shows those lines with the author's own names.
+If it states none, the lines are worked out from the columns. Then:
+
+- **Everything that stands on the line comes along**, the structure too: columns, beams, footings, walls and slabs, wherever they are along
+  that line. A piece with both ends on it moves whole; a piece with one end on it gets longer or shorter and keeps its section.
+- **It moves with your hand:** you see the building change while you drag. Nothing is written until you let go; **Esc** drops it.
+- **Another wing stays.** A line acts only along its own length.
+- **One Ctrl+Z** puts all of it back. The exported IFC file carries the moved line and the moved pieces, under their own ids and names.
+
+While you hold the line, **blue** pieces move along whole and **orange** ones get longer or shorter; the status line counts them
+(`grid AI Δ0.50 — 108 move, 26 stretch`).
+
+![Hospital's line AI pulled half a metre and still held: blue walls move along, orange ones change length](img/modeller/move-grid-held.png)
+
+After you let go, the panel **What this edit did** lists what was checked and what this edit caused: here five real clashes, named, with
+their depth. The edit stands until you decide; **Revert** or **Ctrl+Z** takes it back.
+
+![The same pull after the release: the panel What this edit did, and the note with Revert](img/modeller/move-grid-report.png)
+
+A pull that would leave a door or window outside its own wall is refused when you let go, and the status line says which one. Drag less,
+or **Ctrl+click** the opening first so that it rides along.
+
+Points 1 and 2 above, and their limit to the bay near your hand, describe the app's own practice grid (A to D, 1 to 3).
+**Known limits:** a line at an angle to the page is shown faint and cannot be dragged; pipes, ducts and cables read from a file do not follow;
+on a very large model (Hospital, 14,400 elements) the drag is not smooth yet.
 
 ![Before — a wall spanning two gridlines](img/modeller/gridstretch-before.png)
 ![After — dragging the gridline stretched the attached wall by exactly the drag distance](img/modeller/gridstretch-after.png)
@@ -1581,14 +1646,16 @@ The toolbar is a **⋯ pill rail** at the right edge: the rail starts open (**�
 | **Iso** | Cycle the view: Iso ⇄ Top |
 | **Grid** | Show / add a construction grid |
 | **↑ Upgrade** | Add rule-based detail: rebar, welds, layers, steel joints, gussets, beam bars; change list and **Export (IFC)** of what was added (see [Upgrade](#upgrade-add-rule-based-detail-lod-400)) |
-| **Move Grid** | Drag a gridline — attached walls recompose (`GEOM_GRID_MOVE`); hosted openings hold or ride (see [Grid-Stretch](#grid-stretch)) |
+| **Move Grid** | Drag a gridline — everything that stands on it follows, columns and beams included (`GEOM_GRID_MOVE`); hosted openings hold or ride (see [Grid-Stretch](#grid-stretch)) |
 | **Move** | Transform gizmo — move / scale / rotate the selection (`M`) |
 | **Drag Item** | Free single-item drag for a fixture/fitting, gated by real product data and a real drop surface (see [Item Drag](#item-drag)) |
 | **Wall** | Draw walls by line, polyline, rectangle or arc, with a typed thickness and height or a wall type (`GEOM_WALL`, see [Wall](#wall-draw-walls-by-line-polyline-rectangle-or-arc)) |
-| **Slab** | Draw a floor, ceiling or flat roof by outline, rectangle or picked walls (`GEOM_SLAB`) |
-| **Roof** | A pitched roof from a convex outline and one pitch; click an edge for a gable (`GEOM_ROOF`) |
+| **Slab** | Draw a floor, ceiling or flat roof by outline, rectangle or picked walls (`GEOM_SLAB`); `o=0.5` moves its edge out |
+| **Column** | Stand a column in one of the building's own sections or a typed one (`GEOM_COLUMN`, see [Column and Beam](#column-and-beam-by-section)) |
+| **Beam** | Two clicks; near a column it takes the column's centre (`GEOM_BEAM`) |
+| **Roof** | A pitched roof from any outline, an L, U or T too, with one pitch; click an edge for a gable (`GEOM_ROOF`) |
 | **Copy into wall** | Place a copy of the selected door/window into a wall you click, cutting its opening (see [Copy into wall](#copy-into-wall-a-door-or-window-with-its-own-opening)) |
-| **Palette** | Your own models' types: **Add this model's types**, then draw walls with a wall type or click a wall to place a door / window type, offline too (see [Palette](#palette-draw-and-place-with-your-own-models-types)) |
+| **Palette** | Your own models' types: **Add this model's types**, then draw with a wall, floor or roof type, place doors, windows and furniture, or pick a column or beam section, offline too (see [Palette](#palette-draw-and-place-with-your-own-models-types)) |
 | **Sketch** | Start a 2D sketch (a free-form placeholder solid) |
 | **Extrude** | Push a sketch profile into a solid (`GEOM_EXTRUDE_POLY`) |
 | **Axis** | Set the constraint intent the solver enforces on the sketch (Rect / Square / Circle) |
