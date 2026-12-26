@@ -23,6 +23,7 @@ BEATS = [
  dict(id='clash', kind='new', voice=.2, shot=[(T, 'matrix', 'pair+1.6', FULL, 1.0), (T, 'row', 'clash_end', FULL, 1.7)], say=['F: And when things collide?', 'M: The matrix finds the pair. Tap it, and you are there.'], src='take: clash (a clash of the shapes)'),
  dict(id='share', kind='old', over='earlier', voice=.3, say=['M: Share it, and the site opens the same clash on a phone.'], src='Site work rc2, its evidence.log scenes 2 to 4'),
  dict(id='end', kind='new', voice=.2, shot=[(T, 'turn+0.4', 'turn_end', FULL, 1.3)], say=['F: All that, from a Revit file?', 'M: One chain of data, all the way to ERP. Revit, outside.'], src='the spine'),
+ dict(id='gap', kind='card', secs=7.0, voice=.3, say=['F: So how close to Revit?', 'M: Not there yet. Blue is built. Orange is what comes next.'], src='revit_gap_chart.py, re-scored 2026-12-26; owner: "splice the scorecard before the closing card"'),
 ]
 if __name__ == '__main__':
     W = sys.argv[1]; os.makedirs(W, exist_ok=True); json.dump({'beats': [dict(id=b['id'], say=b['say'], pron=PRON) for b in BEATS]}, open(W + '/cues.json', 'w'))

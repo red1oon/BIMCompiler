@@ -70,3 +70,6 @@ The reader turns the .rvt into IFC on this machine and the page builds its datab
 - Build-up: "Build order generated from each element's type, level and support. These Revit files hold no construction sequence." Never "Revit phases".
 - No database save / reopen beat, no save-back beat.
 - The storey list and original file names stay off screen; OCR of the final cut against the deny list must read 0.
+
+## BUILD RESULT v1 (2026-12-26)
+Owner on draft 3, verbatim: *"It's good enough. Just splice the scorecard before the closing card."* So the fourth rehearsal (`reh4`, §TAKE_RESULT PASS 40 / 40, graphics card) IS the film's take; no other take is made. Built with `FINAL=1 TAKE=reh4 bash scripts/film_revit_open/build.sh v1` -> `~/Videos/Revit_Outside_EN_v1_2026-12-26.mp4` + `_phone`. The scorecard card reads its rows from `scripts/film_long_march_roadmap/revit_gap_chart.py` and stands before the closer.

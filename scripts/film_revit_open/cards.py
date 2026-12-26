@@ -30,6 +30,19 @@ def score():
     text(d, (960, 270), '13,496 of 14,265', F(150, 1), OFFW, 'ma'); text(d, (960, 480), 'elements match, one by one: the same shape within tolerance, and the same class', F(40), OFFW, 'ma')
     d.rounded_rectangle([310, 600, 1610, 650], 25, fill=LINE); d.rounded_rectangle([310, 600, 310 + int(1300 * 13496 / 14265), 650], 25, fill=BLUE)
     text(d, (960, 700), '94.6 %. The rest is listed, and being worked on.', F(38), GREY, 'ma'); text(d, (960, 860), 'seven models of one building  ·  measured 2026-12-26  ·  the reader is open source: rvt-rs', F(30), GREY, 'ma'); return im
+def gap():
+    """how close to Revit: the rows and scores of scripts/film_long_march_roadmap/revit_gap_chart.py (one source; estimates, and the card says so)"""
+    import sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'film_long_march_roadmap')); import revit_gap_chart as G
+    ORANGE, TRACK = (244, 114, 48), (40, 46, 58); now, tgt = G.totals(); im = Image.new('RGB', (VW, VH), BG); d = ImageDraw.Draw(im); track(d, 56, 'HOW CLOSE TO REVIT?', F(36, 1), CORAL)
+    text(d, (960, 118), 'about %.0f % % now, about %.0f % % with what is on the roadmap'.replace('% %', '%%') % (now, tgt), F(46, 1), OFFW, 'ma')
+    x = 470
+    for c, t in (((37, 125, 224), 'built and tested'), (ORANGE, 'on the roadmap'), (TRACK, 'the gap to Revit')): d.rounded_rectangle([x, 206, x + 34, 230], 5, fill=c); text(d, (x + 46, 218), t, F(26), OFFW, 'lm'); x += 340
+    X0, X1, y, H = 640, 1440, 292, 36; px = lambda v: X0 + (X1 - X0) * v / 100
+    for name, w, n, t, _, _ in G.ROWS:
+        d.rounded_rectangle([X0, y - H / 2, X1, y + H / 2], 7, fill=TRACK)
+        if t: d.rounded_rectangle([px(n) - 8, y - H / 2, px(t), y + H / 2], 7, fill=ORANGE)
+        d.rounded_rectangle([X0, y - H / 2, px(n), y + H / 2], 7, fill=(37, 125, 224)); text(d, (X0 - 26, y), name, F(30), OFFW, 'rm'); text(d, (X1 + 34, y), '%d %%' % n + ('  →  %d %%' % t if t else ''), F(28, 1), ORANGE if t else OFFW, 'lm'); y += 72
+    text(d, (960, 940), "Our own estimate for a design firm, 2026-12-26: judged from what is built and tested, not measured.", F(26), GREY, 'ma'); return im
 def last():
     im = Image.new('RGB', (VW, VH), BG); d = ImageDraw.Draw(im); track(d, 44, 'WITH THANKS', F(36, 1), CORAL, 8); y = 112
     def block(h, rows):
@@ -65,5 +78,5 @@ def over(im, b, t, now, D, top):
     if o == 'earlier': low('From our earlier film, another building')
 if __name__ == '__main__':
     import sys
-    for n, f in (('score', score), ('last', last)): f().save(os.path.join(sys.argv[1], 'card_' + n + '.png'))
-    print('§CARDS_VERDICT ' + ('FAIL ' + str(bad) if bad else 'PASS') + ' cards=2')
+    for n, f in (('score', score), ('gap', gap), ('last', last)): f().save(os.path.join(sys.argv[1], 'card_' + n + '.png'))
+    print('§CARDS_VERDICT ' + ('FAIL ' + str(bad) if bad else 'PASS') + ' cards=3')
