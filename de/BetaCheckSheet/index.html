@@ -654,6 +654,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#to-pass-code-fitness-so-the-owner-can-carry-on-without-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        To pass: code fitness, so the owner can carry on without AI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-a-result-is-recorded" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3627,6 +3638,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#to-pass-code-fitness-so-the-owner-can-carry-on-without-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        To pass: code fitness, so the owner can carry on without AI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-a-result-is-recorded" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3741,7 +3763,7 @@
 (PDF, spreadsheet, CAPEX, e-Invois, readiness, HR, teams, standards, the Revit path and other tools) is <strong>Alpha</strong>.</p>
 <p><strong>Status today: none of the three is Beta yet.</strong> An app is declared Beta only when every row below passes on the live
 version, a person has ticked it using the guide alone, the nightly run holds it there, and its <strong>course workshop guide</strong>
-and <strong>film demos</strong> are confirmed. An <strong>independent check</strong> (C3) must pass too.</p>
+and <strong>film demos</strong> are confirmed. An <strong>independent check</strong> (C3) and <strong>code fitness</strong> (C4) must pass too.</p>
 <p>How to use it: <strong>do</strong> the task, <strong>confirm</strong> you see what is stated, <strong>tick</strong>. A step that only a script can do is a defect.
 "Nightly" is the automatic check; <em>not yet</em> means none runs for that row.</p>
 <h2 id="each-app-is-its-own-uat">Each app is its own UAT<a class="headerlink" href="#each-app-is-its-own-uat" title="Permanent link">&para;</a></h2>
@@ -3869,6 +3891,49 @@ and <strong>film demos</strong> are confirmed. An <strong>independent check</str
 </table>
 <p><strong>The lean measure:</strong> our own <code>§</code> witness lines and these tools' logs. No heavy browser test suites are used to pass a row.
 A tool that leaves no log we can keep does not count.</p>
+<h2 id="to-pass-code-fitness-so-the-owner-can-carry-on-without-ai">To pass: code fitness, so the owner can carry on without AI<a class="headerlink" href="#to-pass-code-fitness-so-the-owner-can-carry-on-without-ai" title="Permanent link">&para;</a></h2>
+<p>An AI service can black out without warning. <a href="../JASADDeveloperGuide/">JASAD</a>, our JavaScript described as tables, is how
+the code stays ours to change. It is fit only if a person can actually pick it up.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Do, with no AI and the network off</th>
+<th style="text-align: left;">Confirm</th>
+<th style="text-align: left;">Viewer</th>
+<th style="text-align: left;">Modeller</th>
+<th style="text-align: left;">ERP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">C4a</td>
+<td style="text-align: left;">Run <code>code-facts check --ci</code></td>
+<td style="text-align: left;"><code>§CI_LOCAL ... verdict=PASS</code></td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">C4b</td>
+<td style="text-align: left;">Run <code>code-facts ratchet --gate</code></td>
+<td style="text-align: left;">the code tables read no less than before</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+</tr>
+<tr>
+<td style="text-align: left;">C4c</td>
+<td style="text-align: left;">The owner makes one small change to the app, using only the guides and <code>code-facts</code></td>
+<td style="text-align: left;"><code>§IMPACT_GATE ... verdict=PASS</code>, and the change works</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+<td style="text-align: left;">☐</td>
+</tr>
+</tbody>
+</table>
+<p>C4c is the real test: it is a blackout drill. Note where you got stuck; each such place is a gap in the guide or the tables.
+The <a href="../JASADCourse/">course</a> is where to practise first.</p>
 <h2 id="how-a-result-is-recorded">How a result is recorded<a class="headerlink" href="#how-a-result-is-recorded" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Every result line states:</strong> the tool, its version, the input file's fingerprint (SHA-256), pass or fail, and the date.
