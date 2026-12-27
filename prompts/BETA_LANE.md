@@ -59,3 +59,9 @@ Not taken: a separate BETA.md (the check sheet is it); Lighthouse as a gate; Rev
 Next, in order: (1) give the nightly its test browser and re-run; (2) for each "not yet" row, a dry-run script that does the
 step as a person does (rules as in bim-ootb `prompts/UAT_KIT.md`), registered in `scripts/nightly/witnesses.json`;
 (3) a row's Nightly cell is filled from the run log only; (4) a person ticks the sheet.
+
+## 2026-12-27 gate C4: code fitness (JASAD)
+Owner: "Note also the role of JASAD as sort of it's code fitness as an AI outage can impair me to pick up code again in sudden
+blackout." C4a `code-facts check --ci`, C4b `code-facts ratchet --gate`, C4c an owner blackout drill per app (no AI, network
+off, guides only), judged by `§IMPACT_GATE`. None run yet. Whether every command works with the network off is part of
+the drill, not yet proven. An agent may prepare a drill task but must not do it for the owner.

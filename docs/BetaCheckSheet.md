@@ -5,7 +5,7 @@
 
 **Status today: none of the three is Beta yet.** An app is declared Beta only when every row below passes on the live
 version, a person has ticked it using the guide alone, the nightly run holds it there, and its **course workshop guide**
-and **film demos** are confirmed. An **independent check** (C3) must pass too.
+and **film demos** are confirmed. An **independent check** (C3) and **code fitness** (C4) must pass too.
 
 How to use it: **do** the task, **confirm** you see what is stated, **tick**. A step that only a script can do is a defect.
 "Nightly" is the automatic check; *not yet* means none runs for that row.
@@ -45,6 +45,19 @@ The judge must be something we did not write. Each run leaves a **log**, and the
 
 **The lean measure:** our own `§` witness lines and these tools' logs. No heavy browser test suites are used to pass a row.
 A tool that leaves no log we can keep does not count.
+
+## To pass: code fitness, so the owner can carry on without AI
+An AI service can black out without warning. [JASAD](JASADDeveloperGuide.md), our JavaScript described as tables, is how
+the code stays ours to change. It is fit only if a person can actually pick it up.
+
+| # | Do, with no AI and the network off | Confirm | Viewer | Modeller | ERP |
+|:--|:--|:--|:--|:--|:--|
+| C4a | Run `code-facts check --ci` | `§CI_LOCAL ... verdict=PASS` | ☐ | ☐ | ☐ |
+| C4b | Run `code-facts ratchet --gate` | the code tables read no less than before | ☐ | ☐ | ☐ |
+| C4c | The owner makes one small change to the app, using only the guides and `code-facts` | `§IMPACT_GATE ... verdict=PASS`, and the change works | ☐ | ☐ | ☐ |
+
+C4c is the real test: it is a blackout drill. Note where you got stuck; each such place is a gap in the guide or the tables.
+The [course](JASADCourse.md) is where to practise first.
 
 ## How a result is recorded
 - **Every result line states:** the tool, its version, the input file's fingerprint (SHA-256), pass or fail, and the date.
