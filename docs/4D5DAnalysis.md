@@ -1,4 +1,7 @@
 # nD BIM Analysis — 4D Schedule, 5D Cost, 6D Carbon, 7D FM, 8D Safety
+
+**▶ Watch:** [4D and 5D in the Viewer](https://youtu.be/ussqJZwWuUE) (2:36)
+
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 
 

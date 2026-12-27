@@ -1,5 +1,7 @@
 # NinjaExcel Report — User Manual
 
+**▶ Watch:** [Reports designed in Excel](https://youtu.be/s68C1Glc2PY) (6:42) · [Excel inside the ERP, for accountants](https://youtu.be/RKDMnEC7Fpk) (4:54)
+
 *For accountants and report authors. No programming needed beyond writing a SELECT.*
 *Two films accompany this manual: film 1 (the Trial Balance) and film 2 (the Sales Register that grows), each in English and Thai, plus one long film joining them.*
 *Every number and claim below was produced by a gate in `scripts/ninja_template/run_all.sh` (gate names in brackets). Anything not built yet is under **Planned**, never stated as fact.*

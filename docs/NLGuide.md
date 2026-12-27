@@ -5,6 +5,8 @@ description: One box, one tree. Type or say what you need about your BIM model o
 
 # Talk to your building and your books — the NL tab
 
+**▶ Watch:** [Natural language in BIM](https://youtu.be/j6opaFR-0d4) (3:29) · [Voice control of BIM and ERP](https://youtu.be/zT6NCSX-2ZU) (2:26)
+
 *← Back to [User Guide](USER_GUIDE.md) · [BIM Viewer Guide](BIMUserGuide.md) · [ERP guide](ERPUserGuide.md) · [What's New](WhatsNew.md)*
 
 !!! tip "In one minute"

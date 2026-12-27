@@ -1,4 +1,7 @@
 # DAGeVu Modeller — User Guide
+
+**▶ Watch:** [Modelling in the browser](https://youtu.be/3ZQDB-TriD4) (3:19) · [The Modeller challenge, part I](https://youtu.be/lbVq1Z1SB9E) (2:04) · [Reusing types from your own models](https://youtu.be/jTuhWGAXKz0) (2:07)
+
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 
 DAGeVu is a **BIM editor in the browser**, beside the read-only Viewer. Every action (draw a wall, place a

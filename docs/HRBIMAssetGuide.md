@@ -1,5 +1,7 @@
 # HR_BIM_Asset — HR / Tenancy / Operate Module  *(ALPHA)*
 
+**▶ Watch:** [7D handover to owner and tenants](https://youtu.be/xIJ9WaDtlzc) (3:04)
+
 > **⚠ DEMONSTRATOR — NOT OFFICIAL.** Every screen and every generated output (payslip, invoice, report, export,
 > print) carries the **`CONTOH — TIDAK RASMI` / `SAMPLE — NOT OFFICIAL`** watermark. Demo values only — this is a
 > demonstrator and a policy counter-proposal, **not** a certified/compliant production system.

@@ -1,5 +1,7 @@
 # Migration User Guide — move your company into the Kernel ERP
 
+**▶ Watch:** [Moving from Odoo](https://youtu.be/jju8jPw0q28) (2:52) · [Moving from Microsoft Dynamics](https://youtu.be/-ZE_x6GqN8I) (3:59) · [Moving from SAP Business One](https://youtu.be/4qb5gDXfmUk) (3:18)
+
 > **One guide for every source.** You run a small tool next to your old system, or export a file from it. The ERP reads that file in your browser, shows you a
 > summary before anything is written, and then loads it all at once or not at all. Nothing is uploaded, and your old system is only ever **read**.
 > How it works and what is proven: [Moving from Odoo — how it works](OdooMigration.md) · the main guide: [Kernel-ERP User Guide](ERPUserGuide.md).

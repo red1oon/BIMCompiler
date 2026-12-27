@@ -1,4 +1,7 @@
 # 2D Drawings → BIM (DXF2BIM) — User Guide
+
+**▶ Watch:** [Scanned PDF drawings to a 3D twin](https://youtu.be/rUUIiJK1zIk) (3:23) · [2D plans from a model](https://youtu.be/j7pKWFsGDOQ) (2:18)
+
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Modeller Guide](ModellerGuide.md) · [Home](index.md)*
 
 Turn a set of 2D CAD drawings (`.dxf`) — floor plans, elevations, a roof plan and a section — into a 3D BIM

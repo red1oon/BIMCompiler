@@ -1,5 +1,7 @@
 # BIM → ERP and the CAPEX Dashboard — Guide for iDempiere Users
 
+**▶ Watch:** [The BIM and ERP dashboard](https://youtu.be/wkA_szYgABw) (2:49)
+
 > **⚠ DEMONSTRATOR — NOT OFFICIAL.** Every screenshot and figure comes from a **local GardenWorld test server**
 > (iDempiere 13) holding test projects, some of them repeat test runs. Treat every number as a sample
 > (`SAMPLE — NOT OFFICIAL`). The health and schedule rules are provisional until a client confirms them.

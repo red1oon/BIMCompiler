@@ -4,6 +4,8 @@ description: Developer guide for BIM Compiler and bim-ootb — what is unusual a
 
 # Developer Guide
 
+**▶ Watch:** [Developer set-up](https://youtu.be/rUiSFCu_L20) (2:53)
+
 *First written 2026-11-13; counts read again on 2026-12-22 (bim-ootb `main` @ `1cb007479`) unless a line gives another date · for a developer who will read or change the code by hand · replaces the April 2026 guide (now in `docs/archive/DEVELOPER_GUIDE.md`)*
 
 ---
