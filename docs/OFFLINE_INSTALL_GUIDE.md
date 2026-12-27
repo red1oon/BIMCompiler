@@ -6,7 +6,7 @@ description: How to install BIM OOTB and Kernel-ERP so they keep working with th
 **▶ Watch:** [Working with the network off](https://youtu.be/W9bqVeErmTE) (1:32)
 
 !!! note "Viewer: choose offline, and it is checked"
-    Open the building you need, then **Settings → Make available offline** (installing the app does the same).
+    Open the building you need, then **Settings → Cache Info → Make available offline → Download** (installing the app does the same).
     It stores the whole app, about 95 MB, and the open building. It says **Ready offline** only after finding every
     file by name, or names what is missing. An app update on that device is taken only when all of it has arrived.
     If the browser has not promised to keep the data, the message says so. Online features, and buildings you did
