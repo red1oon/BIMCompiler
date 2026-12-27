@@ -7,10 +7,12 @@ live site and the numbers quoted are what the app itself reported.
 
 ---
 
+*Numbers re-read from the live app on 27 December 2026. Some screenshots are older and show earlier figures.*
+
 ### Step 1 — Open Terminal
 
 Go to the **[front door](https://red1oon.github.io/bim-ootb/)**, choose **Buildings / IFC**, and click
-**Terminal**. Wait until the status line reads `DONE — TerminalMerged 48,428 elements`.
+**Terminal**. Wait until the status line reads `DONE — TerminalMerged 48,384 elements` (of 48,428: 44 duplicate shapes are hidden on purpose). On a first visit, answer the red / blue pill that appears.
 
 ![Terminal loaded, status line DONE](img/viewer/ask-first-steps-1-terminal.png)
 
@@ -36,7 +38,7 @@ appears: *2,038,000 — materials, 9,733 elements in 62 cost rows.*
 
 ### Step 5 — Type `clash ARC MEP`, click the line
 
-A second card: *114 mesh-level clashes (200 box overlaps: 86 cleared by the shape tests).*
+A second card: *199 mesh-level clashes (303 box overlaps: 104 cleared by the shape tests).*
 
 ![The clash answer card](img/viewer/ask-first-steps-6-clash-card.png)
 
@@ -48,13 +50,13 @@ A third card: the best route (*105.6 m walk, 5 doors*) and *10 alternative exits
 
 ### Step 7 — Type `schedule`, click **Find 4D schedule for the whole building**
 
-Wait for it. A fourth card: *48,428 elements, 122 days, 9 trades, labour cost 1,721,750.*
+Wait for it. A fourth card: *48,428 elements, 100 days, 9 trades, labour cost USD 1,737,403.*
 
 ![The 4D schedule card](img/viewer/ask-first-steps-8-schedule-card.png)
 
 ### Step 8 — Click **Save .xlsx**
 
-One file downloads (*BIM_OOTB_TerminalMerged_Answers_….xlsx*, about 30 KB), one row per answer.
+One file downloads (*BIM_OOTB_TerminalMerged_Answers_….xlsx*, about 36 KB), one row per answer.
 
 ![Four answers, ready to save](img/viewer/ask-first-steps-9-save.png)
 

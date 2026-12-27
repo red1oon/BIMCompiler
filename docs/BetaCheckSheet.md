@@ -83,7 +83,7 @@ A person who did not build the app completes its rows using the guide alone. The
 ## Viewer ([first steps](AskFirstSteps.md))
 | # | Do | Confirm | Nightly | Tick |
 |:--|:--|:--|:--|:--|
-| V1 | Open the Terminal building | status ends `48,428 elements` | not yet | ☐ |
+| V1 | Open the Terminal building | status reads `48,384 elements` | not yet | ☐ |
 | V2 | Press F, Ask, cost of materials for MEP | an answer card with a total | not yet | ☐ |
 | V3 | Ask for clashes, ARC against MEP | a card with the clash count | not yet | ☐ |
 | V4 | Ask for the path to exit | a route with length and doors | not yet | ☐ |
