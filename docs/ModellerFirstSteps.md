@@ -1,4 +1,6 @@
 # Modeller — First Steps (10 minutes, no experience needed)
+
+**▶ Watch:** [Open in the Modeller](https://youtu.be/dQnQ6wZISa0) (1:55)
 *[← Back to the **Modeller guide**](ModellerGuide.md) · [Home](index.md)*
 
 One small job, start to finish: **open a building, click one wall, nudge it, undo it, save.**
