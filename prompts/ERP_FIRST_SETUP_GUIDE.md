@@ -550,6 +550,26 @@ into the OPFS store (create if absent) after the op-log validates, then reloads 
 overlay's TABLES list + BIM_BASE. Witness: push a project → Backup → wipe op-log AND store → Restore → reload → same C_Project/C_ProjectLine
 rows by id and PlannedAmt; tampered `bim_band` row → restore REJECTED, nothing adopted.
 
+## §FS2o-2 — F1 spec: the signed backup carries the user's companies (2026-12-27, before code)
+**Issue (F1, film repro, live ERP):** a company born in Initial Tenant Setup is gone after clear-site-data → Restore; the panel says
+`Restored 37 ops`. **Cause (code read, bim-ootb origin/main 1c76238f9):** `erp_persist_ui.js backup()` exports the sidecar `kernel_ops`
+rows only; a born / installed tenant is rows in the dictionary db cached as `erp_cache[ERP_SEED_KEY]` (`idempiere.html installGenesis`
+→ `_persistBundle`), never ops. §FS2o's witness used the seed tenant, so it could not see this.
+**Oracle:** legacy has no in-app backup; its backup is the whole database (RUN_DBExport): companies, users, masters, documents.
+**Fix (generic, dictionary-driven, no table list):**
+1. Backup adds `tenants` = every row of every `AD_Client_ID` table (`IdmpSession.clientTables`) with `AD_Client_ID >= 17` (the genesis
+   floor; 0 and 11-16 are the shipped seed), read with page projections removed (`BundleProjection`), and `data_sig` over
+   sha256(tip | tenants).
+2. Restore checks both signatures and that no backup company id is held by a DIFFERENT company here (else REJECT, adopt nothing);
+   writes the rows, persists the bundle, counts them back per table; then adopts the op-log as before.
+3. Says so: a file without `tenants` (made before this), or made by a page with no dictionary db, or rows that did not land, is
+   reported INCOMPLETE, never a plain "Restored". The panel names what a backup never carries: installed plugins, BIM-pushed Project
+   Orders (§FS2o-BIM), files in an external attachment store, unsaved drafts, the device key.
+**Witness (W-ERP-BACKUP-TENANT, `erp/tests/witness_backup_tenant.js`, by value):** create a company on idempiere.html, save a Business
+Partner in it, Backup; clear ALL site data; Restore the file: company listed, its rows equal per table, the Business Partner's op back.
+Also: every row the birth added has AD_Client_ID >= 17; altered tenant row → rejected; old-format file → says INCOMPLETE; a different
+company on the same id → rejected.
+
 ## §FS2p — FS-18 spec: Initial Tenant Setup can load your own chart of accounts file (2026-10-03, before code)
 **Issue (guide "Not yet: loading your own chart of accounts", new step S05b):** the wizard always folds the 311-account default.
 Process 53161 carries `UseDefaultCoA` (seq 220) and `CoAFile` (seq 230).
