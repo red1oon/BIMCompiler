@@ -5,9 +5,10 @@ description: How to install BIM OOTB and Kernel-ERP so they keep working with th
 
 **▶ Watch:** [Working with the network off](https://youtu.be/W9bqVeErmTE) (1:32)
 
-!!! warning "Visit each app twice before you go offline"
-    Tested 27 December 2026: after one online visit some scripts did not load offline (the building still opened and a
-    sale still completed). In a test with two online visits only one optional patch file was missing.
+!!! note "One online visit per app is enough for what you opened"
+    Tested 27 December 2026 on the live site: after one visit to the Viewer and one to the ERP, both loaded again with
+    the network cut. The only file missing was an optional patch file that the building does not have. A feature you
+    never opened online may not be stored; use **Make available offline** for the Viewer's full set.
 
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 

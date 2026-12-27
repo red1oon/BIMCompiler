@@ -80,3 +80,14 @@ local-storage durability owner). Read from bim-ootb `origin/main` @ fb183ddf. No
 - No `navigator.storage.estimate()` call in app code — big imports can fill storage with no warning.
 - No `PRAGMA integrity_check` / `foreign_key_check` in app code — a corrupt or half-patched local DB
   presents as an app bug. The dev toolkit's Health Monitor (T19) will report both; the app-side fix is here.
+
+## §FIRST-VISIT (2026-12-27) — one online visit keeps every file the page loaded
+**Issue:** files a page loads BEFORE its service worker takes control, and that are on no precache list, are never stored, so they fail offline after one visit (§2026-12-27 finding on `film/offline-network-off`; on two visits they pass).
+**Spec:** `common/sw_backfill.js`, a boot script of `viewer/viewer.html` and `erp/idempiere.html`. Once the worker is ready and controls the page, it posts `KEEP_LOADED` with the URLs of the page's resource-timing entries. Each worker (`viewer/sw.src.js`, `erp/sw.src.js`) stores those it does not hold yet: same origin (or its own CDN list), `.js .mjs .css .json .wasm` only, never `.db`, key = URL without query (as its fetch handler looks them up). It logs `§KEEP_LOADED app= offered= held= stored= failed=`.
+No per-module list to maintain; a new module is covered because the page loaded it.
+**Not covered:** a file the page never asked for on that visit (a feature never opened). "Make available offline" stays the way to get those on the list. The root Hub stays outside the worker's scope (the gap at the top of this file).
+**Witness:** `tests/witness_offline_first_visit.js` (W-OFFLINE-FIRST-VISIT): one visit each, server closed, both reload with `offline_failed=0`. Red on main before the change.
+**DONE 2026-12-27, live** (bim-ootb #4421, merged `a4c6c8d3a`, deploy run 52114395184).
+`§OFFLINE1_VERDICT PASS` (local, server closed): viewer 38 → 0, erp 8 → 0.
+Live (`scripts/film_offline/findings.js`): `§FIND visits=1 app=viewer offline_failed=1` (only the optional `patches/…prebake.json`, 404 online too), `app=erp offline_failed=0`.
+Not run: `tests/specs/38-offline-pwa.spec.js`.
