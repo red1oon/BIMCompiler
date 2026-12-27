@@ -84,7 +84,7 @@ The ERP kernel itself (a deterministic fold over a signed operation log) lives i
 - **Parity runner** — `scripts/bridge/run_all.sh` submits the same scenarios to a live legacy iDempiere and to the kernel and compares documents, books, stock, cost and refusals; every difference is a numbered finding fixed on the kernel side. It needs a legacy iDempiere to compare against (a local one is enough).
 - **Witnessed, not asserted** — op-group atomicity, period-close checkpointing and a single compare-and-set class for the one shared resource are proven by `§`-tagged POCs (`scripts/poc_showstopper.js`, `poc_volume.js`, `diff_oracle.js`).
 
-Read the [technical abstract](https://red1oon.github.io/BIMCompiler/OpLogERP/) · explore the [engine as data — Glassbowl](https://red1oon.github.io/BIMCompiler/glassbowl.html) · specs: [AD-in-Browser](https://red1oon.github.io/BIMCompiler/ERP/). This is a proven kernel and architecture, not a finished ERP.
+Read the [technical abstract](https://red1oon.github.io/bim-ootb/erp/OpLogERP.md) · explore the [engine as data — Glassbowl](https://red1oon.github.io/bim-ootb/erp/glassbowl.html) · specs: [AD-in-Browser](https://red1oon.github.io/bim-ootb/erp/ERP.md). This is a proven kernel and architecture, not a finished ERP.
 
 ---
 
@@ -94,8 +94,8 @@ Read the [technical abstract](https://red1oon.github.io/BIMCompiler/OpLogERP/) �
 |:---|:---|
 | [bim-ootb — the app](https://red1oon.github.io/bim-ootb/) · [source](https://github.com/red1oon/bim-ootb) | The main gate: viewer, modeller, ERP, zero install |
 | [Documentation](https://red1oon.github.io/BIMCompiler/) | 78 pages, full-text search |
-| [Glassbowl](https://red1oon.github.io/BIMCompiler/glassbowl.html) | The ERP engine rendered from its own data |
-| [Op-Log ERP abstract](https://red1oon.github.io/BIMCompiler/OpLogERP/) | The fold-over-a-signed-log engine, technical |
+| [Glassbowl](https://red1oon.github.io/bim-ootb/erp/glassbowl.html) | The ERP engine rendered from its own data |
+| [Op-Log ERP abstract](https://red1oon.github.io/bim-ootb/erp/OpLogERP.md) | The fold-over-a-signed-log engine, technical |
 | [The film](https://youtu.be/hnLYNcRihzs) | BIM and ERP, one engine |
 | [Pair-programming walkthrough](https://youtu.be/bOcwiILBVUE) | How the Creator pairs with Claude |
 
@@ -109,7 +109,7 @@ Open the live link above. Drop any IFC/OBJ file. Done.
 **Compiler (Java pipeline):**
 ```bash
 # Prerequisites: Java 17+, Maven 3.8+, SQLite3
-git clone https://github.com/red1oon/BIMCompiler.git && cd bim-compiler
+git clone https://github.com/red1oon/BIMCompiler.git && cd BIMCompiler
 
 mvn compile -q                                        # Compile all modules
 ./scripts/run_RosettaStones.sh classify_sh.yaml       # Compile Sample House + verify gates
@@ -127,7 +127,7 @@ Where to start: the [User Guide](https://red1oon.github.io/BIMCompiler/USER_GUID
 ## Project Structure
 
 ```
-bim-compiler/
+BIMCompiler/
 ├── docs/                  # the documentation site source (78 pages in the nav)
 ├── prompts/               # the living specs and lane documents (the specification base)
 ├── scripts/               # witnesses, oracles, POCs, tools: parity runner (bridge/), Revit file bridge (rvt_bridge/), film builders
