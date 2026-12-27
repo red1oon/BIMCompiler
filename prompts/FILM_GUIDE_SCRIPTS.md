@@ -84,3 +84,19 @@ The guide itself says most people can skip it (the old Java path). Recommended: 
 |:--|:--|
 | Front door, About, Run it yourself | Q: Do I need Java? A: No. The app is a folder and a small web server. |
 | Terminal: clone, Maven compile, test gate | A: The original compiler is still here for those who want to build it. |
+
+## §FILM-2-BUILD — "Viewer Ask, first steps", built 2026-12-27 (NOT uploaded; owner views first)
+
+Builder `scripts/film_viewer_ask_first_steps/` (`bash run.sh take.js <out> <log>` = the take on the live pages + the saved file in LibreOffice Calc, all on Xvfb; `bash build.sh vN` = voice, cut, closer, checks).
+Film `~/Videos/Viewer_Ask_First_Steps_EN_v3_2026-12-27.mp4` (95 s; `_phone.mp4` beside it; v1, v2 are earlier cuts). Logs `~/.cache/film_viewer_ask/logs/`: read them after every run. v3 = `§FILM_CHECKS PASS`.
+Voice lines changed, each from the take's own log (same numbers on two takes and one probe):
+1. "48,428 elements, in a browser tab." → **"48,384 elements drawn, in a browser tab."** (the status line; 44 duplicate shapes are not drawn twice, `§DUP_SHELL hidden=44 of=48428`).
+2. "114 real clashes. Box overlaps alone would say 200." → **"199 … 303."** (200 was one page of results read as the total; bim-ootb `470aa6ceb`, WO-20, removed that path).
+3. "And the programme: 122 days." → **"100 days."** (`§ASK_ANSWER id=schedule_4d … days=100`; labour USD 1,737,403).
+
+Guide `docs/AskFirstSteps.md` is out of date on the live page (fix before posting the film; its link is on the last card):
+- Step 1: a first-time visitor meets the red / blue pill before "Buildings / IFC"; the status reads 48,384 elements, not 48,428.
+- Step 5: 199 clashes (303 box overlaps: 104 cleared), not 114 (200 : 86).  Step 7: 100 days, labour 1,737,403, not 122 days, 1,721,750.
+- Step 8: the file is about 36 KB, not 30 KB.  Steps 5–7: the new card is below the visible list, the user has to scroll.
+- Screenshots 6 and 8 show the old numbers.  Steps 4 (2,038,000) and 6 (105.6 m, 5 doors, 10 alternatives) still match.
+App findings (not fixed): bim-ootb `prompts/FIND_ASK_ANSWERS.md` §FILM-ASK-FINDINGS F1–F3 (local branch `film/viewer-ask-findings`).
