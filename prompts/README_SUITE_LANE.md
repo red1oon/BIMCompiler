@@ -1,0 +1,34 @@
+# ⚠ DO NOT REMOVE — scope: the suite's front door (READMEs, guide films, the "How close?" chart). Read the log after every run.
+Keyword: **resume readme**. Related: `prompts/BETA_LANE.md` (Beta), `prompts/FILM_GUIDE_SCRIPTS.md` (scripts), `prompts/FILM_NARRATION.md`.
+
+## ▶ RESUME HERE (closed 2026-12-27)
+### Done
+- bim-ootb README is a suite catalogue with folder READMEs, film links, sovereignty line, Beta sheet link. BIMCompiler README: clone and dead links fixed.
+- Film links under 24 guide titles. Public Beta check sheet (Trilogy; gates C1-C4; nothing declared Beta).
+- Fixed and live: Modeller Project Order panel and hidden project line; Viewer Ask cards; ERP backup now carries created companies; kitchen Bump press (parity PASS, deploy run by hand: a bot merge starts no deploy).
+- Repo watcher `~/.local/bin/own_repo_watch.sh` also reads Discussions and pops a desktop notice.
+
+### Films (videos and YouTube texts in `~/Videos`, `~/Videos/youtube_2026-12-27/`; only scripts in git, on branches `film/*`, NOT merged)
+| # | Film | Published | Guide / README |
+|---|---|---|---|
+| 1 | Modeller first steps | https://youtu.be/dQnQ6wZISa0 (shows the old A/B message, since fixed) | both |
+| 2 | Viewer Ask | https://youtu.be/ijcETbx-8Sc (shows two card faults, since fixed) | both |
+| 3 | ERP new company | https://youtu.be/k_zsoNGxqnw (backup step left out; since fixed) | both |
+| 4 | Till and kitchen | https://youtu.be/JjRiZ4BBcCM | both |
+| 5 | Network off | NOT uploaded yet (`Working_Offline_EN_v1_2026-12-27`) | pending |
+| 6 | IFC export | NOT built. Owner: draw the Revit panels (his recording is on another partition); no Revit visit | pending |
+
+Owner rules: the last card thanks "Adithya S (India) and Syafiee MR (Malaysia)" (MR; earlier films keep MF). Batch README updates until films are done unless told otherwise. He uploads and sends the link.
+
+### Open, in the order to take them
+1. Offline: one online visit is not enough (scripts fail to load afterwards). `docs/OFFLINE_INSTALL_GUIDE.md` still says "once". Record: `prompts/OFFLINE_HUB_SW_SCOPE_GAP.md` on `film/offline-network-off`.
+2. ERP faults from film 3 (`prompts/ERP_FIRST_SETUP_GUIDE.md` on `film/new-company-erp`): new company tax 9 % (iDempiere 0; twin rule), no cash book, POS order cannot complete, product flash after save, Trial Balance raw names. A tax fix means retaking film 3.
+3. Guides wrong on the live UI: Modeller first steps, ERP first setup, Till, Offline (lists in each film branch's notes).
+4. Film 6. Then list older films that show outdated screens.
+5. Beta: give the nightly run its test browser (`Could not find Chrome 147`; `PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome` works for docs publish), then measure the Viewer.
+6. bim-ootb #4412 (draft): a known-red row for `witness_lf_formfields`; owner's call, or fix the test.
+7. Smaller: `erp/page_status.js` redraws every second (a Retry press may be lost, unmeasured); projects folded before the fix keep level P.
+
+### Waiting for the owner
+- "How close?" chart: `scripts/trilogy_gauge/how_close.py` (branch `scripts/trilogy-gauge`, not merged), image `~/Pictures/How_Close_Kernel_BIM_ERP_OOTB_2026-12-27.png`. Modeller figures are recorded; the rest are estimates and proposed pending items. Where to publish it is undecided.
+- YouTube API editing of titles and "not made for kids": offered, not set up.
