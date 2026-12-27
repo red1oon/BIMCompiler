@@ -343,6 +343,11 @@ imports nothing.)*
 
 ### Step 13 · Where your work is kept, and backups
 
+!!! warning "Not yet: a backup does not bring back a company you created"
+    Tested 27 December 2026: after clearing the browser's site data, **Restore** reports success, but a company made with
+    *Initial Tenant Setup* does **not** come back. Until this is fixed, do not rely on the backup to keep such a company,
+    and do not clear site data. A fix is being worked on.
+
 - Everything you save is kept in **this browser's** storage. It is still there after a reload
   (verified in Step 9). It does **not** follow you to another browser or device.
 - Clearing your browser's site data for the app **deletes it**.
