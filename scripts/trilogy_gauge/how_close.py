@@ -49,7 +49,7 @@ for i, (title, vs, head, rows) in enumerate(DATA):
         ax.text(x+69, yy+0.75, f"{n}%", fontsize=11.5, color=INK, va="center")
         ax.text(x+27, yy-1.45, PENDING[label], fontsize=9.6, color=ORANGE if t > n else DIM, va="center")
     print(f"§CLOSE {title} now={now:.0f} next={nxt:.0f} rows={len(rows)}")
-for lx, c, t in ((5, BLUE, "Today"), (19, ORANGE, "Pending (named under each bar)"), (48, TRACK, "The gap")):
+for lx, c, t in ((5, BLUE, "Today"), (19, ORANGE, "Pending (named under each bar)"), (56, TRACK, "The gap")):
     bar(lx, 3.1, 3, 1.5, c); ax.text(lx+4, 3.85, t, fontsize=11, color=INK, va="center")
 ax.text(155, 3.85, "December 2026 · the team's own estimates, not measurements · all Alpha", fontsize=10.5, color=DIM, ha="right", va="center")
 fig.savefig(sys.argv[1], facecolor=BG)
