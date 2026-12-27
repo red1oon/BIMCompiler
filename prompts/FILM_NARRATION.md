@@ -237,6 +237,11 @@ Every new film ends with the same closer, then its own last card: a revolving co
 3. The kit folder holds 16 stills, the vortex and the landing page's icons. It stays out of git, as all film pictures do. To refresh a still, replace a file in `tiles/` (16:9). Never a client's name, a private model or a drawn mock-up.
 4. The pointer is the film's drawing: it is not an entry in the user's-hand strip.
 
+## ▶ HOUSE STYLE — THE TWO BIM ENGINEERS ON THE LAST CARD (owner, 2026-12-27)
+Owner, verbatim: *"Good film, last card (future next films) should give the 2 BIM engineers mention."*
+Every new film's last card carries: **"Adithya S (India) and Syafiee MF (Malaysia), BIM engineers, sharing valuable project work experience"**,
+beside the licence block and the guide link. Films already built are not redone.
+
 ## ▶ HOUSE STYLE — SHOW IT WORKING: what "Author On The Fly" taught (owner, 2026-12-26: *"Very nice. Make note that this is one more good film making."*)
 Builder to copy: `scripts/film_author_on_the_fly/` (`build.sh` holds the whole route). The form, each point from his own words that day:
 1. **What is already known goes first and fast:** 7 clips of earlier films in 14 s, each found through that film's own build log, nothing filmed again (*"do the snap shots from those already done log pointing to"*).
