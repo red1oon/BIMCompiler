@@ -80,3 +80,21 @@ local-storage durability owner). Read from bim-ootb `origin/main` @ fb183ddf. No
 - No `navigator.storage.estimate()` call in app code — big imports can fill storage with no warning.
 - No `PRAGMA integrity_check` / `foreign_key_check` in app code — a corrupt or half-patched local DB
   presents as an app bug. The dev toolkit's Health Monitor (T19) will report both; the app-side fix is here.
+
+## 2026-12-27 — found while filming "Working with the network off" (live apps, not fixed here)
+
+**Expected** (`docs/OFFLINE_INSTALL_GUIDE.md`): open the Viewer / ERP once while online (Viewer: also "Make available offline"), then everything in them works with the network cut.
+
+**Happened:** the core works (a building redraws; a sale completes and posts), but after ONE online visit many script files do not load offline. After TWO visits all of them load.
+
+**Measured** (`scripts/film_offline/findings.js`, log `~/.cache/film_offline/logs/findings.log`; no "Make available offline" in this probe):
+- `§FIND visits=1 app=viewer offline_failed=73` (the list holds each file in two spellings; the take counts `load_fail=34`): `hr_bim_asset/*.js`, `viewer/hba_*.js`, `viewer/effects_gi_poc.js`, `viewer/lib/room_walker.js`, `viewer/connect_scene.js`, `viewer/lib/Sky.js`, `viewer/lib/xlsx.full.min.js`, `viewer/rates/rsmeans2024_us.json`, `Duplex_extracted.db.prebake.json`, the sheetjs CDN file.
+- `§FIND visits=1 app=erp offline_failed=17` (two spellings): `erp/ad_statusline.js`, `erp/report_overlay.js`, `erp/help_overlay.js`, `erp/help_idmp.js`, `erp/overlay/boot.js`, `erp/plugins/libero_mto.mjs`, `common/comm/team_defaults.js`, `common/comm/team_trial.js`, `viewer/connect_scene.js`.
+- `§FIND visits=2 app=viewer offline_failed=1` (only the optional `patches/...prebake.json`), `app=erp offline_failed=0`.
+- With "Make available offline" (`§PWA_VERIFY expected=383 actual=392 skipped=0 ok=true`), the take still logged the same 34 Viewer `§LOAD_FAIL` lines, and the same 8 ERP scripts missing (`§TAKE_STEP erp_offline_signin missing_scripts=[...]`, `~/.cache/film_offline/logs/take.log`).
+
+**Reproduce:** fresh profile; open the Viewer bookmark (`viewer/viewer.html?db=…/Duplex_extracted.db&ghost=1`) once and `erp/idempiere.html` once; clear the HTTP cache; go offline; reload both; read the console for `§LOAD_FAIL` / `§FIELD-ERROR kind=resource`.
+
+**Likely cause (not verified):** on a first visit the page is not yet controlled by its service worker, so files outside the precache list are never stored.
+
+**Also seen (guide wording, not faults in the take):** the ERP's "zero external network activity" was not measured here; with the network cut the apps still TRY their own host and the object store (`§NET_REFUSED while_off=209`, none got through), and an earlier scouting run also saw the Viewer try `cdn.sheetjs.com`. The guide's "343 entries" for the Viewer precache was 383 on this take.
