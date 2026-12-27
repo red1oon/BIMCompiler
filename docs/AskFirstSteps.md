@@ -1,4 +1,6 @@
 # Viewer Ask — First Steps (5 minutes, no experience needed)
+
+**▶ Watch:** [Ask the building](https://youtu.be/ijcETbx-8Sc) (1:35)
 *[← Back to the **BIM Viewer guide**](BIMUserGuide.md) · [Home](index.md)*
 
 One small job, start to finish: **open a building, ask four questions, save the answers, hand them to
