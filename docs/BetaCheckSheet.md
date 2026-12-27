@@ -111,7 +111,7 @@ A person who did not build the app completes its rows using the guide alone. The
 | E4 | Complete a sales order | status `CO`, and it survives a reload | not yet | ☐ |
 | E5 | Complete a purchase order | status `CO` | not yet | ☐ |
 | E6 | Open an invoice's journal and the Trial Balance | debits equal credits | not yet | ☐ |
-| E7 | Back up, clear the browser, restore | your changes return, including a company you created | film take, 27 Dec: **FAIL** | ☐ |
+| E7 | Back up, clear the browser, restore | your changes return, including a company you created | 27 Dec: the company returns; documents inside it not yet tried | ☐ |
 
 ## Across all three
 | # | Do | Confirm | Nightly | Tick |

@@ -1,5 +1,7 @@
 # uniCenta-style Till & Kitchen Screen — User Guide *(SQLite, local-first)*
 
+**▶ Watch:** [Till and kitchen: ring a sale, send it, pay two ways](https://youtu.be/JjRiZ4BBcCM) (1:22)
+
 > **⚠ DEMONSTRATOR — NOT OFFICIAL.** Every screenshot in this guide is taken on the **GardenWorld demo
 > tenant** with demo products and demo prices. Treat every figure as a sample (`SAMPLE — NOT OFFICIAL`),
 > not as a certified point-of-sale or accounting system.
