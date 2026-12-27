@@ -102,6 +102,7 @@ nav:
   - Start Here:
       - Home: index.md
       - "📖 User Guide": USER_GUIDE.md
+      - "✅ Beta check sheet (the Trilogy)": BetaCheckSheet.md
       - "🧰 BIM Tools — User Manual": BIMToolsGuide.md
       - "🔒 Fully Offline / Air-Gapped Install": OFFLINE_INSTALL_GUIDE.md
       - "🔐 Post Quantum Security? Checked!": PostQuantumSecurity.md
