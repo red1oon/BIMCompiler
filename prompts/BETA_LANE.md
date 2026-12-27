@@ -72,6 +72,12 @@ graph progress map but for overall Trilogy?", then "Under each Modeller, BIM4/5/
 draft: "Put it to the lane to do the map, (as it knows that we have a course ready, IDE JASAD kit etc) but make it more high level for followers to
 have a one page guage."
 So this lane owns the map. What is asked: ONE page a follower reads at a glance, higher level than the draft, by app and feature.
+**The reference for it is the Modeller's present chart** (owner, same day: "Give the Modeller present graph as reference to it"): "How close to Revit?",
+`scripts/film_long_march_roadmap/revit_gap_chart.py` (`python3 revit_gap_chart.py out.png`; `film_card()` draws the same data as a film card). Its form, to follow:
+one ROWS block feeds every render · one bar per layer with a weight · blue = built and witnessed, orange = named work on the roadmap, grey = the gap ·
+a thin black mark = the score of the last scoring · the headline is one weighted figure (about 59 % now, 67 % when the orange is built, re-scored 2026-12-26) ·
+each row names what it rests on and what turns its orange blue · the footer says the scores are estimates. A mark-down there is a stricter judgment,
+not lost work (Drawings & sheets 82 to 75): the owner read it as a loss, so show a re-judgment differently from a loss.
 What the Modeller session made (drafts, not published, nothing judged by a run):
 - `scripts/trilogy_gauge/trilogy_beta_rows.py`: one box per row of the Beta check sheet, 0 of 49 ticked on 2026-12-27. Counts only.
 - `scripts/trilogy_gauge/trilogy_layers_draft.py`: ten layers (Viewer, 4D, 5D, 6D, 7D, Modeller, ERP, Team integration, UAT kit, Friendliness) on one
