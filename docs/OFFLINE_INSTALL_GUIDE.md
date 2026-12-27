@@ -3,6 +3,12 @@ description: How to install BIM OOTB and Kernel-ERP so they keep working with th
 ---
 # Fully Offline / Air-Gapped Install
 
+**▶ Watch:** [Working with the network off](https://youtu.be/W9bqVeErmTE) (1:32)
+
+!!! warning "Visit each app twice before you go offline"
+    Tested 27 December 2026: after one online visit some scripts did not load offline (the building still opened and a
+    sale still completed). In a test with two online visits only one optional patch file was missing.
+
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 
 You can install both the **BIM Viewer** and **Kernel-ERP** once, then cut the network entirely — no
