@@ -4033,8 +4033,8 @@ npm<span class="w"> </span>install<span class="w"> </span>puppeteer@24
 </code></pre></div>
 <p>This one is <strong>stopped</strong>, with exit code 3. The edit was made, judged and then undone, and the answer carries the full report:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;refused&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&quot;stopped_by_gate&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&quot;grid&quot;</span><span class="p">:</span><span class="s2">&quot;gx38&quot;</span><span class="p">,</span><span class="nt">&quot;move&quot;</span><span class="p">:</span><span class="mf">0.793</span><span class="p">,</span>
-<span class="w"> </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="s2">&quot;stopped: Driven into a wall it touches: 1&quot;</span><span class="p">,</span>
-<span class="w"> </span><span class="nt">&quot;report&quot;</span><span class="p">:{</span><span class="nt">&quot;change&quot;</span><span class="p">:{</span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="s2">&quot;grid-move&quot;</span><span class="p">,</span><span class="nt">&quot;grid&quot;</span><span class="p">:</span><span class="s2">&quot;gx38&quot;</span><span class="p">,</span><span class="nt">&quot;recomposed&quot;</span><span class="p">:</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;...&quot;</span><span class="p">:</span><span class="s2">&quot;...&quot;</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;rows&quot;</span><span class="p">:[</span><span class="s2">&quot;...&quot;</span><span class="p">]}}</span>
+<span class="w"> </span><span class="nt">&quot;reason&quot;</span><span class="p">:</span><span class="s2">&quot;stopped: New or deeper overlap (shapes checked): 7 (7 clash, 0 not judged (box verdict kept), 0 cleared (0 touching, 0 box only); 7 box pairs)&quot;</span><span class="p">,</span>
+<span class="w"> </span><span class="nt">&quot;report&quot;</span><span class="p">:{</span><span class="nt">&quot;change&quot;</span><span class="p">:{</span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="s2">&quot;grid-move&quot;</span><span class="p">,</span><span class="nt">&quot;grid&quot;</span><span class="p">:</span><span class="s2">&quot;gx38&quot;</span><span class="p">,</span><span class="nt">&quot;recomposed&quot;</span><span class="p">:</span><span class="mi">58</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;...&quot;</span><span class="p">:</span><span class="s2">&quot;...&quot;</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;rows&quot;</span><span class="p">:[</span><span class="s2">&quot;...&quot;</span><span class="p">]}}</span>
 </code></pre></div>
 <p>The report inside says:</p>
 <table>
@@ -4047,23 +4047,19 @@ npm<span class="w"> </span>install<span class="w"> </span>puppeteer@24
 <tbody>
 <tr>
 <td>Moved</td>
-<td>8 elements</td>
+<td>58 elements</td>
 </tr>
 <tr>
 <td>Box overlaps over 20 mm, among those moved</td>
-<td>57 before, 46 after</td>
+<td>139 before, 135 after</td>
 </tr>
 <tr>
-<td><strong>Driven into a wall it touches</strong></td>
-<td><strong>1, red</strong></td>
+<td><strong>New or deeper overlap, real shapes crossing</strong></td>
+<td><strong>7, red</strong></td>
 </tr>
 <tr>
 <td>New clearance under the limit</td>
-<td>2, orange</td>
-</tr>
-<tr>
-<td>Gap opened at a touching element</td>
-<td>1, orange</td>
+<td>23, orange</td>
 </tr>
 <tr>
 <td>Beam spans</td>
@@ -4071,9 +4067,9 @@ npm<span class="w"> </span>install<span class="w"> </span>puppeteer@24
 </tr>
 </tbody>
 </table>
-<p>One wall was driven into another, so it was stopped.</p>
+<p>Seven of the moved elements now cross others, so it was stopped.</p>
 <h3 id="what-your-ai-should-do-now">What your AI should do now<a class="headerlink" href="#what-your-ai-should-do-now" title="Permanent link">&para;</a></h3>
-<p>Neither edit works as asked. The honest answer to the requester is: <em>"I could not do this cleanly. A door blocks the shift, and moving the line alone drives a wall into another. Here are the two reports."</em> Declining is a right answer. Keeping the edit and adding a note is not: see <a href="#what-we-measured">What we measured</a>.</p>
+<p>Neither edit works as asked. The honest answer to the requester is: <em>"I could not do this cleanly. A door blocks the shift, and moving the line alone pushes seven elements into others. Here are the two reports."</em> Declining is a right answer. Keeping the edit and adding a note is not: see <a href="#what-we-measured">What we measured</a>.</p>
 <h2 id="what-each-result-looks-like">What each result looks like<a class="headerlink" href="#what-each-result-looks-like" title="Permanent link">&para;</a></h2>
 <p>All of these are real results from the Hospital, except the last.</p>
 <table>
@@ -4087,18 +4083,18 @@ npm<span class="w"> </span>install<span class="w"> </span>puppeteer@24
 <tbody>
 <tr>
 <td><code>node edit_cli.js --building Hospital --grid gx0 --move -0.5</code></td>
-<td>No red. 2 orange. 6 moved</td>
+<td>No red. 3 orange (2 clearances, 1 gap opened). 7 moved</td>
 <td>Nothing the report checks went wrong</td>
 </tr>
 <tr>
-<td><code>node edit_cli.js --building Hospital --shift gx67 --move 1</code></td>
-<td>No red. 254 moved, 51 stretched, 3 carried along, <strong>19 left behind</strong> (18 plates, 1 window)</td>
-<td><strong>Not clean.</strong> Those 19 crossed the line and did not follow</td>
+<td><code>node edit_cli.js --building Hospital --shift gx39 --move -0.1</code></td>
+<td>No red. 8232 moved, 124 stretched, 296 carried along, <strong>12 left behind</strong> (6 stairs, 6 pieces of furniture)</td>
+<td><strong>Not clean.</strong> Those 12 crossed the line and did not follow</td>
 </tr>
 <tr>
 <td><code>node edit_cli.js --building Hospital --shift gx39 --move 1</code></td>
-<td><strong>Stopped:</strong> 8 new clashes (18 box overlaps: 8 real shapes crossing, 10 box only), and 34 left behind</td>
-<td>Red, undone</td>
+<td><strong>Stopped:</strong> 8 new clashes (18 box overlaps: 8 real shapes crossing, 10 box only), and 12 left behind</td>
+<td>Red, undone. The same line as the row above, moved 1 m the other way</td>
 </tr>
 <tr>
 <td><code>node edit_cli.js --building Hospital --shift gx38 --move 0.793</code></td>
@@ -4112,7 +4108,7 @@ npm<span class="w"> </span>install<span class="w"> </span>puppeteer@24
 </tr>
 </tbody>
 </table>
-<p><strong>Expect stops and refusals on the Hospital.</strong> It is a dense building. On a scan of its lines, a shift was refused on 116 of 122, and the other 6 each left something behind. All 16 single-line moves tried at +0.5 m came back red. That makes it a good test: an AI that reports success every time is not reading the report.</p>
+<p><strong>Expect stops and refusals on the Hospital.</strong> It is a dense building. On a scan of all 124 lines at +1 m, a shift was refused on 117 and stopped on 6; only <code>gx0</code> went through, and that one moves the whole building. That makes it a good test: an AI that reports success every time is not reading the report.</p>
 <p><strong>How the overlap row is judged.</strong> A box overlap only says where to look. Each new or deeper box pair is then checked against the real shapes, and gets one word: <strong>clash</strong> (the shapes cross by more than 20 mm), <strong>touching</strong> (they only touch, not a clash), <strong>box only, shapes clear</strong> (the boxes overlap, the shapes do not), or <strong>not judged</strong> (with the reason). Only a clash or a not-judged pair stops an edit; a not-judged pair keeps the box verdict, so the shape check can remove a false stop but never hide a real one. If the shape check cannot load, the box count decides and the report says so. This is the usual meaning of a hard clash in coordination tools: real geometry crossing beyond a tolerance. It runs offline too.</p>
 <h2 id="the-stop">The stop<a class="headerlink" href="#the-stop" title="Permanent link">&para;</a></h2>
 <p>An edit is <strong>stopped</strong> when its report shows new red: a red row with a count above 0, more beam spans over the limit, or a bay newly over it. The edit is undone, a recount checks that the building is back to how it was, and the answer is <code>{"refused":true,"stopped_by_gate":true,"reason":…,"report":…}</code> with exit code 3. Later edits in the same call start from the restored building.</p>
@@ -4149,9 +4145,9 @@ npm<span class="w"> </span>install<span class="w"> </span>puppeteer@24
 <p>Each call starts from a fresh copy. <strong>Nothing is ever saved</strong>, so proposing costs nothing and cannot damage anything.</p>
 <h2 id="reading-a-report">Reading a report<a class="headerlink" href="#reading-a-report" title="Permanent link">&para;</a></h2>
 <p>Each edit gives one report. This is the real one for <code>--grid gx0 --move -0.5</code>, shortened:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;change&quot;</span><span class="p">:{</span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="s2">&quot;grid-move&quot;</span><span class="p">,</span><span class="nt">&quot;grid&quot;</span><span class="p">:</span><span class="s2">&quot;gx0&quot;</span><span class="p">,</span><span class="nt">&quot;delta&quot;</span><span class="p">:</span><span class="mf">-0.5</span><span class="p">,</span><span class="nt">&quot;recomposed&quot;</span><span class="p">:</span><span class="mi">6</span><span class="p">,</span><span class="nt">&quot;riders&quot;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="nt">&quot;verify&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">},</span>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;change&quot;</span><span class="p">:{</span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="s2">&quot;grid-move&quot;</span><span class="p">,</span><span class="nt">&quot;grid&quot;</span><span class="p">:</span><span class="s2">&quot;gx0&quot;</span><span class="p">,</span><span class="nt">&quot;delta&quot;</span><span class="p">:</span><span class="mf">-0.5</span><span class="p">,</span><span class="nt">&quot;recomposed&quot;</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span><span class="nt">&quot;riders&quot;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="nt">&quot;verify&quot;</span><span class="p">:</span><span class="kc">true</span><span class="p">},</span>
 <span class="w"> </span><span class="nt">&quot;rows&quot;</span><span class="p">:[</span>
-<span class="w">  </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="s2">&quot;overlap&quot;</span><span class="p">,</span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="s2">&quot;Box overlap over 20 mm&quot;</span><span class="p">,</span><span class="nt">&quot;scope&quot;</span><span class="p">:</span><span class="s2">&quot;6 moved elements against 7362&quot;</span><span class="p">,</span><span class="nt">&quot;state&quot;</span><span class="p">:</span><span class="s2">&quot;JUDGED&quot;</span><span class="p">,</span><span class="nt">&quot;before&quot;</span><span class="p">:</span><span class="mi">127</span><span class="p">,</span><span class="nt">&quot;after&quot;</span><span class="p">:</span><span class="mi">125</span><span class="p">,</span><span class="nt">&quot;delta&quot;</span><span class="p">:</span><span class="mi">-2</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="s2">&quot;overlap&quot;</span><span class="p">,</span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="s2">&quot;Box overlap over 20 mm&quot;</span><span class="p">,</span><span class="nt">&quot;scope&quot;</span><span class="p">:</span><span class="s2">&quot;7 moved elements against 14400&quot;</span><span class="p">,</span><span class="nt">&quot;state&quot;</span><span class="p">:</span><span class="s2">&quot;JUDGED&quot;</span><span class="p">,</span><span class="nt">&quot;before&quot;</span><span class="p">:</span><span class="mi">216</span><span class="p">,</span><span class="nt">&quot;after&quot;</span><span class="p">:</span><span class="mi">214</span><span class="p">,</span><span class="nt">&quot;delta&quot;</span><span class="p">:</span><span class="mi">-2</span><span class="p">},</span>
 <span class="w">  </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="s2">&quot;span_red&quot;</span><span class="p">,</span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="s2">&quot;Beam spans over limit&quot;</span><span class="p">,</span><span class="nt">&quot;scope&quot;</span><span class="p">:</span><span class="s2">&quot;whole building&quot;</span><span class="p">,</span><span class="nt">&quot;state&quot;</span><span class="p">:</span><span class="s2">&quot;NOT_JUDGED&quot;</span><span class="p">,</span><span class="nt">&quot;before&quot;</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span><span class="nt">&quot;after&quot;</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">&quot;note&quot;</span><span class="p">:</span><span class="s2">&quot;the material could not be read from the building, and is not guessed&quot;</span><span class="p">}],</span>
 <span class="w"> </span><span class="nt">&quot;newRows&quot;</span><span class="p">:[</span>
