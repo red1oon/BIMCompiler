@@ -1053,6 +1053,40 @@ with ZERO edits needed — shows nothing at all under §S10 rule 1.
 ### §S12-QUESTIONS (honest gaps)
 1. Should "flagged" also show after a reload? It needs the clash flags persisted with the op (`_dw.clash`): a `disc_walker.js` change, out of this lane's remit; until then it reads `—`.
 
+## §S13 — the two faults seen while filming "Modeller, first steps" (§S9-FILM-FINDINGS, branch `film/modeller-first-steps`)
+
+> ⚠ DO NOT REMOVE — scope: S9-F1 and S9-F2 only. Read the witness log after every run.
+
+### §S13.1 F1 — "edited" and the scope note are judged against the order line, not against the unedited model
+- **Cause (read, bim-ootb `fc8a214a6`):** `modeller/proj_order_ui.js` `render()` passed `sel.edited` (the session holds a scale on a selected part) to
+  `ProjOrderState.decide`, so an order generated FROM that edit was offered A/B at once; the scope note compared the order line with the UNEDITED price,
+  and that price was `Σ round(rate × qty, 0 dp)` while the line is `PlannedPrice × PlannedQty` exact (`MProjectLine.beforeSave`) — 1,043 vs 1,042.99.
+- **Rule** (one owner, `ProjOrderState.orderGap`, same per-class basis as the line = `rowsAmount`, decimals compared as BigDecimal):
+  1. **variant** (A/B) only when a selected part is edited AND the order lines do NOT already hold the selection as it is now (`voRowsFromEdit` against the
+     lines is non-empty, i.e. B would send something).
+  2. **scope note** only when the order's amount for the selected classes equals NEITHER the parts as they are now NOR the unedited parts; the figure shown
+     is the parts as they are now (what A would re-issue). The "A re-issues…" clause is said only when A/B are on screen.
+  3. "Not generated yet. These parts price at …" shows the same basis, so the figure before Generate is the figure after it.
+  `§S9-STATE` keeps `edited=` (session edit) and `partsCost=` (unchanged meaning), and adds `pending=` and `orderAmt=` / `partsAmt=`.
+- **Witness `W-S13-PURE`** (node, real Duplex DB + real seed): F1a order generated from the stretched wall → no variant, no note; F1b generated unedited,
+  untouched → no note (cents); F1c generated unedited, then stretched → variant, no note; F1d order holds two walls, one selected → note "more";
+  F1e generated stretched, stretched again → variant; F1f stretched order, edit undone → no variant, note "more" (true: the order still holds the stretch).
+
+### §S13.2 F2 — the tab is legacy; the DATA the fold wrote hid the line from every tab
+- **The empty Project Line tab is legacy behaviour and stays:** `AD_Tab 797 WhereClause = COALESCE(C_ProjectLine.C_ProjectTask_ID,0)=0 AND
+  COALESCE(C_ProjectLine.C_ProjectPhase_ID,0)=0` (`migration-historic/354a-360lts/postgresql/588_BF2871006QualifyWhereClause.sql`).
+- **Cause of the invisible line:** legacy shows these tabs by the header's line level — `AD_Tab.DisplayLogic`: Project Line `@ProjectLineLevel@=P`,
+  Phase `=A|T`, Phase Line `=A`, Task / Task Line `=T`. `viewer/proj_fold.js` wrote `ProjectLineLevel='P'` (the `MProject.java:119` default) while putting
+  every line under a phase AND a task. So the line was excluded from the one tab shown, and every tab that would hold it was hidden.
+- **Rule** (in the fold, the data's one writer; no window code): after the lines are written, raise the level from the default `P` to `T` when lines
+  carry a task, `A` when they carry only a phase — never while the project holds a project-level line of its own, never over a level a person set.
+  Logged `§PROJ_LINE_LEVEL`. **Where the line is: Project ▸ Phase ▸ Task ▸ Task Line.** The header's Planned Amount is on the Project tab (it was
+  there before too: measured `1,303.728`).
+- **Witness:** `W-S13-PURE` F2 (the seed's own tab rows: every line is on a tab the level shows); `W-S13-LIVE` F2a/F2b (deep link, then the path).
+- **Open, not built:** (1) projects folded before this keep level `P` until folded again; (2) a 4D programme's rows outside any task get a phase but
+  no task, and legacy shows Phase Line only on level `A`, so on a `T` project they stay off screen; (3) `foldAuthoredPhases` (phases, no lines) still
+  writes `P`; (4) whether the Modeller's link should land on the Task Line tab.
+
 ## §WEDGE-STRATEGY (decided 2026-06-22 after the "is it a killer?" analysis)
 VERDICT of the analysis: the one-op-log BIM↔ERP twin is a killer *architecture* + killer *demo*; it is NOT yet a
 killer *product* because (a) it is demo-grade on the seed (990000), (b) "unifies 4 tools" is a feature list, not a
