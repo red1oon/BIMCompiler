@@ -239,7 +239,8 @@ Every new film ends with the same closer, then its own last card: a revolving co
 
 ## ▶ HOUSE STYLE — THE TWO BIM ENGINEERS ON THE LAST CARD (owner, 2026-12-27)
 Owner, verbatim: *"Good film, last card (future next films) should give the 2 BIM engineers mention."*
-Every new film's last card carries: **"Adithya S (India) and Syafiee MF (Malaysia), BIM engineers, sharing valuable project work experience"**,
+(The same day: *"Sorry it's Syafiee MR"*, which replaces the earlier spelling MF.)
+Every new film's last card carries: **"Adithya S (India) and Syafiee MR (Malaysia), BIM engineers, sharing valuable project work experience"**,
 beside the licence block and the guide link. Films already built are not redone.
 
 ## ▶ HOUSE STYLE — SHOW IT WORKING: what "Author On The Fly" taught (owner, 2026-12-26: *"Very nice. Make note that this is one more good film making."*)
