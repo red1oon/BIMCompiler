@@ -5,10 +5,15 @@ description: How to install BIM OOTB and Kernel-ERP so they keep working with th
 
 **▶ Watch:** [Working with the network off](https://youtu.be/W9bqVeErmTE) (1:32)
 
-!!! note "One online visit per app is enough for what you opened"
-    Tested 27 December 2026 on the live site: after one visit to the Viewer and one to the ERP, both loaded again with
-    the network cut. The only file missing was an optional patch file that the building does not have. A feature you
-    never opened online may not be stored; use **Make available offline** for the Viewer's full set.
+!!! note "Viewer: choose offline, and it is checked"
+    Open the building you need, then **Settings → Make available offline** (installing the app does the same).
+    It stores the whole app, about 95 MB, and the open building. It says **Ready offline** only after finding every
+    file by name, or names what is missing. An app update on that device is taken only when all of it has arrived.
+    If the browser has not promised to keep the data, the message says so. Online features, and buildings you did
+    not open, are not included. Tested on the live site on 28 December 2026 (816 of 816 files, network off).
+
+!!! note "ERP, and visits without that choice"
+    The ERP has no such button yet. One online visit keeps the files that visit loaded.
 
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 
