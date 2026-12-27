@@ -2,6 +2,8 @@
 description: Set up a brand-new company in the in-browser Kernel-ERP, step by step, the way an Odoo or iDempiere user expects — every step executed and measured, every gap named.
 ---
 # Kernel-ERP — Your First Setup (a new company, from scratch)
+
+**▶ Watch:** [A new company: pick a currency, sell, and the books balance](https://youtu.be/k_zsoNGxqnw) (2:09)
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Kernel-ERP User Guide](ERPUserGuide.md) · [Home](index.md)*
 
 This page walks a first-time user through setting up a **new company** in the in-browser ERP, in the
