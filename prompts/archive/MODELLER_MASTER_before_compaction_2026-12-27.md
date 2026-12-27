@@ -1,0 +1,1629 @@
+<!-- Copyright (c) 2025-2026 Redhuan D. Oon <red1org@gmail.com> · SPDX-License-Identifier: MIT -->
+# MODELLER_MASTER — everything taken out at the compaction of 2026-12-27, VERBATIM
+
+History and finished specs. Nothing here is the current state: that is `prompts/MODELLER_MASTER.md` ▶▶ RESUME HERE.
+A row or number below is DATED: verify it on bim-ootb main before acting on it. Order = the old file's order.
+Not here: §MODELLER-2D (now `prompts/MODELLER_2D.md`), the §RVT sections (now `prompts/MODELLER_RVT_SPECS.md`),
+and the sections the master keeps (the rules, §PRIME LESSON, the objectives, the known traps).
+
+## 🗄 §STRATEGY-ASSEMBLE-HANDOFF — SUPERSEDED 2026-12-25 by §STRATEGY-AUTHOR above; kept as history (red1 2026-09-27)
+> *"Our strategy is to leave fine detail creative authoring to those models that users are familiar with but to bring to
+> us to assemble and hand off all the rest."*
+
+**The true parametry is ours (red1, same day: "able to take any created model, those aesthetic bits and we refine it
+more better").** Authoring tools hold parameters only for what the author typed in; we EXTRACT the grammar from any authored
+model — BOM sets, bay ratios, storey heights, MEP densities, host↔filling relations — keep its aesthetic parts at LOD400, and
+refine from that grammar. This is the Red Pill / "New from Reference" idea already written up: `docs/RED_PILL.md` §1 and
+`docs/internal/NEW_FROM_REFERENCE.md` §1 (IFC → SQLite → verified reconstruction is the inverse; grammar → refined design is
+the forward path). The Modeller is NOT a creative authoring tool. Users author in Revit/ArchiCAD; the Modeller must do three things well:
+1. **IN — faithful import:** authored LOD400 geometry and relations survive (openings, fills, layers, anchors). A user's OWN
+   IFC must get what the residents get — ~~whether the local-IFC open path writes `rel_fills_host` is UNVERIFIED~~ MEASURED + BUILT 2026-11-02 (P-X, §RESUME 2026-11-02).
+2. **ASSEMBLE — edits on authored parts:** walkers generating MEP, BOM assembly, grid stretch, slide/insert openings,
+   copy/array along a host, the universal handle set (§SLOPE-HANDLES) along measured build lines.
+3. **OUT — hand-off:** IFC export carrying storeys, Psets, materials (§IFC-EXPORT-DEPTH), plus 4D/5D and ERP.
+**No original object making (red1, same day: "we dispense off with original object making. We take any object and mould
+it further").** Every object in the Modeller starts as an existing authored object — from a resident, a user's IFC, or the
+extracted catalog/BOM libraries — and is MOULDED (stretch, slide, cut, copy, handles). Decided consequences:
+- The Sketch tool (`#b-sketch`, `bonsai_sketch.js` + planegcs) is the LIFEBELT (red1: "we may create basic design from scratch,
+  but it is just a lifebelt"): basic from-scratch design when no source object exists. Keep it working (its witnesses stay
+  green); fix it when it breaks; do not grow it toward a full authoring tool — the main path is always mould-an-existing-object.
+- **A sketched object is a PLACEHOLDER that a final crafted object replaces** (red1: "it can be a placeholder, where a final
+  well crafted object replaces it"). This does NOT reopen the no-box rule: that rule bans a box SILENTLY standing in for
+  missing geometry. A placeholder is DECLARED — created deliberately by the user, flagged on its op (`placeholder:true`),
+  visibly marked, counted apart from LOD400 elements, and tagged as a placeholder on export. Automatic fallbacks stay refused.
+- **REPLACE verb (not built — measured 0 hits for replace/swap in modeller/):** swap a placeholder (or any object) for a
+  crafted one from any source as ONE signed op, keeping its placement and relations (host, fills, cuts). Queued after
+  insert-with-opening, which it shares code with.
+- A catalog product with no real source mesh is not an object to mould ⇒ insert REFUSED, never a box (answers the row-14
+  question: rebind from the extraction source in the restored BOM libraries; what cannot be rebound stays unavailable).
+- Insert-with-opening = place a COPY of an existing authored door/window (any source) into a wall, cutting its opening.
+- The slide witness's sketched-wall case (S8 plain-extrude) is not a priority case.
+**✅ AMENDED 2026-12-12 (owner: *"if gate (c) is getting on to strengthen the storyline, why not?"*, answering bim-ootb
+`SPEC_DESIGNER_PARITY.md` §8):** **drawing is in scope when it uses a type taken from an authored model, or values the user typed;
+the old sketch tool stays a placeholder (lifebelt).** So wall by line/arc, classed floors/ceilings/roofs, parameter edits after
+placing, and "edit the type, every instance follows" as one row are IN scope (spec: bim-ootb `prompts/SPEC_DESIGNER_PARITY.md`, film
+gate (c)). The harvest stays at the centre: the palette is filled from the user's own authored models.
+**Out of scope (do not list as gaps):** ~~from-scratch wall drawing, type/family editing~~ (amended above), dimension constraints,
+~~stair/railing/curtain generators~~ (in scope since 2026-12-25), documentation sheets, generative layout from constraints (red1 2026-10-02 — see row 40).
+**Queue, in order (decided 2026-09-27):** (a) §SLIDE-REAL-WALLS Phase B (in progress) · (b) §IFC-EXPORT-DEPTH — the OUT half is
+thin today (products carry geometry + class only) · (c) IN-check: open a third-party IFC locally and measure that its
+openings/fills/storeys survive · (d) insert-with-opening · (e) §SLOPE-HANDLES · (f) row 14 catalog rebind from the restored
+`library/DX_BOM.db`/`SH_BOM.db` (May 22 backups, restored locally 2026-09-27).
+
+## 🔎 §VISION-REVIEW 2026-09-28 — every shipped Modeller feature vs §STRATEGY-ASSEMBLE-HANDOFF (asked by red1)
+Inventory: bim-ootb main toolbar (28 buttons) + 39 `modeller/*.js` modules, read 2026-09-28.
+**Aligned:** Open (IN) · grid drag + openings anchor/ride (ASSEMBLE) · move / multi-select / snap · item drag + host snap ·
+room move · walkers generating MEP from mined patterns, LOD400-or-refuse · Cut on authored walls · Insert library component
+("assemble, don't draw") · Save + gate · Export (OUT, but thin) · World History / Connect / Teams (process + future sharing) ·
+X-ray. Red Pill "New from Reference" (grammar → design) is the vision itself, not object making.
+**CONFLICTS (fix):**
+- C1 **LOD button (`#b-lod`, 200⇄300) + `lodFor(...,'200')` default** — LOD200 IS the box; the rule is LOD400 or refuse. The
+  insert path still starts every catalog component as a box (`foldInsert` `boxArrays(c.bbox)` unless lod==='300').
+  → retire the 200 state; an insert shows its real mesh or is refused (same fix as row 14 / §CATALOG-REBIND).
+- C2 **ModellerGuide.md:216** tells users an insert "lands as a LOD-200 box that lazily refines" — the doc teaches the
+  banned fallback. → rewrite with C1.
+- C3 **Scale handles + typed `x1.5` (`GEOM_SCALE`) stretch ANY insert's mesh**, incl. real authored doors/furniture —
+  that distorts authored geometry (a 1.5× door = a stretched door, not a wider real door). OK for plain extrusions (a wall
+  lengthens = more wall), wrong for crafted objects. → gate scale to plain-extrusion hosts; crafted objects are
+  REPLACED (the REPLACE verb) or edited via measured handles, never stretched.
+**DRIFT (outside the vision, keep as lifebelt, do not grow):** Sketch/Extrude/Constrain (documented as the main way to
+"draw a wall" in the guide — relabel as the lifebelt/placeholder path) · Fillet (fine creative detail) · Route sweep
+(`#b-route`, manual MEP drawing — the walkers are the main path). None is flagged `placeholder:true` yet (the declared-
+placeholder rule is not built).
+**REDUNDANT / OVERLAPPING:**
+- R1 §SLOPE-HANDLES vs the SHIPPED gizmo handles (MODELLER_DIRECT_MANIPULATION.md P1/H2/H3: move axis, rotate ring, scale
+  cubes, snap) — the universal handle set must GENERALISE these, not add a second handle system.
+- R2 Routing: `modeller/routewalker.js` + `viewer/routewalker.js` (duplicate, handed to Viewer lane) + `disc_walker.routeChains`
+  + manual `#b-route` — four ways to make a run; one engine should own it.
+- R3 Five outliners (`bonsai_outliner`, `bom_tree_outliner`, `building_parts_outliner`, `dw_instances_outliner`,
+  `str_walker_outliner`) — row 5's incremental unification call stands; not re-litigated here.
+**Vision now answers an old blocked row:** row 29 (`CONSTRUCTION_GRID_BOM_DUAL_MODEL.md`, grid ⊗ BOM as one substrate,
+"is this still the intended architecture?") — the extracted grammar (BOM sets + bay ratios + grid) IS "the true parametry
+is ours" ⇒ aligned; move it from ⛔ to the queue after the catalog rebind.
+**Queue impact:** C1+C2 join row 14 (catalog rebind) and move up — they are live no-box violations, ahead of §SLOPE-HANDLES.
+C3 lands with the REPLACE verb.
+
+## ▶ START HERE — "resume modeller" (the ONE entry point; consolidated 2026-12-12 evening)
+
+### ▶▶ RESUME HERE — session close 2026-12-26, fourth (read this first; then §STRATEGY-AUTHOR at the top for the direction, §JASAD for the marks to keep)
+**⚠ 2026-12-27, after the sixth session's merge: #4387 BROKE THE PUBLISHED AI PROPOSER GUIDE, mended in bim-ootb #4390 (check it merged and W-PROPOSER-GUIDE G1, G2 green on the live site).** The guide's commands name Hospital's page-square lines (`gx38`); with the wings laid the live `edit_cli` had no such line. Now `edit_cli` keeps those lines and `--wings` asks for the others; the page's Move Grid lays the wings. W-EDIT-CLI 28 / 0.
+It passed every gate because W-PROPOSER-GUIDE only names the changed files, runs against the live site and is in no gate. **Before any merge in this lane: grep the tests for the files changed and run every witness that names them, the browser ones too; an `impact --changed --run` that says INCONCLUSIVE is not a pass.** The cure as a spec: `prompts/JASAD_ROADMAP.md` letter Y.
+**Owner 2026-12-27, to the advice given in order (gate first · re-measure the guide · move it to each building's own lines · then §14 · the old reds): *"proceed as pointed out"*.** Done of it: the gate and the runner (bim-ootb #4393, JASAD roadmap letter Y STATUS): before a merge run `code-facts impact --changed --gate`; start witnesses with `code-facts run <witness>`.
+**▶ NEXT = the guide's revision, and it is NOT a swap of numbers (read from the local run of 2026-12-27, `code-facts run modeller/tests/witness_proposer_guide.js`, 3 pass / 5 fail):** the examples no longer show what the guide says they show. G3 (`--grid gx38 --move 0.793`) was "stopped: Driven into a wall it touches: 1" and is now "stopped: New or deeper overlap (shapes checked): 7", 58 elements recomposed where the guide says 8. G5 (`--shift gx67 --move 1`) was the guide's example of an edit that goes through and leaves things behind (exit 0) and is now stopped (exit 3, 2 clashes). G4 prints 7 moved against 14,400 where the guide says 6 against 7362.
+So each of the five needs a line and a move chosen again to show its case, on the tool as it is; then the witness's CLAIMS and the page (BIMCompiler docs, `ProposerGuide`) change together, and the row of the guide's witness leaves bim-ootb `tests/known_red.json`. **The guide cannot move to Hospital's wing lines yet:** `--shift` and the span check are refused on a wing's line (SPEC_MOVE_GRID §13 Open), and three of the eight examples are shifts. It stays on the page-square ids until those are taught.
+Was: five of the guide's eight commands (G3, G4, G5, G6, G8) fail on the commit BEFORE #4387 too: its numbers went stale when the file's structure became held (it prints "6 moved elements against 7362"; the tool says 7 against 14,400). Measure them again and republish the page, or say which stays.
+Also seen that day, red before and after alike: `witness_e2e_layers_residents` (duplicate column `type_guid`), `witness_grid_tilt_guard` ("grid_carry.js not loaded"), `witness_grid_online` (inconclusive). Witnesses that use Playwright need `NODE_PATH=~/bim-ootb/tests/node_modules`.
+**Since then (fifth session, 2026-12-26): item 1 below is DONE and live, bim-ootb #4374.** The Viewer's hidden grid drag is gone. Moves saved with it are not lost (they live in the building's own saved copy, so he was not asked): they open where they were left and can be undone and redone
+(`A.replayGridMove`, `viewer/grid_overlay.js`). W-GRID-SAVED-MOVES 5 / 0 on a move made by the old program; SPEC_MOVE_GRID §11. Two older faults mended on the way: an undone move came back when the plans were next opened; and in the shared kernel, after the log was pruned, one undo made the tab refuse
+every later save, silently (W-KERNEL-OWN-PAST 4 / 0). W-GRID-DRAG and W-2D-GRID-DRAG-STATED are retired. **Item 2 below is DONE and live too (#4382, #4383; SPEC_MOVE_GRID §12):** a turned building gets its lines turned with it (Garage: 140 of 140 columns on a line, 124 on none before), and a file's slanted lines are pulled along their own direction, with preview, undo, reopen and export.
+W-GRID-TURNED 7 / 0, W-GRID-TURNED-PAGE 12 / 0. On the Garage some pulls are now refused by name (0.5 m: 3 of 92, 1.5 m: 24 of 92): the line meets the doors and short walls it used to miss, and the rule is the square buildings' own.
+**Hospital is a fan of five wings (-20, -12.5, -5, 2.5, 10 degrees), and since the sixth session (2026-12-26, bim-ootb #4387) its lines are laid wing by wing: SPEC_MOVE_GRID §13 is BUILT.** The wings are read from the walls' own directions with nothing given (`str_walker.js` `swFindWings`), each wing gets the walker's own lines in its frame (30 lines in place of 69 + 55 square to the page), and a pull acts in its wing only.
+W-GRID-WINGS 8 / 0 (node; 60 pulls, 14,896 commands, 0 ends wrong, 0 of another wing moved; two red controls), W-GRID-WINGS-PAGE 6 / 0 (real page, real mouse, line C4; its break fails as it must). The other seven residents: no wings, their lines unchanged number for number.
+Mended with it, since they read Hospital's lines as page-square: W-GRID-STEP-COST (a step on a wing's line 43 ms median, was 27; limit 50) and `edit_cli --lines` (W-EDIT-CLI 27 / 0, C19b new; C19 retired: its only subject was Hospital). The other grid witnesses run again and green: W-GRID-CARRY 10 / 0, W-GRID-TURNED 7 / 0, W-GRID-FURNITURE 6 / 0, W-GRID-OWN-PAGE 12 / 0, W-GRID-EXPORT-PAGE 4 / 0, W-GRID-TURNED-PAGE 12 / 0, W-STRUCTURE-HELD-PAGE 5 / 0.
+Corrected on the way: §13's first table counted columns storey over storey; Hospital's 349 columns stand on 154 places and sit 2 to 30 cm off any common line, so "a line runs through its columns to 5 mm" is not claimed there. Open from §13 (its last line): slabs with no direction of their own are not told apart by wing · the span rule and "shift everything beyond" are refused in words on a wing's line · 12 places stand in no wing.
+On reopen of any resident the page logs many `§LOD400-REFUSE ... not registered` fold warnings before the geometry is registered (Garage on main: 1,255; Hospital: 14,415); the frame ends where it was left, cause not looked into. **NEXT = item 3 (the default grid), SPEC_MOVE_GRID §14: spec written and measured in the same PR, nothing built.** Measured for it: five residents with no structural columns open on the app's default lines, which belong to no wall of theirs; the old and the new rule agree on almost no pull; on the walls' own lines the new rule gives 0 wrong ends and 0 thickness changes on SampleHouse, Duplex, Clinic and HHS. ⛔ ONE OWNER QUESTION before the build: the published examples (AI Proposer Guide, `edit_cli` on SampleHouse `gx1`) are pinned to the default lines; re-pin them in the same step (advised), or keep a named switch for the old lines until the guide is rewritten.
+Open from §12: furniture and rooms do not follow a turned line; "shift everything beyond" is refused in words on a slanted one. JASAD guides: Quick Start steps 31, 32 and 38 are out of date (not touched, he was told).
+Learned: a change under `erp/` makes `bump.js` run the iDempiere parity gate (about 12 min): `docker start postgres`, `~/idempiere-pilot/start.sh` first, stop both after; all six FAIL within a second = the pilot is off, not a verdict. After `git merge` look for conflict marks before `commit -a`.
+`viewer/tests/poc_redpill_governed_drag.js` cannot run since #4369 (it loads the removed `grid_kinematics.js`).
+**Nothing is running, no open PR, no work folder left. All of it merged and live (bim-ootb), this session:**
+| PR | what | proof, spec |
+|---|---|---|
+| #4363 | a model that only STATES its storey heights keeps its storeys on export; heights not at the building's own height are refused and said (Hospital: states 0, stands at 165.8 m) | W-STATED-STOREY · SPEC_LEVELS_JOINS §1.10. The film's steel model: 3,997 of 4,020 elements name a storey, read on its database; its own export was not run again |
+| #4364 | a drag step on Hospital 853 → 27 ms: only the touching pairs that moved are asked | W-GRID-STEP-PAIRS, W-GRID-STEP-COST · SPEC_MOVE_GRID §7. The release (1.1 s) measured and left: the model stands after 0.5 s |
+| #4366 | Q4 furniture goes along, whole, with the wall it stands against | W-GRID-FURNITURE · §8 |
+| #4367 | Q5 a lost room is named in "What this edit did"; the walker closes 9 rooms on Duplex where the file states 21, so "none lost" speaks for those | W-GRID-LOST-ROOM · §9 |
+| #4369 | Q7 the Viewer's document canvas removed with its save / open design (owner: *"yes"*) | W-2D-GRID-DRAG-STATED 11 / 0 |
+| #4371 | Q6 every walk reads the building as it stands (`model_now.js`), replaces the walk before it, and a service left behind is marked with one button, "Walk them again" | W-GRID-STALE, W-GRID-STALE-PAGE · §10. The mark after a REOPEN is by design (read from the log), not tested |
+
+**▶ NEXT, in this order (his agreed order):**
+1. ✅ DONE (#4374, above). **The Viewer's hidden grid drag** (`viewer/grid_drag.js`), agreed to go, with W-GRID-DRAG and W-2D-GRID-DRAG-STATED. **First** find what becomes of moves already saved: `viewer/universal_history.js:342-345` replays `GRID_MOVE` rows through `GridDrag.applyReplayedMove`, `viewer/grid_overlay.js:1993` wires it. If anyone's saved moves would be lost, ASK him before removing (promised). `modeller.html` only names the file in a comment.
+2. ✅ DONE (#4382, #4383, above; Hospital's wings #4387, W-GRID-WINGS 8 / 0, W-GRID-WINGS-PAGE 6 / 0). Lines turned or slanted against the page, and lines wing by wing.
+3. The app's default grid (A–D × 1–3) and its old engine (`modeller/grid_kinematics.js`).
+Then the numbered 4 and 5 below: stairs, curtain walls.
+**Small, any time:** `viewer/verb_expand.js` and `viewer/bom_walker.js` have no user left in the app · the ModellerGuide does not yet tell of the furniture, the lost room, "Walk them again" and "stated height".
+**Old debt, red on main with the same numbers with and without this session's work:** W-WALK-GESTURE G2 G3, W-E2E-WALK W4, W-MEP-REROUTE (PLB draws 0 runs on Duplex), W-PROV-TOTALS P7a (`clash_versions.js`). W-VIEWERDB judges nothing here (its drawing set is not on this disk).
+**Learned the hard way, worth keeping:**
+- A removal in `viewer.html`: its script groups are called by position (`_desk(n)`): take the call out and renumber, compare the load order, open the real page beside the old one. No fast check saw it.
+- `check --ci --only` takes a step's NAME, not its number; a wrong one runs nothing and exits 0. Run the steps in parallel groups in the background, a private `CODE_FACTS_DICT` each; "The dictionary reads no less" (4 to 6 min), "Table writers" (3 to 4), "Module lists" and "Saves" (2 to 3) are the slow ones.
+- A new file that writes a table: commit it FIRST, then `gen_code_dict.js --app modeller --declare` (it skips an untracked file), then `dict_save_freeze.js --new`. After any edit: `scripts/bump.js <file> --write`.
+- Sum over models hides one of them: Hospital's furniture got worse under a rule that won in total. Judge per model.
+**The film is DONE:** "Author On The Fly" v2, the owner: *"Very nice. Make note that this is one more good film making."* Record: `prompts/FILM_M2D_USER_POV.md`, AUTHOR ON THE FLY.
+4. Stairs (no spec yet). 5. Curtain walls (no spec yet).
+**Not proven, said plainly:** W-EDIT-SHAPES has not run to its end since #4357: it stalls at times at a shift on a freshly opened headless page, on main as well (run side by side with #4359), cause not found; its N5a and N9 were set from 25 pairs to 23 in #4359 and have not been seen passing.
+**⚖ OWNER DECISIONS on the grid, 2026-12-26 (put to him in one table with advice; his word to taking all of it and to this order: *"Yes"*). They close Q2 to Q8 of §MODELLER-2D "THE OWNER'S CHOICES". The principle: a grid line carries everything that stands on it, and the program says what no longer fits.**
+| | decision |
+|---|---|
+| Q2 the file's own grid | USE it. Lines are derived only when the file states none |
+| Q3 what a line takes | EVERYTHING on the line, not only what is near the hand |
+| Q4 furniture | follows its bay, moved whole, never stretched |
+| Q5 a move that breaks a rule | ALLOWED and flagged, a lost room included; one undo puts it back |
+| Q6 rooms and services after a move | MARKED out of date, with one button to redo them; never redone unasked (it could change rooms he had accepted) |
+| Q7 the document canvas (`viewer/doc_canvas.js`, `grid_kinematics.js`) | REMOVE (no control calls it; it changed the size of 42 of 446 doors and windows). Check first who else loads its files |
+| Q8 a wing's line | acts only along its own length: nothing in another wing moves |
+| the Viewer's hidden grid drag (`viewer/grid_drag.js`) | REMOVE, with W-GRID-DRAG and W-2D-GRID-DRAG-STATED; `modeller.html` loads the file too: check what it uses first |
+| the file's own structure (STR) | EDITED like the architecture: columns, beams, footings, members in the file are held by the Modeller and follow a grid line. The STR walker generates structure only where the file has none. Changes VISION-LOCK sentences 1 and 4 (2026-06-25). MEP unchanged. Asked with the reasons and the cost; his words: *"I am no expert and agree with your explanation"* |
+Measured before it was switched on, as promised to him (STRUCTURE HELD, MEASURED, below); on for every model, Hospital too since #4359.
+Q2 and Q3 are built after the beam; Q4 to Q8 and the two removals follow as steps of their own, not yet placed in the order.
+**The Rosetta Stone paper (BIMCompiler #2152, draft), same "Yes":** its four older sections ("the only tool that…", "Why Nobody Else Can Self-Verify", the lines on other products) stay OUT; the two failed results (the architect's set 7 of 12, the `.rvt` route 6 of 13) go IN.
+**Small and open:** drawn slabs and roofs are not copied · a beam ends at the column's centre, the solids overlap · wall-hung and ceiling furniture · one page error not traced: `Cannot read properties of null (reading 'exec')`, seen under heavy load only (W-ROOM-AREA, W-CLASSED-OPS, W-BEAM-PAGE), never alone.
+**Not a gap:** Move Grid is built; its choices are decided (table above).
+**How to run:** browser witnesses need `PUPPETEER_EXECUTABLE_PATH=~/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome`, two at a time at most; code-facts from a work folder needs a private `CODE_FACTS_DICT` and `CODE_FACTS_CACHE`.
+
+### ▶ STRUCTURE HELD, MEASURED 2026-12-26 (before any code; bim-ootb main + the beam; nothing switched on)
+The whole of the file's STR rows read as editable, against today. Node seeding, one process each; then the real page (headless, software drawing: compare the two columns, not with a real screen).
+| model | elements held | read + seed (node) | heap + buffers (node) | page: draw calls | page: heap | page: one frame, CPU |
+|---|---|---|---|---|---|---|
+| Garage | 496 → 1,252 | 0.25 → 0.36 s | 13 → 19 MB | 981 → 1,369 | 60 → 83 MB | about the same (8 to 16 ms) |
+| Structure | 153 → 4,020 | 0.5 → 1.2 s | 18 → 128 MB | not run in the page | | |
+| Hospital | 6,929 → 14,400 | 2.7 → 4.0 s | 414 → 491 MB | 8,315 → 15,845 | 628 → 701 MB | 75 → 108 ms |
+- No structural element is refused: every STR row of the three has its real mesh. The page's settle time (Hospital 15 → 27 s) was one run each, two pages at once: not reliable, measure again on the built code.
+- **Reading:** opening and memory are cheap. The cost is DRAWING on Hospital: 7,122 of its 7,471 structural rows are IfcMember, one draw call each. Garage and Structure can go on as they are; Hospital's frame cost has to be answered in the build (members that share a mesh drawn together, or the like), and measured again.
+- **What else changes:** `arc_editable.js` `buildSeedOps` `where` is the ONE owner of which rows are held; `{rest: true}` (the export's carried rows) is its complement and follows by itself. The walker's skeleton (`_seedStrWalk`: Hospital 433, Structure 41 drawn stand-ins) must not be laid over the file's own columns and beams, but the walker's reading of the columns must stay (the span gate and the derived grid use it).
+  A saved model keeps the seed it was saved with (seed groups are idempotent by name): say so to the user, never mix the two.
+A witness that builds the drawing toolbar by hand needs every field of `designer_wall.js` `_ui` (a new field broke two).
+
+
+### ▶ SWEEP 2026-12-20 — the roadmap against bim-ootb main `259146a28` (owner: *"check on resume Modeller as the other side of Revit killer, if its roadmap is in synch with latest dev"*)
+Method: every open item of START HERE below checked by `git grep` / `git log --grep` / code read on bim-ootb origin/main, and by RUNNING the node-only witnesses that exist (logs read; browser witnesses NOT run, so a row that needs one says so). Since 2026-12-15 main has 29 commits under `modeller/`, nearly all the rvt lane (`prompts/RVT_LANE.md`) and the walker lanes; **no Modeller-lane item below was built in that time.** The "INSIDE MAN READY-LIST" and the film gate rows are STALE for the vault items: the rvt lane owns them now. States: DONE · OPEN · MOVED (another lane owns it) · ⛔ OWNER.
+**Update 2026-12-25 (evening): rows 22 (#4349) and 14 (#4352) are DONE; row 28's furniture is built (bim-ootb PR "Palette: furniture and fixture types", check it merged). Columns and beams: spec written, SPEC_DESIGNER_PARITY §2d on bim-ootb branch `feat/columns-beams`. **
+**Update 2026-12-26: the COLUMN is built (bim-ootb PR "a column by section", check it merged): sections in the Palette, the Column button, levels, types, export; result in SPEC_DESIGNER_PARITY §2d. ▶ NEXT: `GEOM_BEAM` (two clicks) on the same entries (`sectionEntries` reads IfcColumn only today); then stairs, then curtain walls. Small, open: the clipboard does not copy columns.**
+**Browser witnesses: two at a time at most.** At load average 55 clicks were missed and W-ROOM-AREA / W-CLASSED-OPS failed; run alone they passed.
+**Update 2026-12-22: rows 11, 12, 13, 16, 18 and 24 are DONE and row 14 has its spec, so 11 DONE · 13 OPEN · 5 MOVED · 1 mixed. All proven by node witnesses (new harness bim-ootb `modeller/tests/node_page.js`: the real page modules, solid kernel and three.js without a browser); no browser witness was run.**
+**Score: 30 rows = 5 DONE (row 30 closed the same day by fix 1) · 19 OPEN · 5 MOVED · 1 mixed (row 29: 3 parts DONE, 5 parts OPEN). ⛔ OWNER questions: row 1 (promote the instrument rc.2 to a release) and row 23 (two words still unasked: may Duplex and SampleHouse enter the shipped library); row 3 is held by an earlier owner decision, not a new question.**
+**⚖ OWNER ANSWERS to the sweep's two questions (2026-12-20, late; put to him by the lead session with its advice; his words: *"On your two questions, do advice and proceed."* So the advice below IS the decision):**
+- **Row 1, the local instrument's release: do NOT promote `rvt-vault-v0.2.0-rc.2`; cut a NEW full release `rvt-vault-v0.5.0` from main.** Reason (measured): rc.2 is of 2026-12-16 (v0.2.0), before Save back's move / type / delete and the insert; `tools/rvt-vault/Cargo.toml` is at 0.4.0 and the release workflow bundles `rvtmove` but not `rvtclone`, so a user's rc.2 instrument answers `no_rvtio` / `no_rvtclone` to what the Modeller now offers. Order, all in the rvt lane (bim-ootb `prompts/RVT_LANE.md`): (1) its R5 (the bundle carries `rvtclone`, README + LICENSES, 0.4.0 → 0.5.0) → (2) §RVT-REVIEW R17 (the instrument refuses an edit kind the capability table does not mark proven for the file's Revit release: a released binary is called by more than our own page) → (3) `rvt-vault-release.yml` publishes this tag as a full release, not `--prerelease`, with SHA256SUMS → the Vault dialog and `tools/rvt-vault/README.md` link it. His go covers the tag once (1) to (3) pass their witnesses. R15 (the partial-read line) soon after; it does not hold the release. Sent to the rvt session the same hour; it was offline, so this line and the 'resume rvt' memory note are the record.
+- **Row 23, Duplex and SampleHouse into the shipped palette library: YES, both, under the SAME rule he gave for Hospital** (bim-ootb `prompts/SPEC_PALETTE_LIBRARY.md` §0, his words there: *"We may qualify by checking that there is no peculiar design other than common standards in BIM. And disclaim that we are owners and can replace if claimed so by others."*). Reason: both are already shipped as whole resident buildings (`IFC/Duplex_ARC.ifc`, `IFC/SampleHouse_ARC.ifc`), so harvesting their types distributes nothing new; they are public sample models of the same kind as Hospital. Conditions, which the harvest must PROVE per entry, not assume: (a) the common-standard gate of §0 / §2 runs on each harvested type and an entry with a project-peculiar build-up is left out and counted; (b) every entry carries its source model in its data sheet and the replace-on-claim notice; (c) **the licence of the two source files is still NOT recorded** (`IFC/README.md` gives none): the data sheet says "source licence: not recorded", and the library's notice names that plainly. SPEC_PALETTE_LIBRARY §2.1's "Pending one owner word each: Duplex, SampleHouse" is answered by this line; the builder of L1 updates that sentence in the same PR that harvests them. Every OTHER resident stays not admitted until ruled.
+| # | item (where listed) | state | evidence (bim-ootb main unless said) | next step |
+|---|---|---|---|---|
+| 1 | Release the local instrument (READY-LIST 1) | MOVED → `RVT_LANE.md` G1 / G2 | `.github/workflows/rvt-vault-release.yml`; pre-release `rvt-vault-v0.2.0-rc.2` with Linux / Windows / macOS + `SHA256SUMS` (2026-12-16, W-RVT-RELEASE GREEN #4054); `?rvt=1` flipped to default ON, kill switch `?rvt=0` (#4055) | ⛔ OWNER: promote rc.2 to a release (RVT_LANE "Open owner calls") |
+| 2 | Family-parameter rung on top of the ladder (READY-LIST 2) | MOVED → `RVT_LANE.md` §RVT-READER-GAPS 9d first | `modeller/family_ladder.js:14` LEVELS = SIBLING · IFC · SHAPE · CONVENTION · DEFAULT · CHOSEN: no author-parameter rung; the frame / rail widths are read (65 / 65 doors, 83 / 83 windows) but not in the DB (RVT_LANE gap d) | after gap d lands, add the rung in `family_ladder.js` (one rule kind, its witness = the sibling type's own mesh) |
+| 3 | Upstream report to the reader project (READY-LIST 3) | MOVED, held | RVT_LANE decision 13: "Upstream posts: NOT until sure (owner)"; only the writer issue IOExtend/RvtIO#452 was posted | none until the owner says; counts only when it is written |
+| 4 | A PUBLIC film fixture (READY-LIST 4) | DONE | the MIT public .rvt (magnetar-io `2024_Core_Interior.rvt`) is the default fixture of `modeller/tests/witness_rvt_{prop_edit,handback_ui,cache,big_twin}.js`; RVT_LANE G9 ✅ `§RVT_FIXTURE verdict=MATCH`, bim-compiler #1977 | none |
+| 5 | The Inside Man film / Part VII / WORK PLAN 6 | MOVED → `RVT_LANE.md` (its own films) | RVT_LANE.md:95 film "Data First BIM Concept" v1 BUILT 2026-12-18; the storyboard this list aimed at was replaced | none here |
+| 6 | WORK PLAN 1: the content-route spec | OPEN | no spec file in either repo (`grep -i "content route"` finds only this file and a film table row) | write bim-ootb `prompts/SPEC_CONTENT_ROUTE.md` (spec only); owner rule: our own content, no Revit run |
+| 7 | WORK PLAN 2 / Palette L2 + P3: "Add types from a file…" | OPEN | `designer_palette.js` has no import path; only the link-out exists; SPEC_PALETTE_LIBRARY §3a has the measured facts | build per §3a (file-DB door / window reader + frame-box placement, YELLOW); W-PALETTE-IMPORT |
+| 8 | WORK PLAN 3: raise the accuracy score (leave-one-building-out) | OPEN | `witness_family_yellow.js` re-run today 12 PASS / 0 FAIL (the Duplex-like cases); the Hospital / SampleCastle / Clinic furniture misses of START HERE are unchanged: no commit touched the census since 12-14 | measure WHY per class first (WORK PLAN 3 text), then rules + cited conventions |
+| 9 | WORK PLAN 4: family depth (formulas, visibility, nesting, round parts) | OPEN | `modeller/family_flex.js`: 0 hits for formula / visibility / nest; stretch + count rules only (`witness_family_flex.js` 30 / 0, `witness_family_count.js` 13 / 0, run today) | pick by the census (row 8) |
+| 10 | WORK PLAN 5: the defence beat's post-quantum evidence | MOVED → team-relay lane | witnesses live in `common/tests/witness_pq_badge.js` and the `common/comm/` set (relay lane's files) | film lane re-runs them on the recording machine |
+| 11 | Doors / windows into curved (arc) walls | ✅ DONE 2026-12-22 (W-INSERT-CURVED, bim-ootb #4271) | node: `pass=15 fail=0 inconclusive=0 verdict=PASS`; red on main: `refused target-curved`. Spec `SPEC_DAGEVU_SLIDE.md` §8b. The opening box may be turned (`void.yaw`) and re-cuts itself on a thickness edit | still refused, by name: sliding along the arc, w / h of a door in a curved wall, straight walls at an oblique angle |
+| 12 | Joins for rotated / arc walls, three-way corners | ✅ DONE 2026-12-22 (W-JOINS-CURVED, bim-ootb #4271) | node: `pass=29 fail=0 inconclusive=0 verdict=PASS`; red on main: `pass=5 fail=22`. Spec `SPEC_LEVELS_JOINS.md` §2c. 1,655 random straight logs without a corner of three give main's caps | browser re-run of W-WALL-JOINS, W-PICK-JOINED, W-EDIT-TOOLS, W-MIRROR, W-SPLIT when a slot is free |
+| 13 | T-trim (J makes an L only) | ✅ DONE 2026-12-22 (W-JOINS-CURVED E1 to E7, bim-ootb #4271) | Shift+J: the first selected wall is the reference, the second is brought to its face; one `GEOM_JOIN {a, b, kind:'T'}` row. Spec §3c | the key press itself was not run in a browser |
+| 14 | Offset of slabs / roofs; non-convex roofs | ✅ DONE 2026-12-25 (W-ROOF-SKELETON + W-OUTLINE-OFFSET, bim-ootb #4352) | `pass=28 fail=0`; red on main `fail=24`; 1,200 random outlines whole, at the pitch, drain; real page W-CLASSED-OPS C8, 23 / 0. Spec `SPEC_DESIGNER_PARITY.md` §2c | not here: two pitches in one roof, dormers, an offset of one edge |
+| 15 | Stairs and curtain walls (Palette P7) | OPEN | palette kinds are still `DRAWN` (wall / slab / covering / roof) + `COMP` (door / window), `designer_palette.js:30`; no `GEOM_STAIR` / curtain op | after P4 / P5 |
+| 16 | The opened-storey level move | ✅ DONE 2026-12-22 (W-OPENED-LEVEL, bim-ootb #4270) | node: `pass=12 fail=0 inconclusive=0 verdict=PASS`; red on main: `reason=level-from-model`. Spec `SPEC_LEVELS_JOINS.md` §1.9. Duplex 67 elements, Hospital 1,035 in 1,990 ms. Fixed with it: a level rename threw; a moved storey lost the model's GlobalId in the IFC file | a level move (like a room move) is not in the Viewer's edit report (it reads `GEOM_MOVE` rows only); the .rvt hand-back lists it as not applied (`v1_kind_not_mapped`), the rvt lane's |
+| 17 | Clinic round-trip residuals (SPEC_SHEETS §10.39) | OPEN | last Clinic gain #4027 / #4028 (12-14); no later commit | needs new reader rules, one residual at a time |
+| 18 | The 4-view sheet on A1 | ✅ DONE 2026-12-22 (W-SHEET-GRADE N2 / N2b, bim-ootb #4270) | `judged=27 fails=0 inconclusive=0 PASS`; red on main: `auto=A0`. Spec `SPEC_SHEETS.md` §11.2b. **The named default (below the plans) has no room on this sheet** (479.8 + 125.1 mm in 574 mm) and was already tried by the first fit; built instead: when nothing fits at the 10 mm gap the view boxes may touch, drawings stay 10 mm apart, scales unchanged, YELLOW | none |
+| 19 | First-click clipping stall in the Viewer clash panel | OPEN | 0 hits for a prepare-on-open fix; unmeasured | a `§` timing line first (browser) |
+| 20 | `rule_checklist.js` zoom, "same bug as #4048" | OPEN, not node-provable | `viewer/rule_checklist.js:435,447,730` call `A.zoomToGuid(s)`; `viewer/diff.js:187,241` look up a plain mesh by GlobalId, the exact miss #4048 fixed in `clash_versions.js` (the batched scene holds only InstancedMesh: `§ZOOM_MISS` / `§ZOOM_SET_MISS`). The defect depends on the real batched scene, so it can only be MEASURED in a browser | owner of the Viewer lane or a session with a browser slot: log the miss on Duplex, then route the rows through `NF._zoomToGuids` / `A._flyToClashPair` (the generic owners) |
+| 21 | Re-shoot the stale ModellerGuide pictures | OPEN | not re-measured; the shots script is bim-compiler's | one browser session |
+| 22 | Palette L0a: Add on a big model (Hospital 58 s) | ✅ DONE 2026-12-25 (W-PALETTE-SCALE, bim-ootb #4349) | measured first: the planner's whole context was built again for each of 571 door / window occurrences (101 ms each). Now built once per Add. node: Hospital 59,067 → 216 ms, SampleCastle 7,736 → 95, Clinic 2,903 → 37, Duplex 81 → 21; stored entries byte-identical; `pass=16 fail=0 inconclusive=0 verdict=PASS`; red on main: `fail=11`. Real page (headless, real IndexedDB): 246 ms, `store=12` | Terminal is not timed: Add refuses it, it states no types (row 23) |
+| 23 | Palette: Terminal has no type section; L1 shipped library; L4 fitness badge | OPEN | `patches/Terminal_ARC.db.sql` holds 0 `element_type_def`; no `modeller/library/`, no `palette_library.json` | in SPEC_PALETTE_LIBRARY §7 order (owner words on Duplex / SampleHouse still unasked) |
+| 24 | Palette P1: slab / roof / covering types into the Slab and Roof tools | ✅ DONE 2026-12-22 (W-SLAB-TYPE, bim-ootb #4273) | measured first: the tools took no type (the Palette said "not built yet"). Now one type list serves the three tools. node: `pass=8 fail=0 inconclusive=0 verdict=PASS`; red on main: `reason=no-thickness`. Spec `SPEC_PALETTE_LIBRARY.md` §6a | the click on a Palette entry was not run in a browser |
+| 25 | Palette P2: windows from the palette (witness) | DONE | `witness_designer_chain.js:38` `§FAM-WINDOW` "P2 of SPEC_PALETTE_LIBRARY" (PART=3, a browser witness: not re-run today) | none |
+| 26 | Palette L3a "Find on…" link-out | DONE | #4031, `witness_palette_linkout.js` | none |
+| 27 | Palette L0b: the work plane follows the level | DONE (Hospital case not measured) | #3995 `designer_wall.js:371` `_ground` uses `_planeZ()` (the active level) | optional: W-WALL-SNAP on Hospital |
+| 28 | Palette P4 furniture · P5 columns / beams · P6 MEP types into walkers | P4 BUILT 2026-12-25 (W-PALETTE-FURNITURE 24 / 0, real page Q5) · P5 SPEC WRITTEN · P6 OPEN | SPEC_PALETTE_LIBRARY §6b; SPEC_DESIGNER_PARITY §2d (the sections are measured off the real meshes: the geometry files hold every column and beam) | §2d in its order; wall-hung and ceiling parts later |
+| 29 | §STRATEGY queue: insert-with-opening · IFC-EXPORT-DEPTH · SLOPE-HANDLES · REPLACE verb · row-14 rebind · joins ride slide / grid stretch / room move / bay-add | insert-with-opening DONE (`witness_insert_opening.js` 5 / 0, run today); storeys on export DONE (#3995, #4020); room move + grid translate keep joins DONE (#4041; `witness_room_move_roundtrip.js` 7 / 0, run today) · the rest OPEN | `bonsai_ifc.js`: Psets 3 refs, materials 7 refs (§IFC-EXPORT-DEPTH at line 2315 below not re-measured); 0 hits for SLOPE-HANDLES, GEOM_REPLACE, a catalog rebind; the LOD-200 box half of row 14 is DONE (#4004) | each its own spec step |
+| 30 | §2026-10-06 FINDING: the Modeller never asks the browser to keep its data | **DONE 2026-12-20, bim-ootb #4218 (issue #4217, merged `81a22dc84`)**: W-MODELLER-PERSIST on fresh main 5 PASS / 0 FAIL (`§MODELLER-PERSIST after-first-commit asks=1 file_store_loads=1`, after six commits still asks=1, no storage API → no throw, `granted=unsupported`); red control on the old oplog 2 PASS / 3 FAIL (`asks=0`); modeller sw v479 → v480 | `modeller.html:7232` loads `common/file_store.js` ONLY on `?open=store:`; no `persist` call anywhere in `modeller/`; the saved op-log goes to localStorage + IndexedDB (`bonsai_oplog.js:30,141`): the data Safari's 7-day rule may evict | none: the witness asserts the call; the browser's own answer is logged by the store as `§FILESTORE-PERSIST granted=…` in any live session |
+Other carried reds are unchanged and still need a browser to re-run: W-E2E-SEL-TINT-REFOLD 6/3 (harness `clickPointFor` lands under the Outliner; candidate fix named in the Next list below), W-DW-PIXELPROBE 4/2, W-CLIPBOARD-KEYS K1, W-LINK-RIDE L2.
+
+**What a resume Modeller session should do first**
+1. Take the rvt items off this lane's list: rows 1–5 and 10 live in `RVT_LANE.md` / the relay lane; the INSIDE MAN READY-LIST below is superseded by this table for them.
+2. ✅ Row 22 (L0a) done 2026-12-25. The palette order (SPEC_PALETTE_LIBRARY §7) goes on with L1 (row 23). **Browser witnesses:** Puppeteer's own Chrome is not on this machine; run them with `PUPPETEER_EXECUTABLE_PATH=~/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome` (without it they crash on main too). **Found the same day:** six Modeller boot scripts (BCF export, history, cut) were in no offline list, so W-PALETTE PART=page Q3c failed on main; fix on bim-ootb branch `fix/modeller-bcf-offline`, and the CI precache audit now judges the Modeller too.
+3. ✅ Done 2026-12-22: opened-storey level move (16), 4-view sheet (18), curved-wall openings (11), three-way / arc joins and T-trim (12, 13), slab and roof types (24). Next here: row 14 from its spec.
+
+**LOW FRUIT (small, no owner decision, touches no other lane's files)**
+- **Fix 1 (row 30), the Modeller asks for persistent storage. ✅ DONE 2026-12-20 (bim-ootb #4218, issue #4217; `bonsai_oplog.js` `_askPersist`, +19 / −4 lines in shipped files + the witness; the first CI run caught what the local gates missed: W-MANIFEST-ROUNDTRIP C10 wants the new loader site recorded in `modeller/modules.json` `order` — run `node scripts/tests/witness_manifest_roundtrip.js --skip-c7 --skip-c9` before the push when a lazy loader site is added in a `.js` file).** *Issue:* the Modeller's saved op-log and building copy are evictable; Viewer and ERP ask `navigator.storage.persist()`, the Modeller does not. *One implementation:* `common/file_store.js` `persist()` (`§FILESTORE-PERSIST granted=…`, asked once per page); the Modeller loads it lazily on its FIRST autosave (`bonsai_oplog.js` `_save`), never at boot, never a second `persist(` literal. *Baseline §:* on main the new witness reads `§MODELLER-PERSIST asks=0` after commits. *Witness:* `modeller/tests/witness_modeller_persist.js` (node, REAL `bonsai_oplog.js` + REAL `file_store.js`, a counting `navigator.storage.persist`): P1 no ask before the first commit · P2 one ask after it, through `FileStore.persist` · P3 five more commits → still 1 · P4 a browser with no storage API: no throw, the log still saved · P5 `bonsai_oplog.js` holds no `storage.persist(` literal (one implementation) · **red control:** the same witness on main's `bonsai_oplog.js` reads asks=0 and must say RED.
+- **Dropped, with the reason:** (b) `rule_checklist` zoom: a defect of the batched browser scene, not node-provable and not measured (row 20); (c) the SEL-TINT-REFOLD harness: test-harness only and judged by a browser witness (no browser slot this session); (d) P2 windows from the palette: already witnessed (row 25).
+> **2026-12-19 (read first if the question is the .rvt school):** §RVT-SCHOOL-ELEC-WALK (end of file) — the MEP walk of the team's .rvt school, investigated dry: it runs, 1,503 ELEC items but 1,308 provisional; 3 data gaps + ONE owner question (school building class).
+> Consolidated 2026-12-12 (owner: *"Consolidate the prompt from stale information"*). The superseded blocks — START HERE 2026-11-10,
+> §RESUME 2026-12-02, §RESUME 2026-12-11 with §AUTHOR-FEASIBILITY RESULT / §DONE / §NEXT 2026-12-11, and the 2026-12-12 START HERE with
+> its handoffs b and c — are verbatim in `prompts/archive/MODELLER_MASTER_stint_2026-11-10_to_12-12.md`. Older blocks:
+> `prompts/archive/MODELLER_MASTER_stint_2026-11-09_to_10.md`, `prompts/archive/MODELLER_MASTER_resume_history_2026-09_to_11.md`.
+> Everything below that still stands is carried here; nothing was dropped that a row here does not point to. The sections further down
+> dated 2026-09 / 2026-07 (§SWEEP, THE DISPATCH, §OPEN LIST) are DATED: verify a row before acting on it.
+
+**Where we are (bim-ootb main; modeller sw v389 live, fetched back 2026-12-12).** The lane's goal is the film **"Revit — The Long March"**
+(script `prompts/FILM_REVIT_LONG_MARCH.md`; every claim must match bim-ootb `prompts/SPEC_DESIGNER_PARITY.md` §6 claim list and its
+must-NOT-claim list). §STRATEGY was amended for it (drawing is in scope with a type from an authored model or typed values, top of file).
+
+**Film gate (owner 2026-12-12) — the film is ready when all rows are ✅:**
+| gate | state | proof |
+|---|---|---|
+| (a) Terminal edit ≤ ~0.2 s | ✅ #3969 | 95–196 ms per edit; the first edit after Open is 601 ms (named levers SPEC_INCREMENTAL_FOLD §8.4): film one warm-up edit off camera |
+| (b) fast first open | ✅ #3965 | eager JS 8.7 → 2.7 MB (lazy web-ifc). Owner kept walkers eager: "one visit = whole Modeller offline" (`BROWSER_BOOT_WEIGHT.md`) |
+| (c) §1 draw walls (line / polyline / rect / arc) | ✅ #3968 | W-WALL-DRAW 23/0 |
+| (c) §3 change a dimension after placing | ✅ #3970 | W-PARAM-EDIT 38/0 |
+| (c) §4 edit the type, every instance follows (one row) | ✅ #3972 | W-TYPE-EDIT 60/0 |
+| (c) §2 floors / ceilings / roofs (GEOM_SLAB / GEOM_ROOF) | ✅ #3971 + #3973 | W-CLASSED-OPS 21/0 (C7: pick walls on typed walls) |
+| (c) §5 palette from the user's own models | ✅ #3976 #3977 | W-PALETTE extract 21/0 (+1 INC), page 11/0 |
+| (c) §6 W-DESIGNER-CHAIN (the film's claim check) | ✅ #3975 + PART=2 | Part I Duplex 21/0; Part II Duplex 27/0 (re-run 2026-12-13 on the film rig) |
+
+**Film in two parts (owner 2026-12-12):** Part I = the opening (The Long March, unchanged) + everything built and in the ModellerGuide;
+Part II = the palette (§5). Scope, claims and the one open teaser question: `prompts/FILM_REVIT_LONG_MARCH.md` §Parts. The ModellerGuide
+was brought up to date the same day (Wall, Slab, Roof, Copy into wall, Change what you placed, Move ride, Delete, slide, change line,
+Export); its pictures come from `scripts/guide/modeller_designer_shots.js` (real page, software GL, a §GUIDE_SHOT line per picture).
+**ETA [E] (owner asked 2026-12-12), from today's measured pace** (first commit → merge: #3968 walls 1.1 h, #3970 param 1.0 h, #3972 types
+0.9 h): 5a ≈ 1 h, 5b ≈ 1.5 h (after 5a), plus ≈ 20 min per step for the merge and the spec's re-run set → **palette ≈ 3 h of builder
+time; film-ready ≈ 4–5 h** with §6. 5a touches the browser extractor the Viewer shares (`ifc_extract_core.js`): the riskier half.
+
+**Film limits found while building:** draw the film's walls as ONE closed chain (overlapping walls from separate gestures fail Save); no
+doors in oblique drawn walls; no storey picker (walls at z = 0). **Already film-worthy:** 17 ms edits, doors riding walls, one-row
+history, signed undo, offline, copy-into-wall, BCF import, source-shape export, delete-host (#3959: a deleted wall takes its doors and
+holes, one undo). Film rules: `FILM_NARRATION.md` PLAYBOOK, split screen + real key sounds.
+
+**⚖ §LONG-MARCH PRIORITY 2026-12-13 — break the concept wall first (owner: *"our long march has to resolve the pending that is most Revit
+like that needs to break the concept wall, once proven viable, the rest is mopping up. Update the prompt on such priority. Then new session
+resume."*)**
+- **The wall = PARAMETRIC FAMILIES.** It is the one red row on Film Part II's prior-art card ("Parametric families: not yet"), TOP-STUDY row A6
+  ("Equivalent of Revit parametric families": their CEO's claim), and on SPEC_DESIGNER_PARITY's must-NOT-claim list (L962). It is what makes
+  Revit Revit: a FAMILY is a type whose PARAMETERS DRIVE ITS GEOMETRY NON-UNIFORMLY under rules: a door made 0.9 m wide keeps its frame
+  section, its leaf widens, its opening follows. Everything else pending reuses a mechanism already proven (types, palette, insert-with-opening,
+  GEOM_PARAM, GEOM_TYPE_OVERRIDE, Pick walls) = mopping up: SPEC_PALETTE_LIBRARY L0a/L1/L2/L3/L4 and P1–P7, the work plane z = 0, the rest of §Next.
+- **What we have and where it stops (read 2026-12-13):** drawn walls / slabs / roofs ARE parametric already (GEOM_PARAM `h=`/`t=` #3970, layer
+  types + overrides #3972: Revit's *system families*). Components are NOT: a palette door is a fixed harvested mesh; the only size change is
+  GEOM_SCALE, a uniform / axis stretch that distorts the frame (`bonsai_kernel_worker.js` GEOM_GRID_MOVE SCALE = an axis stretch about the min edge).
+  `GEOM_ARRAY` + `formula` already rebuilds a leaf from modified parameters (`bonsai_kernel_worker.js:704-740`, per SPEC_DESIGNER_PARITY §0): the
+  rebuild-from-parameters path exists; what is missing is parameters + rules ON A REAL COMPONENT MESH.
+- **On OUR terms (§STRATEGY, "the true parametry is ours", no original object making):** the family is NOT authored in a family editor. It is
+  DERIVED from a harvested real mesh: the rules (which regions keep their size, which stretch, what the opening follows) are EXTRACTED from the
+  mesh and from the same type's other sizes in the source models when they exist (Duplex has door types 0762 x 2032 / 0813 x 2420 / 0864 x 2032 /
+  1250 x 2010 — several sizes of one design is the evidence of what stays and what stretches). Where no evidence exists: YELLOW best guess, user
+  switches (owner rule 2026-12-09); where the mesh cannot be cut honestly: REFUSE with the reason, never a distorted mesh.
+- **Viability proof first (one spike, spec before code: bim-ootb `prompts/SPEC_PARAMETRIC_FAMILY.md` §0, to write at resume):** a Duplex palette
+  door type, instance parameters `w=` / `h=` typed like GEOM_PARAM → ONE row; the mesh flexes by stretch planes (vertices beyond the frame band
+  translate, the band keeps its size); its opening (GEOM_CUT void) follows; undo one row; IFC export writes the IfcDoorType + the door's
+  OverallWidth / OverallHeight = the typed values. **Witness W-FAMILY-FLEX (claims, RED on main):** F1 each frame member's cross-section unchanged
+  (≤1e-4 m, measured on the mesh); F2 the leaf's width = w − 2·frame (≤1e-4); F3 the opening box = the new door box + the source's clearances;
+  F4 one GEOM row, Ctrl+Z restores the source mesh byte-exact; F5 a size that would cut through a non-prismatic region is REFUSED, named;
+  F6 the flexed size vs the source model's own other-size type of the same design (0762 → 0864 wide, same height) agrees on the frame band
+  (evidence check, logged; not faked when no sibling exists). Viable = F1–F5 green on Duplex's doors; then windows; then the rest is mopping up.
+- ~~Open at resume~~ **ANSWERED 2026-12-13 (owner):** (1) door first; (2) instance parameters only for the spike, "Duplicate type" after.
+- **✅ VIABLE 2026-12-13 — bim-ootb #3982 (`feat/parametric-family`, auto-merge on; spec + RESULT in bim-ootb `prompts/SPEC_PARAMETRIC_FAMILY.md`).**
+  Owner asked: *"Will it devise an abstract method that is applicable to other families?"* — yes: the rule is CLASS-BLIND (`modeller/family_flex.js`):
+  per axis the vertex-free gap through the mesh centre stretches, the bands either side keep their size, faces crossing the gap must run along the
+  axis or the axis is refused. Measured on Duplex: doors 4/4, windows 5/6, furniture 12/13, beams / slabs / stairs all; round fittings refused.
+  Not covered: parts whose piece COUNT changes with size (glazing bars, balusters) = the `GEOM_ARRAY formula` rule kind, specified next.
+  Witnesses: W-FAMILY-FLEX node 30/0 (0762 flexed to 1.016 = the 0864's planes exactly); page main 8/16 → branch 24/0 (frame kept, hole follows,
+  undo byte-exact, 7 refusals 0 rows, export OverallWidth/Height = typed, PAR 0 differ); re-run set green (W-LINK-RIDE L2 red is pre-existing on main).
+  ~~Next (a) windows (b) Duplicate type (d) film claim line~~ **DONE 2026-12-13 (owner: "Proceed till done, ready for film") — bim-ootb #3983
+  (`feat/family-types`, auto-merge on).** `new=<name>` in the type field = a door / window type holding the size (one gesture); `w=` / `h=` on the
+  type = one row, every door of it follows; retype among types of the same mesh only. W-FAMILY-TYPE main 0/1 → 25/0; **W-DESIGNER-CHAIN PART=3 = the
+  film Part III claim check, 12/0** (palette doors + a palette window + a piece of furniture of the opened Duplex + types + export); claims F12–F16 in
+  SPEC_DESIGNER_PARITY §6 (must-NOT amended: "parametric families" only as F12–F16 say it). Owner then: "You decide what we can do cheaply before
+  film" → furniture added (F16); a structural part tried and dropped (the opened Duplex holds no structural insert with its own mesh).
+  ModellerGuide "Door and window sizes" + 2 pictures (`scripts/guide/modeller_family_shots.js`). **Film Part III: GATE MET, STORYBOARD v1 written
+  (FILM_REVIT_LONG_MARCH.md: battle-scene opening "Scale the Great Wall" + a computed morph to the drawn wall with its door, owner 2026-12-13) —
+  building it = the owner's go.**
+  **✅ FILM PART III BUILT 2026-12-13** (`~/Videos/Revit_The_Long_March_Part_III_EN_v1_2026-12-13.mp4`, 2:35, BIMCompiler #1907; take R 14/0, every film
+  check PASS) after bim-ootb #3984 (the family SET is seen: selecting a typed door lights its type's other members amber; W-FAMILY-TYPE T9).
+- **▶ §PART-IV HANDOFF — "resume modeller" starts HERE (owner 2026-12-13: "Wrap up for a larger challenge in new session for part IV").**
+  **The challenge = the COUNT rule kind**, Revit's other half of a family: a part whose PIECES multiply as it grows (a railing's balusters, a
+  curtain wall's mullions, a stair's treads), next to the stretch rule shipped in Parts III (#3982–#3984). Film: Part IV "the railing that grows".
+  **Measured evidence (2026-12-13, `scripts/family_repeat_census.py` on bim-ootb buildings/Duplex_extracted.db; re-run it to see the full table — logs are git-ignored):**
+  "Railing:1100mm Guard Rail" = 64 connected pieces, of which **57 balusters at a regular 0.125 m pitch** (29 × 0.025 × 0.025 × 1.016 and 28 × … × 1.06,
+  along y); "Railing:900mm Handrail Only" = 1 piece (nothing to count); both Duplex stairs (IfcStairFlight / IfcMember) = 1 piece each (treads are NOT
+  separable: a stair needs another method — out of the first spike); Duplex windows: no glazing bars; Sofa 3 cushions at 0.191 (a weak case); bed
+  legs 4 at the corners (not an array: the probe's pitch list shows it). So the railing is the spike's case.
+  **Spike plan (spec first: bim-ootb `prompts/SPEC_PARAMETRIC_FAMILY.md` §1, to write at resume):** (1) rule, class-blind like §0: split the mesh into
+  connected pieces; a COUNT group = ≥ 3 pieces of one shape (extents ≤ 1e-4) at one pitch along one axis; the rest = the stretch part (rails) that the
+  §0 rule handles; (2) `w=` (length) stretches the rails AND re-derives the count = the pieces that fit at the source pitch (pitch kept, the end gaps
+  as measured) — new pieces are copies of the source piece (no invented geometry); (3) reuse `GEOM_ARRAY formula` (bonsai_kernel_worker.js ~704-740)
+  only if it fits host-side inserts — else the count runs in `family_flex.js` beside `flex()`; (4) one GEOM_PARAM row, Ctrl+Z byte-exact; types (§0.2)
+  carry it unchanged. **Witness W-FAMILY-COUNT** (RED on main = today's stretch, which stretches the balusters' gap instead of adding balusters):
+  C1 piece count = floor(...) by the measured pitch, C2 every baluster the source's shape (extents), C3 pitch kept ≤1e-4, C4 rails stretched by the
+  §0 rule, C5 undo, C6 a size below one pitch refused. Then the railing must be PLACEABLE (it is not a door: no opening; the palette lists no railing
+  today → P7 of SPEC_PALETTE_LIBRARY, or Copy/Insert of the model's own railing).
+  **Open at resume (ask ONE at a time):** (1) the railing first (recommended: the measured case) — or curtain walls (no Duplex evidence: needs a model
+  with mullions; Hospital / SampleCastle not measured yet: run the probe on them FIRST); (2) count from the pitch (pieces added at the source pitch,
+  recommended) or a fixed count with the pitch stretched (Revit offers both: "fixed distance" vs "fixed number").
+  **Found while filming, not chased (Modeller lane):** typing in the type field froze the page's frames for ~3.2 s in take R (beat 10a was cut there;
+  the film's BUILD RESULT names it) — measure with a §-line before any fix.
+  **⚖ §ROADMAP-LAYERS 2026-12-13 — Revit layer by layer vs ours (owner asked: "is our whole big Revit challenge roadmap strategically laid out? Any
+  layers we forgotten? Or easier fruits to grasp?"; red rows grep-checked on bim-ootb origin/main the same day).** This table is the ONE roadmap; the
+  per-spec orders (SPEC_DESIGNER_PARITY §7, SPEC_PALETTE_LIBRARY §7, SPEC_PARAMETRIC_FAMILY) serve it.
+  | Revit layer | ours | owner / part |
+  |---|---|---|
+  | draw walls / floors / roofs | ✅ #3968 #3971 #3973 | Part I |
+  | types, edit once every instance follows | ✅ #3972 | Part I |
+  | own models as the library | ✅ #3976 #3977 | Part II |
+  | families that stretch | ✅ #3982–#3984 | Part III |
+  | families whose pieces multiply (railing balusters, mullions, treads) | ✅ level railings #3986 (W-FAMILY-COUNT 13/0, Clinic); stair rails refused (sloped run) | **Part IV** |
+  | section cut inside the Modeller | ✅ #3987 (W-SECTION-CUT 0/1 → 7/0) | **Part IV fruit** |
+  | rooms + area from a closed drawn chain | ✅ #3988 IfcSpace + NetFloorArea (W-ROOM-AREA 1/2 → 10/0) | **Part IV fruit** |
+  | copy / paste of drawn walls | ✅ #3989 type + doors + holes kept (W-WALL-COPY 2/2 → 10/0) | **Part IV fruit** |
+  | editable schedule (a table of doors / windows; a cell edit = the same one-row edit) | ✅ #3990 #3993 (W-SCHEDULE-EDIT 1/1 → 7/0, E7 9/0) | **Part IV fruit** |
+  | LEVELS: active level, work plane at its height, storey written on export, elements follow a level height change | ✅ #3995 GEOM_LEVEL / GEOM_LEVEL_SET, IfcBuildingStorey on export, resident §LEVELS patches (SampleHouse refused: frame) (W-LEVELS Duplex 2/20 → 35/0, Hospital 1/5 → 6/0) | **Part V** |
+  | wall joins: T-joins, joins between chains, joins that survive moving a wall | ✅ #3996 L / T joins derived each fold, survive a move, joined walls pass Save (W-WALL-JOINS 14/5 → 19/0); not yet: rotated / arc walls, 3-way corners | **Part V** |
+  | edit tools on drawn elements: move / rotate / mirror / offset / split / trim-extend | PARTIAL #3997: move / rotate were there; trim-extend (J) + offset (o=) built, scale refused on drawn elements (W-EDIT-TOOLS 2/11 → 14/0); not built: mirror, split, offset-as-copy | **Part V** |
+  | stairs, curtain walls | ❌ P7 (SPEC_PALETTE_LIBRARY) | after Part V |
+  | design options | history branches exist (`common/history_bar.js`); unclaimed until a witness ties them | later |
+  | sheets / annotation | out of scope (D1); DXF set exists | — |
+  | 100k+ models | perf lane (`BROWSER_SCALE_GROWTH.md` §MODELLER-MEM) | — |
+  **Decided (owner 2026-12-13: "Can we pack the easy fruits into part IV at one go? Have an agent tackle those X red marks … That can be part V if you
+  see fit."):** Part IV = the count rule + the four fruits, one builder; Part V = Levels, joins, edit tools on drawn elements, a second builder in
+  parallel (two builders max; one browser lock). **Coordinator's details (owner rule 2026-12-08, decided here):** the railing first (the measured case);
+  count FROM THE PITCH (pieces added at the source pitch, end gaps kept) — "fixed number, pitch stretched" is a later switch, not the spike. Specs:
+  Part IV count rule = bim-ootb `SPEC_PARAMETRIC_FAMILY.md` §1; the fruits = bim-ootb `SPEC_DESIGNER_PARITY.md` §9; Part V = bim-ootb
+  `SPEC_LEVELS_JOINS.md` (new). Each written before code, RED on main first, its own PR.
+  **✅ PART IV + PART V BUILT 2026-12-13/14 (two Opus builders; every witness RED on main first; live modeller sw v413).** Part IV: bim-ootb #3985 spec
+  §9, #3986 count rule, #3987–#3990 + #3993 fruits, #3994 W-DESIGNER-CHAIN PART=4 **8/1** (red: the section step on Clinic picks drawn wall #1956
+  where the witness's raycast expects #48: trace the page's pick hits at that pixel; film claim F19 cites W-SECTION-CUT on Duplex only); guide
+  BIMCompiler #1910; film claims F17–F22. Part V: spec bim-ootb `SPEC_LEVELS_JOINS.md`, #3995 levels, #3996 joins, #3997 edit tools; claims V1–V6;
+  Terminal move still 84–95 ms (W-FOLD-INCR-COST 65/0). Film railing = Clinic's level rail (FILM file, #1911).
+  **Decided by the coordinator 2026-12-14 (SPEC_LEVELS_JOINS §5 Q1, Revit is the oracle: a level move carries what is hosted on it):** a level edit on
+  an OPENED model's storey TRANSLATES that storey's opened elements (rigid meshes, one row, one undo); a stretch of an opened element to a top level
+  stays REFUSED with its reason. BUILT 2026-12-22 (sweep row 16).
+  **Found, not chased (carry):** Pick walls refuses an L from separate gestures (joins exist now: reuse `deriveJoins`); §9a plan cut could use the active
+  level; W-DESIGNER-CHAIN PART=1 one-off offline `null.exec` (20/1, not reproduced 2×); Wall tool off after J+Escape (×2, witness retries); copied
+  railings / pastes 3 m off Clinic trip the clash gate "2 RED"; `gen_manifest` double-counts a file in a conflicted merge; W-CLIPBOARD-KEYS K1 and
+  W-LINK-RIDE L2 red on main as before.
+  **Found by the Part IV film take 2026-12-14 (FILM_REVIT_LONG_MARCH Part IV BUILD RESULT, BIMCompiler #1913; app untouched):** (1) at 1920 px
+  the cost ledger `#s10-ledger` covers `#dim-param` / `#dim-wall-t` / `#dim-wall-h` once drawn edits exist on an opened building (witnesses run at
+  1280 px and never see it); (2) scale on a drawn wall is reachable only through `window.__commitScale`: the S key answers "cubes only on a single
+  catalog component", so the `drawn-element` refusal has no user gesture; (3) a ROOM blocks Save: the gate reports a red clash between a door copied
+  into the room's wall and the room itself (one case, take D). Fix order: (3) then (1) then (2).
+  **§SWITCH-READINESS 2026-12-14 — how close is a paid Revit user to considering a switch? (owner asked "how far are we … %?"; ESTIMATE [E]: the
+  weights and per-layer scores are the coordinator's judgment from what is built and witnessed, not a measurement)**
+  | layer | weight (design firm) | ours | basis |
+  |---|---|---|---|
+  | modelling (walls, slabs, roofs, doors, types, levels, joins, edit tools) | 20 | ~70% | Parts I–V; missing mirror / split, arc joins, stairs, curtain walls |
+  | families / parametric parts | 15 | ~35% | stretch, count, types, the YELLOW ladder (in build); no formulas, visibility, nesting, .rfa |
+  | drawings / sheets | 20 | ~60% | **the 2D lane IS this layer** (owner 2026-12-14: "by sheets, aren't those our 2Ds?"): Modeller Export ▸ 2D set = the user's IFC through the extractor + `dxf2bim/std2d.js` (plans, elevations, sections, roof, grid, door tags, dimensions, ISO 7200 frame, zipped DXF set; W-E2E-DXF-EXPORT, W-L5-ROUNDTRIP, W-SHEET-FRAME). Missing for sheet grade: vector PDF, several views at a chosen scale on one sheet (fixed 1:100 today), editable annotation, line-weight hierarchy check (§2D-AND-PDF list) |
+  | content libraries | 10 | ~15% | palette from the user's IFCs; firm / manufacturer .rfa out of reach |
+  | exchange with Revit | 10 | ~45% | IFC in / out with source shape; no .rvt; BUT a firm's DWG / DXF sheets come IN through DXF2BIM (the BricsCAD shed chapter: sheets → BIM → Viewer, witnesses `witness_dxf_shed_wall_edit.js`, `witness_dxf_arrange.js`) |
+  | collaboration | 8 | ~50% | signed history, branches, team relay, BCF; no live multi-user |
+  | MEP / structure / analysis | 7 | ~50% | MEP walkers lead; structure partial; no energy |
+  | large models | 5 | ~40% | ~63K elements largest measured |
+  | ecosystem (skills, plug-ins, support) | 5 | ~10% | |
+  **Design firm ≈ 47%** (40% → 44% counting the 2D lane → 47% counting DWG / DXF both ways, owner 2026-12-14: *"Usually their sheets are saved in DWG or DXF which we easily convert"*: sheets are exchanged as DWG / DXF, which we write (std2d DXF set; DWG via any CAD that saves it, e.g. BricsCAD) and read (DXF2BIM); DWG is converted outside the app, not read natively). **Contractor / QS / owner ≈ 50–55%** (weight on coordination, 4D/5D where we
+  lead, exchange). Levers: finishing the 2D set to sheet grade (vector PDF + multi-view sheets at scale) ≈ +6–8 points, the largest single one; the
+  YELLOW ladder + further parts ≈ +5. §2D-AND-PDF's "⛔ not an objective until the user says so" still stands: sheet grade is the owner's go.
+  **✅ YELLOW LADDER + FAMILY = BOM BUILT 2026-12-14 (owner: "Let's take on the easier but yellow path"; "Yes if it's better and also it's our signature";
+  fragmentation concern → one engine). bim-ootb, every witness RED on main first, live sw v417:** #3998 room no longer blocks Save (W-ROOM-SAVE 2/3 → 5/0) ·
+  #3999 ledger stack (W-LEDGER-CLEAR 3/5 → 8/0) · #4000 S on a drawn wall refuses (W-SCALE-DRAWN-KEY 2/1 → 3/0) · **#4001 (A) a family IS a BOM**:
+  `family_flex.js bomOf` = BOM lines {strategy REPEAT/SPAN/FIXED, qty}; sizing calls `viewer/bom_engine/bom_strategies.js` (lazy, unforked); W-FAMILY-BOM
+  0/2 → 4/0 (636 flexes byte-identical to main); **retrofit W-FAMILY-BOM-REPLAY 13/0 on logs saved on main** (meshes, counts, undo, verify, IFC identical) ·
+  **#4002 (B) the yellow ladder** (`family_ladder.js`: SIBLING / IFC / SHAPE / CONVENTION / DEFAULT / CHOSEN, switches = one row; `family_conventions.json`
+  2 cited rows: ADK 2013 ¶1.39a/¶3.3a 100 mm sphere, IBC 2024 §1015.4; uncited row refused; slope rail grows as DEFAULT) W-FAMILY-YELLOW 0/0+1 INC → 12/0,
+  page 1/1 → 8/0 · **#4003 (C) one engine for bay and baluster** (`bay_add.js` on REPEAT/SPAN; W-DXF-ADD-BAY 18/0 both; W-BOM-ONE-ENGINE 1/2 → 3/0, grep +
+  falsifier) · **#4004 (D) no LOD-200 box** (real mesh or `entry-no-real-mesh`; 837 catalog products: 794 mesh, 43 refused; W-INSERT-NO-BOX 1/4 → 5/0;
+  closes §VISION-REVIEW C1/C2 and row 14's box half) · guide BIMCompiler #1919 #1920 (+ #1918 Part V), published.
+  **The accuracy score (held-out sibling census, pairs match / mismatch) — read before any claim:** SHAPE holds on Duplex doors 2/0 and Clinic doors 6/0 but MISSES on Clinic furniture 0/13, Clinic railings 0/2, SampleCastle doors / railings 0/2 each, Hospital doors 0/1 (corrected 2026-12-14 by the Part V film builder: "SHAPE holds where it fires" was wrong);
+  DEFAULT is trustworthy only on Revit flush doors / windows (Duplex windows 12/0); it FAILS at scale: Hospital doors 32/1286, windows 2/264; SampleCastle doors
+  166/488; Clinic furniture 223/118. IFC lining facts exist only in SampleCastle (ArchiCAD); all 6 Revit residents leave them empty. ⇒ the yellow DEFAULT
+  is not yet a claim beyond Duplex-like parts; the vault route (§REVIT-VAULT-STUDY) or better evidence is what moves Hospital / SampleCastle.
+  **Carry:** one Ctrl+Y after Ctrl+Z on the p4 railing scene differs (fids 1963–1966, on main too); the IFC evidence level is node-only (no lining table in the
+  opened DB: extractor table + resident patches); 4 SampleCastle doors whose IFC lining names another band (behaviour change, left); round parts; Duplex
+  1100 mm rail stays refused (two directions); deletion budgets were +58/−11, +468/−32, +28/−9 (not net negative); pre-existing reds W-S10-LEDGER harness,
+  W-E2E-RSARM A5, W-PROPS-PANEL P4/P6, W-BONSAI-INSERT demo timeout, W-E2E-INSERT I5.
+  **§VS-REVIT — THE COMPARISON MAP, CONSOLIDATED 2026-12-15 (owner: *"Give the comparison map again, consolidate in the prompt removing stale"*;
+  replaces the 2026-12-14 table and its ⏳ rows). Verdicts: WE LEAD / TIE / REVIT AHEAD. Ours = a PR or witness; Revit-side statements are public
+  knowledge, NOT measured here: re-check against Autodesk's own docs before a film says them. One row per capability; the films quote only this map.**
+  | area | capability | ours (proof) | verdict |
+  |---|---|---|---|
+  | model | walls / floors / roofs by type | #3968 #3971 #3972 | TIE (Revit deeper) |
+  | model | levels: draw on, raise, storeys in export | #3995 | TIE (Revit hosts more on levels) |
+  | model | rooms with area → IfcSpace | #3988 #3998 | TIE |
+  | model | wall joins | L / T #3996; picking over joined corners #4041; rotated / arc / three-way and T-trim NOT built | REVIT AHEAD (all join kinds) |
+  | model | trim / extend, offset, copy / paste, mirror, split | #3997 #3989 #4038 (offset as copy) #4032 (mirror) #4034 (split) | TIE |
+  | model | doors / windows in curved walls; non-convex roofs; stairs and curtain walls as tools | refused / NOT built (pipeline list) | REVIT AHEAD |
+  | families | types harvested from ANY IFC into a palette | #3976 #3977 #4031 (Find on…) | WE LEAD (no harvest from a foreign IFC in Revit) |
+  | families | resizable parts without a family editor (stretch, count) | #3982–#3986 #4001 | WE LEAD on effort |
+  | families | family depth: formulas, visibility switches, nesting | NOT built | REVIT AHEAD |
+  | families | every rule shows its evidence, user switches (yellow ladder) | #4002 | WE LEAD (no provenance concept in Revit) |
+  | families | accuracy at scale (held-out sibling census) | Duplex / Clinic doors hold; Hospital doors 32 / 1,286, SampleCastle 166 / 488 | REVIT AHEAD (its families are authored, ours inferred) |
+  | families | "Add types from a file" (a user's own library) | ⛔ NOT built (SPEC_PALETTE_LIBRARY §3a) | REVIT AHEAD |
+  | quantities | one recipe building → bay → part → baluster, into cost / ERP | #4001 #4003 | WE LEAD |
+  | quantities | editable schedule = the same signed edit | #3990 #3993 | TIE |
+  | documents | section cut | one plane #3987 | REVIT AHEAD (views, templates) |
+  | documents | sheet-grade sheets: views at ISO scales, ISO 7200 title block, vector PDF, regenerate on edit | #4006–#4017, polish #4042–#4046 | TIE (Revit deeper: view templates, sheet sets); the 4-view sheet on A1 still open |
+  | documents | closed round trip 2D → 3D → 2D, element by element | W-ROUNDTRIP-CLOSED: Duplex ALL PASS; Clinic PARKED (walls 989 / 1,012, doors 243 / 250, residuals each with a reason) | WE LEAD (the one win the films claim) |
+  | documents | 2D drawings (DWG → DXF / DXF / PDF) → BIM, automatic, yellow defaults | DXF2BIM shed, PDF2BIM | WE LEAD (Revit: trace by hand) |
+  | coordination | BCF round trip, clash diff per version, IDS check in the app, ISO 19650 names, two-locks badge | #4005 #4008 #4011 #4013 #4015 #4016 (solo-mode signing identity ⛔) | WE LEAD in-app (Revit relies on add-ons / cloud: re-check before a film) |
+  | coordination | MEP generated by rule-mined walkers | W-E2E-WALK-ALL | WE LEAD |
+  | platform | every change signed, replayable, one undo, branches | W-BONSAI-SIGNED, history | WE LEAD |
+  | platform | browser, offline, no install, MIT, no seat price | W-DXF-AIRGAP | WE LEAD |
+  | platform | 4D / 5D / ERP ledger in one kernel | W-POST-FOLD, W-COST-ONE-BASIS | WE LEAD |
+  | platform | no placeholder boxes (real mesh or refused) | #4004 | n/a (a fix of ours) |
+  | platform | 100k+ element models; content libraries | NOT measured / NOT built | REVIT AHEAD |
+  | .rvt | read a .rvt with no Revit, in the browser tab | Viewer trial `?rvt=1` #4049: ≤ 160 MB EQUAL to the native reader (8 / 8); 93 % ids, 98 % bodies ≤ 100 mm; per-class YELLOW; Modeller NO-GO | WE LEAD on access (no Revit, no seat); REVIT AHEAD on fidelity |
+  | .rvt | large .rvt through a local instrument | #4050: 1.1 GB in 108 s, tab 1.4 GB; release (Win / macOS / Linux) NOT done | WE LEAD on access once released |
+  | .rvt | the family parameters the IFC export drops (frame / rail / panel widths, switches) | READ: 65 / 65 doors, 83 / 83 windows (§RVT-PARAM-CENSUS); used for resizing NOT built | WE LEAD on reach (Revit's own IFC drops them) |
+  | .rvt | write back into a .rvt with no Revit | ONE same-length text value: W-RVT-A0 5 / 5 + stale-seal RED + RvtIO `--check` accepts (§RVT-PAGE-HANDLER); page code 9,662 / 9,662 | REVIT AHEAD (any edit); ours = one value proven |
+  | .rvt | change file for a Revit add-in (Route B) | writer #4051 #4052 (W-RVTDELTA-MAKE 14 / 14); the add-in PARKED (owner: no Windows Revit) | — |
+  **The gap chart ("How close to Revit?"), re-scored from this map 2026-12-15:** ~56 % now → ~65 % after Parts VIII–XI (design-firm weights;
+  ESTIMATES, judgment from what is built and witnessed); data + renderer `scripts/film_long_march_roadmap/revit_gap_chart.py` (one ROWS block,
+  each row names what it rests on and the gate that turns its orange blue). Part V's 2026-12-14 copy stays as that film's record.
+  **Film use:** Parts V (conquest table), VI (the round-trip win) and VII (the vault + one value written back) are BUILT from this map. Next parts
+  and their gates: FILM_REVIT_LONG_MARCH "## SERIES ROADMAP". A WIN is claimed only on a WE LEAD row with its proof; every REVIT AHEAD row keeps
+  its gap on screen.
+  **▶▶ CRITICAL PATH TO REVIT-USER ADOPTION (owner 2026-12-15: *"If you agree so it's a killer critical path to whole Revit user adoption."* —
+  coordinator agrees: a Revit user switches only when work goes BACK to Revit intact). The next session works THIS order, ahead of the film list:
+  1. **Route B build** (§RVT-ROUNDTRIP-B) — writer BUILT (#4051 #4052); the add-in PARKED 2026-12-15 (owner avoids the Windows Revit hassle): ~~first measure what the 140 reader-only elements are~~ MEASURED 2026-12-15 (B3(b): all real; 91 MEP
+     segments with an off GlobalId, 28 exported as openings, 21 not exported; reader gives no UniqueId → B2a); ~~then the change-file writer in the Modeller +
+     W-RVTDELTA-MAKE (Linux, no Revit)~~ BUILT bim-ootb #4051 (B6 RESULT); then the C# add-in for Revit 2025 + W-RVTDELTA-APPLY in one owner Revit session (apply, read back,
+     apply again = all skipped, no duplicate).
+  2. **A0 in parallel** — DONE 2026-12-15 (§RVT-PAGE-HANDLER RESULT: one value written back, our re-open 5 / 5 + RvtIO accepts); next = Part VIII's gate (numeric family parameters, FILM SERIES ROADMAP): decode the partition's 32-byte chunk blocks, patch the one Mark, reader diff = only
+     that Mark; then the same owner Revit session opens it (audit clean?). Stop at the first refusal and report why.
+  3. **Release the local instrument** (Win / macOS / Linux) + measure the live-site permission prompt + flip `?rvt=1`: opening is the other half
+     of the path, already built and witnessed on Linux.
+  Then the Inside Man list below (family-parameter rung, upstream report, public fixture, film): the film's last beat becomes the round trip
+  once 1 is green.
+  **▶ WRITE-BACK: owner go 2026-12-15 on B + A0 → B SPEC WRITTEN: §RVT-ROUNDTRIP-B (change file with provenance, exact-UniqueId-only, the 7 % rule). A0 set-up: §RVT-WRITEBACK-STUDY A0.**
+  **▶ WRITE-BACK (round-trip killer) — research done 2026-12-15: §RVT-WRITEBACK-STUDY. Recommendation: B (change file + Revit add-in, public API) first; A (clean-room
+  binary write, upstream in rvt-rs, ADR-002-gated) as a measured track starting with A0 = one Mark value, checked by opening in the owner's Revit. ⛔ OWNER: go on B + A0?**
+  **▶ NEXT SESSION — "INSIDE MAN" (Part VII) READY-LIST (2026-12-15 late; owner: *"Proceed. Update what new session can tackle to move towards a good Inside Man film."*).**
+  **⚠ SUPERSEDED 2026-12-20 by the ▶ SWEEP block at the top of START HERE for items 1–5 (the rvt lane built the release, the public fixture and its own films; item 2 waits on RVT_LANE reader gap d): read the sweep table, not this list, for their state.**
+  The vault now OPENS for real, measured (MODELLER_MASTER §RVT-BRIDGE → §RVT-WASM-MEM → §RVT-OPEN-VIEWER → §RVT-VAULT-HELPER → §RVT-PARAM-CENSUS; bim-ootb #4049 #4050,
+  bim-compiler #1955–#1958). All behind `viewer.html?rvt=1`. The owner said **"Proceed"** to all four open items; take them in this order, each spec → RED → build → witness → PR:
+  1. **Release the local instrument** (bim-ootb `tools/rvt-vault`): a CI workflow builds Linux / Windows / macOS binaries from the pinned reader on a tag
+     `rvt-vault-v0.1.0`, publishes them as a GitHub release with SHA-256; README + the Vault dialog link the release, not the source folder.
+     Built and witnessed on Linux only so far. **Measure first on the LIVE https site:** what Chrome / Edge / Firefox / Safari show when the page
+     calls 127.0.0.1:47800 (Chrome's local-network permission prompt) [?]; record it in §RVT-VAULT-HELPER. Then flip `?rvt=1` to default (owner's "Proceed").
+  2. **The loot, made visible in the Modeller:** a .rvt-opened door / window resizes from its REAL family parameters (frame / rail / stile / panel
+     widths, §RVT-PARAM-CENSUS: on every door of both sets) as the TOP rung of the family ladder (`family_flex.js`: author's parameters → sibling
+     sizes → shape bands → convention → YELLOW). Witness: resize one door type by its read frame width, compare against the sibling type's own mesh.
+     This is the film's payoff shot: "the IFC drops it, the vault has it".
+  3. **Upstream report to rvt-rs** (its Discussion #982 asks for diagnostics; NEVER a building, a name or a value from the team's files): built-in
+     Width / Height type parameters not exported by `--revit-property-sets`; formula text / values not read. Give counts only (e.g. "0 of 133 doors").
+  4. **A PUBLIC film fixture:** the team's sets may not appear on screen (owner: "not post to GitHub other than its abstract coding"). Find an MIT
+     / CC .rvt with a stated licence (rvt-rs's own viewer stages `magnetar-io/revit-test-datasets`, MIT, hash-pinned; read its licence file first),
+     prefer one > 160 MB (to stage the "cannot hide in vault" beat) and one with Revit's own IFC (to show EQUAL). Run W-RVT-BRIDGE / W-RVT-VAULT on it.
+  5. **Then the film:** storyboard first (FILM_REVIT_LONG_MARCH Part VII), from the measured beats only:
+     - *casing the bank:* an outside review (DeepSeek) said the vault holds the family rules; we checked: the reader already walks them.
+     - *the front door:* a ≤ 100 MB .rvt opens in the tab, nothing uploaded, its IFC EQUAL to the native reader's (8 of 8 files).
+     - *the wall:* a 1.1 GB file stops at the browser's 4 GB wall → the dialog: **"Definitely cannot hide in vault. Install local instrument."**
+     - *the insider:* the instrument starts, the page carries on by itself, 108 s, the tab stays at 1.4 GB.
+     - *the loot:* the door's frame / rail / panel widths and its switches, which Revit's own IFC export throws away (item 2 on screen).
+     - *the honest ledger:* the YELLOW line per class (what is not yet reliable), and what the reader does not read (built-in Width / Height, formulas).
+     - *the defence beat* and the vault photo / two keys stay as already noted below (unchanged).
+     House rules: split screen + real key sounds, voice after the return key; highlights only, details in the guide; Part VI v3 lessons (fit ≥ 60 %,
+     step bar, holds ≥ 2 s, splice for fixes); no private file or project names on screen or in narration.
+  **▶ VAULT = THE RVT BRIDGE (owner 2026-12-15: "can we make the RVT bridge as the main story in The Vault (Inside Man film inspiration)?" → yes; then:
+  "new session will research public rvt for POC. Later during serious trials will pass you my machine's other partition rvts.")** — supersedes the order below.
+  - **Story:** the user's own .rvt is the insider: read in their own browser tab, uploaded nowhere, no Autodesk software touched. It opens the OUTER door
+    (exchange + real type / family names); the inner box (family rules) stays our BOM + yellow-ladder work.
+  - **Candidate reader:** rvt-rs (github.com/DrunkOnJava/rvt-rs, Apache-2.0, clean-room per its CLEANROOM.md, Rust + Python + WASM viewer). Its README says
+    "not yet a full Revit model reader"; its versions disagree across docs.rs / PyPI / GitHub; an outside review's accuracy figures (37/37, 30/30 …) are
+    UNVERIFIED: read them from the repo, never repeat them second-hand. Its stated limits: family geometry not decoded, most parameters not read.
+    Alternatives to compare: @phi-ag/rvt (TypeScript), RvtIO (.NET).
+  - **NEXT SESSION = the POC on PUBLIC .rvt files only:** (1) research public .rvt / .rfa samples with a stated licence that allows this use (record
+    URL + licence per file; none without a licence statement); prefer samples that ALSO ship Revit's own IFC export, or another Revit-written IFC of
+    the same model, as the oracle; (2) read rvt-rs's code and pin one version (supply-chain read before running; run it sandboxed on downloaded files,
+    never from inside the download folder); (3) W-RVT-BRIDGE: rvt-rs's output vs the oracle IFC, class by class (counts, GlobalIds, types, levels,
+    materials, geometry per category: exact vs box), RED-able, logged with `§`; (4) a go / no-go table for "Open .rvt" in Modeller + Viewer.
+    No code into bim-ootb until the POC is green and the owner says go. Legal comfort with shipping a third-party clean-room reader = the owner's call.
+  - **POC DONE 2026-12-15 → §RVT-BRIDGE RESULT:** in the Viewer, "Open .rvt" is a GO-candidate for architecture / structure (93 % of elements by
+    id, 98 % of bodies within 100 mm); the Modeller is NO-GO (framing and conduit types missing, hosted-family storeys differ). The gate before
+    any build is the in-tab memory measurement (native peak 7.4 GB on the largest file). Owner: go (2026-12-15) → **§RVT-WASM-MEM / §RVT-OPEN-VIEWER
+    RESULT**: tab reads ≤ 160 MB files with output EQUAL to native, the trial is built behind `?rvt=1` (bim-ootb #4049). Owner 2026-12-15:
+    install exception for .rvt, the local helper = "the panel to open the vault", 100 MB practical tier for .rvt AND .ifc → **§RVT-VAULT-HELPER**.
+  - **LATER, serious trials:** the owner will pass .rvt files from the Windows partition of this machine (read-only mount; never write to it), each with
+    Revit's own IFC export made there as the oracle. Private: never committed, never named in a diff or PR.
+  - **2026-12-15, owner: the POC runs on the team's local .rvt sets** (*"They are my team projects for use just not post to GitHub other than its
+    abstract coding. Proceed"*). Two local sets, both Revit 2025, each with Revit's own IFC export beside it. Their files, names, counts per named
+    file and outputs stay local (`~/.cache/rvt_bridge/`); only the generic witness code and anonymous totals go public. Spec: **§RVT-BRIDGE** below.
+  **▶ NEXT SESSION 2026-12-15 — Part VII "the vault": the WORK PLAN (code first, film after; owner: "Update for new session. List down what work is planned for Vault film").**
+  Theme notes stand (heist-film insider; the WWII secret-in-the-box link is THEMATIC ONLY, technical secret, nothing about Autodesk or any real person;
+  publicity still under its 5 conditions; a CC vault photo → two-keys illustration → the real post-quantum evidence; house rule: highlights only).
+  **Route (owner 2026-12-14):** "recreating our content route to avoid license issue" — our OWN content, no Revit run unless the owner has read the
+  licence (§REVIT-VAULT-STUDY: the SDK "competitive analysis" clause). Code to build, in order (each spec → RED → build → witness → PR):
+  1. **Write the content-route spec** (none exists yet): our own family library = harvested from open / own models + the BOM recipe + the yellow ladder +
+     cited conventions; what a "family" record holds; how a user's own library enters; provenance per entry.
+  2. **"Add types from a file"** (⛔ today; SPEC_PALETTE_LIBRARY §3a has the measured facts): a file-DB door / window reader + a frame-box placement record.
+  3. **Raise the accuracy score** (the vault's payoff scene): today's held-out census misses at scale (Hospital doors 32 / 1,286, SampleCastle 166 / 488).
+     Measure WHY per class first (frame bands, glazing, leaf splits), add rule kinds / conventions with citations, re-run the census. The film shows
+     the mismatch count falling — only what is measured.
+    **Held-out BUILDING rule (adopted 2026-12-15 from an outside review the owner shared):** a rule is developed on some residents and scored on a
+    resident it was NOT tuned on (leave-one-building-out); the census reports both, so "fixed Hospital doors" cannot pass for "fixed the rule".
+  4. **Family depth Revit has and we lack** (pick by the census): formulas between parameters, visibility (yes / no) switches, nesting via BOM recursion,
+     round parts (a diameter rule; DXF2BIM `parametric(profile, params)` entries).
+  5. **The defence beat's evidence:** re-run W-PQ-KEMKEY / W-PQ / W-PQ-BADGE on the recording machine; a real team session if the badge is to be shown.
+  6. **Then the film**, with its storyboard written first; Part VI v3's lessons apply (fit ≥ 60 %, step bar, menu calls, holds ≥ 2 s, splice for fixes).
+  **Not vault — the modelling pipeline (no Revit needed, buildable now; owner asked "is curved gap etc with Revit also or can be included in
+  pipeline?" → PIPELINE):** doors / windows into curved (arc) walls (refused `target-curved` today); joins for rotated / arc walls and three-way corners;
+  T-trim (J makes an L only); offset of slabs / roofs; non-convex roofs; stairs and curtain walls (SPEC_PALETTE_LIBRARY P7, stair rails along the slope);
+  the opened-storey level move (decided, not built); Clinic round-trip residuals (SPEC_SHEETS §10.39); the 4-view sheet on A1; the first-click
+  clipping stall in the Viewer clash panel (prepare clipping when the panel opens); `rule_checklist.js` zoom (same bug as #4048, unmeasured);
+  re-shoot the stale guide pictures (ModellerGuide: wall / slab / roof / room / wall-copy panels).
+  **Films state:** Part IV, Part V v3, Part VI v3 (phone, 2:19: the app's own clash fly-in + two 2 s holds) BUILT.
+  **▶ QUEUE EMPTY 2026-12-14 night.** Sheet polish BUILT (live v445): dimension text no longer overlaps (#4042 + std2d.py #1942), SLAB EDGE note wraps (#4043),
+  ISO 5457 centring marks + grid reference (#4044), title block from the ERP Export Register JSON by file SHA-256 (#4045), foundation cut switch in the
+  2D panel (#4046); guide #1942 #1944 published. Open: the 4-view sheet still needs A0 (the section is 18.3 mm too wide for A1's column; coordinator's
+  default when picked up: place a view that does not fit beside the plans BELOW them, YELLOW, user can move it). ⛔ OWNER: "sealed ×2" — there is no
+  closed-period list, only one readout line ERPSecurity §34 kept unchanged under the twin rule, and the only key loader CREATES a key when none exists:
+  may the readout gain "· sealed ×2", and may erp_pq_seal.js / erp_signer.js get a read-only getter that never creates a key? (SPEC_SHEETS §11.6, #4047)
+  **▶ STATE UPDATE 2026-12-14 late (supersedes the round-trip / film lines of the block below).** Live modeller v438.
+  - **Closed round trip W-ROUNDTRIP-CLOSED: Duplex ALL PASS** (walls 43/43, doors 14/14, windows 24/24 incl. skylights, slabs 6/6, roofs, grid 7/7,
+    footings 7/7, levels 3/3, stairs 2/2, second lap + lap-2 grid) → **Normandy's one win is earned on Duplex.** Clinic PARKED at walls 989/1012,
+    doors 243/250, every other row PASS; the 30 residuals each carry a measured reason in bim-ootb SPEC_SHEETS §10.39 (need new reader rules: door
+    depth in a curtain-wall band, non-rectangular wall outlines, voids bridged by jambs of different heights, door 1qc5 hosted above the cut).
+    Three Clinic gains were WITNESS corrections (leaf-vs-leaf width, thickness away from openings, §RT_OWN_GAP), each logged by name.
+  - **Easy targets BUILT:** mirror #4032, split #4034, offset-as-copy #4038, pick walls over joined corners #4041, palette "Find on…" #4031 (guide #1941,
+    published). ⛔ "Add types from a file" not built: spec facts in SPEC_PALETTE_LIBRARY §3a (needs a file-DB door / window reader + a frame-box placement).
+  - **Running at this update:** sheet polish (dimension text overlap, SLAB EDGE note, ISO 5457 marks, title block from BIM Document, T/FDN cut switch)
+    + the "sealed ×2" closed-period line.
+  - **Nightly** now runs when terminals are IDLE, not closed (§NIGHTLY-IDLE, WITNESS_INTERFACE_FRAMEWORK; installed).
+  - **Films:** Part V "Blitzkrieg" v3 built; Part VI Normandy material = FILM_REVIT_LONG_MARCH Part VI table; Part VII vault notes recorded.
+  **▶ STATE 2026-12-14 (evening) — read this first on "resume modeller".** Live: modeller v428, viewer v2009, erp v1240.
+  - **Sheet-grade drawings BUILT** (bim-ootb #4006–#4017, spec `SPEC_SHEETS.md`): views at ISO 5455 scales on one sheet, ISO 7200 title block from the
+    model, vector PDF through `common/pdfwriter` (ERP PDFs unchanged), ISO 128 weights, regenerate on edit. Owner go: "Printable is an ok to go now".
+  - **Normandy coordination BUILT** (`SPEC_COORDINATION.md`, #4005 #4008 #4011 #4013 #4015 #4016): one BCF writer + full round trip (XSD-valid), clash
+    diff per version, IDS check in the app (= ifctester), ISO 19650 display names, the two-locks badge. ⛔ C4 solo-mode signing identity (relay lane).
+  - **Closed round trip W-ROUNDTRIP-CLOSED: RED.** Duplex passes walls 43/43, doors, slabs, roofs, grid, footings, levels, lap 2; FAILS skylights 22/24 and
+    stairs 0/2 (spec SPEC_SHEETS §10.13; a builder was dispatched 2026-12-14). Clinic: walls 953/1012, doors 216/254, slabs 0/3, stairs 0/6. PDF lap
+    INCONCLUSIVE (accepted). Foundation-plan cut height = a STATED METHOD, YELLOW default (§10.12). **Normandy claims its one win only when Duplex is green.**
+  - **Films:** Part IV (parade, incl. Part V act), Part V "Blitzkrieg" v3 (conquest table + "where the front stands" chart card) BUILT; Part VI Normandy
+    and Part VII the vault are notes in `FILM_REVIT_LONG_MARCH.md`. House rule: films dramatize highlights, details go in the guide.
+  - **Not done, carry:** "sealed ×2" line on the closed-period list; std2d left-side dimension text overlap on Duplex; a 240 mm SLAB EDGE note forces A0
+    for 4 views; ISO 5457 centring marks + grid reference not drawn; BIM Document register → title block from the export path; the T/FDN cut switch has
+    no UI button; the opened-storey level move (decided, not built).
+  **Next on the roadmap table:** mirror / split / offset-as-copy; joins for rotated / arc walls; the opened-storey level move above; stairs + curtain
+  walls (P7, with stair rails along the slope); then the palette list (SPEC_PALETTE_LIBRARY §7).
+  **Also next, after Part IV, in order:** round parts (fittings: a diameter rule, the DXF2BIM `parametric(profile, params)` entries); furniture / columns /
+  beams in the palette (SPEC_PALETTE_LIBRARY P4 / P5); why the opened Duplex seeds no structural insert with its own mesh (§0.4); depth `d=` (~1 h).
+
+**▶ Next, in order (closeout 2026-12-13; the superseded "Next" list of 2026-12-12/13 is in git history of this file, commit before this one):**
+**State:** film Part I v1 BUILT (`~/Videos/Revit_The_Long_March_Part_I_EN_v1_2026-12-13.mp4`, 2:03, BIMCompiler #1896); Part II objective
+BUILT: palette (bim-ootb #3976 extractor types + resident patches, #3977 palette store/panel/door-from-type, v396; W-PALETTE extract 21/0+1 INC,
+page 11/0); the two defects that would show in Part II FIXED: #3978 Clear leaves an empty readable op-log (W-OPLOG-CLEAR 2/2 → 4/0) and #3979
+no part-drawn paints on the GPU (antialias moved to one MSAA render target; W-PAINT-COHERENCE main 28–31 % → 0 of 1,239; +~34 MB GPU at 1080p),
+live v398. W-DESIGNER-CHAIN PART=2 Duplex 27/0 online + offline. Results: bim-ootb SPEC_DESIGNER_PARITY §5a/§5b/§6a PART II/§6b.
+1. ✅ **Film Part II v1 BUILT** 2026-12-13 (`~/Videos/Revit_The_Long_March_Part_II_EN_v1_2026-12-13.mp4`, 2:06, BIMCompiler #1899; awaiting red1's
+   view); ModellerGuide consolidated + Palette section live (#1899, #1900). Both films' state: `prompts/FILM_REVIT_LONG_MARCH.md` ▶ RESUME HERE.
+2. **ROADMAP REVIEW 2026-12-13 (owner: "review the roadmap to get things progressing towards more parts") — the order, owner to confirm:**
+   the Palette is the lever for "more parts": the shipped resident patches ALREADY hold column / beam / member / plate / furniture / railing /
+   curtain-wall / sanitary types (counts in bim-ootb `prompts/SPEC_PALETTE_LIBRARY.md` §0.5) but the Palette shows only walls, slabs,
+   coverings, roofs, doors, windows. Spec: **bim-ootb `prompts/SPEC_PALETTE_LIBRARY.md`** (bim-ootb #3980), order §7:
+   - **L0a** Add-types speed (Duplex 68 ms · Clinic 2.2 s · SampleCastle 6.5 s · Hospital 58 s: it follows model size) — before any "on the fly on big models" claim;
+   - **Terminal has no type section** (Add refuses `no-types-in-model`): generate it before Terminal can feed the library;
+   - **L1** shipped library v1 from admitted sources (Terminal own work; Hospital common sample; Duplex / SampleHouse await one word each) with
+     provenance + the replace-on-claim notice (§PALETTE-LIBRARY below);
+   - **L4** a measured fitness badge + data sheet per entry (schema, IDS, Σ layers, units, mesh, opening, classification only when stated, LOIN per ISO 22014);
+   - **P1** slab / roof / covering types into the Slab and Roof tools · **P2** windows from the palette (witness) · **L2 + P3** "Add types from a
+     file…" (free-library downloads stay in the user's browser; product doors get a frame-box opening, YELLOW) · **L3a** link-out "Find on…" ·
+     **P4** furniture on surfaces · **L0b** the work plane follows the level (z = 0 today; Hospital 165 m below) · **P5** columns / beams by type ·
+     **P6** MEP types feeding the walkers (rules stay per building class) · **P7** curtain walls, railings, stairs.
+   Free libraries (BIMobject, manufacturers, NBS): never redistributed (BIMobject Developer Terms forbid storing objects in an app); the user brings their own.
+3. Carried from before, owner to order: W-E2E-SEL-TINT-REFOLD 6/3 after #3979 is a HARNESS defect (`e2e_harness.js` `clickPointFor` lands under the
+   Outliner; its sibling `framePickable` checks cover, it does not) · W-DW-PIXELPROBE 4/2 (same P1/P2 on main) · not derived yet: slide, grid
+   stretch, room move, bay-add · the §STRATEGY queue (§IFC-EXPORT-DEPTH, §SLOPE-HANDLES, row-14 rebind).
+   Decided (coordinator): an opened IFC carries the TYPE's layer set only, not `rel_material_layer_set` (it would arm §LAYER-GATE and hide
+   every layered wall of a user's file).
+**Parked (owner):** `SPEC_MODELLER_WORKING_LOD.md` (bim-ootb #3961; boxes far away while working, LOD400 where the user works and for every
+full render; step 0 = measure the frame time). §MODELLER-MEM (very large models, 100k+): owned by the perf lane,
+`BROWSER_SCALE_GROWTH.md` §MODELLER-MEM — do not start a scale study here. Lazy-load moves (2) walkers and (3) OCCT / web-ifc out of
+precache: dropped by the owner's "one visit = whole Modeller offline"; rule (4) stands: a new Modeller feature is lazy unless the page
+open needs it. **On HOLD (red1):** §THREADS step 2 scoped undo (branch `wip/history-threads-scoped-undo`), §DOC-THREADS / §ADHOC-WF-BATCH,
+row 40 scripted edits.
+
+**Open follow-ups, carried with their date (NOT re-verified since; run before believing):**
+- 2026-12-12: pre-existing reds W-E2E-TERMINAL-OPEN 2/5 (headless Open never starts), W-E2E-EXPORT-DB 4/2 (menu now 8 rows; log read too
+  early), W-CLIPBOARD-KEYS K1. Flake: on a loaded machine an Open can seed 0 ops for minutes (settle on the scene mesh count, not
+  `oplog.length`). The nightly of 2026-12-12 reported 19 NEW FAIL, untriaged here ('resume nightly' owns the triage).
+- 2026-12-11: re-exporting an imported BCF issue loses its title and comments; BCF clipping planes / colouring not read; the Modeller's BCF
+  export writes three.js coordinates (W-E2E-BCF B4 asserts it today); grid-stretch hole riders unverified; reloading or sliding an inserted
+  copy not covered; `witness_modeller_pill_verbs.js` / `witness_arc_editable_smoke.js` need `playwright` (not installed).
+- 2026-12-02: persist `_dw.clash` on the op so "flagged" survives a reload (spec `TM_4D5D_VARIANCE_LANE.md` §S12-QUESTIONS 1 first); cost of
+  the §S12 `_dw` LIKE scan at Terminal scale. A real Duplex walk = 177 fixtures / 0 runs / 29 flagged vs the engine-test 211: by design.
+- 2026-11-10, walker inputs (bim-ootb `prompts/DISC_WALK_DRAWN_INTEGRATION.md` §12–§12d): §12d R1 `device.kind` → R2 `system.type` → R3
+  `space.type` (never built); one end-to-end run of the register hand-over; a Modeller button for the pre-processor (owner's go first);
+  W-PROJECT-INPUTS I-4 blocked on "the same fact" (§12d); re-measure the private wall-alarm residual; toolbar crowding (every button 14 px
+  wide at 1,440 px); export gaps (GUIDs regenerated, `material_name` NULL, IfcWallStandardCase written as IfcWall, 0 storeys, no routed
+  runs). Reds of that date: fixed `test_json_to_schema` (#2834), W-SCHED-SOURCE (#2835), W-BAND-NO-HOST P3 (restated as the count claim,
+  44/0); still listed: W-E2E-ZOOMSEL K5/K7 (a harness settle defect, not the app), W-MEP-OPENPATH M5/M7 (waits on owner decision 4),
+  W-DISC-DENSITY D3 (open: should the schedule path hand back hashless rows here?). Walk counts of that date (do not "fix" them back):
+  Duplex ACMV 19 / ELEC 102 / PLB 18 placed, FP provisional; SampleHouse ELEC 21 from its rooms, PLB 0; SampleCastle ELEC 88 / PLB 21, all
+  provisional with real meshes (#2824 band mix).
+- Rules JSON review (owner 2026-11-09): the no-edit sweep W-RULES-CLASS is green on 6 of 8 residents (SampleHouse VACUOUS, HospitalGarage
+  INCONCLUSIVE: headless tab died); an edit is per building TYPE — fleet-check (`rules_edit_fleet_check.js`) before trusting one.
+  Unexplained: a re-walk of the same services moves a few devices for 2–3 rounds before it settles (Duplex 2/5/2, 1/1/1, stable).
+
+**⛔ Owner decisions open (since 2026-11-10, not yet re-asked; ask one at a time):** 1. §C: "a hung element's work follows its carrier's
+task" (262 of 3,065 midair on Terminal; `4D_MODEL_INTEGRITY.md` §SHIM-FACING). 2. Other language versions of the walker film. 3. Band
+density (borrowed counts give no location); extend `unhosted` to non-ceiling hosts? 4. Provisional devices still counted by the 4D
+schedule, `egress_sanity.js`, `rule_report.js`, offline `mep_qto_populate.js`. 5. Export a drawn run as an Axis-only IfcDuctSegment (no
+Body)? 6. Remove `build/disc_walker.js` (nothing reads it); gate ELEC like the others. 7. A user-facing way to supply sheets on an opened
+building (mains spec §7 Q2). *(Answered and removed: delete-wall behaviour → #3959; the strategy question of §AUTHOR-FEASIBILITY → the
+§STRATEGY amendment; Q9 band mix → #2824; Q8 rules reach → #2779.)*
+
+**Rulings that stand:** keys / signing / relay belong to the team-relay security lane (§S11-HANDOFF; do not touch `common/comm/team_keys.js`,
+`comm_*`, the relay or the trust list; the VO seal is "sealed", never "certified"). No `AD_Column` for the seal on `C_Order` (the twin
+mirrors iDempiere's dictionary). Sealing progress claims only after the relay lane decides signing; W-EAC / W-COCKPIT-LOOP stay parked.
+**Seams to keep:** BIM Document "Open" → the Modeller's open route + `common/file_store.js` (#2747); the object layer
+(`NEURO_SYMBOLIC_ORDER_CONTRACT.md` §0.5 + §0.8, deferred) would change how every edit is written — read it before changing the edit
+write path. §EDIT-REPORT slice 1 is live (#2674); later slices need red1's go.
+**Films of this lane:** walker film `~/Videos/HVAC_FP_Walker_In_Action_narrated_EN_2026-11-09.mp4` (recorder `scripts/film_modeller_walk.js`,
+spec §FILM-WALK-BEFORE-AFTER below; private inputs in `film_ba/`, never committed).
+
+**How — hard-won, each cost a rerun (deduplicated from the 2026-11-10, 12-02 and 12-11 blocks; still true 2026-12-12):**
+- **Worktrees.** `~/bim-ootb` is the shared checkout: never edit it. ⚠ Found 2026-12-12: the `block-shared-tree.sh` hook CLAUDE.md
+  describes is NOT wired in any settings file, so nothing stops an edit there — the rule holds by discipline. Run witnesses from a fresh
+  `git -C ~/bim-ootb worktree add --detach /tmp/wt-x origin/main` + `ln -s /home/red1/bim-ootb/node_modules /tmp/wt-x/node_modules`
+  (also needed for `scripts/bump.js`, `gen_manifest.js`). A fresh worktree lacks `buildings/*_extracted.db` (read them from
+  `~/bim-ootb/buildings/`) and `docs/glassbowl_data.db` (copy it in before `safe_gh_deploy.sh`).
+- **Browser witnesses run ALONE** (`flock <browser.lock> node <witness>`; two at once made arms INCONCLUSIVE). Wait on conditions or log
+  markers, never fixed sleeps. **Never wait with `while/until pgrep -f <name>`:** the name is in the loop's own command line, so it waits
+  forever (2026-12-12: 10 such loops found alive, up to 12.5 h; one silently kept a witness batch from starting). Since 2026-12-12 a global
+  hook refuses them (`~/.claude/hooks/block-self-matching-wait.sh`): wait by PID, chain with `;`/`&&`, or act on the task notification.
+- An INCONCLUSIVE after `§OPEN-SETTLE candidates=0` is a flaky open: re-run once before believing it. `E2E_URL=https://red1oon.github.io/
+  bim-ootb/modeller/modeller.html` points any `modeller/tests/*` witness at the live page (`S9_LOCAL=1` / `S8_LOCAL=1` for those).
+- **A node witness is not the end of the chain** (the band mix passed 10/10 in node while the page placed nothing): run a real Open + walk
+  before the PR. **Run a new witness on untouched main first** (a sweep that passes there is scope-blind). **Read the first red, not the count.**
+- **Versions.** After editing a precached file: `node scripts/bump.js <file> --write`, then `node scripts/gen_manifest.js --check` (exit 0).
+  On a merge conflict in `sw.js` / `modules.json`: union both file lists, set `cacheVersion` to main's, then `node scripts/gen_manifest.js
+  --write modeller` raises it once and rewrites every stale `?v=` (done this way on #3971). A new `importScripts` / `import` is an
+  order-forcing edge: `--check` then reads DEPS_REVIEW_STALE until the owner re-confirms (B1-Q3, one message, cite file:line).
+- **PRs.** bim-ootb auto-merges after CI (`gh pr merge N --squash --auto`); BIMCompiler has NO auto-merge. Before "live": fetch the live
+  `modeller/sw.js` for the new `CACHE_VERSION` and a new file for 200 (Pages lags; serves MINIFIED JS — compare against
+  `scripts/minify_pages.js` output or grep a marker; a `syncing_files` timeout → `gh run rerun <id> --failed` once). CI lint gate:
+  `npx eslint viewer modeller` (`common/` holds ~279 errors on main).
+- **web-ifc 0.0.77** (page build) rejects raw `{type,value}` leaves: write copied lines through `WebIFC.FromRawLineData[schema][type](ARGS)`
+  + `WriteLine`. Copied geometry needs the source's angle unit (both public sources: DEGREE). A seed op's `outputGuid` is not the element
+  GlobalId: use `window.__arcGuidByFid` / `__arcFidByGuid`.
+- Spec section first; privacy grep on every diff and PR body; one look at a still for layout only, numbers from `§` lines; GPU takes under
+  `flock gpu.lock` after `nvidia-smi`.
+
+## §FILM-WALK-BEFORE-AFTER SPEC (2026-11-09, owner) — the walk film shows what a walker does
+> Owner, 2026-11-09: *"It should show before and after a walker lays devices. User will be clueless how this walker works. When it says x-ray, there is no lip synch to the canvas. When a walker is clicked, the visual effect is not shown to appreciate the before changing to after. Just some glimpse is good enough. At the moment it is quite sketchy."*
+**Issue, measured in the recorders (code read):**
+- `scripts/film_modeller_trailer.js` cuts (`jump`) from the walk click until `§DISC-WALK-COMMIT`. The build-up reveal (§D64, `_dwRevealTick`, modeller.html ~4709) draws the devices in during that window (measured on Duplex: 18/102 shown at 1.7 s, 102/102 at 9 s). So the cut removes the before→after moment.
+- The X-ray beat is stamped (`§FILM_BEAT`) BEFORE the cursor glides to the icon, so its narration starts ~1 s before the canvas changes.
+- The 2026-11-09 films were stills cuts (canvas grabs), not a take.
+**Rule (one recorder, generic, no building name in it):** `scripts/film_modeller_walk.js <db|resident> <discs> <outDir>`, CDP screencast like the trailer, the same cursor overlay, clicks through the real UI.
+1. **Open:** Open icon → local row (or resident row) → cut over the load (`§FILM_JUMP`).
+2. **Per discipline, five beats, in this order:**
+   - **BEFORE** (≥ 2.5 s, uncut): X-ray ON, camera on the building overview. Line `§FILM_BEFORE disc= walked=0` read from `window.__dwWalks[disc]` (absent = 0).
+   - **CLICK:** the cursor glides to the Outliner row for that discipline and clicks; the ripple shows.
+   - **COMPUTE:** the cut starts at the click and ends at the FIRST frame of the reveal (`window.__dwRevealMeta[disc]` set, or `window.__dwReveal[disc].i > 0`). Never at the commit line.
+   - **REVEAL** (uncut, real time, until `§DW-REVEAL disc= done`): once a second `§FILM_REVEAL_FRAME disc= i= n=` from `window.__dwReveal[disc]`. The log must show i rising over ≥ 3 samples, or the beat says `§FILM_REVEAL VACUOUS`.
+   - **AFTER** (≥ 2.5 s, uncut): `§FILM_AFTER disc= placed= provisional=` copied from the walk's own `§DISC-WALK <disc> placed=` line.
+   - **GLIMPSE:** click that discipline's largest type row in Walked Fixtures (W-E2E-TYPESET-ZOOM: set highlight + frame), hold 2 s, Escape, back to the overview.
+3. **Sync rule ("lip sync"):** a beat whose words name a state change is stamped when that state's `§` line lands AND two frames have rendered, not before the click: `§FILM_SYNC beat= line= renderLag=` (line → visible; a beat BEFORE its line is the defect; corrected 2026-11-09 from "dt < 0.5 s", which flagged the page's own draw time of 0.55 s on 2,223 glass meshes as out of sync although the words start on the visible change). X-ray: `§MODELLER xray on`. Walk: the reveal's first frame. Type glimpse: `§INSTSET-SELECT`.
+4. **Visibility (law of 2026-11-09):** at BEFORE/AFTER and in the glimpse, `§FILM_VIS disc= inFrame=<instances whose centre projects inside NDC> of=<n> medianPx=<projected size>`. A beat with inFrame=0 is not presented as showing devices.
+5. **Privacy (owner ruling, this session): the private take uses a neutral-name COPY.** Storey names → `Level <k>` by elevation order, building/project/file name → `Building A`, logged mapping, kept private. Room names stay (they drive the walk's space typing); this limit is stated to the owner. The walk on the copy must give the same `§DISC-WALK` placed/provisional counts as on the source (`§FILM_COPY-PARITY`).
+6. **Not in this film:** a Viewer bake, synthetic markers, a section tool (owner: none).
+**Witness:** the take's own log. Every beat present in order; every `§FILM_SYNC` dt in [0, 0.5); every REVEAL with rising i; every AFTER count = its `§DISC-WALK` line; `§FILM_PAGEERR n=0`. Rehearsal first on public Duplex (software GL), then the private copy on the real GPU on the owner's go.
+
+## §REVEAL-FRAME-CLOCK — the build-up must be SEEN even when the walk's commit blocks the page (2026-11-09, found by the first GPU take)
+**Issue (measured, take 1 on the private copy, log `walk_film.page.log`):** `_dwRevealTick` (`modeller.html` ~4742) advances on WALL-CLOCK time: `k = (now − start) / dur`, dur 7,000 ms. The commit runs in that window (`§DISC-WALK-COMMIT` 207 ops + `§DISC-WALK-COMMIT-DRAWN` 554 line ops), so the page renders no frame for seconds and the reveal reaches `done` before anything is drawn. The recorder's first sample came 5.6 s after the reveal began and already read i = n = 95 (`§FILM_REVEAL … rising=0 VACUOUS`, ACMV and FP). On the residents (small commits) the build-up plays; on a real building it does not. That is the owner's *"When a walker is clicked, the visual effect is not shown."*
+**Rule:** the build-up runs on RENDERED time. Each tick advances by the frame gap; a stall (a gap over 4x the page's own median of its last 8 frame gaps, and over 0.5 s) counts as one 250 ms step, so a blocked stretch costs at most a quarter second and a slow-but-drawing page keeps the stated speed, and the full duration plays once frames resume. The same clock drives the assembly-part reveal. `§DW-REVEAL … done n= ms=<rendered> wallMs=<wall> ticks=<n>`.
+**Amendment, measured by take 2 (#2760 merged):** the clock no longer skips (ACMV rendered 7,511 ms, 0 stalls), but the commit runs in ~1.3 s chunks, so the page drew only 6 frames in the build-up's 8 s: a steady slow rate no gap rule can tell from a slow GPU. Cause-based rule added: the build-up is armed HELD and its clock does not advance until the walk's own commits finish (`_commitDiscWalk` + `_commitDrawnMains`), then it plays; released on every exit path; `§DW-REVEAL-RELEASE disc= heldMs=`. Claim C4: the release line comes after `§DISC-WALK-COMMIT`, and no front was drawn before it.
+**Witness W-E2E-REVEAL-CLOCK:** Duplex ELEC walk; as soon as the reveal starts, block the page's main thread for 3 s; then sample `__dwReveal.ELEC.i`. C1: at least 3 distinct rising values after the block (RED on main: done at the first sample). C2: the done line's rendered ms is within 10% of the reveal's dur. C3: an unblocked walk ends with the same placements and `count = dwSub.length` (nothing left half-drawn).
+
+## §REANCHOR-NONFLOOR — FINDING 2026-11-09 (traces the walk report's floating wall alarms; generic, measured on the private set, numbers only)
+**Cause, read from the walk's own `§BAND-REANCHOR` line (private log 71) + code `disc_walker.js` `_reanchorCtx` (~L720-750):** the target ladder is EVERY declared storey elevation, grouped by tol (half the source's smallest floor-to-floor, here 2.0 m). The private set declares 7 groups, and 3 of them are reference levels, not floors: top of wall/parapet (~13.8-14.2 m), a level at 36.5 m, the top of a tall element (40 m). The source's 6 floors map by order, so source floors 4, 5 and the roof land on those three. Wall-hosted band alarms then bind to the tall walls that do exist there: the 13 "more than 3 m above the highest slab" in the report.
+**Measured per target group (private set):** contained IfcSlab/IfcRoof by IFC storey: ground 63, ~4-4.8 m 20, ~9-9.3 m 23, ~13.8 m **56 IfcRoof, 0 IfcSlab**, 36.5 m **0**, 40 m **98 IfcRoof, 0 IfcSlab**. Slab/roof tops within 0.5 m of the group: 43 / 17 / 14 / **0 / 0 / 0**. Within the 2.0 m tol: 66 / 34 / 22 / 88 / 0 / 0. So the answer depends on the test chosen.
+**Candidate rules (owner's call; §12 is the owner's "Re-anchor + host"):**
+- (a) A target level counts only if it CONTAINS an IfcSlab (IFC containment, no number). Here: ground, ~4 m, ~9 m. Source floors above the third have no target and are refused (counted `noTarget`).
+- (b) A level counts if a slab/roof top lies within a margin. Needs a stated margin: at 0.5 m it gives (a)'s answer, at the 2.0 m tol it keeps the parapet level.
+- (c) As today (every declared level).
+Advice: (a). It is data-only (IFC containment), refuses rather than floats, and leaves public residents unchanged (they state no storey elevations, so §12 is off for them). Not built.
+
+> Archived 2026-11-09: the superseded resume/session blocks 2026-11-10 → 2026-09-26 (and 2026-09-21, 2026-09-15) now live verbatim in `prompts/archive/MODELLER_MASTER_resume_history_2026-09_to_11.md`; what still stands is carried in ▶ START HERE above (consolidated 2026-12-12).
+
+## ▶ §STRATEGY 2026-09-24 — How the Modeller closes the gap: GENERATE, then EDIT MINIMALLY. (The resume blocks it once pointed to are archived: `prompts/archive/MODELLER_MASTER_resume_history_2026-09_to_11.md`.)
+## Every number here was measured on bim-ootb origin/main b8f844fb on the REAL user open path.
+
+**THE THESIS (user, 2026-09-24):** *"start with blank ARC and walk route, edit minimally, making this more
+productive than normal work."* We do not try to out-draw Revit or ArchiCAD by hand. The user opens an
+ARC-only building. The walkers GENERATE the structure and services from measured rules. The user corrects
+the result with a few handles (grid, seed, drag), and every step is a signed op. So **an ARC-only
+substrate is the INPUT, not a defect.** A gap matters only if it BREAKS THIS LOOP:
+
+```
+1 Open ARC → 2 Walk (place) → 3 Route → 4 Sign → 5 Review (gate) → 6 Edit minimally → 7 Re-walk / re-route → 8 Save / Export
+```
+
+### Where the loop stands (measured; the evidence is in "§MEP EVIDENCE" below)
+| step | state | evidence |
+|---|---|---|
+| 1 Open | ✅ all 8 residents | Terminal opens in 20.0 s, Hospital 17.8 s, the rest < 3 s; 0 pageerror |
+| 2 Walk / place | ✅ works, at scale | Terminal Walk-ALL 66 s → 4,342 MEP fixtures (774 host-bound); Duplex reproduces W-E2E-WALK-ALL exactly (185) |
+| 3 Route | 🔴 **BROKEN on 7 of 8** | chainSegs 0 on every resident except SampleCastle (32, and only via a fallback) |
+| 4 Sign | 🟧 fixtures yes, networks never | fixtures are signed GEOM_INSERTs, verifyChain true; SampleCastle's 32 runs are refused 32/32 (no real cross-section product, WalkerDoctrine §8) |
+| 5 Review | 🟧 partial | the gate runs before commit; no "accept this walk" step (it commits at once, `modeller.html:3805/3807`) |
+| 6 Edit minimally | 🟧 | move works and is signed; **undo removes ONE fixture, then the whole generated layer vanishes from the canvas** |
+| 7 Re-walk / re-route | 🔴 MEP none | a grid move moves generated fixtures like plain elements; no MEP re-route hook. STR does re-walk (W-E2E-STR-REWALK-COMMIT 9/9) |
+| 8 Save / Export | ✅ young | IFC export full-building since #1747; no materials, property sets, storeys or openings yet |
+
+**Read the table as the plan.** Steps 3, 4, 6 and 7 are where "more productive than normal work" is lost
+today. Everything else is either working or polish.
+
+### ▶ LANE STATUS 2026-09-24 (executed the same day; bim-ootb branch `feat/mep-loop`, NOT pushed yet, merges at session end)
+| lane | state | evidence (baseline → fix, side by side on the same tree) |
+|---|---|---|
+| L0 | ✅ `2e52451d` | W-MEP-OPENPATH on main: 8/5, M0 control reproduces Walk-ALL 185 |
+| L1+L2 | ✅ `30f51c20` | PLB runs on the real walk: Duplex 0 → 18 · Terminal 0 → 2,893 · SampleCastle 32 → 18 (a pairing-order effect; both variants pass the correct box). Run length median 2.2–3 m, max 24.9 m. A "try next-nearest on clash" variant was MEASURED and REJECTED (Duplex 18 fixtures → 110 runs). W-MEP-OPENPATH 8/5 → 10/3 |
+| L4 | ✅ `54c7cf5a` | The real Ctrl+Z after a walk used to do NOTHING to the walk (not in the history tree). Now one node "Walk PLB (23)": Ctrl+Z → 0/23 rows, layer off; Ctrl+Y → all back. W-WALK-GESTURE 2/2 → 4/0 |
+| L5 | ✅ `b78f2b4c` | a 1 m move of a routed fixture re-routes 22 → 21 runs ending at its new spot; Ctrl+Z routes back (±1 mm). W-MEP-REROUTE 3/2 → 5/0. Re-routed runs unsigned (waits on L3); bend fittings not re-derived (follow-up) |
+| L3 | ✅ `2ec5f1b7` (red1: "Use measured Duplex pipes") | CW = Duplex "Pipe Types:Cold Water" 25.4 mm (mains size; ½" branches nearly as common — stated simplification), SP = "Pipe Types:Waste" 48.3 mm (41/43). Runs now SIGN: Duplex 18/18, SampleCastle 18/18, Terminal 60/2,915 (existing commit cap). W-MEP-OPENPATH 13/0 | Needs ONE named CW and ONE SP pipe product. The July audit in `routewalker.js` (RW_REAL_CROSSSECTION comment) found none clean; picking one extracted Duplex pipe as "the" cold-water pipe is a data call |
+| L6 | ✅ **CLOSED by red1 2026-09-24: keep PLB unattached.** | PLB → CW+SP shims agree on host (IfcWall, SIDE) but not height (CW 1000, SP 600). No change; bim-compiler W-DWWALK-HOSTBIND W4 (PLB stays unbound) remains the contract. Do not re-open without red1. |
+| L7 | ✅ `2ec5f1b7` (red1: "MEP only in Walk ALL") | Walk ALL skips STR/roof (own rows stay), row reads "Walk ALL Services"; Terminal Walk ALL 81 s → 61 s |
+Every lane was regression-swept against its own pre-change commit (12–15 witnesses each): no witness moved except the one the lane targets.
+Recorded, not fixed: `viewer/routewalker.js` has the same vertical-post clash box at 3 sites (Viewer scope).
+
+### THE LANES — in order. Each one closes one break, and is proven on the real open path, not a fixture.
+Rule for every lane: spec first, run the baseline on unmodified main, wait on a condition, prove it FIRES on
+merged main (see the 09-21 method rules).
+
+**L0 — Land the instrument (small, do first).** Turn this session's open-path probe into a committed witness,
+`W-MEP-OPENPATH`: per resident × discipline, placed / host-bound / chainSegs (and their source) / tubes / signed
+GEOM_SWEEP. Instrument control built in: Duplex must reproduce W-E2E-WALK-ALL's 185. Without it, every lane
+below is judged by hand. *Done when:* it runs on 8 residents and prints today's table (below) as its baseline.
+
+**L1 — Route on the production path (the #1 break).** `_discWalkOne` always calls `dwWalk(…,{schedule:true})`
+(`modeller.html:3769`). The schedule branch and the measured-band branch return early
+(`disc_walker.js:~2185/~2195`), calling only `route`+`routeChains`, so the §CAMPAIGN M1 `routePattern` bridge
+(`:~2281`) is never reached. Smallest step: give both early returns the same bridge fallback, and log the
+empty-but-not-refused case (`§WALK-PATTERN EMPTY` — today it is silent). *Done when:* W-MEP-OPENPATH shows
+chainSegs > 0 for PLB on Duplex and Terminal, and W-ROUTE-PATTERN-BRIDGE is re-run.
+
+**L2 — Repair the bridge (decayed 55 → 0 on Duplex, July).** Bisect: #683 = 55 → #684 = 34 → 670bf0f3 (§LIVEWIRE,
+07-10) = 1 → #846 = 0. Cause measured: routewalker's OWN clash-skip (`routewalker.js:~539/~687 → _rwClashesWithArc
+~820`) drops ~95% of pairs (Duplex 141 with an empty envelope vs 6 with the ARC; SampleCastle 316 vs 32). It is the
+mis-oriented clash box that `disc_walker.js:1474-1487` already describes and fixes only in its post-filter.
+Smallest step: orient routewalker's clash box along the run axis, the same AABB `_envelopeClash` uses, then
+re-measure 141 → N. W-ROUTE-PATTERN-BRIDGE (6/4, red since ≤ #846) is the witness. **L1 without L2 routes almost nothing.**
+
+**L3 — Make a generated network signable.** `RW_REAL_CROSSSECTION` (`routewalker.js:54-60`) holds only
+FP_Drop_Pipe, so every CW/SP run is refused and never enters the op-log. `component_library.db` has 3,788 Pipe and
+555 Duct rows, but they are all per-instance Terminal dumps, not a reusable product. Smallest step (DATA): register
+ONE measured CW and ONE measured SP pipe product, sourced from a real IFC (non-invent; name the source row).
+⚠ If no clean source exists, stop and ask red1 which product to use. Do not synthesize one.
+*Done when:* a user walk writes ≥ 1 GEOM_SWEEP that verifies.
+
+**L4 — A walk is ONE gesture.** Today `Bonsai.oplog.undo()` pops one fixture ('dwwalk-<disc>-N' gids are not gesture
+gids), and `doUndo`/`doRedo` (`modeller.html:3554/3565`) never call `_redrawAllDiscWalks`, so after one Ctrl+Z the
+generated layer disappears (SampleCastle tubes 32 → 0, still 0 after redo). The comment at `modeller.html:586-588`
+claiming undo/redo re-applies it is STALE. Smallest step: redraw on undo/redo, and treat dwwalk/dwchain/dwfit gids
+as one gesture group in `_isGestureGid`. *Done when:* Walk → Ctrl+Z removes the whole walk, Ctrl+Y restores it,
+tubes visible both times. (W-E2E-WALK W6 stays green only because it uses scrubTo.)
+
+**L5 — Re-route after an edit (the O15/O16 end-state for services).** Mirror the STR wrapper around
+`gridmove.commit` (`str_walker_outliner.js:918-968`): after a grid move or GEOM_MOVE touches `_dw` fids, re-run the
+bridge for that discipline from the moved placements, and sign the result. Measured today: `gridmove.commit('gx0',
+0.3)` on Duplex moves 18 generated fixtures, `__dwWalks`/`__dwChains` go stale, no re-route. *Done when:* a
+gridline drag on Duplex moves a PLB run and its new route is in the op-log. This is also the first piece of O16's
+"drag in plan → services re-route". **O15 and O16 are one mechanism; L5 is its MEP leg.**
+
+**L6 — Host-binding holes.** PLB host-binds 0 on all 8 residents: `rule_shim` keys CW/SP, never PLB, in both rules
+DBs. Smallest step: resolve PLB → CW/SP shims through the same `_RW_PATTERN_DISC` mapping the bridge uses.
+Separately, schedule-path placements record no host guid (`disc_walker.js:553-563`), so Duplex's fixtures cannot be
+audited bound-vs-floating. Record it; fix it only if the audit is needed.
+
+**L7 — ⛔ NEEDS red1's OK: what "Walk-ALL" means on big buildings.** On the terminal_rules residents, Walk-ALL
+includes `roof` (IfcPlate, n_measured 33,324) and STR. HHS 42,960 plates, Hospital 47,526, so 46k–67k signed rows and
+90–160 s walks, mostly not MEP. Taking roof/STR out of the MEP roster CHANGES existing behaviour, so it is red1's
+call, not a lane to start alone.
+
+**NEXT after the lanes (2026-09-24):** the productivity number (generated vs edits needed), re-deriving bend fittings on a
+re-route, retarget/retire W-ROUTER-NNCHAIN N4/N6 (it expects guid-carrying nn runs), the Terminal chain commit cap
+(60 of 2,915 runs signed), and the Viewer copy of routewalker.js (same clash-box bug, 3 sites).
+
+**Engine-ready but not wired (after L1-L5, not before):** space-scoped walk (pick a room → walk it;
+`_discWalkOne` passes only {schedule, geoDb, avoid}, `modeller.html:3769`) and the walker guards (they exist only in
+bim-compiler `deploy/dev/walker_guards.js`, 0 hits in bim-ootb's `disc_walker.js`).
+
+### The non-MEP gaps, placed on the same loop
+- **Step 6, grid residual (row 7).** Unchanged, still its own heavy session, and it must first pick 0.0939 or 0.1039 (see 09-21).
+- **Step 6, what touches what.** The residual 11 is FIXED on branch `fix/xedge-3axis` @ 511c1ca1 (bim-ootb, not
+  pushed yet): 11 → 0, it was the rx/ry guard 11 of 11, and the "1,301 no-blob" suspect was a hash-vs-guid unit
+  error. It merges at session end. Side effect: datums 657 → 643, which bears on next-list #4 and is not claimed as a correction.
+- **Step 6, Cut on a layered wall is NOT proven.** W-E2E-CUT-LAYERS is 4/1 at L3: the click selects nothing
+  (fid=null), twice. It could be the witness's aim or a real defect. Measure it before the guide ever claims it works.
+- **Step 8, export depth.** IFC carries shapes and classes only. The status line reads `walls=0` for an opened building
+  (`modeller.html:~3042`). Small, honest next items; they don't block the loop.
+- **2D drawings.** 2D/PDF sheets are a deliberate deferral (§2D-AND-PDF), not a gap. The 2D value is O16's round-trip,
+  which is L5 seen in plan.
+- **Hand solid-modelling (fillet, push/pull, exact booleans).** Deliberately NOT pursued. It is the "normal work" the
+  thesis replaces. The kernel stays `ops → mesh` (FeatureComparison.md).
+- **Test net.** CI is never green (09-21 trap). Retarget or retire W-ROUTER-NNCHAIN (3/5): it expects a real nn-network
+  from an MEP-bearing Terminal, which is the wrong test for an ARC-only strategy, and W-MEP-ROUTE-RENDER already covers
+  that render seam, 12/12.
+
+**§PRODUCTIVITY — measured 2026-09-25 (one "Walk ALL Services", W-MEP-OPENPATH ALL):** generated / flagged for review
+(an unresolved clash, ≤1 edit each): SampleHouse 60/0 · Duplex 206/29 (15.7%) · SampleCastle 514/9 (1.8%) · HHS 3,415/0 ·
+Clinic 5,140/0 · Hospital 39,979/22 (0.1%) · HospitalGarage 13,965/0 · Terminal 7,854/60 (1.4%). This is "little left to fix", NOT
+"X times faster": there is no measured hand-modelling baseline. ⚠ The first run read 0 flagged EVERYWHERE. That was a gate
+defect, not a result: the clash gate's global yield floor let FP's foundation-level sprinklers drag it to -1.257 m, and 20 Duplex
+fixtures were "resolved" by sinking them ~1 m underground. Fixed as §GATE-STOREY-FLOOR (bim-ootb, W-GATE-STOREY-FLOOR: sunk 30/9/60 → 0).
+Lesson: a "zero problems" measurement gets an instrument check against the app's own per-step log before it is believed.
+
+The productivity claim needs its own number (original note below). "More productive than normal work" is so far a thesis, not a
+measurement. Once L1-L5 hold, record per resident: fixtures + runs generated vs user edits needed to reach a network
+the gate accepts. Until then, do not state it as a result.
+
+**Dispatch (red1, 2026-09-24: "stick to Opus").** Every lane runs in Opus, in order L0 → L1+L2 → L4 → L6 → L5.
+L1+L2 go together. L3 is data plus a possible red1 question. L7 is red1.
+
+### §MEP EVIDENCE — the real open path, Walk-ALL (2026-09-24, bim-ootb b8f844fb)
+Instrument control first: Duplex reproduced W-E2E-WALK-ALL (ACMV 19 / ELEC 102 / PLB 18 / FP 46 = 185) and W-E2E-WALK
+(ELEC 102). bim-compiler W-BORROW-FP 6/6 reproduced SampleCastle's 247 FP. The fleet ELEC counts in
+RESUME_DISC_WALKER_ENVELOPE_BOUND.md reproduce to the unit. Rules DBs match WalkerDoctrine §1/§2 on every resident.
+
+| resident (rules) | ACMV | ELEC | PLB | FP | chainSegs | tubes |
+|---|---|---|---|---|---|---|
+| SampleHouse (duplex) | 4 / 4 bound | 28 / 17 | 11 / 0 | 17 / 16 | 0 (bridge silently empty) | 0 |
+| Duplex (duplex, schedule path) | 19 | 102 | 18 | 46 / 29 | 0 (bridge never reached) | 0 |
+| SampleCastle (duplex) | 12 / 12 | 270 / 269 | 84 / 0 | 126 / 125 | **32** (routePattern, CW 10 + SP 22), refused 32/32 for signing | 32 |
+| HHS (terminal) | 1368 / 196 | 722 / 12 | 426 / 0 | 721 / 118 | 0 | 0 |
+| Clinic (terminal) | 938 / 771 | 406 / 140 | 605 / 0 | 751 / 236 | 0 | 0 |
+| HospitalGarage (terminal) | 4007 / 0 | 2756 / 49 | 3226 / 0 | 3310 / 143 | 0 | 0 |
+| Hospital (terminal) | 5126 / 1510 | 3190 / 192 | 4036 / 0 | 4428 / 662 | 0 | 0 |
+| Terminal (terminal) | 1375 / 407 | 896 / 110 | 969 / 0 | 1102 / 257 | 0 | 0 |
+
+(Cells are placed / host-bound. The complex residents also walk STR 264–2,252 and roof 10,584–47,526 — see L7.)
+Existing witnesses on origin/main: W-E2E-WALK 8/8 · W-E2E-WALK-ALL 13/13 · W-E2E-STR-REWALK-COMMIT 9/9 ·
+W-MODELLER-DISC-WALK 8/8 · W-MEP-ROUTE-RENDER 12/12 · W-DISC-DENSITY 8/8 (needs the gitignored
+`Terminal_arcstr_proof.db`; ELEC still 2.11× over, row 23) · W-ROUTE-PATTERN-BRIDGE **6/4** · W-ROUTER-NNCHAIN **3/5**.
+The probe scripts were session scratch, not committed. That is why L0 exists.
+
+### Corrections this evidence makes elsewhere (made here; the other files are left as-is, pointed to)
+- **Row 6 is re-framed.** It is not "Terminal serves 0 MEP": that 0 is the input. It is now "generated routing is
+  unreachable on the production walk path, and no generated network is ever signed" = lanes L1-L3. *Done when:* a real
+  user Walk on Terminal AND Duplex renders ≥ 1 routed PLB run that is also in the signed op-log.
+- **09-21 trap "playwright is NOT installed" is WRONG.** It is at `~/bim-ootb/tests/node_modules/playwright` (1.59.1).
+  Witnesses with a bare `require('playwright')` need `NODE_PATH=~/bim-ootb/tests/node_modules`.
+- **`prompts/Modeller/DISC_Walker/` (26 files) is now harvested.** Stale claims found: RESUME_MODELLER_WALK_SUBSTRATE
+  "Duplex 0→55, chainSegs unchanged after M2" (bisect: 55→34→0); RESUME_MEP_SAMPLECASTLE "SC 2372 ARC envelopes baked in
+  mep_rw.db" (it has 0; the 2,372 come from the building db); RESUME_TERMINAL_RULE_MINING's "124 rows / 47 avoidance"
+  (now 37 / 10) and its Terminal-rules-on-houses model (contradicted by WalkerDoctrine, and the doctrine wins);
+  SPEC_MESH_FIT_GRAFT / SPEC_SEAM_HEALING code lives only on unmerged feature branches.
+
+## ▶ §SWEEP 2026-09-15 — the re-verify sweep §RESUME ordered, DONE. All 34 rows re-marked against
+## bim-ootb `origin/main` @ `3e8c6be2` by grep/sqlite, plus 4 witnesses actually RUN. **Rows 24 and 28 were
+## then CLOSED the same day by bim-ootb #1738 — see their rows.** Read this table,
+## not the 2026-07-30 status column below it — where they disagree, this one is the measurement.
+
+**Method, so the next session can falsify any line here:** every verdict below names either a file:line on
+`origin/main`, a `sqlite3` count off the SHIPPED resident DB, a live `curl` + content-hash, or a witness
+run with its own PASS/FAIL line. No verdict rests on a code comment (two comments turned out to be wrong —
+rows 28 and 35). Witnesses run through `modeller/tests/e2e_harness.js`, which resolves puppeteer 24.42.0
+out of `~/bim-compiler/node_modules` — no install needed, and **"needs a browser" was not a reason to skip
+any of this.**
+
+### CHANGED ROWS — the 8 that moved. Everything not listed here is unchanged from 2026-07-30.
+
+| # | 2026-07-30 | 2026-09-15 verdict | the evidence |
+|---|---|---|---|
+| 19 | verified-open | ✅ **CLOSED** | `move-gizmo.png` was recaptured in bim-compiler **#73** (2026-08-07). Verified where the user sees it, not on master: `GET https://red1oon.github.io/BIMCompiler/img/modeller/move-gizmo.png` → HTTP 200, **423,928 B**, content sha1 **`22a794f4df215ec50231aa642b904303f72d4006`** == the `origin/master` blob. A 200 alone would not have been evidence (§PRIME LESSON) — the hash is. |
+| 32 | verified-open (RED on main) | ✅ **CLOSED** | **#1704** (2026-09-10) routed soft-delete through `modeller_history.js`'s tree. RAN it: `W-E2E-DELETE: 8 PASS / 0 FAIL`, **D4 green** (`len 195→195 meshFid175=0`). The witness's own D4 header now records the supersession. |
+| 23 | verified-open (D3 drift) | ✅ **the named defect is FIXED — RE-POINT the row** | RAN `witness_disc_density.js`: `§DW-DENSITY-TE: 8 PASS / 0 FAIL`, **D3 ENVELOPE = 100% on all four** (PLB 26/26, ELEC 1754/1754, FP 996/996, ACMV 1444/1444) against the row's 94.3 / 92.0 / 94.8. **But the witness prints a DIFFERENT live finding it does not fail on:** `⚠ FINDING ELEC over-count 1754 vs real 833 = 2.11× — density-transfer drift (ARC footprint ≠ disc coverage area)`. That is the open item now; the D3 wording is dead. |
+| 24 | ✅ **CLOSED 2026-09-18 — see §SWEEP.** Root cause `e2e_harness.js:349` `process.exit()`; fixed in bim-ootb #1738 (§MULTIRUN). `§SMOKE-ALL runs=2/2`, SampleCastle was never broken | ✅ **ROOT-CAUSED AND FIXED** — bim-ootb **#1738** | Reproduced exactly: `smoke_arc_only.js` prints Duplex (`meshCount=196`, 2 PASS / 0 FAIL) and **exits 0** with the SampleCastle iteration never running. Cause: **`modeller/tests/e2e_harness.js:349`** — `runE2E` ends with `process.exit(fail ? 1 : 0)`, so the first `await runE2E(...)` never returns. Nothing is wrong with SampleCastle. **Generalised trap: ANY witness file that calls `runE2E` more than once is silently single-run and still exits 0.** `smoke_arc_only.js` is the only such caller today. **FIXED in #1738 (§MULTIRUN):** additive `opts.noExit` makes `runE2E` resolve with `{name, pass, fail}`; the exit stays the default so every single-run witness is byte-unchanged (regression-checked: green still exits 0, red still exits 1). `smoke_arc_only.js` now tallies both runs and refuses with exit 1 if one was skipped — `§SMOKE-ALL runs=2/2 4 PASS / 0 FAIL`. **SampleCastle was never broken**: `meshCount=3290`, 2/0. |
+| 34 | verified-open ("NEXT SESSION START HERE") | ⛔ **ANSWERED — and it splits in two, one of them bigger than the question** | **(a) IFC export CANNOT leak an anchor.** `bonsai_ifc.js` `build()` handles exactly three op types — `GEOM_EXTRUDE_POLY` (:112), `GEOM_CUT` (:123), `GEOM_ARRAY` (:142). Anchors are `GEOM_INSERT` (`arc_editable.js:227`) → never reached. **(b) …but so is EVERY ARC-seeded element** (`arc_editable.js:342` is also `GEOM_INSERT`), so an IFC export of an opened resident exports **none of the seed**. That is a far larger finding than the anchor question and it is now row 36. **(c) Save / Native .db DOES carry anchors, by construction.** `modeller.html:3068` — `exportDb` = `await O.db.export()`, a raw byte dump of the whole signed op-log DB, zero filtering; `runSave()` calls that same writer (`modeller.html:2908`). Grep for `anchor` across `sdg_save.js` + `save_catalog.js` + the save path: **zero hits**. `saveModelDb` named in the row **does not exist** — the path is `runSave() → Bonsai.exportDb()`. Whether (c) is a leak is a real call, not a bug report: the anchors are signed ops tagged `anchorOnly:true` / `provenance:'void_anchor'` and re-open as invisible anchors, so a "full-fidelity" dump arguably SHOULD carry them. **Either way it is unwitnessed.** |
+| 28 | verified-open (contradiction) | ✅ **DOES NOT REPRODUCE — CLOSED with a guard** (bim-ootb **#1738**) | New witness `witness_arc_3axis_rotation.js` (W-ARC-3AXIS), run on the FULL population of the shipped `SampleCastle_ARC.db`: `§ARC3AXIS-TILTED {n:293, real:293, seeded:293, pre:63, applied:230, dropped:0, other:0}` against a control of `§ARC3AXIS-FLAT {n:2405, real:2354, seeded:0, pre:2354, dropped:0}`. All 293 carry `placement.rotX/rotY` in their `GEOM_INSERT`; **230 genuinely need the rotation and get it** (their pre-placement mesh extent differs from their authored world AABB); 63 are already world-aligned; **0 dropped**. The 2026-07-10 finding predates **§GEO-SERVED (#1090)** — before that the Modeller drew bounding boxes, and a box has no orientation to lose. RED-first: neutering `place()`'s `pl.rotX \|\| pl.rotY` branch flips exactly 230 to dropped and takes R4+R5 RED (exit 1), control untouched. ⚠ **A WRONG TEST WAS TRIED FIRST AND LOOKED CONCLUSIVE** — comparing the rendered world AABB against `element_transforms.bbox_*` proves nothing, because `extractIFCtoDB.py:181` defines those columns AS the world AABB; the discriminating quantity is the PRE-PLACEMENT mesh bbox. That near-miss is written into the witness header so it is not repeated. `arc_editable.js`'s false comment ("0 non-zero rotation_x/rotation_y rows") corrected in the same PR: it is 293, all `rotation_y = ±π/2` exactly, across IfcCovering 125 · IfcWindow 80 · IfcWall 32 · IfcDoor 28 · IfcWallStandardCase 21 · IfcRailing 7. |
+| 12 | verified-open | verified-open — **and its blast radius grew** | `rel_fills_host` ships as a SQL patch, never in the binary (so sqlite on `*_ARC.db` says "no table" for all 8 — that is the wrong instrument). Real census of `modeller/patches/*_ARC.db.sql`: **Duplex 54 · SampleCastle 83 · SampleHouse 11 mentions; Clinic, Garage, HHS, Hospital, Terminal = 0.** Exactly the five the row named. **New consequence the row predates:** `dagevu_engine.js:62` builds every `HostFillEdge` from a REAL `rel_fills_host` row, so **#1706's anchor-by-default engine — the headline of the whole DAGeVu arc — is inert on 5 of the 8 residents.** |
+| 10 | re-measure | **RE-MEASURED (local only)** | RAN `witness_e2e_terminal_open.js`: `7 PASS / 0 FAIL`, **`§OPEN openMs=20592`**, 35,552 ARC elements seeded exactly, `verifyChain ok len=35552` in 1,176 ms. Signing is still a visible phase — 3 of the 8 distinct status lines are `signing 3000/13500/25500 of 35552`. ⚠ **This is headless-swiftshader on localhost. Do NOT set it against the old 14 s profile and call it a regression — different rig, and that is exactly the "hold every variable but one" trap §RESUME warns about. The LIVE number is still unmeasured**, and §RESUME's own rule says the live URL is where this has to be proven. |
+
+
+### §ROW-12 FOLLOW-THROUGH — two things worth carrying forward (2026-09-18)
+
+**Garage's source was ambiguous and the ambiguity was RESOLVED BY MEASUREMENT, not by picking.** Its
+recorded `source_file` (`HospitalGarage_ARC.ifc`) is not on disk. Two candidates matched 5/5 GUIDs —
+`HospitalGarage_IFC4.ifc` and `HospitalGarage_IFC2x3.ifc` — and they produce DIFFERENT `opening_guid`s, so
+picking one blind would have been a coin flip presented as a fact. The 36 FILLED `host|filling` pairs, the
+only ones the engine rides, are byte-identical across both schemas, so the choice is immaterial *for the
+ride*. If anything ever needs `opening_guid` itself, this is unresolved and must be settled first.
+
+**The witness raced, and it took two wrong conditions to get right — worth knowing before writing the next
+multi-building witness.** `__dwName` flips at the START of an open, but `__arcFidByGuid` is rebuilt LATER,
+in the geo-fetch continuation. So "the name matches and the bridge stopped changing" is satisfied by the
+PREVIOUS building's untouched bridge, silently: the first re-run against merged main reported Hospital
+`rideable=0` against an expected 506, with `bridge=1950` — Clinic's size. The data was correct the whole
+time. The fix is to NULL `__arcFidByGuid`/`swXEdges` before opening and wait for repopulation, so a
+non-empty bridge is necessarily this building's (bim-ootb #1750). **Any witness that opens more than one
+resident needs this; a fixed sleep will pass locally and lie later.**
+
+### §SWEEP FOLLOW-THROUGH 2026-09-18 — what is actually left, ranked
+
+Rows 19, 23, 24, 28, 32 and 35 are now marked closed IN THE TABLE ITSELF, not just here — a row that
+still reads `verified-open` after being closed is the same stale-claim trap this file exists to kill.
+
+**The largest genuinely-open item is row 36, and it was found by accident.** IFC export handles only
+`GEOM_EXTRUDE_POLY`/`GEOM_CUT`/`GEOM_ARRAY`; every ARC-seeded element is a `GEOM_INSERT`, so exporting an
+opened resident emits **none of the building**. Nobody has ever reported it, which suggests nobody has
+tried the feature on a resident. Ranked above the rest because it is a headline capability that silently
+produces an empty file.
+
+**Row 12 is the second, and its blast radius grew:** `rel_fills_host` ships for Duplex/SampleCastle/
+SampleHouse only, and `dagevu_engine.js:62` builds every `HostFillEdge` from a real row — so **#1706's
+anchor-by-default engine, the headline of the whole DAGeVu arc, is inert on 5 of the 8 residents.**
+
+**Two threads §XEDGE-GEOWIRE (bim-ootb #1744) opened and did not close:**
+- **The residual 11.** G4 is honestly RED at 11 of 12,983 on SampleCastle, deliberately not relaxed.
+  Two suspects, unmeasured apart: `_readBoxes`' `rx/ry` guard (whose stated premise is the same false
+  claim corrected in #1738 — 293 such rows exist, so the guard fires on real data and the 3-axis path it
+  distrusts is now itself witnessed, making it probably liftable), and the 1,301 of 3,225 elements with
+  no resolvable blob.
+- **Datums 802 → 657 on SampleCastle.** Plausibly correct — anchor-displaced faces were manufacturing
+  false alignment clusters — but still UNVERIFIED as a *correction* rather than a new artifact.
+  ⚠ **RETRACTED 2026-09-21, the row-7 half of this claim was WRONG.** I wrote that it "bears directly on
+  row 7 because that grid is built from these datums". It is not: `str_walker.js` derives its OWN emergent
+  grid by 1D-clustering column centres and has ZERO references to `CrossEdges`/`swXEdges`. The two
+  derivations are unrelated and #1744 did not move row 7's baseline. Row 7 was re-measured anyway
+  (bim-ootb #1753) and the real finding is different — see row 7. The datum question itself stays open.
+
+**A sibling consumer of the same substrate defect is on record but unmeasured:** `scripts/compile_rooms.py`
+(Viewer room injection) reads `center_*`/`bbox_*` straight off `element_transforms` with no rotation and no
+blob resolution. Exposure is NOT uniform — `door_dims` reads extents only and is safe (934/934 correct);
+`storey_doors`/`storey_z_anchors`/stair footprints read positions and are exposed. See
+`SPATIAL_DEPENDENCY_GRAPH.md` §ANCHOR-SUBSTRATE-SIBLINGS. Measure before touching it.
+
+**Unchanged and still open:** 6 (Terminal 0 MEP), 7, 8, 9, 11, 13, 14, 22, 25. **Row 10 half-answered** —
+re-measured at `openMs=20592` on 35,552 elements, but LOCAL headless only; the live number §RESUME asks
+for is still unmeasured, and the old 14 s figure must not be diffed against it (different rig).
+**Blocked on the user, nothing built:** 15, 21, 26, 27, 29, 31. **Deferred by design:** 30.
+
+⚠ **Row 14's cited example does not reproduce** — Dining_Chair measures 0.443/0.427/**1.227** m, upright,
+not "z=0.14 lying on its side". The item stands; re-source the example or its witness is green on arrival.
+
+### NEW ROWS found by the sweep
+
+| # | obj | item | proof required | status |
+|---|---|---|---|---|
+| 35 | O13 | **The LIVE guide contradicts shipped behaviour — and the fix is NOT a plain deploy.** The published ModellerGuide says *"Hosted doors and windows **ride**, never distort"* (1 hit live; **0** hits of "ANCHORED by default") — but **#1706** (2026-09-11) made openings **anchor by default with ride opt-in**, the exact reverse. Master fixed the text in `2c232661c`. ⚠ **DO NOT just run `mkdocs gh-deploy` from master — it would take live pages OFFLINE.** Measured 2026-09-15: the site was deployed from **`fable/meshdb-livewire` @ `58e7f344a`**, NOT from master, and `58e7f344a` is **not an ancestor of master** — they are two partly-overlapping doc trees, not old-vs-new. Deploying master would delete **11** published files, including two public pages that are live and in the fable branch's `mkdocs.yml` nav today (both HTTP 200): `docs/SpatialCompilationPaper.md` (the academic paper, 735 lines) and `docs/4DGenerator.md` — neither has ever existed on master. Master would add 4 files (`internal/LAST_MILE_PROBLEM.md`, `internal/PROJECT_CHRONOLOGY.md`, `internal/VibeProgramming.md`, `glassbowl_data.db`). This is the same two-production-paths shape `LFS_QUOTA_AUDIT §6.1` already recorded | **a decision first — which branch owns the published site** — then reconcile the two doc trees onto it, deploy, and re-curl: assert "ANCHORED by default" present, "ride, never distort" gone, and `SpatialCompilationPaper`/`4DGenerator` still HTTP 200 | ✅ **DONE 2026-09-18.** Site consolidated onto master (BIMCompiler #106 — 3-way against the merge-base, zero conflicts, 11 fable-only files ported) and published via `scripts/safe_gh_deploy.sh` (NOT bare `mkdocs gh-deploy`, which CLAUDE.md bans). Guard PASS live=290 → new=292 superset; all 7 canaries 200. Verified live: "ANCHORED by default" 1 hit, "ride, never distort" 0 hits, `SpatialCompilationPaper`+`4DGenerator` still 200 |
+| 36 | O1/O8 | **IFC export ignores `GEOM_INSERT` entirely**, so exporting an opened resident emits nothing from the ARC seed (see row 34b). `bonsai_ifc.js` `build()` covers `GEOM_EXTRUDE_POLY`/`GEOM_CUT`/`GEOM_ARRAY` only; every seeded element is `GEOM_INSERT` (`arc_editable.js:342`) | open Duplex → Export ▸ IFC → count products in the emitted file vs the 196 seeded meshes; RED-first against current main | verified-open — found by the row-34 read, never previously stated |
+
+### ROWS RE-CONFIRMED UNCHANGED (spot-checked, no movement)
+
+- **✅ still shipped:** row 2 (`docs/ModellerGuide.md:164` "What a wall is made of" — **and live**: HTTP 200, 128,351 B, 3 hits) · rows 3 + 33 (Duplex `geoV: 6`, `str_walker_outliner.js:52`) · row 4 (§ANCHOR, 7 hits in `arc_editable.js`) · row 16 (`bonsai:refold`/`_paintSel`, 11 hits) · row 17 (`__ALL__`, 5 hits) · row 18 (`modeller.html:4095/4146/4150`).
+- **verified-open, unmoved:** row 5 (one §ONE-DISC-TAB hit at `modeller.html:4811`; no unification slice built) · row 6 (`Terminal_ARC.db` still served — 35,552 elements across 13 classes, **0** Pipe/Duct/Cable/Flow rows) · row 7 (`witness_str_into_arc.js:5` still cites RMSE 0.104 m) · row 8 (#1245's `witness_e2e_gridmove_roof.js` is roof grid RECOMPOSE — not the per-element plate walk this row asks for) · row 9 (`sdg_gate.js:106` still calls apply "a future accept-gated op") · row 11 (`arc_editable.js:27-31` — colour stays the cosmetic PALETTE, only alpha recovered) · row 13 (`modeller.html:424` and `:1036` still name the un-vendored EffectComposer) · row 25 (no BCF import, no PBR texture code).
+- **row 15** — the figures check out: `library/component_library.db` is **220 MB** with `component_definitions` = `component_geometries` = **23,888** rows, and there is still no `createDbWorker` anywhere in `modeller/`. ⛔ still the user's hosting call (GH vs OCI).
+- **row 22 splits three ways:** one-click revert of a RED — not found, open. UBBL named checks — **partially shipped**, `sdg_gate.js:139-154` implements By-Law 42 (area ≥ 6.5 m², headroom ≥ 2.5 m) but the file itself marks it `STATIC, not part of evaluate()'s delta contract`. rtree prune — `cross_edges.js:38` replaced the Python rtree query, but `disc_walker.js:929` still records that Terminal has no `elements_rtree` and falls back to the raw unverified centre; open.
+- **row 30** — still dead code (`bonsai_gridmove.js:166` hardcodes `ifcClass: 'IfcWall'`, so `isRoof` is always false). ⚠ **but it is now a one-liner**: `classByFid` is computed and used as a filter nine lines earlier (`:157`) — the real class is in hand at the emit site and thrown away. Still needs its own design pass; noting only that the blocker named in `GRID_ROTATION_GUARD.md §8` has dissolved.
+- **⛔ still blocked on the user, nothing built:** rows 21, 26, 27, 29, 31. Greps for `siblingCluster` / external-IFC import / `DUAL_MODEL` return zero hits in `modeller/`.
+- **row 14** — the item is real (no axis-permutation bake in `scripts/extract_dagevu_catalog.py`) but ⚠ **its cited example no longer reproduces**: Dining_Chair (hash `5e4c8c071b267e91`) measures **0.443 / 0.427 / 1.227 m** in `viewer/dagevu_geometries.json` — tallest axis IS z, upright. The row's "z=0.14, lying on its side" is stale. Re-source the example from a part that still fails before writing the `tallest-axis == h` witness, or the witness will be green on arrival and prove nothing.
+
+## 📋 TRIAGE — the 15 files, 3,742 lines total. Consolidation rule: this MASTER owns the OPEN LIST and
+## the objectives; each file keeps its own history and detail. **Do not delete any of them.**
+
+| file | lines | owns | first action for the study session |
+|---|---|---|---|
+| `RESUME_MODELLER_LOD400_REAL_GEOMETRY.md` | 599 | O1, O2 — geometry truth, the envelope defect, §GEO-SERVED history | its `§START HERE` + `§LOD400-ENVELOPE` are current; harvest OPEN items 1–6 |
+| `RESUME_GRAPH_MODELLER_INTEGRATION.md` | 398 | O10 — graph/cross-edges into authoring | harvest open items |
+| `MODELLER_BOM_CATALOG_SPEC.md` | 393 | O7 — real catalog INSERT | check whether the 3-component fixture still ships |
+| `RESUME_MODELLER_GUIDE_SCREENSHOT_FIX.md` | 376 | O13 — guide screenshots + the old "geometry hell" thread | ⚠ its geometry-hell verdict is SUPERSEDED by §LOD400-ENVELOPE |
+| `RESUME_MODELLER_TERMINAL_LOAD_LOD400.md` | 309 | O11 — open speed, roof/IfcPlate | re-measure at real Terminal scale, live |
+| `RESUME_MODELLER_UX_OUTLINER_PILL.md` | 236 | O3 — one-surface UX | the 3-surface unification was DESCOPED, not shipped — decide |
+| `MODELLER_RENDER_MATERIAL_PARITY.md` | 229 | O5 — material | glass opacity DONE; reflection/grain/roughness/lights NOT ported |
+| `RESUME_MODELLER_COMPETITIVE_POLISH.md` | 208 | O14 — polish research (design only, no code) | ~11 quick wins already identified; rank them |
+| `MODELLER_DIRECT_MANIPULATION.md` | 184 | O4 — the manipulation core | spine reported DONE; verify on the LIVE site |
+| `MODELLER_ZOOM_TO_SELECTION.md` | 148 | O12 — camera parity | small, well-specified |
+| `RESUME_MODELLER_ARC_ANCHOR_PLACEMENT.md` | 139 | O6 — anchor semantics | verify the flip actually shipped |
+| `RESUME_MODELLER_POLISH.md` | 98 | O4 follow-ups | harvest |
+| `RESUME_MODELLER_P3.md` | 87 | O4 multi-select | reported fully ✅ — confirm, then retire to a pointer |
+| `RESUME_MODELLER_CONFORMITY_GATE.md` | 77 | O9 — RED/ORANGE gate | harvest |
+| `MODELLER_SAVE_COMPLETEIT.md` | 61 | O8 — Save semantics | harvest |
+| dir `prompts/Modeller/` | — | `COMPETITIVE_FREECAD_INTEROP.md`, `DISC_Walker/` | read, fold pointers in here |
+
+### O15 — the GRID family, added 2026-07-30 (reviewer gap: the first harvest swept only `MODELLER_*`/
+### `RESUME_MODELLER_*` filenames, so 10 files / 1,613 lines covering the Modeller's PRIMARY HANDLE were
+### never triaged. The grid is how a user edits the building; it cannot be a single row in the queue.)
+
+| file | lines | owns | first action |
+|---|---|---|---|
+| `GRID_ROTATION_GUARD.md` | 445 | rotated-bay correctness — the deepest of the family (20 done-marks) | verify the guard shipped, then harvest its 5 remaining |
+| `GRID_ROTATED_SCALE_HARDENING.md` | 260 | scale hardening in `bonsai_kernel_worker.js` + its own witness | mostly ✅ — confirm, retire to a pointer if so |
+| `GRID_KINEMATICS_SANDBOX_PROOF.md` | 233 | the 3D authoring-grid system proof (`bonsai_grid.js`, `grid_kinematics.js`) | this is the doctrine file for O15 — read FIRST |
+| `CONSTRUCTION_GRID_BOM_DUAL_MODEL.md` | 162 | **grid ⊗ BOM as ONE authoring substrate** — 6 open, 0 done | spec-only, never built; decide if it is still the intended architecture |
+| `GRID_PREDRAG_PREVIEW_SAVE_COMPLETEIT.md` | 151 | master design dialogue (reference only) — feeds O8 + pre-drag preview | reference; do not build from it directly |
+| `GRID_SMART_ELEMENT_SCOPE.md` | 136 | which elements a drag legitimately takes with it | harvest — 10 open |
+| `GRID_CLEAR_STATE_LEAK_FIX_ROUND2.md` | 100 | state leaking across a grid clear, round 2 | claims ✅ 2026-07-04 with "PR TBD" — **verify it actually landed** |
+| `GRID_CLEAR_STATE_LEAK_FIX.md` | 72 | round 1 of the same | superseded by round 2 — confirm, then pointer |
+| `GRID_PREDRAG_GREENORANGE_PREVIEW.md` | 54 | green/orange pre-drag preview | states shipped — confirm |
+| plus queue row 7 | — | 🟥 the grid-lock crux, 0.104 m residual | already ranked; its own heavy session |
+
+**Harvest rule for these, same as before:** verify against shipped code before listing anything as open —
+two of these files claim DONE with no PR reference, which is exactly the stale-claim shape the first pass
+found 11 of. Add the surviving rows to §OPEN LIST tagged `O15`.
+**✅ HARVESTED 2026-07-30 (same day):** surviving rows = **28–31** in §OPEN LIST. Everything else in this
+table verified SHIPPED against origin/main — including both suspect ✅s ("PR TBD" landed; tilt-guard merged
+as PR #722 squash) — see the O15 stale-claims block. The one contradiction finding: row 28 (code present,
+live measurement says inert).
+
+### §2D-AND-PDF — the vision question, answered 2026-07-30 (user: *"Vision from there on can we do 2D
+### professional drawing exporting to PDF?"*)
+
+**Recorded position (`[[project_2d_views_roadmap]]`), unchanged:** *"The 2D views ARE the architectural
+drawings. Full-screen + print-screen replaces export for now… No DXF/PDF export needed yet."* So PDF is a
+**deliberate deferral, not a missing capability**, and the roadmap deliberately aims PAST export:
+
+> *"End state: drag grid lines → write Δ to DB (like DXFSyncVerb) → recompile building → RouteWalker
+> recomputes MEP. This is the BIM Designer Browser round-trip: 2D view is both output AND input surface."*
+
+That is the same handle as O15 seen in plan. **O15 and O16 are one mechanism, two views — do not build
+them as separate features.**
+
+**Substrate that already exists** (verify each before assuming, per §PRIME LESSON): orthographic
+elevations F/B/L/R, cross-sections showing slab/ceiling/roof heights, storey markers from
+`detectStoreys()` at real Z, subtle gridlines with click-a-bay highlight (`viewer/elevation.js`).
+Requirements already fixed by the roadmap: an elevation must flatten **ALL** geometry onto the view plane
+(no empty spaces), and stairs must read from every side like a real drawing.
+
+**⛔ NOT an objective until the user says so.** Professional PDF sheets = sheet frame + titleblock + real
+scale + dimension strings + line-weight hierarchy — a genuinely new lane, not a small addition, and it
+would be the first thing this product exports for print. Do NOT start it off this file. If greenlit it
+becomes O17 with its own spec; until then the answer to "can we?" is **yes, and the 2D substrate is
+already there — but the recorded priority is the round-trip, not the printout.**
+
+## 🚚 THE DISPATCH — model allocation, stated honestly
+Per `[[feedback_model_allocation_mastermind_vs_execution]]`:
+- **Fable5 — YES for the wide mechanical pass, and it is the right tool for it.** Reading 3,742 lines
+  across 15 files, extracting every open item verbatim with its file + section, de-duplicating,
+  detecting claims that contradict shipped code, and filling in §OPEN LIST below. Long-context,
+  mechanical, high-volume, fully specified. Fable5 does NOT write memory files.
+- **Sonnet — required for the architecture calls**, of which at least three are already known and
+  cannot be delegated to a mechanical pass: (a) §LOD400-ENVELOPE's one-mesh-per-element vs N-sub-instances
+  decision; (b) whether the descoped 3-surface Outliner unification is still wanted; (c) whether a
+  void-consumed host becomes a non-rendered logical anchor.
+- **The user's own call** on anything that changes what the product IS, not how it is built.
+
+**Sequence:** Fable5 harvest → §OPEN LIST filled and ranked → Sonnet takes the 3 calls → Fable5 builds
+the mechanical items to zero → each item marked `✅ DONE (witness)` or `⛔ BLOCKED: <the one question>`.
+
+## 📌 §OPEN LIST — FILLED 2026-07-30 (Fable5 harvest, all 15 files + `prompts/Modeller/`, every row
+## verified against bim-ootb `origin/main` by grep/sqlite — not carried forward from prose)
+Format, one row per item, ranked most-blocking first:
+
+`| # | objective | item, in one plain line | source file §section | proof required | status |`
+
+| # | obj | item | source | proof required | status |
+|---|---|---|---|---|---|
+| 1 | O2 | ⛔ ARCH CALL (a): layered-wall representation — N sub-instances per layer vs ONE layered mesh + per-layer index (file recommends b) | `RESUME_MODELLER_LOD400_REAL_GEOMETRY.md §LOD400-DISPATCH` step 2 | the choice stated in one line, recorded in that file | ✅ CALL MADE 2026-07-30 — **(b) one layered mesh + `component_geometry_layers` index**, recorded in the source file §LOD400-DISPATCH; row 3 unblocked |
+| 2 | O2 | the plain-English "what a wall is made of" guide subsection — the user's PRIMARY asked-for deliverable, [[feedback_terse]] binding | same, step 1 | subsection in `docs/ModellerGuide.md` (zero "layer" hits there today) | ✅ DONE 2026-07-30 — "What a wall is made of" committed after §Realistic glass; deploy via `safe_gh_deploy.sh` post-merge |
+| 3 | O2 | §LOD400-LAYERS-REAL: slice the authored envelope at authored layer thicknesses; ship layers+`surface_styles` to residents (patch + self-heal loader); then the Modeller half of the gate refuses envelopes | same, §THE FIX items 2–3 | `witness_lod400_envelope.py` gate GREEN; 7-layer wall `2O2Fr$t4X7Zf8NOew3FNbT` renders 7 slabs summing to authored total; falsified by removing one layer row | ✅ extractor half DONE 2026-07-30 (PR #57 merged; W-LOD400-ENVELOPE **12/12 exit 0 on Duplex, independently re-run by the orchestrator**, refusals: DX 0, SC 1 honest `sporenkap` pitched-roof → SC still exits 1 by design). ✅ **FULLY DONE 2026-07-30 — residents half shipped (bim-compiler PR #59 + bim-ootb PR #1096, both MERGED):** layer tables → `patches/Duplex_ARC.db.sql` self-heal; rebuilt `Duplex_geo.db` (layered buffers under the EXISTING hashes via per-guid measured change-of-basis — fresh hashes match 0/155 shipped, see the §LOD400-LAYERS-RESIDENTS record) uploaded to OCI + byte-verified live; `arc_editable.js` §LAYER-GATE refusal armed (schema-detected, Duplex only; SC untouched by design); geoV 3→4, sw v40→v41; W-E2E-LAYERS-RESIDENTS **8/8 against the LIVE geo URL** (party wall 124 tris / 7 rows Σ0.550 m / slabs 16-41-193-50-193 mm; falsification fires; unpatched residents byte-identical). Per-layer render COLOR deliberately not wired (needs face-group materials through the fold payload — own slice; data already ships). ⚠ **WATCHDOG CORRECTION 2026-07-30 (live-queried): the party wall renders 5 slabs, NOT 7** — layers 5-6 (Metal Stud 41mm, outer Plasterboard 16mm) have `face_count=0`, `face_start=124` = past the buffer end. 4 empty rows / 229 total, on 2 of 71 walls (both 7-layer, both opening-cut). The witness was BLIND BY CONSTRUCTION: thickness-sum (0.550) and face-count-sum (124) both reconcile while two layers are missing — a green computed over the wrong quantity, the same shape as §PRIME LESSON. → row 33 |
+| 4 | O1 | ⛔ ARCH CALL (c): should a VOID-CONSUMED host become a non-rendered logical anchor (SC `stretchRide` reach 9/74 because 65/71 hosts are void-consumed) | `RESUME_MODELLER_LOD400_REAL_GEOMETRY.md §START HERE` OPEN 1 | doctrine analysis + recommendation recorded; **user's word before any build** | ✅ DONE (witness) 2026-07-30 — BOTH halves merged. Extractor: PR #58 (W-VOID-ANCHOR-EXTRACT 7/7, RED-falsified; SC patch independently verified: 65 anchors, instances unchanged 3225). bim-ootb: PR #1095 (W-E2E-VOID-ANCHOR 19/19, RED-first baseline committed; **reach 9/74 → 74/74**, rider dx == host delta exactly, filling mesh moved rigidly; guardrail proven surface-by-surface: visible 3225=3225, Outliner 3342/3418 identical, pick rays hit-for-hit identical through 8 anchor meshes, gmAudit/§SAVE_BASELINE/§XEDGE-ALL identical; one honest non-masked count: commitSeedGroup ops=3290, anchors named by §ANCHOR lines; CACHE_VERSION v39→v40) |
+| 5 | O3 | ⛔ ARCH CALL (b): the descoped 3-surface Outliner unification — ARC tree + STR Walker tab still separate on main | `RESUME_MODELLER_UX_OUTLINER_PILL.md` + LOD400 §NIGHT 3 | re-scope verdict recorded (still wanted? safe incremental path?) | ✅ CALL MADE 2026-07-30 — unify INCREMENTALLY, 6 slices via the proven §ONE-DISC-TAB wrap, recorded in `RESUME_MODELLER_UX_OUTLINER_PILL.md`; slices 1-2 buildable now, no user decision load-bearing |
+| 6 | O10 | ⚠ RE-FRAMED 2026-09-24 → §STRATEGY L1-L3 (the 0 MEP is the INPUT; the gap is routing + signing). Original: §8E-3 substrate gap: the shipped "Open Terminal" resident (`Terminal_ARC.db`) is ARC-only, 0 MEP — a real user's walk renders no routed network; the witness sidesteps via `Terminal_meta.db` | `RESUME_GRAPH_MODELLER_INTEGRATION.md` §DONE 2026-07-11 finding 1 | routed tubes render on the REAL user open path (or the gap recorded as accepted) | verified-open — RESIDENTS still serve `Terminal_ARC.db` |
+| 7 | O10/O3 | grid-lock-to-ARC/STR crux — 0.104 m RMSE baseline residual on the emergent grid; prerequisite for RosettaStone-through-grid + clean fold | `RESUME_MODELLER_UX_OUTLINER_PILL.md` 🟥 | its own HEAVY investigation session, per-axis measured findings | **RE-MEASURED 2026-09-21 — bim-ootb #1753, W-ROW7-GRID-BASELINE 5/5.** The baseline is NOT stale, but the shipped measurement path UNDER-REPORTS it. On `Terminal_arcstr_proof.db` (158 columns, geometry 158/158, same metric as `witness_green_report.js:57-61`): **anchor centres → colRMS 0.0939 m; true mesh centres → 0.1039 m.** The recorded 0.104 matches the CORRECTED figure to 3 dp, not the shipped path's 0.0939 — correcting the substrate makes the residual **worse by 10.0 mm**, i.e. the anchor defect was FLATTERING it. Grid topology is unaffected (18×10 either way), so this is a residual story, not a grid-shape one. Cause: `str_walker_bridge.js:22/38/50` reads `center_x/y` = the placement ANCHOR; the offset VARIES per column (p50 19.7 mm, p90 148.1 mm, max 225.6 mm on 0.75 m columns), so it does not cancel even though the grid is derived from the same centres it measures. **Before the heavy session starts it must decide WHICH number it is chasing.** Still verified-open as a defect; the baseline question is closed |
+| 8 | O10 | roof plates walked PER-ELEMENT on the measured pattern (user accepted 1.3% count err; gate = positional) — also the cadence source that tightens #7 | same 🟧 | plate-centre spacing uniformity measured; per-element pass-bar RMS sub-metre | verified-open |
+| 9 | O10 | backprop APPLY: accept-gated hop-by-hop application of ORANGE suggestions (flagging shipped #647; applying not built) | `RESUME_GRAPH_MODELLER_INTEGRATION.md` §USEFUL-DIFF 2 + `sdg_gate.js:106` | one accepted ORANGE fires one signed op, one hop, witnessed | verified-open (partially shipped) |
+| 10 | O11 | Terminal open speed: staged pre-sealed rows + incremental `sealFrom` HAVE shipped since the 14 s profile — re-measure on the LIVE URL, then decide if Candidate C (batch-sign bulk classes) is still needed | `RESUME_MODELLER_TERMINAL_LOAD_LOD400.md` ⛔ signing | live `§STAT-TRACE` numbers on the real URL | re-measure — `kernel_ops.js:210/404` supersedes the old profile |
+| 11 | O5 | full colour-parity: Modeller still paints the cosmetic PALETTE; real `material_rgba` RGB unused (only alpha recovered) | `MODELLER_RENDER_MATERIAL_PARITY.md` §Still-open | real per-element colour, before/after on Duplex + HHS glazing, witness | verified-open — `arc_editable.js:30-31` says so in its own comment |
+| 12 | O1 | `rel_fills_host` missing on ALL five new residents (Clinic/Hospital/HHS/Garage/Terminal); the fresh `Clinic_extracted.db` ALSO lacks the table | LOD400 §START HERE OPEN 2 | `gen_rel_fills_host_patch.py` per building once its source IFC is locatable; guide Grid-Stretch sentence extended | ✅ **DONE 2026-09-18 — bim-ootb #1749 + #1750.** All five sources WERE locatable, each identified by the DB's own `project_metadata.source_file` rather than a filename guess. Recovered verbatim via the existing `gen_rel_fills_host_patch.py`: **HHS 218 edges / 99 rideable · Clinic 403 / 302 · Hospital 665 / 506 · Garage 220 / 36** — 943 new rideable host↔filling edges, every one matching its generator-predicted reach EXACTLY on the live scene (Duplex, for scale, is 36/38). **Terminal is deliberately NOT patched:** its source `TerminalMerged.ifc` (567 MB, identified by 5/5 GUID match) declares ZERO `IfcRelVoidsElement`/`IfcRelFillsElement` — the author never authored a void/fill chain, so the generator refused to write a file rather than invent one. That is a SOURCE DATA GAP, asserted in W-RFH-RESIDENTS F4 so nobody 'fixes' it by fabricating edges. So §DAGEVU's anchor/ride now works on **7 of 8 residents**, with the 8th explained by its own data. Witness W-RFH-RESIDENTS 15/15, RED-first |
+| 13 | O14 | ~~SSAO + OutlinePass selection — blocked on vendoring EffectComposer~~ **RE-SCOPED 2026-09-30 (§ROW13-RESCOPE below): ambient occlusion = reuse the Viewer's Alt+G N8AO path; OutlinePass dropped** | `RESUME_MODELLER_COMPETITIVE_POLISH.md` §NEEDS-DESIGN 6/7 | lazy N8AO in the Modeller behind the same key + witness | verified-open, **not blocked but PARKED** (CORE BEFORE LOOKS, 2026-09-30) — see §ROW13-RESCOPE |
+| 14 | O7 | per-mesh furniture orientation normalize-at-extraction (metadata lies: Dining_Chair z=0.14, FURN_DESK z=2.0) | `MODELLER_BOM_CATALOG_SPEC.md` §ALSO QUEUED | bake axis-permutation into vertices; witness tallest-axis==h | verified-open — no bake code in `extract_dagevu_catalog.py` |
+| 15 | O7 | full 23,888-part library via httpvfs range-load — ⛔ BLOCKED: **where does the 220 MB `component_library.db` live (GH vs OCI)? user's call** | same §BUILD LEGS L1–L3 + §OPEN | W-LIBDB-RANGE: bytes-read ≪ 220 MB | verified-open — no `createDbWorker` anywhere in `modeller/` |
+| 16 | O1 | §SEL-TINT-REFOLD: an authoritative re-fold drops the selection tint while `_selSet` still holds the mesh | LOD400 §START HERE OPEN 4 | tint survives cut/undo re-fold, witnessed | ✅ DONE 2026-07-30 (bim-ootb PR #1094, MERGED + LIVE-verified): `bonsai:refold` event + `_paintSel` repaint at the true choke point (+ shadow-flag re-apply, same root cause); witness `witness_e2e_sel_tint_refold.js` proven RED on unmodified main first, 9/9 with fix; W-E2E-CUT C6 now pixel-EXACT |
+| 17 | O1 | Walk-ALL row reuses the singular tooltip | LOD400 §START HERE OPEN 3 | one string | ✅ DONE 2026-07-30 (PR #1094, LIVE-verified byte-fetch): conditional on `__ALL__` row; W-E2E-WALK-ALL A9 asserts both rendered titles |
+| 18 | O1 | Terminal-scale proxy-mode downgrade silent to the user | LOD400 §START HERE OPEN 5 | toast/badge on the batch-hold fallback | ✅ DONE 2026-07-30 (PR #1094): once-per-run toast via existing `toast()`; B3 asserts n=1 where per-disc would be 4; A10 negative control 0 below threshold; walk-all suite 13/13. CACHE_VERSION v38→v39 same commit |
+| 19 | O13 | `move-gizmo.png` recapture (wide shot amid close-up neighbors) — parked in the retired `GUIDE_VISUAL_QUALITY.md` lane | `RESUME_MODELLER_GUIDE_SCREENSHOT_FIX.md` §NIGHT 1 | recaptured close-up, opened + live-verified | ✅ **CLOSED 2026-09-15 — see §SWEEP** (recaptured bim-compiler #73; live bytes sha `22a794f4`, 423,928 B) |
+| 20 | O13 | one live-bytes sweep: guide screenshots + claims vs the LIVE site (all captures were localhost) | master §KNOWN TRAPS | content-hash/curl pass against live gh-pages | ✅ DONE 2026-07-30: `§GUIDE-LIVE-SWEEP imgs=33 bad=0` + `§GUIDE-LIVE-HASH checked=33 mismatch=0` — every live guide image byte-identical to origin/master; live page carries the new wall section (3 hits) |
+| 21 | O1/O7 | multi-part window sibling-clustering as a BOM — creates NEW relations (an authoring act, not recovery) | LOD400 §NEW ARCHITECTURE QUESTION | design call | ⛔ BLOCKED: user's design call, unscoped |
+| 22 | O9 | gate residuals: one-click revert of a RED · UBBL named checks · rtree prune at Terminal scale | `RESUME_MODELLER_CONFORMITY_GATE.md` §NEXT | each its own witness | verified-open (door-crush + abuts-realign + Save-gating SHIPPED — see stale-claims) |
+| 23 | O10 | W-DW-DENSITY-TE D3 density drift (ELEC 94.3 / FP 92.0 / ACMV 94.8 vs ≥99%) — find what shifted, decide the band | `RESUME_GRAPH_MODELLER_INTEGRATION.md` §RESOLVED note | re-run + named cause | ✅ **the named D3 drift is FIXED — see §SWEEP** (D3 ENVELOPE 100% on all four discs). Row re-pointed at the live finding the witness still prints: ELEC over-count 1754 vs oracle 833 = 2.11× **→ 2026-09-30: stale (legacy walk); production measured-band walk 0.91–1.05×, per-class D4 green; the witness's one open RED is D4c (run classes as fixtures, ⛔ red1) — §SESSION 2026-09-30** |
+| 24 | O5 | `smoke_arc_only.js` SampleCastle iteration produced no output/screenshot — flagged, never chased | `MODELLER_RENDER_MATERIAL_PARITY.md` §Still-open | root-caused or cleared | verified-open (flag only) |
+| 25 | O14 | PBR texture maps (biggest lift) · per-instance hide + full virtualization · BCF IMPORT (export MVP shipped #620) | `RESUME_MODELLER_COMPETITIVE_POLISH.md` items 9, §DECISIONS 2, §COMPETITIVE | — | verified-open (deferred by design, in this order) |
+| 26 | O4 | solid-scale B-rep (occt `Copy=true` recompile or shape-lifecycle rework) | `RESUME_MODELLER_POLISH.md` 3b | — | ⛔ user-gated deferred ("only if authored-wall scaling becomes a real need") |
+| 27 | O14 | accept an EXTERNAL (FreeCAD/neutral) IFC → snap to substrate → walkers complete it | `prompts/Modeller/COMPETITIVE_FREECAD_INTEROP.md` §4 | — | ⛔ BLOCKED: future feature, user greenlight |
+| 28 | O15 | render-layer tilt gap: **293** tilted elements in the shipped `SampleCastle_ARC.db` (post-embed-8) measured rendering with IDENTITY transforms live 2026-07-10 — yet `§ARC-3AXIS` code exists on main (`arc_editable.js:231` passes rotX/rotY, `bonsai_library.js:78` applies the Euler); the branch is not firing on this data and nobody knows why | `GRID_ROTATION_GUARD.md` §5 | re-measure fids 933/1291/2514 on today's main; if still identity, trace why the tilt branch never fires; witness vs analytic 3-axis AABB | ✅ **DOES NOT REPRODUCE — CLOSED 2026-09-18, see §SWEEP.** W-ARC-3AXIS on all 293: seeded 293, genuinely rotated 230, **0 dropped**, against a 2,354-element control. The 2026-07-10 finding predates §GEO-SERVED (#1090), when the Modeller still drew boxes. Guarded by W-ARC-3AXIS (bim-ootb #1738) |
+| 29 | O15 | ⛔ `CONSTRUCTION_GRID_BOM_DUAL_MODEL.md`: grid ⊗ BOM as ONE authoring substrate — spec-only, 3-stage build plan + 5 witnesses, 0 built (except W-TYPICAL-N 26/26 which already exists via `bom_extract`) | that file §STATUS/NEXT | — | ⛔ BLOCKED: user — is this still the intended architecture? (Watchdog-flagged 2026-07-30) |
+| 30 | O15 | `WALL_HEIGHT_SCALE` cascade hardcodes `axis:'y'` as vertical (Y-up assumption, wrong for the Z-up Modeller) — dead code today (`isRoof` always false) but armed the day roof/ifcClass support arrives | `GRID_ROTATION_GUARD.md` §8 note | own design pass when roofs become grid-governed | deferred — documented in-code, in-file, and here |
+| 32 | O1 | `witness_e2e_delete` D4 is RED on unmodified bim-ootb main — found (not caused) by the rows-16-18 session, diagnosed pre-existing, left untouched | rows-16-18 report 2026-07-30 (PR #1094 findings) | root-cause + fix or re-point the witness, RED-first discipline | ✅ **CLOSED — see §SWEEP.** bim-ootb #1704 (2026-09-10) routed soft-delete through the history tree; W-E2E-DELETE re-run 8 PASS / 0 FAIL, D4 green |
+| 33 | O2 | **empty-slab refusal (Watchdog directive):** an empty layer slab must be a REFUSAL, not an announced row. Extractor: per-layer assertion `face_count > 0` in `compile_layer_geometry()`/witness — any empty slab ⇒ loud refuse (element stays gated RED), never ship partial; then re-slice the 2 affected 7-layer walls — root-cause first: the shipped diagnosis says the authored body spans 0.493 m of the 0.550 m set (§LAYER-PARTIAL, "layers belong to the neighbour wall"), the Watchdog hypothesizes opening-boolean-cut leaves last slices outside remaining material — MEASURE which is true on `2O2Fr$t4X7Zf8NOew3FNbT` before fixing; if the source genuinely doesn't author those layers' material there, the refusal stands and the wall is honestly RED until resolved | Watchdog live-query 2026-07-30 + `RESUME_MODELLER_LOD400_REAL_GEOMETRY.md` §ROW33-EMPTY-SLAB-REFUSAL | witness gains per-row `face_count>0`; the 2 walls either 7 real slabs or loud RED; falsify by re-introducing an empty row | ✅ DONE 2026-07-30 (extractor half; W-LOD400-ENVELOPE **16/16**, RED-first: pre-fix code fails exactly the 4 new checks): root cause MEASURED — the Watchdog's opening-cut hypothesis is **FALSE** (both walls carry ZERO openings; an authored `IfcPolygonalBoundedHalfSpace` clip at the layer-4/5 boundary trims the neighbour-side stud+plasterboard — Revit unit-demising, material genuinely absent) → refusal stands per the directive; empty slab now raises `LayerRefusal`, `verify_layer_geometry` refuses `face_count<=0` rows, Duplex gate honestly RED 2/80 exit 1 BY DESIGN (like sporenkap — do not soften). Residents half ✅ SHIPPED same day (bim-ootb PR #1099): live `Duplex_geo.db` partial ship withdrawn — trimmed hashes reverted to original envelopes, geoV 4→5, sw v41→v42, W-E2E-LAYERS-RESIDENTS **8/8 vs LIVE** RED-first; the live Modeller refuses both walls loudly (`§LAYER-ENVELOPE-REFUSE` ×2, ops 196→194, hardfail 0/194). FULLY DONE**⚖ EXCEPTION RULING 2026-07-31 (user + Watchdog, supersedes the refusal end-state):** an honest whole-layer subset IS LOD400 ("legit material part of the wall… not a blocky fall back") — kept `face_count>0` per row, DROPPED count==layer_count; the two walls came BACK as 5 real slabs (bim-compiler #62: gate GREEN 0/80, W-LOD400-ENVELOPE 15/15 RED-first; bim-ootb #1102: geo v6, 196 meshes refused=0, W-E2E-LAYERS-RESIDENTS 8/8 vs LIVE). See §ROW33-EXCEPTION |
+| 34 | O1/O8 | **anchor export/save leak — the guardrail's unchecked surface (Watchdog directive):** anchors are proven invisible to render/Outliner/picks/audits, but NOTHING checked whether the 65 phantom ops leave in an EXPORT — `bonsai_ifc.js` IFC export and `sdg_save.js`/`saveModelDb` physical snapshot both fold from the op-log where `commitSeedGroup ops=3290` includes them | Watchdog 2026-07-30; guardrail spec in `RESUME_MODELLER_LOD400_REAL_GEOMETRY.md` §START HERE OPEN 1 (✅ APPROVED block — "every count" includes exports) | witness: IFC export + Save snapshot with anchors present are element-identical to pre-anchor baseline (or anchors explicitly excluded + §ANCHOR-tagged in both paths); RED-first against current main | ✅ DONE (witness) 2026-09-27 — IFC half already closed by #1747 (E4 ANCHORS-OUT); Save half proven by bim-ootb #1787 W-E2E-ANCHOR-SAVE-ROUNDTRIP 6/6 (SampleCastle save→re-open: 65 anchors stay invisible, visible 3225 / gate 3225 / IFC 3225+65 identical, verify=true; falsify one stripped flag → 64/3226/verify=false). No leak. See LOD400 file §ROW34-ANCHOR-SAVE |
+| 31 | O15 | oblique (non-orthogonal) grids — the scale-hardening lane's one genuinely open question; a NEW feature never requested | `GRID_ROTATED_SCALE_HARDENING.md` §3 | — | ⛔ BLOCKED: user interest; do not build unasked |
+| 35 | O15 | **drag handle for walked fixtures** (red1 2026-09-30, Q4: "keep the POC simple"; NOT built now). A walked fixture (instanced) is identify-only: click → `walked PLB · FlowTerminal … (generated — identify only)`, Move stays disabled (measured, W-FIRST-STEPS-MEP step 5), Drag Item refuses walked items, and a gridline drag moves walls + hosted riders only (guide: "fixtures stay put"). So the MEP re-route (`W-MEP-REROUTE`, 524 ms on live Duplex) can only be driven by the engine's signed GEOM_MOVE today. | move a walked fixture by hand → the network re-routes; `W-FIRST-STEPS-MEP` step 5 driven by the gesture instead of the engine commit | `TM_4D5D_VARIANCE_LANE.md` §S9, First Steps Part 3 | ⬜ not built |
+| 36 | O1 | **§GEOM-KEEP-RG — a Walk erased the building (FIXED 2026-09-30, bim-ootb #1801):** after `Walk PLB` the Duplex ARC meshes went 196 → 27 (214 × `§BONSAI insert fold fail … LOD400-REFUSE realGeomHash … not registered`). Root cause `bonsai_library.js` `ensureMesh` lazy catalog load did `this._geom = j`, wiping the `rg:` real meshes registered at seed; the next refold refused every ARC insert. Found only because the first-steps screenshot showed an empty grid. | `W-FIRST-STEPS-MEP` step 3/7 assert `buildingMeshes >= 196` after the walk and after undoing it | `witness_first_steps_mep.js` | ✅ fixed + witnessed (local 8/8) |
+| 37 | O1 | x-ray state after a walk: the walk's x-ray reveal restores to SOLID (174 solid meshes) and the pipes then sit inside the opaque building; even the X-ray pill's glass still takes the click, so a pipe cannot be clicked/selected by hand (measured: 0 unobstructed points, sweep meshes did not select with the ARC hidden). After undoing the walk the x-ray was seen ON (196 glass) in one run — re-measure. | click a pipe → selected; x-ray state restored after undo | W-FIRST-STEPS-MEP step 4 note | ⬜ open |
+| 38 | O15 | **§GRID-SPAN-GATE — a grid drag must not stretch a structural bay past its span limit** (red1 2026-10-02: "columns have to bear load as industry stds. We cannot drag long leaving columns stretched out"; "those coloring is brilliant"; "display ie 'limit for this column. Add one more?' when user hovers over the red"). EXISTS, unwired: `str_walker.js:192-215` `SW_SPAN_RULES` (Eurocode-cited preliminary rules — STEEL max 18 m, depth≈L/20, δ≤L/360; RC max 12 m, depth≈L/12, δ≤L/250) + `swCheckGirder` → GREEN/ORANGE/RED, used today only by the STR walker tab (`str_walker_bridge.js:331`). `bonsai_gridmove.js`/`sdg_gate.js` have NO span check. BUILD: (1) during a gridline drag, colour every bay the drag widens/narrows with `swCheckGirder` live (no new thresholds — the table is the only source; material from the building's measured beam/column class, else ⛔ refuse to colour rather than guess); (2) ORANGE hover = the required preliminary depth (span/ratio); (3) RED hover = "Limit for this column span (<max> m, <material>). Add one more?" → one click inserts a column line at the bay midpoint, columns COPIED from the building's own existing column type/section (never invented); cancel keeps the drag refused at the limit; (4) every message carries "preliminary — the structural engineer confirms". Applies only where the grid comes from columns (column-framed); wall-bearing bays use no beam rule. | `str_walker.js` §REGULATORY HANDLER; `GRID_KINEMATICS_SANDBOX_PROOF.md` | witness: drag a Garage (real IfcColumn 140 / IfcBeam 195 in its ARC) gridline across the RC/steel limit → `§GRID-SPAN` lines show GREEN→ORANGE→RED at the exact table spans; hover text carries the limit; "Add one more" adds N columns == lines crossed, each a copy of the measured type, bay spans halve, colour returns GREEN; undo = one step (§ONE-GESTURE-ONE-UNDO); RED-first: today's main colours nothing | ✅ **DONE 2026-10-02** — bim-ootb #1803 (sw v73) + witness #1806; W-GRID-SPAN-GATE **20/0 vs LIVE**; see §GRID-SPAN-GATE RESULT |
+| 39 | O8 | **§THREADS — category/element threads on the history dotline + scoped undo along a glowing thread** (red1 2026-10-02). One log, many views: chips `+ Walls (4)` expand a per-type strip; tap → blue glow + "Undo: Walls only" → Ctrl+Z/Y travel that thread only; scoped undo APPENDS a revert (never erases); dependents cascade or are refused by name. Shared with Viewer/ERP via `common/history_bar.js` `categorize(entry)`. | `HISTORY_PARALLEL_TIMELINE.md` §THREADS (the spec) + §THREADS-STEP1 + §THREADS-STEP2-HOLD | 3 steps there, each RED-first | **step 1 ✅ / step 2 ⏸ HOLD (red1: ponder a better shape)** — step 1 = read-only category scrubber, LIVE (bim-ootb #1807 + follow-up), W-HISTORY-THREADS vs LIVE; step 2 on `wip/history-threads-scoped-undo`, no PR |
+| 40 | O3 | **§SCRIPTED-EDITS — HOLD until §THREADS steps 1-2 + §ADHOC-WF-BATCH exist** (red1 2026-10-02 brainstorm, sobered and agreed: "Keep scope in check, align well, or hold off"). Script = Find selector + existing Modeller action + target values ("Level 2 windows → 1.2 m wide"), run as a PENDING branch (preview → accept/discard), every step through the same gates as a manual edit (span gate, LOD400-or-refuse, conformity), optional budget gate on the §S8 cost Δ. Later, only if the library grows: constraint SEARCH over existing designs ("fits A×B, 2 rooms, 3 windows, 1 door, <10k") → pick → mould. OUT OF SCOPE: generative layout (inventing a plan from constraints) — conflicts with §STRATEGY "no original object making". | this row | — | ⏸ HOLD — do not build before its prerequisites |
+| 41 | O15 | **§EDIT-REPORT — after an edit, say what changed, what was checked, red ink before → after, and what was NOT checked** (red1 2026-11-07: "another wow feature"). Slice 1 = one grid move. Reports only. Slice 1 ✅ LIVE (bim-ootb #2674), RESULTS at the end of this file. Later slices need their own go. |
+
+### STALE-CLAIMS — verified SHIPPED on origin/main; do NOT re-open (grep-verified 2026-07-30)
+- **O12 zoom-to-selection**: SHIPPED — `§ZOOM-SEL` (#711), `modeller.html:1057`, `witness_e2e_zoom_to_selection.js` exists. The triage's "small, well-specified" read was stale.
+- **O8 Save = CompleteIt-shaped**: SHIPPED — `sdg_save.js` + `modeller.html:2539-2690` (auto-heal, RED block, heal-induced clarity, 'Clean, saving…'), witnesses `witness_e2e_save.js`/`witness_e2e_save_blocked_focus.js`. DocAction question ANSWERED in code: Save does NOT call `erp/ad_docfsm.js` (mirrors its Error/Clean contract only) — `sdg_save.js:8`.
+- **O11 op-log autosave quota**: SHIPPED — IndexedDB fallback (`§AUTOSAVE_FIX`, `bonsai_oplog.js:25-26`, `witness_e2e_autosave_idb_fallback.js`).
+- **door width/crush RED**: SHIPPED — `sdg_gate.js:99` + witness A7 (the GRAPH file's "still missing" is stale).
+- **backprop first slice**: abuts-realign ORANGE flags SHIPPED (#647) — only the accept-gated APPLY remains (row 9).
+- **World History wiring**: SHIPPED — mount at `modeller.html:221` + `witness_modeller_worldhist_pill.js`.
+- **disc-walker envelope-bound + yaw render**: SHIPPED — envelope-bound cells + `§DW-CAP` (`disc_walker.js:644-673`), `§DW-ROT-UNIT` yaw fix (`modeller.html:4053-4058`); guide Walk-ALL section re-landed (`docs/ModellerGuide.md:493`).
+- **O6 anchor semantics**: DONE (PR #613, W-ANCHOR-SWEEP 15/15). Its parked "viewer can't stream a raw modeller extraction (`elements_meta.building` missing)" note: fixed at source, bim-compiler `dcd5260e9`/`74e0e3551` (§KUL001).
+- **§LODHELL-FIX-2 dead no-boolean tier**: DELETED (`extractIFCtoDB.py:1179` records the deletion).
+- **O4 direct-manipulation spine + H1 top-view Z-drag + polish batch**: all shipped (PRs #423-#631 arc) — the 2026-07-07 correction in `MODELLER_DIRECT_MANIPULATION.md` already said so; re-confirmed.
+- **Resident roster changed under the triage**: RESIDENTS is now EIGHT per-building split entries (SH/DX/SC/HHS/Clinic/Hospital/Garage/Terminal, each `geoDb` on object storage, `str_walker_outliner.js:51-58`) — any older "4 residents"/"mesh.db" wording in the 15 files is historical.
+
+**O15 stale-claims (grid family, verified 2026-07-30 — grep/sqlite against origin/main, do NOT re-open):**
+- **Smart element scope**: SHIPPED — `_STRUCTURAL_CLASSES`/`_localityRadius` (`bonsai_gridmove.js:64/109`) + `witness_gridmove_smart_scope.js` on main. The triage's "harvest — 10 open" was stale; the file's own §4 records DONE 2026-07-09.
+- **Green/orange pre-drag preview**: SHIPPED — `toggleOverride`/`applyOverrides` in `bonsai_gridmove.js` + `witness_e2e_grid_greenorange.js`.
+- **Clear-state-leak rounds 1+2**: SHIPPED — all three `onClear()` wires live in `bClear.onclick` (`modeller.html:516`) + `witness_grid_clear_leak_round2.js`. The round-2 file's "PR TBD" resolved: it landed. Its cross_edges anchor-correction fork was ALSO resolved separately — PR #650 (real per-element AABB).
+- **Tilt-guard + axis-scope**: MERGED as PR #722 (squash `3252d50`) — `_hasTilt`/`tiltXRad` + the x/y/z skip are on main, `witness_grid_tilt_guard.js` shipped, `W-GRID-SCALE-YAW-HARDENING` 21/21. The file's own §6-§9 "not merged, per instruction" is stale (it predated the push-pause lift). The remote branch `fix/grid-tilt-guard` is now redundant.
+- **Kinematics sandbox**: all four tiers + the §3 worker-fold gap DONE 2026-07-09 per its own §5; `witness_grid_rotation_guard.js`/kinematics witnesses on main.
+- **Scale hardening**: MERGED PR #721; only its §3 (oblique grids, row 31) stays open.
+
+Rules that produced this list (keep for the next harvest):
+- **Verbatim, with its home.** Never paraphrase an open item away from its file/section pointer.
+- **Verify before listing.** A file claiming something is open may be stale — check the shipped code
+  first (that mistake has already been made here: a 21-commit-stale checkout made shipped code read as
+  missing). Mark each row `verified-open` or `stale-claim`.
+- **Contradictions are findings.** Where two files disagree, list both and say which the code supports.
+- **Live-vs-local is a first-class check** for anything user-visible — see §PRIME LESSON.
+- **WORK-TO-ZERO** (`CLAUDE.md`): work top-to-bottom, never stop to report "parked", never loop on a
+  blocked item — mark it `⛔` with the ONE question and move to the next.
+
+### §ROW13-RESCOPE — 2026-09-30 (red1: "review whether EffectsComposer is deprecated … alt-g … good enough")
+Measured on bim-ootb `origin/main` @ `3f962fb7`:
+- **The "not vendored" blocker is stale.** `viewer/lib/` already ships `EffectComposer.js`, `SSAOPass.js`, `OutlinePass.js`
+  (three's own, r184 headers) and `postprocessing-n8ao.bundle.js` (pmndrs composer + N8AO). The three core is **r186**
+  (`viewer/lib/three.core.min.js` `REVISION="186"`). `modeller.html:434` and `:1078` still say "not in the vendored build".
+- **EffectComposer is not deprecated for WebGL.** The r186 deprecation is WebGPU-only: `PostProcessing` → `RenderPipeline`
+  (`three.webgpu.min.js` warns: *"PostProcessing" has been renamed to "RenderPipeline"*). Viewer and Modeller both draw with
+  `WebGLRenderer`.
+- **Use the Viewer's proven path, not SSAOPass.** `viewer/effects_gi_poc.js` (Alt+G) builds the pmndrs composer + N8AO
+  **lazily on first press** (§GI_POC_LAZY — no GPU cost for sessions that never press it), skips mobile, and stays live
+  while the camera moves. Alt+S is the slow still-only path. Its AO tuning history (§PHOTO_AO_DARK, radius/intensity) applies.
+- **OutlinePass: dropped.** The Modeller's EdgesGeometry selection outline (`modeller.html:1078`) already does the job
+  without a composer.
+**Slice:** lazy-load the same bundle in the Modeller behind the same key; fix the two stale comments. **Witness:** `§` line
+with composer built=false before the first press / true after, AO pass present, and frame time on Terminal (35,552
+elements) before vs after — RED-first = the key does nothing on today's main. **Open, unmeasured:** N8AO frame cost at
+Terminal scale; whether the Viewer's AO numbers suit the Modeller's lighting.
+
+## §CIVIL_IN_MODELLER — should the Modeller cover civil works? (recorded 2026-10-06, moved from CIVIL_HIGHWAY_JELAPANG.md)
+User-pasted DeepSeek opinion, our reading: agrees with our position — Bonsai/Saikei give IFC4.3
+civil SEMANTICS (IfcAlignment, IfcCourse, IfcRoad as a target schema), not our gap (compliance on messy IFC2X3, browser local-first, mesh-level
+measurement). Its specific claims are UNVERIFIED by us (Bonsai alignment described as a "stop-gap", CSV import; rail-first workflow). Worth
+taking: the IDS gate pattern (write contract → re-open → test → BCF) as the shape of the §MC report; IfcCourse layers as the IFC4.3 target.
+Consistent with the Modeller strategy (memory project_modeller_assemble_handoff_strategy): we do not author roads from scratch — we ASSEMBLE
+and HAND OFF; civil in the Modeller = consume IFC4.3 classes and mould authored objects.
+
+**Status 2026-10-06:** BUILT — bim-ootb PR #1887 (sw v1579, auto-merge). `witness_civil_ref_look.js` GREEN L1/L2/G1/G0:
+Merged.db ground 32.90 → 30.52 m (= sqlite oracle), ROW outline 43,256 segments in #d04fd0, earthworks 0.28 / depthWrite off;
+JELAPANG_AFTER.db (no terrain) p2-bottom 43.46 m unchanged. RED control on main: L1/L2/G1 RED, G0 GREEN. Fleet: 18 DBs, 0 EARTHWORK/ROW rows.
+
+### §MERGE_FOLD_TOPUP — merge into an already-drawn building (2026-10-06)
+Measured RED on main (`witness_merge_fold_refresh.js`, partner-only DB folded into JELAPANG_AFTER.db): Find tree grew 0 of 9,490
+AND 0 of 9,490 folded elements drawn — `added=[]` queues nothing. Fix (scene.js + streaming.js): rows NEW to the live DB
+(`A._mergeNewGuids`) that land in a drawn building are re-queued as a guid-filtered top-up stream (`§MERGE_FOLD_TOPUP kept=`),
+and the open Find tree refreshes at fold end (`§FIND_REFRESH why=merge-fold`). After: GREEN — tree +9,490, 9,490 drawn,
+`guidMap=19903 streamed=19903 orphans=0` (no duplicates).
+Regression: witness_scene_merge_ifc PASS. witness_scene_merge_2026-07-30 already RED on main (3 claims — its Duplex fixture copy
+now holds 21 elements the served copy lacks); with the fix those 21 are drawn (`kept=21`), ~18 s of post-stream passes under
+GPU=sw push its click past 30 s → harness timeout. merge_save_roundtrip / open_split_db_pair: fixtures live in old session
+scratchpads (missing) → not run.
+
+
+Related: IFC4.3 target classes and the alignment-first rule — docs/BrowserScaleBenchmark.md (§IFC43).
+## §EXPORT-SHAPE — opened elements leave as triangles: keep their SOURCE shape (owner 2026-12-11: *"Do we have a prompts/# that handles this? Let's assign it."*) · status: BUILT, bim-ootb #3920 (result below)
+**Issue (read in the code 2026-12-11, bim-ootb origin/main, `modeller/bonsai_ifc.js`):** what the Modeller DRAWS already leaves as a recipe —
+`GEOM_EXTRUDE_POLY` → `IfcExtrudedAreaSolid` over the solved profile (L285–292), `GEOM_CUT` → `IfcOpeningElement` + `IfcRelVoidsElement` (L296),
+`GEOM_ARRAY` → typed members with `ExtrudedAreaSolid`. What the Modeller OPENS (every ARC-seeded element = `GEOM_INSERT`, `arc_editable.js`) leaves as
+`IfcTriangulatedFaceSet` from the screen's world-space vertices (L209–240; chosen on purpose in §IFC-EXPORT-SEED below for byte-parity with the screen).
+Under §STRATEGY-ASSEMBLE-HANDOFF almost every object STARTS as an opened authored object, so almost everything handed off is a triangle skin:
+Revit/ArchiCAD can see, measure and clash it, not edit its parameters. The source shape (often an extrusion) existed in the user's file and is
+dropped at OPEN (`ifc_open_worker.js` → `ifc_extract_core` stores triangles only).
+**Rule (proposed):** never reverse triangles into a recipe (that is a guess). Keep what we were given: at OPEN, store each element's SOURCE
+representation (its IFC shape entities, verbatim, by GlobalId); at EXPORT, an element with no edit op in the log goes out with that source shape;
+an edited one keeps today's triangles until an edit-specific rule is written (translate-only edits can carry the source shape + a new placement —
+to be measured, not assumed). Drawn elements: unchanged (already recipes). The Ifc2Sql design (Dion Moult, 2023) keeps the full IFC mirror for the
+same reason (`prompts/FILM_HOW_DOES_AI_THINK.md` L64).
+**Witness (extends W-EXPORT-ROUNDTRIP, bim-ootb `prompts/MODELLER_EXPORT_ROUNDTRIP.md`):** new claim C10 = per element, representation type in the
+export equals the source file's (`IfcExtrudedAreaSolid` stays `IfcExtrudedAreaSolid`), X of N over UNEDITED opened elements on public Duplex +
+SampleHouse; red control = one element forced to triangles must turn C10 red; edited elements reported separately (never mixed into N).
+**Not measured yet (first step of the builder):** today's C10 baseline (expected ≈ 0 of N); the store cost of keeping source shapes (bytes per element,
+`§PERF BUDGET`); what a grid SCALE does to an opened element that hosts a door.
+**Assignment:** next 'resume modeller' session takes this after the §RESUME 2026-12-02 order — measure C10 first (spec → witness → red control →
+code → PR), result appended here as `§EXPORT-SHAPE RESULT`. Film 9 ("What Goes Back Out") only TALKS about it (owner: *"The film merely talks about
+such underlying technicals"*).
+
+### §EXPORT-SHAPE RESULT 2026-12-11 (bim-ootb #3920; full spec, baseline and tables in bim-ootb `prompts/MODELLER_EXPORT_ROUNDTRIP.md` "C10")
+- **C10** (unedited opened element, export Body = source Body): Duplex **0 → 196 of 215**, SampleHouse **0 → 44 of 58**; every element the witness can pair is 100%. The rest are older C1 gaps: 19 Duplex STR rows that are never seeded, and 14 SampleHouse IfcFurniture written as IfcFurnishingElement.
+- **Controls:** red control (one element forced to triangles) SEES IT on both. Real-move arm: a moved wall leaves as triangles at +0.5000 m, and all others keep their source shape.
+- **Unchanged / better:** positions (max 0.0000 m) and volumes unchanged. Openings now travel with their host: 0 → 48/50 and 0 → 7/7. Export files are smaller: 12.2 → 9.7 MB and 5.3 → 3.6 MB.
+- **Cost (§PERF BUDGET):** the opened DB grows by +1.9 MB (Duplex) and +3.4 MB (SampleHouse). B-reps cost about 30 KB per element, so **a large private IFC must be measured before calling this fine.**
+- **Three measured causes fixed on the way:** the seed GlobalId comes from `__arcGuidByFid`, not the op's `outputGuid`; the page's web-ifc build rejects raw `{type,value}` leaves, so lines are written through `FromRawLineData` + `WriteLine`; both sources state DEGREE, so the export now states the source's angle unit (8 SampleHouse curtain-wall members were up to 11 m wrong without it).
+- **Not covered:** `.db` / resident opens keep triangles (they hold no source shapes). A grid SCALE on a door host: such an edit is caught and the host falls back to triangles, but this is not witnessed per edit type.
+- **Owner item (B1-Q3):** re-confirm `depsReview` for one new order-forcing edge, `modeller/ifc_open_worker.js:8` `importScripts('source_shape.js')`. Until then `gen_manifest --check` reads INCONCLUSIVE.
+
+## §TOP-STUDY — CLEAN-ROOM study of That Open Platform: how much can we catch up? (owner 2026-12-11: *"put to the modeller prompt to clean room study TOP to see how much we can catch up"*) · status: DONE 2026-12-11 (result below; the five proposals await the owner)
+**Why:** That Open Platform (That Open Company, makers of web-ifc; launched commercially 7 Dec 2026) is the nearest comparable — four browser apps
+(Hub / CDE, Coordinator / clash, Designer / "the BIM authoring tool, supporting architectural and structural modelling directly in the browser",
+Drafter / sheets), "accelerated with AI-assisted ('vibe') coding", open core (SDKs open, platform "a proprietary commercial service"). Sources read
+2026-12-11: aecmag.com/bim/open-source-takes-aim-at-revit/ · aecplustech.com/blog/that-open-platform-browser-bim-suite (film-9 row P1,
+`prompts/FILM_WHAT_GOES_BACK_OUT.md`).
+**CLEAN ROOM — the rules (non-negotiable):**
+1. Inputs = PUBLIC material only: their docs, articles, public demo videos, release notes, API references, and the open-source SDK docs. No
+   account-gated content, no scraping the app's shipped JS, no decompiling, no copying code from the proprietary platform.
+2. Their OPEN SDK code (web-ifc, @thatopen/components, Fragments) may be READ only after its licence is checked and written here (licence file at a
+   pinned commit); copying needs a licence our MIT tree can take — else describe the behaviour, never the code. AGPL (e.g. Chili3D) is never lifted
+   (`prompts/BONSAI_KERNEL_RESEARCH.md` L6–9 rule stands).
+3. The study writes WHAT a feature does (observable behaviour) and its public source; our answer is designed from OUR code, never from theirs.
+**Method (→ a table, X of N, every row sourced both sides):**
+- N = their public feature list, one row per user-visible capability (authoring: element types, parametric families, constraints, relations /
+  regeneration; coordination: clash rules; drawings: sheets, tags, vector PDF/DXF; data: IFC round-trip, formats; AI: agent access via public APIs;
+  platform: CDE, pricing model). Source = URL + quote.
+- For each row, OUR state from the code: HAVE (file:line + a witness/§ line that proves it) · PARTIAL (what is missing) · NONE · NOT-OURS (outside
+  §STRATEGY-ASSEMBLE-HANDOFF by the owner's ruling — listed, not chased).
+- Where WE lead, say so with the same evidence (e.g. the signed replayable op-log, one kernel with the ERP, MIT, §EXPORT-SHAPE once measured).
+- Catch-up estimate per PARTIAL/NONE row: size (S/M/L) and the existing lane that would own it; NO new lane opened by the study itself.
+**Output:** `§TOP-STUDY RESULT <date>` appended here: the table, the counts (HAVE / PARTIAL / NONE / NOT-OURS of N), and at most five ranked
+catch-up proposals for the owner (each tied to §STRATEGY). The study builds nothing.
+**Order:** after §EXPORT-SHAPE's first measurement (same session may do both; §EXPORT-SHAPE first). Film 9 only TALKS about the result.
+
+### §TOP-STUDY RESULT 2026-12-11 (clean room: public pages only, no account, no app JS, no SDK code read)
+**Their side** (read 2026-12-11): AEC = aecmag.com/bim/open-source-takes-aim-at-revit/ · A+T = aecplustech.com/blog/that-open-platform-browser-bim-suite · TO = thatopen.com (/, /platform/, /pricing/) · DOCS = docs.thatopen.com/platform/apps/{hub,coordinator,designer,drafter}/ (most DOCS rows are navigation titles, not full pages) · GH = github.com/ThatOpen.
+**Licences, pinned:** engine_web-ifc **MPL-2.0** @8e36c2f5 (we already ship web-ifc as a dependency; a change to its own files would have to stay MPL) · engine_components **MIT** @7888ed9a · engine_fragment **MIT** @7d2983d7 · engine_clay **MIT** @6f14cbe1. No SDK code was read or copied: every row below is behaviour.
+**Our side:** bim-ootb main @cabd6a64 (after #3920). Every row cites path:line + the witness whose header states the claim (a header, not a fresh run, unless marked). Load-bearing NONE/PARTIAL rows were re-checked by grep.
+
+| # | Their capability (source: quote) | Ours | Evidence (bim-ootb) / what is missing |
+|---|---|---|---|
+| A1 | Wall tool: line, rectangle, arc; curtain wall (DOCS designer: "Draws a wall as a line, a rectangle or an arc") | **NOT-OURS** | From-scratch wall drawing is out of scope (§STRATEGY). Lifebelt sketch `bonsai_sketch.js:43` (W-E2E-SKETCH, -ARC); curtain wall from DXF `dxf2walls.js:14` (W-CURTAIN). |
+| A2 | Door placed into a wall at a picked point (DOCS designer: "Places a door of the chosen type into a wall, at the point picked") | PARTIAL | Cut `modeller.html:1871` (W-E2E-CUT); slide a filling with its hole (W-E2E-OPENING-SLIDE, W-E2E-SLIDE-REAL). Missing: one-step insert-with-opening, already queued as §STRATEGY (d). |
+| A3 | Sketch floors, ceilings, roofs (DOCS designer, nav) | **NOT-OURS** | Original object making is out (§STRATEGY). We convert them: `dxf2slabs.js`, `dxf2roofspots.js` (W-SLAB-OUTLINE, W-DXF-PITCHED-ROOF). |
+| A4 | Levels, plan view, quick section plane (DOCS designer, nav) | PARTIAL | Levels from DXF `@LEVEL` / IFC storeys (W-LEVEL); Top view `modeller.html:149`. Missing: a section plane in the Modeller (the Viewer has one: `viewer/grid_views.js:196`). |
+| A5 | Place a component; edit a component TYPE (DOCS designer, nav) | **NOT-OURS** (type edit) | Placing is HAVE: `bonsai_library.js:3-6` (W-BONSAI-INSERT, W-E2E-INSERT). Type editing is out (§STRATEGY). |
+| A6 | Equivalent of Revit parametric families (AEC, CEO claim only, not in docs) | **NOT-OURS** | Out (§STRATEGY: "type/family editing"). Nearest we have: array formula `bonsai_kernel_worker.js:197-207` (W-BONSAI-ARRAY C). |
+| A7 | Snapping, temporary dimensions (AEC: "object snapping") | HAVE | `bonsai_grid.js:118`, `modeller.html:3265`, float dim `:3243` (W-E2E-DM-SNAPGEOM, W-E2E-FLOATDIM). |
+| A8 | Every save a version; who did what, Git-like (DOCS designer: "Every save a version, every change in the history"; AEC) | PARTIAL | Signed hash chain `kernel_ops.js:143-152`, verify `:417`; branching history `common/history_bar.js`; undo `bonsai_oplog.js:496` (W-BONSAI-SIGNED, W-MODELLER-GIT-HISTORY, W-GESTURE-UNDO). Missing: an author on every op outside team mode (`kernel_ops.js:10-23` has no author column; solo signer is a demo key `bonsai_oplog.js:12`). |
+| A9 | Changes back to Revit/Rhino, two-way sync (TO: "keeps it in sync, in both directions") | PARTIAL | IFC4 out `bonsai_ifc.js`, source shapes kept since #3920 (W-EXPORT-ROUNDTRIP C10 196/196 paired). Missing: a delta/sync channel; hand-off is a whole IFC file. |
+| A10 | MEP and civil modelling (AEC: "plans to add MEP and civil capabilities": **not shipped by them**) | HAVE (**we lead on MEP**) | Rule-mined walkers `disc_walker.js`, `routewalker.js`, route tool `modeller.html:158` (W-E2E-WALK-ALL, W-WALK-MAINS). Civil is analysis only in the Viewer (`civil_sections.js`, W-CIVIL-SECTIONS); neither side authors civil. |
+| A11 | AI generates components (AEC: "use AI to generate them") | **NOT-OURS** | Positioning: no AI inside (`project_positioning_no_ai_inside`). An outside AI drives verbs through MCP: row P1. |
+| C1 | Federate models from many tools (TO) | HAVE | `viewer/import.js:275` importMultiIFC (W-SCENE-MERGE-IFC, W-MERGE-ALL-BUILDINGS). Ours merges into one DB; theirs keeps a shared project. |
+| C2 | Clash rules, matrix, run on every new version (AEC; DOCS coordinator) | PARTIAL | Rules `viewer/clash_rules.json`, matrix `clash_matrix.js:9`, triangle-exact `clash_narrow.js:1` (W-CLASH-MESH-NARROWPHASE); Modeller gate on every edit `sdg_gate.js` (W-CLASH-TE). Missing: the Viewer matrix re-run on a new model version. |
+| C3 | BCF-compatible issues (AEC) | PARTIAL | BCF 2.1 export `viewer/bcf_export.js:1`, `modeller/bcf_export.js` (W-E2E-BCF). Missing: BCF IMPORT (both files say "EXPORT-ONLY"; re-checked). |
+| C4 | Check models against IDS (DOCS coordinator, nav) | PARTIAL | Our own IDS file `standards/ids/dxf2bim-evidence-1.ids` checked by ifctester at dev time (W-IDS I1-I2). Missing: load and check a user's IDS in the app. |
+| C5 | Trace an element's story (DOCS coordinator, nav) | HAVE | `common/history_bar.js:789` per-element strip (W-HISTORY-THREADS H4); door verb `object.history` `common/door/verbs.json:694`. |
+| D1 | Sheets: title block + views at scale (DOCS drafter) | **NOT-OURS** | Documentation sheets are out (§STRATEGY). What exists anyway: fixed 1:100 sheets `dxf2bim/std2d.js:15` + ISO 7200 frame `dxf_sheet_frame.js:6` (W-SHEET-FRAME). |
+| D2 | Live plans, sections, elevations from the model (AEC) | HAVE | `dxf2bim/std2d.js:870/1056/1198` (W-L5-ROUNDTRIP, W-E2E-DXF-EXPORT); Viewer `section_cut.js`, `elevation.js`. |
+| D3 | Grids, dimensions, tags on sheets (DOCS drafter) | HAVE | `std2d.js:577-606` (W-DOOR-TAG, W-L5-ROUNDTRIP). |
+| D4 | Schedule on a sheet (DOCS drafter, nav) | PARTIAL | `@SCHEDULE` marks `std2d_marks.js:166` (W-WIN-SCHED); 4D/5D/BOQ exports `viewer/export_menu.js:7-8`. Missing: a drawn schedule table on a sheet. |
+| D5 | Whole set in one batch (AEC: "a 16-sheet drawing set") | HAVE | `std2d.js:1279` writeStdSet, zipped `dxf_export_ui.js:33` (W-E2E-DXF-EXPORT D3/D4). |
+| D6 | Vector PDF and DXF (AEC: "exported to PDF and DXF") | PARTIAL | DXF HAVE (D5). Missing: a PDF writer for sheets (only print-to-PDF; `common/pdfwriter` serves the ERP only; re-checked). |
+| H1 | Document store, re-upload = new version (DOCS hub) | HAVE | BIM Document `erp/plugins/bim_document.mjs:3-36`, sha256 store `common/file_store.js:21-41` (W-BIMDOC, W-FILESTORE). |
+| H2 | ISO 19650 states WIP / coordination / approval / published / archived (DOCS hub) | PARTIAL | `bim_document.mjs:36` DR / IP / CO / RE (W-BIMDOC B-1/B-2; re-checked). Missing: the ISO 19650 state names. |
+| H3 | Viewer: section, measure, properties (DOCS hub) | HAVE | `viewer/section_cut.js`, `measure.js:3-5`, `picking.js:234` (W-MEASURE-ITEM). |
+| F1 | IFC read/write in JS (GH web-ifc) | HAVE | We use web-ifc: `ifc_open_worker.js:7`, `bonsai_ifc.js` (W-IFC-OPEN-ONE, W-IFC-VALID). |
+| F2 | Scale: "572,000 elements opened in about 78 s" (AEC, company benchmark); FlatBuffers Fragments, streaming | PARTIAL | `viewer/streaming.js:11`, DLOD culling `viewer/dlod.js:9-10` (§DLOD_CULL_SOUNDNESS, W-S10-SCALE 35,552 ops). Largest measured about 63K elements; no HTTP range reads in code (re-checked). Our binding limit is heap (`docs/BrowserScaleBenchmark.md`, 0.17 GB per M verts). |
+| F3 | Revit and Rhino plug-ins (GH: "Installers of That Open Platform's plugins (Revit, Rhino)") | NONE | No plug-in (grep revit/rhino/addin/rhp/gha). Our hand-off is IFC. |
+| P1 | Agents operate the apps via API and MCP (TO: "through the platform's API and MCP") | HAVE | `modeller/tools/bim_mcp.js:1-12` + 78 door verbs `common/door/verbs.json` (W-BIM-MCP M1-M5); ERP agent identities `erp/ws_agent.js` (W-WS-PRINCIPAL). |
+| P2 | Build your own apps (TO: "Build your own apps with AI") | HAVE | Plugin host `erp/plugin_registry.js:1-12` (W-PLUGIN-LIFECYCLE), door script `common/door/door.js:11-15` (W-DOOR-SCRIPT), Ninja create `erp/ninja_create.js`. Modeller/Viewer: editable rules JSON only. |
+| P3 | Automations: add, edit, past runs (DOCS, nav) | PARTIAL | ERP hooks `erp/ad_modelval.js:3-6` (W-MODELVAL), workflow `erp/ad_workflow.js`. Missing: a user-defined hook on Modeller save (fixed gate only, `sdg_save.js`). |
+| P4 | Activity log, API tokens (DOCS hub, nav) | HAVE | Door journal `common/door/door.js:7`, signed ERP op-log, agent keys `erp/ws_agent.js` (W-WS-PRINCIPAL P1-P9). |
+| P6 | Offline (not stated by any public source) | HAVE (**we lead**) | Service workers `modeller/sw.js`, `viewer/sw.js`, `erp/sw.js`; op-log autosave `bonsai_oplog.js:52-74` (W-DXF-AIRGAP: open, convert, IFC export with the network cut). |
+
+**Counts, N = 33 rows:** HAVE **14** · PARTIAL **12** · NONE **1** · NOT-OURS **6**. Of the 27 in scope: 14 HAVE, 12 PARTIAL, 1 NONE.
+**Where we lead, with the same kind of evidence** (no matching public row on their side):
+- 4D schedule and 5D cost from the model: `viewer/schedule_engine.js`, `cost_panel.js` (W-JSON-4D5D-LIVE, W-COST-ONE-BASIS).
+- One kernel with a double-entry ERP, BIM to order to ledger: `viewer/proj_fold.js`, `bim_document.mjs:27-31` (W-POST-FOLD).
+- MEP generated by rule-mined walkers; theirs is "planned".
+- Offline end to end (W-DXF-AIRGAP).
+- DXF and PDF drawings to BIM (`dxf2bim_import.js`, `pdf2dxf/index.js`).
+- 6D carbon (`viewer/carbon_6d.js`).
+- MIT end to end, with no paid platform and no per-call metering (theirs: "0.70 credits / 1,000 calls" for agents, TO pricing).
+- Opened elements export with their source shape (#3920, today). Their round-trip fidelity is not stated publicly; AEC lists it as an open question.
+
+**Not comparable from public material:** their parametric-family claim (CEO only), clash tolerances, BCF version, IFC round-trip fidelity, browsers and mobile, SSO, and certifications (the AEC "open questions" list).
+
+**At most five catch-up proposals, ranked, each tied to §STRATEGY (for the owner; nothing is built by this study):**
+1. **Insert-with-opening (A2), size M.** Owner: this file, §STRATEGY queue item (d). Their headline Designer gesture, and ours is already queued. Shares code with REPLACE.
+2. **BCF import (C3), size S–M.** Owner: the clash lane (`MEP_CLASH_REVEAL_MOVIE.md` / Viewer clash). It closes the consultant loop: their issues come back in. Today we only send.
+3. **An author on every op (A8), size S–M.** Owner: the team-relay security lane (§S11-HANDOFF: keys are theirs; this lane only reads the author). They lead their pitch with "who did what"; our solo log signs with a demo key.
+4. **Measure, don't claim, scale (F2), size L.** Owner: 'resume perf' (`docs/BrowserScaleBenchmark.md`). Their claim is 572K elements in 78 s; our largest measured is about 63K. First step: a federation benchmark at 250K–500K elements with heap logged. Our limit is memory, so streaming/eviction is the path, not FlatBuffers.
+5. **Check a user's IDS in the app (C4), size M.** Owner: the IFC-export lane (this file, §EXPORT-ROUNDTRIP), since an IDS checks what we hand off. Today ifctester runs at dev time only.
+Not proposed: a Revit/Rhino plug-in (F3, size L; a native install contradicts the no-install minimalism of `EDITOR_MAINTAINABILITY_STUDY` §13); everything NOT-OURS.
+
+### §TOP-PARITY BIG PICTURE 2026-12-11 (owner: *"i also want the big picture of parity with TOP for our platform - how large is the gap, how much cost to perf.."*)
+Sources: §TOP-STUDY RESULT above, re-scored after #3929 (A2 → HAVE) and #3925 (C3 → HAVE); §AUTHOR-FEASIBILITY RESULT; bim-ootb
+`prompts/SPEC_INCREMENTAL_FOLD.md` §0; BIMCompiler `BROWSER_SCALE_GROWTH.md`. **[M]** measured (cited), **[E]** estimate (basis stated),
+**[?]** unknown. Their performance is public for ONE number only (572K elements in ~78 s, a company benchmark); their edit latency,
+memory and draw rates are not public, so the performance gap cannot be stated as a ratio, only our side.
+
+**1. Feature gap, by area (33 rows):**
+| area | rows | HAVE | PARTIAL / NONE | NOT-OURS (by §STRATEGY) |
+|---|---|---|---|---|
+| Authoring A1–A11 | 11 | 3 (A2, A7, A10 — we lead on MEP) | 3: A4 section plane, A8 author per op, A9 two-way sync | 5: A1 walls, A3 floors/roofs, A5 type edit, A6 families, A11 AI |
+| Coordination C1–C5 | 5 | 3 (C1, C3, C5) | 2: C2 re-run on new version, C4 user IDS | — |
+| Drawings D1–D6 | 6 | 3 (D2, D3, D5) | 2: D4 schedule on sheet, D6 vector PDF | 1: D1 sheets |
+| Hub H1–H3 | 3 | 2 (H1, H3) | 1: H2 ISO 19650 state names | — |
+| Formats / scale F1–F3 | 3 | 1 (F1) | F2 scale (PARTIAL), F3 Revit/Rhino plug-in (NONE) | — |
+| Platform P1–P6 | 5 | 4 (P1, P2, P4, P6 offline — we lead) | 1: P3 save hook | — |
+| **Total** | **33** | **16** | **11** (10 PARTIAL + 1 NONE) | **6** |
+- **Today's scope (27 rows): 16 of 27 HAVE (59%).** No row is a NONE except the native plug-in, which is not proposed.
+- **If the owner moves from-scratch authoring into scope** (§AUTHOR-FEASIBILITY exploration): A1, A3, A5, A6 join the gap; A11 (AI inside)
+  and D1 (sheets) stay out. **16 of 31 HAVE (52%), 15 open.**
+- We lead where they have no public row: 4D/5D from the model, BIM → ERP ledger in one kernel, rule-mined MEP, offline end to end,
+  DXF/PDF → BIM, 6D carbon, MIT with no metering (their agents: 0.70 credits / 1,000 calls).
+
+**2. What each open row costs in effort and in performance:**
+| row | effort | performance cost |
+|---|---|---|
+| A1 walls, A3 floors/roofs | per §AUTHOR-FEASIBILITY (a): ops exist for rectangle walls; line/arc walls, a class on the op, roof tool missing [M by code read] | **per-edit latency** is the gate: 1.5 s Duplex / 2.0 s SampleCastle / 4.7–7.1 s Terminal [M]; target 0.1 s. Fix = V-INCR (building now) + F-INCR (spec'd). Projected 0.1–0.3 s on Terminal [E, §AUTHOR-FEASIBILITY] |
+| A5 type edit, A6 families | type override row + link rows (§5 of the spec; owner ruled links) [E: M–L] | **memory**: no instancing; each copy holds its own vertices. Terminal: 1,000 copies = +844K vertices [M] ≈ +0.15 GB at 0.17 GB / M verts [E, BrowserScaleBenchmark fit]. Today a type edit writes K rows (1,000 at K=1,000) [M] |
+| A4 section plane | S [E: the Viewer has one, `viewer/grid_views.js:196`] | none notable |
+| A8 author on every op | S–M (study) | none: one field per row; signing per row already exists |
+| A9 two-way sync | L (study) | small once V-INCR lands: a delta is "rows since the last synced tip", the same unit V-INCR checks [E] |
+| C2 clash re-run per version | M [E] | [?] whole-model clash time not measured in this lane |
+| C4 user IDS in the app | M (study) | [?] |
+| D4 schedule on sheet, D6 vector PDF | S–M [E] | none |
+| H2 ISO 19650 names | S [E] | none |
+| P3 save hook | S–M [E] | runs on every save: must fit inside the edit budget |
+| **F2 scale** | **L (study)** | **the performance row itself.** Their 572K elements / 78 s vs our largest measured ~63K elements [study]. Our limit is memory, not draw speed: Viewer heap 0.17 GB / M verts; Hospital 1,600 → 949 MB after WI-1/WI-4 [M, perf lane]. A 572K-element federation is ~9× our largest; its heap is [?] until `§FED-BENCH` (perf lane, queued after WI-4c) |
+| F3 Revit/Rhino plug-in | L, not proposed (no-install rule, `EDITOR_MAINTAINABILITY_STUDY` §13) | — |
+
+**3. Where the performance cost really sits: three places, two owners.**
+1. **Edit path (this lane): latency.** Every edit is O(history) today: whole-chain check + whole-scene rebuild [M]. Being fixed: V-INCR
+   (in build), then F0 (GPU dispose: Duplex +784 geometries after 3 re-folds [M]; front-first clear 504 ms on Terminal [M]), then F-INCR.
+2. **Modeller canvas (perf lane, `§MODELLER-MEM`): memory + draws.** The Modeller keeps one mesh and one material per element
+   (35,552 each on Terminal [M]), with no streaming and no batching (it loads neither `viewer/streaming.js` nor `viewer/scene.js`).
+   The Viewer's draw calls (4,484 on Hospital [M, perf lane]) are already the owner's named bottleneck; the Modeller's draw count and
+   frame time are not measured [?]. Option C of the spec (view state off the meshes, shared materials / BatchedMesh) is the perf
+   lane's to decide.
+3. **Federation scale (perf lane, `§FED-BENCH`).** Unmeasured at TOP's size [?].
+**Bottom line:** in features we are past half (16 of 27 in today's scope), and most of the rest is PARTIAL, sized S–M. The steep part is
+performance at scale: edit latency (fix in build) and the Modeller's memory/draws at 30K+ elements (unmeasured, perf lane). Authoring
+parity with TOP's Designer depends on those two before any new tool.
+
+## §EXPORT-ROUNDTRIP — SPEC DRAFT 2026-11-08 (owner's queue item 2: "export gaps"). Measure first, then finish the spec, then code
+**Issue (measured in G2, §RESUME 2026-11-07, on the private set):** a walked export held 0 `IfcBuildingStorey` (everything sat directly in the building) and none of the 3,170 routed runs (0 swept solids, 0 ports). Only 2,323 of the DB's 6,461 elements came through the seed. So what the Modeller assembles does not reach the hand-off. Writer owner: `modeller/bonsai_ifc.js`; export entry `viewer_db_export.js` / the Export menu.
+**Design points (design lane, 2026-11-08; not measured by it):**
+1. **Round trip with a denominator.** Export, re-open with the SAME route, then compare by class, by storey and by position in that route's frame, as X of N. Red control: an element deliberately dropped must turn the check red.
+2. **What the IFC must carry back, beyond elements:**
+   - storeys with their elevations (`storey_elevation`, so elements are contained in their storey, not in the building);
+   - the stated grid (`ifc_grid_axis`, #2702);
+   - the file's rooms (`ifc_spaces`);
+   - the `BIMOOTB_Walk` set: provisional devices stay in the file, labelled. Only totals leave them out.
+3. **Frame:** export writes the frame it read: the file's stated site placement / map conversion, not a map offset baked into every placement. This must agree with the owner's ONE-FRAME ruling below.
+4. **Routed runs:** export only what the walker placed with a real basis. The drawn-route record is plan only, so it reaches the IFC only after the height step (§7.1), and then as the Axis-only duct the owner has yet to rule on.
+**Owner ruling that touches this (2026-11-08, relayed by the design lane, CORRECTED the same day): ONE FRAME = "Local + recorded offset".**
+- Both IFC routes follow the Viewer import's existing rule: shift a far-away model to a local origin and record the shift in `project_metadata` (`georef_offset_x/y/z`, import_worker.js 700-755). The map position stays exact and recoverable.
+- Also restore the dropped site latitude/longitude: on the import today, `site_latitude` is empty and `site_latlong_source=unknown`.
+- **So the change is the Modeller OPEN route** (`ifc_open_db.js` / `ifc_extract_core.js`, this lane): it keeps the map offset today. The import route needs only the lat/long part.
+- Spec before code. W-IFC-GRID must stay green: the axes move with the elements.
+- Export (point 3 above) writes the recorded offset back as the file's site placement.
+- (An earlier relay, "keep map coords", was a misdescription and is withdrawn.)
+**First step for the next session:** re-measure G2's gaps on main (`8d1ede96` or later) with a round-trip witness, as X of N per class, per storey and per carried table, on a public resident (Duplex) and then the private set. Write the measured table here, then the rule and the build.
+
+## §IFC-EXPORT-DEPTH — SPEC, 2026-09-26. Priority 3 (builds on §IFC-EXPORT-SEED below).
+Today the export carries shapes + classes only (status reads `walls=0` for an opened building, `modeller.html:~3042`).
+A user hands the IFC to the next tool, so depth decides whether our output is usable. Add, each from data we already hold:
+(1) IfcBuildingStorey containment (storey names on every seeded/walked element); (2) IfcMaterial from `material_rgba`/material
+names (the §COLOR-PARITY source); (3) Psets — at minimum the element's extracted properties and, for walked MEP, the signed
+provenance (`_dw.prov`, rule id, pipe product); (4) opening/void relations for cut walls. **Witness:** round-trip — export
+Duplex → re-open with the same IFC extractor → per-class counts, storey assignment, material and Pset presence equal to the
+source (numbers per class, base = today's export). Validate against IfcOpenShell (the user's fork is prior art).
+
+## ▶ §IFC-EXPORT-SEED — SPEC for row 36 (2026-09-18). Written before any code.
+
+**MEASURED DEFECT, not inferred.** Open Duplex — 196 elements on screen — then call `Bonsai.ifc.build()`:
+
+```
+§OPLOG      {"GEOM_INSERT":196}  total=196
+§ON-SCREEN  meshes=196
+§EXPORTED   {"walls":0,"openings":0,"rels":0,"arrays":0,"bytes":592}
+```
+
+**592 bytes. Zero products.** A user who opens a resident and picks Export ▸ IFC gets an empty IFC4 file
+with a header and nothing else. `bonsai_ifc.js build()` branches on exactly three op types —
+`GEOM_EXTRUDE_POLY` (:112), `GEOM_CUT` (:123), `GEOM_ARRAY` (:142) — and **every ARC-seeded element is a
+`GEOM_INSERT`** (`arc_editable.js:342`). The three handled types match zero ops in a real resident.
+
+### What to build
+Handle `GEOM_INSERT` in `build()`. Per element, emit one IFC product typed from `params.ifc_class`.
+
+**Geometry: reuse the RENDERER'S OWN vertices — do not re-derive the transform.** This is the direct
+lesson of §XEDGE-GEOWIRE, learned today at the cost of 843 wrong edges: `cross_edges.js` re-implemented
+"world = centre + R·vert", called it "the same final numbers, fewer steps", and was wrong for 798 of 934
+elements. The folded scene meshes already carry **world-space positions baked into the geometry** —
+measured: every mesh's `matrixWorld` is identity and `geometry.boundingBox` equals
+`Box3.setFromObject`, max delta `0.000e+0` over 3,290 meshes. So the export reads
+`mesh.geometry.attributes.position` for the fid and emits those coordinates verbatim. Byte-parity with
+what the user sees is then structural, not something a witness has to chase.
+
+**Encoding:** `IfcTriangulatedFaceSet` over an `IfcCartesianPointList3D` — both confirmed present in the
+vendored web-ifc build, along with every class below. This is IFC4's native triangle-mesh form; no
+tessellation, no approximation.
+
+**Class map** (`params.ifc_class` → entity), extracted from the resident, never invented. Duplex's real
+census: `IfcWallStandardCase` 56 · `IfcFurnishingElement` 61 · `IfcSlab` 21 · `IfcWindow` 24 · `IfcDoor`
+14 · `IfcCovering` 13 · `IfcRailing` 4 · `IfcStairFlight` 2 · `IfcWall` 1. An unmapped class falls to
+`IfcBuildingElementProxy` — the honest IFC answer for "a real product whose specific type this exporter
+does not model", and it is COUNTED and `§`-logged, never silent.
+
+### Binding constraints
+1. **Anchors are excluded.** `params.anchorOnly` elements are invisible ride anchors; the user's binding
+   condition is that they stay out of EVERY count, pick, audit — and an export is an audit. Duplex has 0,
+   SampleCastle has 65, so this is not theoretical. Skipped and counted separately.
+2. **No silent substitution.** An element whose mesh cannot be resolved is NOT quietly emitted as a
+   bounding box. It is counted and named in the `§IFC-SEED` line. A box standing in for authored geometry
+   is the §PRIME LESSON fault this file opens with.
+3. **The three existing op types keep working byte-identically.** `GEOM_EXTRUDE_POLY`/`GEOM_CUT`/
+   `GEOM_ARRAY` and their witness (`W-IFC-ROUNDTRIP` via `reimport()`) are untouched.
+
+### The witness — W-IFC-EXPORT-SEED
+Claims, each naming the issue it proves:
+- **E1 NOT-EMPTY** — exporting Duplex yields > 0 products. RED today at exactly 0/592 bytes.
+- **E2 COUNT-EXACT** — products == non-anchor `GEOM_INSERT` ops. Not "> 0": the exact number, so a
+  partial export cannot pass.
+- **E3 REAL-GEOMETRY** — re-import the emitted bytes and assert the triangle count of a named element
+  matches the scene mesh's. Proves shapes, not just product rows.
+- **E4 ANCHORS-EXCLUDED** — on SampleCastle (65 anchors), products == ops − 65.
+- **E5 NO-BOX-SUBSTITUTION** — the `§IFC-SEED` line's fallback count is 0 on Duplex (196/196 resolve), and
+  any non-zero value is reported, never hidden.
+
+### Out of scope, stated so it is not mistaken for done
+Materials/colours, property sets, spatial hierarchy (`IfcRelContainedInSpatialStructure`), and re-cutting
+openings as `IfcOpeningElement` against seeded hosts. This slice makes the export carry the building's
+real shape; it does not make it a fully-furnished IFC. Row 36 stays open until that is stated in the row.
+
+## ▶ §GRID-SPAN-GATE — SPEC 2026-10-02 (row 38, queue item 1b). Written before any code.
+**MEASURED before building (HospitalGarage, real Open, headless; log `§STRWALK-INIT` / `swbTabData`):**
+(a) **The authoring grid is NOT column-derived on the real Open path.** After Open, `Bonsai.grid` is still the default
+A–D × 1–3 (`xs=[0,4,8,12]`) — nowhere near the building (columns sit at x≈135, y≈171). The STR walker measured a column-framed
+lattice (`grid=17×29`, rot −2.000°, 140 columns, 228 girders) but nothing hands it to `Bonsai.grid`. A span gate on today's grid
+would colour nothing real. → Build step 0 below wires it, honestly (only when the walker is column-framed AND the grid is still
+the untouched default; a user-authored grid is never replaced).
+(b) Material is not in `elements_meta.material_name` (NULL for all 335 STR column/beam rows); it IS in `element_name`
+("Concrete-Square-Column:24 x 24", "Precast-Rectangular Beam:15 x 28 …") → **RC**. Read by keyword over the building's own
+IfcColumn/IfcBeam names (`concrete|precast|reinforced` → RC; `steel|wide flange|W-shape|HSS` → STEEL); mixed or neither →
+`§GRID-SPAN material=unknown refused`, no colour.
+(c) The scene's 140 IfcColumn are the walker's skeleton (`provenance derived:grid`, bbox boxes). The building's real column mesh
+is `element_instances.geometry_hash` of the source IfcColumn → the geo db (`resolveHashes`). "Add one more" copies THAT (same
+hash), never a box; no resolvable hash → refuse, reason named.
+(d) Garage girder spans (walker): 5.486 m ×74, 16.764 m ×83 … Table: RC depthRatio 12, max 12 m.
+
+**Definitions (one source each, nothing invented).**
+- **Bay** = a walker girder piece (its two end datums). Span = |u(to) − u(from)| in the LATTICE frame (θ-aware, same frame
+  `swReWalk` uses). Signal = `swCheckGirder(span, {material, proposedDepth})`, `proposedDepth` = the building's MEASURED median
+  beam depth (`_state.section.depth`, 0.535 m on Garage). So **ORANGE** ⇔ span > depth × depthRatio (0.535×12 = 6.42 m),
+  **RED** ⇔ span > `SW_SPAN_RULES[mat].maxBeamSpan` (12 m). Both thresholds are the table × a measured number.
+- **Fold, not memory.** Gate spans = pristine walker base (`_state.base0`) + the ACTIVE op-log (GEOM_GRID_MOVE deltas, and
+  `params.spanSplit` columns, in order, ≤ cursor) — so Ctrl+Z / Ctrl+Y / scrub revert spans deterministically (the walker's own
+  `_state.base` is imperative and is NOT undone; the gate never reads it).
+- **Add one more** = one `GEOM_INSERT` per girder piece of the over-limit bay, at the bay midpoint on that girder's datum, copy of
+  the girder's FROM column (`realGeomHash`, measured bbox, yaw, colour) with `params.spanSplit = {axis, index, pos, girder, srcGuid}`.
+  "Lines crossed" = the perpendicular gridlines carrying a girder in that bay = number of pieces split = columns added. The new
+  line is folded into `Bonsai.grid` (`foldFromOplog` handles `spanSplit`), so the grid shows it and `gx/gy` indices stay right.
+- **Gesture.** Release on RED does NOT commit; it opens the prompt. **Add one more** → ONE `commitGesture` =
+  [GEOM_GRID_MOVE + riders (as today) + the added GEOM_INSERTs] → one Ctrl+Z. **Cancel** → the drag commits at the clamped delta
+  (widest affected bay = max span). Wall-bearing walker state → gate off (`§GRID-SPAN system=wall-bearing skip`).
+- Every message carries "preliminary — the structural engineer confirms".
+
+**Witness W-GRID-SPAN-GATE** (`modeller/tests/witness_grid_span_gate.js`, real Open, real mouse, one `§GRID-SPAN` line per step).
+RED-first: on main the gate does not exist → G1 (grid column-derived) and every colour step FAIL. Falsifier: `GSG_BREAK=1`
+(page flag `__gsgBreakRule`, rule table lookup returns an unbounded limit) must turn the witness RED.
+
+### §GRID-SPAN-GATE RESULT 2026-10-02 (log: scratchpad `w_final.log`, `live2.log`; witness `modeller/tests/witness_grid_span_gate.js`)
+- **Local 20/0, LIVE 20/0** (live bytes sha1-matched origin/main for grid_span_gate.js, modeller.html, bonsai_grid.js). Falsifier `GSG_BREAK=1`: **4 PASS / 9 FAIL** (RED as required). Regressions green: gridundo 8/0, gridstretch_multi 21/0, gesture_undo 6/0, first_steps 9/0/0, str_rewalk 9/0, gridmove_real 8/0, gridstretch 7/0, greenorange 13/0.
+- **Spec amendments found while building (supersede the SPEC text above where they differ):** (1) Garage names are MIXED (beams RC 166, steel/HSS 29 of 195) — material = strict majority of the building's IfcBeam names (logged `mixed=true`), tie/none -> refuse. (2) Garage sits at z≈165 m: the grid is drawn/dragged at the columns' foot (`Bonsai.grid.z`, `GROUND.constant` while Move Grid is armed); every authored grid keeps z=0. (3) Real Garage walker girders include far-apart artefact pairs (e.g. 125 m, RED at baseline) and 16.764 m spans (RC table: RED at baseline); the witness uses gy8 (5.486 m bays, 5 girders each) — the gate colours what the walker holds. (4) A line dragged past its neighbour is NOT blocked by this gate (gy8 +6.6 m crosses gy9 at 5.49 m); a separate rule. (5) Left open: the 12 m girder boxes of the walker skeleton are not split visually; only columns + grid line + spans fold.
+- Measured transitions (gy8, 0.1 m steps): GREEN->ORANGE bracket 6.386|6.486 around T1 = 0.535 x 12 = 6.420; ORANGE->RED 11.986|12.086 around 12. Add one more: 5 columns == 5 girders in the bay, all hash 6f01c8f9014e540a == element_instances hash of their source columns; 12.086 m -> 6.043 m x10 pieces, GREEN; grid 29->30; one Ctrl+Z -> 0 added / 29 lines / 5.49 m; one Ctrl+Y -> 5 / 30.
+
+## §2026-10-06 FINDING — Modeller never asks for persistent storage
+Found by the dev-toolkit triage, `bim-ootb prompts/DEV_TOOLKIT_NO_AI.md` §7 (2026-10-06). Read from bim-ootb `origin/main` @ fb183ddf. Not fixed — this lane decides.
+- `navigator.storage.persist()` is called in `erp/erp_persist.js` and `viewer/scene.js`; no call in `modeller/`.
+  Without it the browser may evict Modeller's local data (Safari ~7-day rule, `erp/DistributedERP.md:323`).
+
+## ▶ §EDIT-REPORT — SPEC 2026-11-07 (row 41). Written before any code. Nothing built.
+red1 2026-11-07: *"giving underlying proofs, report on what is been changed, checked, and how much red ink (clash, safety, structural) comparison. This by itself can be a new feature in our Modeller during authoring of grid or bay"* · *"it be another wow feature."*
+
+**The feature.** After an edit, the Modeller says what changed, what was checked, how the red ink moved before → after, and what was NOT checked. It reports only: the edit stands, the user decides (same spine as §GATE-1). A person dragging a grid is the first user; an outside proposer later reads the same record (`NEURO_SYMBOLIC_ORDER_CONTRACT.md` §7), with no AI in the runtime.
+
+**Slice 1: one grid move, nothing wider.** Column-derived grid on HospitalGarage, the §GRID-SPAN-GATE witness building.
+
+**Read 2026-11-07 at bim-ootb `cddb6188`; most is already there:**
+| Needed | Owner | State |
+|---|---|---|
+| What changed | `commitGridMove` (`modeller.html:2312`): delta, `res.commands`, `res.riders`, `res.verify` | Exists, only reaches `setStat` |
+| One undo step | §ONE-GESTURE-ONE-UNDO | Exists |
+| New clash, door-out, door-crush, clearance, abuts | `SdgGate.evaluate` via `_runGate`, already called on a grid commit (`:2325`) with a before-snapshot (`:2317`); result in `__lastGateDetail` | Exists, but **DELTA-only: it never counts what was already there** |
+| Span signal | `GridSpanGate.fold` + `check` | Exists, but `preview` covers only the bays touching the dragged line |
+| Refusal states | `Bonsai.gridspan.refused`, `§GRID-SPAN … skip` | Exists |
+| Report-composer pattern, verdict words | `reg_report.js` (composer takes numbers from owners; PASS / FINDINGS / INCONCLUSIVE) | Pattern to copy |
+| Beam and column rules | `viewer/structural_sanity.js` takes a `dbQuery` | **Not usable on a live edit:** a grid move is an op-log fold and I found no path that writes the moved boxes back to the tables it reads. Reaches users through the Regulatory Report |
+
+**To build (nothing else):**
+1. **`modeller/edit_report.js`: a PURE composer**, node-testable, dual export, no DOM. Takes the owners' numbers, returns one JSON object. No threshold of its own.
+2. **`SdgGate.pairsOver(boxes, moved, rel, opts)`: the one new count.** Moved elements vs every other, `penetration > clashTol`, skipping `related` pairs, using the SAME `penetration`, `CLASH_TOL` and `rel` as `evaluate`. Run on the before and after boxes. Without this there is no "before" number.
+3. **Span tally:** every piece through `GridSpanGate.fold` + `check`, at the fold before and after the op, counted by signal. Whole building, because `check` is arithmetic. Same material and measured depth both sides.
+4. **Wire at `commitGridMove`, on commit only, never per drag frame.** Emit `§EDIT_REPORT <json>`, set `window.__lastEditReport`, show a small panel beside the existing status. The panel only prints the JSON's values.
+
+**Shape** (numbers invented, to show the layout only):
+```
+Grid y8 moved +0.60 m · 1 change, can undo
+Changed: 12 recomposed, 3 riders · verify ok
+                                     Before  After
+Box overlap > 20 mm, moved elements     4      7    +3
+Beam spans over limit, whole building   9     10    +1   Preliminary — the structural engineer confirms.
+Beam spans needing depth check         21     20    −1
+New door-out / door-crush               —      0
+New clearance < 0.5 m                   —      2
+NOT checked: …one line, from step 0…
+```
+
+**Rules that keep it honest:**
+- **Like with like:** each row states its population and it must be the same on both sides, or the row prints INCONCLUSIVE with no delta.
+- **State the scope:** the overlap row covers moved elements only, and whole-scene is not claimed. It is a box overlap, so never label it "Clashes": it can disagree with the Viewer's Clash panel (`clash_rules.json` tolerances, mesh narrow phase).
+- **A refusal is shown, never a zero:** material unknown, wall-bearing or authored grid → that row says "not judged" and why.
+- **Baseline red is shown:** Garage already holds RED spans (§GRID-SPAN-GATE RESULT item 3, artefact girders), which is why Before is not zero.
+- **Words:** "structural checks", never "safety", "compliant" or "certified". An all-clear table is never summarised as "safe" or "OK".
+- **NOT checked is mandatory:** no NOT-checked line, no report.
+
+**Step 0, before any UI: W-EDIT-REPORT-COVERAGE.** `NEURO_SYMBOLIC_ORDER_CONTRACT.md` §3.1 measured the JAVA gates, not these. Inject the same defect classes (overlaps by class pair, floating column and beam, unit errors, unknown class, duplicate) into `SdgGate` and the span check. Print which fire. The NOT-checked line is generated from this table, never hand-written, and the witness pins it.
+
+**Witness W-EDIT-REPORT** (`modeller/tests/witness_edit_report.js`, real Open, real mouse, on the `witness_grid_span_gate.js` pattern). RED first: on main the report does not exist. Each proves a named issue:
+| Claim | Proves or disproves |
+|---|---|
+| Span row's Before/After equal an independent recount of the fold, and every reported bay's signal equals `check` | The table can be wrong |
+| Overlap row's rise never exceeds what `§GATE red=` flagged new, plus any worsened pair it counts | Report and gate disagree |
+| Ctrl+Z → a fresh recount equals Before; Ctrl+Y → equals After | Report does not follow undo |
+| Same drag twice from a fresh Open → byte-identical JSON | Not deterministic |
+| Drag under 0.05 m → no report, logged NO-OP | NO-OP reads as a pass |
+| Material refused → "not judged", no number | VACUOUS reads as zero |
+| Falsifier `EDIT_REPORT_BREAK=1` (the after-tally reuses the before boxes) must turn the witness RED | Witness cannot fail |
+Log heap and element count at the end of the composer (§PERF BUDGET); no new geometry, no second copy of buffers.
+
+**Not in slice 1:** reject gate (parked, `NEURO_SYMBOLIC_ORDER_CONTRACT.md` STATUS) · bay add, wall stretch, move · session total against the §SAVE-BASELINE · whole-scene overlaps (cost must be measured on Terminal first) · beam/column rules on a live edit · saving reports in the op-log · any new rule or threshold.
+
+**Queue after slice 1, each needing its own go:** bay add (`bay_add.js`) → other gestures → session total at Save → structural_sanity on a live edit.
+
+### §EDIT-REPORT STEP 0 RESULT 2026-11-07 (bim-ootb #2671, `modeller/tests/witness_edit_report_coverage.js`)
+`§EDIT_COVERAGE_SUMMARY defects=28 none=15 by_design=2 verdict=DISPROVED`. `pass=11 fail=0 ran=30`. Falsifier `EDIT_COV_BREAK=1`: `fail=4`, exit 1. Pure node, real data: `SdgGate` on the Duplex's 203 seeded solids and recovered edges (50 fills, 696 abuts), `GridSpanGate` on the Garage's own 17×29 lattice, 228 girders, RC, mixed, depth 0.535 m. Table: `modeller/edit_report_coverage.json`.
+| Defect | Java gates (`NEURO_SYMBOLIC_ORDER_CONTRACT.md` §3.1) | Live edit checks |
+|---|---|---|
+| Same-class overlap, door in slab, pipe in structure, pipe through wall | P06 / NONE / listed but passes / NONE | **RED, all four** |
+| Duplicate position | P05 + P06 | RED |
+| Column 50 m up, beam 200 m away | NONE | NONE |
+| 3100 m wall clear of the building | P02 | **NONE** |
+| 800 m wall clear of the building | NONE | NONE; RED only if it hits something |
+| 0.2 mm thick | P03 | **NONE** |
+| Unknown class | NONE | NONE: the gate receives boxes only |
+| Duplicate guid | schema | NONE (read): boxes are keyed by fid |
+**Only the live checks found:**
+- **⚠ A wall driven 0.300 m into a wall it abuts: NONE** (real pair 15/3). `related` pairs are never a clash, and a grid stretch is exactly the edit that does this. `pairsOver` as specified inherits it. **Open, owner's call: fix the gate, or only report it. Not changed.**
+- NaN coordinates and zero-size boxes: NONE, no throw.
+- An element changed but left off the `moved` list: NONE. The judged set is `res.commands` + `res.riders`.
+- A floating 30 m IfcBeam row: NONE on spans. Only girders the column walk derives are judged (228 before and after).
+- A line dragged past its neighbour: ORANGE, only from the longer bay; no crossing rule. Two lines on top of each other, span 0: NONE.
+- One material per building: on this mixed one, a steel girder at 15 m reads RED, inside its own 18 m limit.
+- Delta-only (E3) and the 20 mm tolerance (E1) are by design, not blind spots. E3 is why `pairsOver` is needed.
+**NOT-checked line today:** duplicate ids · elements changed outside the edit's own list · floating or unsupported elements · grid lines placed on top of each other · invalid coordinates · real beams: only girders walked from columns are span-checked · unknown element types · walls driven into a wall they already touch · wrong units or absurd sizes, unless they hit something · zero-size elements · load capacity · beam and column rules (Regulatory Report only).
+**Amendments to the spec above:** (1) the last two items have no row, because no live check looks at them; they are a constant in the witness, pinned, not generated from a verdict. (2) Twelve items is too long for a small panel: the panel shows a count that opens the list; the JSON and `§EDIT_REPORT` always carry all of them.
+**Not measured:** real meshes in a browser (this is node over folded boxes, the same arithmetic the page calls); Duplex and Garage only.
+
+### §ABUTS-DEEPEN — SPEC 2026-11-07 (red1: "Go with your advice"). Own PR, before slice 1.
+**Issue:** E2 above: `pairCheck` returns at once for any `related` pair, so a wall driven 0.3 m into a wall it abuts fires nothing, and a grid stretch is the edit that can do it.
+**Rule:** an ABUTS pair (in `rel.abuts`, and not a host/filling pair) is RED `abuts-clash` when `penA > clashTol` AND `penA > penB + clashTol`, the same "new or worsened" test the clash branch uses, same 20 mm, no new threshold. Host/filling pairs stay expected contact: a door sits inside its wall by construction. `related` itself is unchanged.
+**Why a new kind:** the toast prints it, Save blocks on it like any RED, and the report can name it apart from an ordinary overlap.
+**Witness:** `witness_sdg_gate.js` A9: driven in → RED; moved together → none; pulled apart → no `abuts-clash`; a door pushed further into its host → none. Coverage E2 goes RED and leaves the NOT-checked line. **Regression check:** the gate-dependent witnesses, node and E2E; any newly RED edit must be shown to be real, not waved through.
+
+### §ABUTS-DEEPEN RESULT 2026-11-07 (bim-ootb #2673)
+W-SDG-GATE 18/0, A9–A9g new. Coverage E2 → RED, `none=14`, and it left the NOT-checked line. **One edit in the regression set logs `abuts-clash`, and it is real:** SampleHouse `gx1` +1 m, W-E2E-STRETCH-RIDE. Wall 23's end goes x=6.12 → 7.12 through wall 22 (6.12..6.41), and wall 6 likewise. 1 RED on main, 3 now. RED blocks Save, so a model carrying this overlap from an edit made in that session blocks until it is resolved.
+**Corrected 2026-11-07: add a bay IS verified.** W-DXF-ADD-BAY 18/0 on main with this fix, its B7 gate check included; W-EDIT-RATES-LINK 4/0, W-DXF-GRID 4/0, W-DOOR-GAP 4/0. PR #2673's "not on this machine" was wrong: the 2026-11-06 cleanup moved the film workspace to `~/.cleanup_holding_2026-11-06/videos/dxf2bim_film_work`, so the default `~/Videos/dxf2bim_film_work/why/cli/marked` is empty. ⚠ Every shed witness needs `SHED_MARKED_DIR` (and `SHED_MARKED`, `SHED_RAW_DIR`) pointed there, and deleting that holding folder would remove their only input. W-BAY-RIDE 6/0 and W-CLIPBOARD 6/0 also pass. `witness_clipboard_keys` fails the same on clean main (K1 "no empty ground point"); the two `playwright` smokes cannot load the module, on either side.
+
+### §EDIT-REPORT SLICE 1 RESULT 2026-11-07 (bim-ootb #2674, sw v233)
+`modeller/edit_report.js`, `edit_report_panel.js`, `SdgGate.pairsOver`, `GridSpanGate.tally`, wired at `commitGridMove`. Witness `modeller/tests/witness_edit_report.js`: 42 pass, 0 fail across three sessions. Falsifier `EDIT_REPORT_BREAK=1`: 3 fails, exit 1. Regression set green. Live bytes match origin/main for all 7 files.
+**Measured, Garage gy8 +1.5 m:** spans over limit 91 → 91, needing a depth check 14 → 19, both equal to a recount from the walker's own lattice and the rule table. Box overlap 2 → 4 on 1 moved element against 864, equal to brute force. New: 2 overlaps, 1 driven into a touching wall. Ctrl+Z and Ctrl+Y recounts return to Before and After. Same edit from two fresh Opens: byte-identical JSON, 1,877 bytes. Cost 7.6 ms, 0 vertices.
+**SampleHouse gx1 +1 m:** "Driven into a wall it touches: 2", overlap 20 → 20, spans "Not judged: no column frame".
+**Spec amendments found while building (supersede the SPEC above where they differ):**
+1. A grid move can recompose no scene element. A clean 0 there would be a vacuous pass, so the overlap row and new rows print "not judged". Not in the spec's list; the first run showed it.
+2. The panel sits at top 62, right 62, inside the toolbar's corner: the toolbar runs along the top and down the right edge. Checked at 1280×860 only, list open, with the toolbar, status and history. **Not run on a phone-sized screen.**
+3. Gesture "Add one more" splits girders, so its span rows print INCONCLUSIVE, by the like-with-like rule. Composer pure-tested (W0c); that gesture was not driven end to end.
+**Observed, not investigated:** on Garage a real mouse drag of gy8 by +1.2 m after an undo recomposed 0 elements, while the hook at +1.5 m on a fresh Open recomposed 1. The report prints this honestly as not judged. Whether the 0 is right is a question for the grid-move lane.
+**Limits to keep in view:** on this building a grid move recomposes few scene elements, while the span row covers 228 girders; the overlap row's scope line says so. One building-wide material, so a mixed building can read a false RED (coverage SP7). The report is not in any user guide yet.
+
+**2026-11-07, bim-ootb #2685 (`NEURO_SYMBOLIC_ORDER_CONTRACT.md` §13):** the span row now names the limit, the material and the over-limit bays whose span changed, W-EDIT-REPORT R12. Fixed in the same PR: any `GEOM_MOVE` of a 3-axis placed element also turned it and changed its height, W-BLOCK-SHIFT A1, A2. ⚠ The live Save gate on a rotated building still uses world boxes, so a long member's box is metres wide; that question is the owner's (§13.6).
+
+**STATUS:** slice 1 shipped. Queue, each needing its own go: bay add → other gestures → session total at Save → structural_sanity on a live edit. A CLI call returning this JSON is red1's idea (2026-11-07), and needs the fold shown to run outside the browser first; §SCRIPTED-EDITS (row 40) stays on HOLD unless red1 lifts it.
+
+## §PALETTE-LIBRARY 2026-12-13 — a pre-harvested type library (owner questions after Film Part II; nothing built)
+**Owner, 2026-12-13:** *"Can we instead pre harvest good architecture and maintain a well organised library with meshes included?"* · on sources:
+*"Terminal is own team work. Hospital is a common available used by many developers as sample. We may qualify by checking that there is no peculiar
+design other than common standards in BIM. And disclaim that we are owners and can replace if claimed so by others."* (read as: a source is admitted
+when its types are common-standard build-ups, nothing project-peculiar; a visible notice says any entry is replaced if a rights holder claims it).
+**Measured (probe, bim-ootb main 8cf4c8911, SwiftShader, one fresh browser per building; log `scratchpad probe/palette_scale.log`, not committed):**
+| building | elements | Add: entries (store after merge) | by class | greyed | Add time | mesh bytes |
+|---|---|---|---|---|---|---|
+| Duplex (film take P) | 196 | 27 (27) | wall 8 · slab 5 · covering 1 · roof 1 · door 6 · window 6 | 1 entry-no-opening | **68 ms** | 2,534 verts |
+| Hospital | 7,362 | 79 (76) | wall 14 · covering 4 · slab 4 · door 40 · window 17 | **57 entry-no-opening** (every door/window type), 9 layers-absent | **58,022 ms** | 267,288 B |
+FINDING: Add on Hospital takes **58 s** against 68 ms on Duplex for 3× the types: it does not scale with types (likely per-type queries over the big
+tables). Fine for an offline pre-harvest, not for a user's click — fix before any "on the fly on a big model" claim. Hospital gives no placeable door /
+window (its doors carry no authored opening: the known `source-no-opening`).
+**Prior art (read 2026-12-13):** taking types from another model exists — Revit "Transfer Project Standards", Bonsai Project Library (any IFC as a library).
+Organised libraries exist — NBS BIM Library (free, IFC class + Psets, certified to the NBS BIM Object Standard), BIMobject, BIM&CO; the object standards
+are ISO 22014:2024 (library objects, LOIN; replaces BS 8541) and ISO 23387:2025 (data templates). Ours differs in HOW: harvested from real projects in a
+browser tab, offline, signed first use, source GlobalId kept on export.
+**Next = owner decision** (proposal in the session reply 2026-12-13): which sources form library v1, and the per-entry fitness badge set.
+
+
