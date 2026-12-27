@@ -84,3 +84,16 @@ The guide itself says most people can skip it (the old Java path). Recommended: 
 |:--|:--|
 | Front door, About, Run it yourself | Q: Do I need Java? A: No. The app is a folder and a small web server. |
 | Terminal: clone, Maven compile, test gate | A: The original compiler is still here for those who want to build it. |
+
+## §FILM-1-BUILD — "Modeller, first steps", built 2026-12-27 (NOT uploaded; owner views first)
+
+Builder `scripts/film_modeller_first_steps/` (`run.sh take.js` = the take on the live app, `build.sh v1` = voice, cut, closer, checks). Film in `~/Videos/Modeller_First_Steps_EN_*`.
+Read the logs in `~/.cache/film_modeller_first_steps/logs/` after every run.
+Voice changes, from the take's own log: "127 more" → **261 more** (the take stretches the long low wall of Part 1, #82, 21.729 → 27.161 m² × 48; the guide's 127 is the roof-edge wall #18);
+added "And it opens in the ERP, as a project." over the ERP pictures. The crop on the ERP record shows its header only (see TM_4D5D_VARIANCE_LANE §S9-FILM-FINDINGS F2).
+
+Guide steps that differ on the live page (`docs/ModellerFirstSteps.md`):
+1. Step 9: Save is in the TOP row of buttons, not "the top of the right-hand column" (measured x,y: 744,16 at 1200×800; 1744,16 at 1920×1080).
+2. §2.1–2.3 numbers (10.586 → 13.233, +127) are not what Part 1's wall gives (21.729 → 27.161, +261).
+3. §2.1: the stretch snaps in steps of 0.25 of the length; a drag under about an eighth of this wall (2.2 m) reads `scale: no change`.
+4. §2.6–2.7: amounts read USD 1,304 / 1,303.73 for this wall, and the panel also shows the A / B choice (§S9-FILM-FINDINGS F1).

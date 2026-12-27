@@ -1197,3 +1197,23 @@ PHASE 2 (the wedge): W0=S5 W-PC-EARN (keystone) | W1 W-EAC | W2 W-CLAIM-CERT | W
 4D windows (overlapping). WITHOUT a programme (every browser caller today: `find_erp_push.js`, `proj_order_state.js`) the old grain holds and phases carry NO dates (`NO_4D_SCHEDULE`) — the old serial
 duration loop is gone. Checked: `proj_claim.js:106` looks lines up by phase (unchanged), `proj_order_state.rowsAmount` sums per class across lines (grain-independent). When the browser is wired to pass
 the Time Machine's programme (CAPEX R1-f), re-run this lane's VO/claim witnesses against product × task lines.
+
+## §S9-FILM-FINDINGS — 2026-12-27, seen while filming "Modeller, first steps" (NOT fixed; app code untouched)
+
+Live app = bim-ootb `main` cc0cf9ecb. Fresh browser profile. Builder: `scripts/film_modeller_first_steps/take.js`; log `~/.cache/film_modeller_first_steps/logs/take.log`.
+Reproduce both: open `modeller.html` → Open → Duplex → Fit → click the long low wall (#82) → Move → drag the Y scale cube ×1.25 (4.35 m; 0.25 snap) → Esc → **ERP ▸ Project Order** → **Generate Project Order**.
+
+### S9-F1 — right after Generate, the panel already calls the parts "edited: a variant … Choose A or B" and warns about a difference that is not there for the user
+- **Did:** stretch first, then Generate (guide 2.1 → 2.7).
+- **Expected (guide 2.7):** the order number, the planned amount and Open in ERP ↗.
+- **Happened:** also `Note: the Project Order holds more for these classes (1,303.73) than the selected parts price at (1,043) - A re-issues from the selected parts only.` + `These parts are edited: a variant item of this Project Order. Choose A or B.` with buttons A and B, on the order made one second earlier.
+- **Logged:** `§TAKE_STEP generate project=990001 planned=1303.73 store_lines=[[27.161,48,1303.728,990007]]`; 1,043 = the UNEDITED wall (21.729 × 48).
+- **Cause as read (not tested):** `modeller/proj_order_ui.js` `render()`: `dec.kind=='variant'` whenever `state.generated && sel.edited`, and `scopeNote` compares the order's line with `base` priced with `edits=null`; neither asks whether the order was generated FROM these edits.
+- **Second form, same note on an UNEDITED wall:** generate without stretching → `holds less for these classes (1,042.99) than the selected parts price at (1,043)`: a cent-rounding difference (amounts compared with `!==` as floats/rounded rows).
+
+### S9-F2 — "Open in ERP ↗" lands on a Project that shows no line and no amount
+- **Did:** Open in ERP ↗ → sign in GardenAdmin → OK.
+- **Expected (guide 2.7):** "opens the ERP app on that record", carrying the order the panel just showed (`1 line(s) · planned USD 1,303.73`).
+- **Happened:** window 130 opens on `BIM: Ifc2x3_Duplex_Federated`; the Project Line pane says **0 Records**; the header shows no planned amount.
+- **Logged:** `§AD_DATA readRecords table=C_ProjectLine where=(COALESCE(C_ProjectLine.C_ProjectTask_ID,0)=0 AND COALESCE(C_ProjectLine.C_ProjectPhase_ID,0)=0) AND C_ProjectLine.C_Project_ID=990001 …` `count=0`; `§DETAILPANE … selected=Project Line rows=0`; store: `C_ProjectLine` 1 row, qty 27.161, price 48, amt 1303.728, **C_ProjectPhase_ID=990007**.
+- **Reading:** the tab's where-clause (iDempiere's own dictionary) excludes lines that carry a phase, and the fold always sets one. So the ERP window is behaving as the dictionary says; the gap is where the Modeller link lands (or what the fold writes). Which of the two to change is open.
