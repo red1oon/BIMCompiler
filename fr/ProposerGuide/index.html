@@ -4294,13 +4294,13 @@ Always tell the requester what the report did not check.
 <td><strong>SampleHouse</strong>, <strong>Duplex</strong></td>
 <td>Derived from walls</td>
 <td>Not judged: no column frame</td>
-<td><code>--own-grid</code></td>
+<td>none</td>
 </tr>
 <tr>
 <td>SampleCastle, Clinic, HHS</td>
 <td>Derived from walls</td>
 <td>Not judged</td>
-<td><code>--own-grid</code>, not tested here</td>
+<td>none; not tested here</td>
 </tr>
 <tr>
 <td>Terminal</td>
@@ -4311,7 +4311,7 @@ Always tell the requester what the report did not check.
 </tbody>
 </table>
 <ul>
-<li><strong><code>--own-grid</code></strong> matters: without it, a building with no columns uses the app's default grid, and those lines are not the building's own. <code>--lines</code> always states the source, as <code>app-default</code> in that case. Do not tell an AI those lines belong to the building.</li>
+<li><strong><code>--own-grid</code></strong> is no longer needed: a building with no columns now opens on the lines derived from its own walls. The flag is still accepted and changes nothing, so an older command still runs. <code>--lines</code> always states the source of the lines.</li>
 <li><strong><code>--lattice-boxes</code></strong> matters on a rotated building: ordinary boxes around long members at 2° are metres wide and report overlaps that are not there.</li>
 </ul>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
@@ -4337,7 +4337,7 @@ Always tell the requester what the report did not check.
 </tr>
 <tr>
 <td><code>no grid line gx99</code></td>
-<td>Ask <code>--lines</code> first. Line ids differ per building, and <code>--own-grid</code> changes them</td>
+<td>Ask <code>--lines</code> first. Line ids differ per building</td>
 </tr>
 <tr>
 <td><code>the building did not finish opening within 240 s</code></td>
