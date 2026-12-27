@@ -30,7 +30,7 @@ Later: the shipped type library (sweep row 23); family sizes from `.rvt` (sweep 
 **Modelling work is not in the Viewer** (owner 2026-12-24): the Viewer is the 4D-7D-ERP value chain; an edit of the building goes to the Modeller.
 
 ## ▶▶ RESUME HERE — state at 2026-12-27 (rewrite this block in place at each close, §KEEP-IT-SHORT 1)
-**Nothing is running, no open PR in this lane, no work folder left.** All of the work below is merged and live on bim-ootb main. Resumed the same day (*"You may resume here but refrain using too much reaources"*): one work folder, one browser run at a time.
+**Session closed 2026-12-27 at the owner's word (*"go ahead and close the session"*). Check first that the close's pull requests merged: bim-ootb "Move Grid: the old engine removed (§14.3)" and BIMCompiler "MODELLER_MASTER at the close"; no work folder should be left.** All of the work below is merged and live on bim-ootb main unless its line says to check. Resumed the same day (*"You may resume here but refrain using too much reaources"*): one work folder, one browser run at a time.
 **⚖ PUSH ONCE, AT THE SESSION'S END (owner 2026-12-27, verbatim: *"as directed into memory, delay pushing until session end"*).** Commit and verify locally; branches, pull requests and a docs publish go out together at the close. The one exception that day, on his word *"u git admin, you decide"*: a fix for a fault that is live, pushed as soon as its checks and the gate pass.
 
 ### What stands (bim-ootb; spec = `prompts/SPEC_MOVE_GRID.md` unless said)
@@ -71,10 +71,11 @@ Later: the shipped type library (sweep row 23); family sizes from `.rvt` (sweep 
    - ✅ §14.1 DONE and live (bim-ootb #4411): the walls' own lines. Five buildings, 142 lines, 284 pulls, 7,666 wall commands, none wrong (SampleCastle measured for the first time). The node witness could not see that the tool never entered Move Grid on a wall-bearing building: the page run did.
    - ✅ §14.2 DONE (bim-ootb #4415: check it merged and is live): every line by the one rule, the default lines too; the near-the-hand limit gone (6 lines in, 50 out). W-GRID-DEFAULT-ONE-RULE 5 / 0 (main 3 / 2).
    - **A fault of §14.1 that was live for some hours, mended in #4415:** a building opened after a wall-bearing one kept the first one's walls' lines, and Clear left the former building's lines on an empty model. W-GRID-CLEAR-LINES 6 / 0 (main 2 / 4). The lesson: a new value of `grid.source` goes in at EVERY site that lists the sources (`layOwn`, `_readStatedGrid`, `onClear`, `commit`'s tag); grep them.
-   - **▶ NEXT: §14.3** the two guards (`_isObliqueYaw`, `_hasTilt`) and `EDGE_TOL` moved to their users' owner (`grid_carry.js`), then `grid_kinematics.js` (787 lines) and the witnesses that prove only it removed, with the lines of `modules.json`, `sw.src.js`, `eslint.globals.json`; the lines removed counted in the pull request. On a fresh branch off main.
+   - ✅ §14.3 DONE (bim-ootb, the pull request "the old engine removed": check it merged and is live): `grid_kinematics.js` (787 lines) deleted; its two guards and tolerances moved unchanged to `grid_carry.js`; W-GRID-ROTATION-GUARD 23 / 0 and W-GRID-TILT-GUARD 30 / 0 ported to the one rule (the second was a known red), W-GRID-SCALE-YAW-HARDENING 21 / 0; 17 witnesses green on the page and in node without the file; about 170 lines in, 2,250 out.
+   - **§14 is closed.** Left of it: the single W-GRID-ONE-ENGINE witness was not written (five witnesses hold its claims).
    - Not judged yet: Terminal on its walls' lines; Clinic's parted wall pairs; a blank model.
-   - Held locally for the close, with this block: the Proposer Guide's "Which buildings" table (`--own-grid` no longer needed).
-3. **Stairs** (no spec yet). 4. **Curtain walls** (no spec yet).
+   - The Proposer Guide's "Which buildings" table says `--own-grid` is no longer needed (BIMCompiler docs, published at the close of 2026-12-27: check the live page).
+3. **▶ NEXT: Stairs** (no spec yet: the spec comes first, with the owner, one detail at a time; measured facts to start from: both Duplex stairs are one piece each, treads not separable, `scripts/family_repeat_census.py`; stair rails along the slope are refused today). 4. **Curtain walls** (no spec yet).
 
 ### Open, smaller (each dated; verify before acting)
 - **Grid:** slabs with no direction of their own are not told apart by wing · the span rule and "shift everything beyond" are refused in words on a wing's line and on a slanted one · 12 of Hospital's column places stand in no wing · furniture and rooms do not follow a turned line · on the Garage some pulls are refused by name (0.5 m: 3 of 92; 1.5 m: 24 of 92), by the square buildings' own rule.
