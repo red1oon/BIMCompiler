@@ -655,3 +655,30 @@ The Sales Invoice page "does not explicitly label any field as mandatory"; the l
 **Count: 3 + 4 + 4 + 2 + 5 = 18 answers + 2 actions = 20 steps** (3P wizard share = 7). Official-docs-only count (excluding the wizard, which the current manual does not document): **11 answers + 2 actions = 13**.
 UNVERIFIED: whether the wizard also asks anything else (e.g. industry/domain, admin name/email/password: a Frappe forum thread shows `setup_complete` taking full name, email, password, but that is community code, not docs); whether the invoice needs a Cost Center / Income Account entered when a fresh company is born (page says only "optionally" set them); whether a default Territory / Customer Group / Item Group exists after the wizard; the exact tax template the wizard picks for a given country.
 Comparison hook for our flow: the iDempiere/our-ERP equivalents are S03 (name + admin, 2 answers) + currency/CoA pick (§FS2g/§FS2p) + S10 + S12 + S15b/S19; a like-for-like count against the 20 above needs the same "defaulted vs asked" rule applied to our rows - not done here.
+
+## 2026-12-27 — findings from filming the guide on the live ERP (page "Code v6b935dd2"; film record: prompts/FILM_GUIDE_SCRIPTS.md §3). OPEN, nothing fixed here.
+Take log `~/.cache/film_newco/logs/take.log`, restore log `~/.cache/film_newco/logs/repro.log` (same machine).
+
+**F1 — a signed Backup does not bring a NEW company back (data loss). The film's backup beat is held out because of this.**
+- Expected (guide step 13): after the browser data is cleared, Restore returns your work, including the company of Part A.
+- Happened: FirstCo is gone. The panel says `Restored ✓ Restored 37 ops`; the sign-in card does not list FirstCo.
+- Logged: `§REPRO backup ops=37 opsNamingFirstCoOrClientRow=0` · `§REPRO after_restore tenants=[System,GardenWorld,Odoo,iDempiere,SAP Flights,Oracle Scott,Dynamics Cronus]` · `§REPRO_VERDICT LOST`.
+- Reading: the backup holds the op-log only; the born tenant lives in the dictionary db cached in `erp_cache`, which the backup does not carry. Witness S26 wipes only `glassbowl_kernel_ops` and uses GardenAdmin, so it cannot see this.
+- Reproduce: branch film/new-company-erp, `cd scripts/film_new_company && bash run.sh repro_restore.js <outdir> <log>`.
+
+**F2 — the new company's tax rate is 9 %, MSetup's is 0.** Expected: an order of 500.00 totals 500.00 (MSetup.java:1252 `Env.ZERO`). Happened: 545.00 (`§TAKE_STEP born … tax_rate=9`, `§TAKE_STEP complete … total=500.00 grand=545.00`).
+  Source: bim-ootb `erp/genesis.js:377,388` ("Rate stays 9 (W-GENESIS-MINIMAL oracle; MSetup's is 0)"). A twin divergence kept for a witness; on screen in the film.
+**F3 — no CashBook in a new company (MSetup.java:1475-1482 inserts one).** `§TAKE_STEP born … cashbooks=0`. Likely cause of F4 (not proven).
+**F4 — POS Order cannot be completed in a new company.** New company → Sales Order, Target Document Type *POS Order*, payment rule Cash, one line → Complete: red line `model threw: FailedProcessingDocument - @NoAccountOrgCurrency@` (untranslated key), order stays Drafted. *Credit Order* completes.
+  Seen once in the same session: changing that draft to Credit Order, saving, then Complete → `Save failed — documentno:readonly (stayed on this record)`.
+**F5 — after Save on a NEW product the form shows another record for about 1.5 s** ("Product: Standard Product", 1/1), then the saved one (2/2, "Record saved"). Visible in the film at about 0:57.
+**F6 — Trial Balance shows raw column names and ids** (`ad_org_id`, `account_id`, `c_bpartner_id` = -39, …), no account names, no total row.
+Not a defect: the Credit Order's shipment is Completed but not posted (`No Costs for Office Chair`): a new product has no cost yet.
+
+**Guide steps wrong or missing on the live UI (docs/ERP_FirstSetup.md, not edited here):**
+1. Step 2: the last card is "Select Role" with Org / Warehouse defaults and **OK**, not "Log In ›". Pick the HQ under Org there.
+2. Step 3: there is no menu tree on the left (Favorites / Recent Items): type the window's name in the search box, or use the menu button beside it. The app's own How To panel repeats the old sentence.
+3. Step 3: **885** rows written, not 530. "One sample sales invoice" is not listed in the new company's Sales Invoice window.
+4. Step 6b: with Org `*` at sign-in the order is refused (`Fill mandatory fields: Organization`); the guide does not say to choose the HQ.
+5. Step 12: Oracle and Dynamics are greyed out in the DIY agent list.
+6. Step 13 and checklist row 26: see F1.

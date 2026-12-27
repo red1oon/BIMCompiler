@@ -44,6 +44,15 @@ Voices: **Q** asks, **A** answers.
 | Journal of an invoice, Trial Balance | A: And the books balance. |
 | Backup, wipe, restore (guide step 13) | Q: And if the browser is wiped? A: Restore from your backup: 47 changes came back in the test. |
 
+**BUILT 2026-12-27** (branch film/new-company-erp, `scripts/film_new_company/`: `run.sh take.js`, then `build.sh`; checks `~/.cache/film_newco/logs/checks.log`, `§FILM_CHECKS PASS`):
+`~/Videos/ERP_New_Company_EN_v2_2026-12-27.mp4` (+ `_phone`), 2:09. YouTube package `~/Videos/youtube_2026-12-27/3_NewCompany_*`.
+Voice as built: "I need books for a new company. Do I install something?" / "No. Open the page." / "Name it, pick a currency. The company is born." / "A customer." / "With an address." / "A vendor." /
+"And something to sell, with its price." / "A real order?" / "Completed." / "The invoice, and its journal." / "And the books balance."
+**The backup / restore row is NOT in the film:** restore does not bring a new company back (ERP_FIRST_SETUP_GUIDE.md, 2026-12-27, F1). Add it after the fix.
+The order is a *Credit Order* (so the invoice and its journal exist in the new company); POS Order fails there (F4).
+
+---
+
 ## 4. Till and kitchen (~1.5 min) — `docs/TillUserGuide.md`
 | On screen | Voice |
 |:--|:--|
