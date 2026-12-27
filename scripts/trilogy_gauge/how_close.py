@@ -19,7 +19,7 @@ DATA = [  # title, against, (now, next) headline or None = plain average, rows (
  ("UTILS & TOOLS", "vs Acrobat / Excel / Photoshop", None,
   [("PDF editor", 30, 40), ("Spreadsheet (.xlsx)", 20, 30), ("OplogPic photo editor", 15, 25), ("CAPEX dashboard", 35, 45), ("e-Invoice checker", 40, 50)]),
  ("JASAD IDE OVERLAY", "vs an IDE's code tools", None,
-  [("Ask the code (where-used)", 75, 80), ("What did my change break", 70, 80), ("Ratchets & pre-merge checks", 70, 75), ("VS Code add-on", 55, 65), ("Course & guides", 70, 80), ("Carry on without AI", 50, 65)]),
+  [("Ask the code (where-used)", 75, 80), ("What did my change break", 70, 80), ("Pre-merge checks", 70, 75), ("VS Code add-on", 55, 65), ("Course & guides", 70, 80), ("Carry on without AI", 50, 65)]),
 ]
 PENDING = {  # what each orange bar is waiting for
  "Modelling": "stairs, curtain walls, rest of Move Grid", "Drawings & sheets": "section views, view templates, sheet sets",
@@ -32,7 +32,7 @@ PENDING = {  # what each orange bar is waiting for
  "Clash detection": "tolerance rules, issue follow-up", "Very large models": "streaming for 100,000+ elements", "Rule checking": "more building rules",
  "PDF editor": "more page and form editing", "Spreadsheet (.xlsx)": "more formulas and formats", "OplogPic photo editor": "selection and text tools",
  "CAPEX dashboard": "three definitions to agree", "e-Invoice checker": "live portal submission",
- "Ask the code (where-used)": "names built at run time", "What did my change break": "tests with no readable verdict", "Ratchets & pre-merge checks": "missing sample data",
+ "Ask the code (where-used)": "names built at run time", "What did my change break": "tests with no readable verdict", "Pre-merge checks": "missing sample data",
  "VS Code add-on": "one-click set-up", "Course & guides": "app workshop courses", "Carry on without AI": "the owner's blackout drill",
  "4D schedule": "a planner's check", "5D cost": "an estimator's check of quantities", "6D carbon": "count every layer of a wall", "7D asset life": "asset register in the Viewer",
 }
@@ -52,7 +52,7 @@ for i in ORDER:
     ax.text(x+40.5, y+ch-5.4, f"~{now:.0f}%", fontsize=27, fontweight="bold", color=BLUE, ha="right")
     ax.text(x+41.5, y+ch-4.9, f"\u2192 {nxt:.0f}%", fontsize=12, fontweight="bold", color=ORANGE)
     for k, (label, n, t) in enumerate(rows):
-        yy = y + ch - 10.2 - k * 5.0
+        yy = y + ch - 10.2 - k * 4.72
         ax.text(x+2, yy+0.6, label, fontsize=9.6, color=INK, va="center")
         bx, bw = x+22, 22.5
         bar(bx, yy, bw, 1.2, TRACK)
