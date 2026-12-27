@@ -17,27 +17,39 @@ DATA = [  # title, against, (now, next) headline or None = plain average, rows (
  ("4D to 7D", "vs Synchro / cost-estimating class", None,
   [("4D schedule", 60, 70), ("5D cost", 55, 65), ("6D carbon", 25, 40), ("7D asset life", 15, 25)]),
 ]
-fig = plt.figure(figsize=(16, 10), dpi=130, facecolor=BG)
-ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 160); ax.set_ylim(0, 100); ax.axis("off")
+PENDING = {  # what each orange bar is waiting for
+ "Modelling": "stairs, curtain walls, rest of Move Grid", "Drawings & sheets": "section views, view templates, sheet sets",
+ "Exchange with Revit": "28 lost elements, more kinds of edit", "Collaboration": "nothing in build", "Families": "formulas, visibility switches, nesting",
+ "Content libraries": "add types from a file",
+ "Trade cycle & books": "tax default and cash book in a new company", "Windows, look & feel": "remaining look-and-feel items",
+ "New company & backup": "POS order in a new company", "Reports & processes": "Trial Balance with names and totals",
+ "Plugins & extensions": "any module drops in, no host code", "Many users at once": "a real team session",
+ "View & navigate": "phone layout checks", "Find & ask": "more kinds of question", "Opens IFC and Revit": "the elements still lost from .rvt",
+ "Clash detection": "tolerance rules, issue follow-up", "Very large models": "streaming for 100,000+ elements", "Rule checking": "more building rules",
+ "4D schedule": "a planner's check", "5D cost": "an estimator's check of quantities", "6D carbon": "count every layer of a wall", "7D asset life": "asset register in the Viewer",
+}
+fig = plt.figure(figsize=(16, 12.5), dpi=130, facecolor=BG)
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 160); ax.set_ylim(0, 125); ax.axis("off")
 def bar(x, y, w, h, c): ax.add_patch(Box((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={h/2}", fc=c, ec="none"))
-ax.text(5, 94.5, "BIM OOTB: how close?", fontsize=28, fontweight="bold", color=INK)
-ax.text(5, 90.8, "Each part against the best-known tool of its own kind (that tool = 100%).  A browser tab, open source, no server.", fontsize=13, color=DIM)
+ax.text(5, 119.5, "BIM OOTB: how close?", fontsize=28, fontweight="bold", color=INK)
+ax.text(5, 115.8, "Each part against the best-known tool of its own kind (that tool = 100%).  A browser tab, open source, no server.", fontsize=13, color=DIM)
 for i, (title, vs, head, rows) in enumerate(DATA):
-    x, y = 4 + (i % 2) * 77, 48 if i < 2 else 7
-    ax.add_patch(Box((x, y), 75, 39.5, boxstyle="round,pad=0,rounding_size=1.6", fc=CARD, ec="none"))
+    x, y = 4 + (i % 2) * 77, 61 if i < 2 else 7
+    ax.add_patch(Box((x, y), 75, 52, boxstyle="round,pad=0,rounding_size=1.6", fc=CARD, ec="none"))
     now, nxt = head or (sum(r[1] for r in rows)/len(rows), sum(r[2] for r in rows)/len(rows))
-    ax.text(x+3, y+34.3, title, fontsize=17, fontweight="bold", color=INK); ax.text(x+3, y+31.4, vs, fontsize=11, color=DIM)
-    ax.text(x+63, y+32.6, f"~{now:.0f}%", fontsize=34, fontweight="bold", color=BLUE, ha="right")
-    ax.text(x+64.5, y+33.2, f"→ {nxt:.0f}%", fontsize=15, fontweight="bold", color=ORANGE)
+    ax.text(x+3, y+46.8, title, fontsize=17, fontweight="bold", color=INK); ax.text(x+3, y+43.9, vs, fontsize=11, color=DIM)
+    ax.text(x+63, y+45.1, f"~{now:.0f}%", fontsize=34, fontweight="bold", color=BLUE, ha="right")
+    ax.text(x+64.5, y+45.7, f"→ {nxt:.0f}%", fontsize=15, fontweight="bold", color=ORANGE)
     for k, (label, n, t) in enumerate(rows):
-        yy = y + 26.2 - k * 4.45
+        yy = y + 38.4 - k * 6.6
         ax.text(x+3, yy+0.75, label, fontsize=11.5, color=INK, va="center")
         bar(x+27, yy, 40, 1.6, TRACK)
         if t > n: bar(x+27, yy, 40*t/100, 1.6, ORANGE)
         bar(x+27, yy, 40*n/100, 1.6, BLUE)
         ax.text(x+69, yy+0.75, f"{n}%", fontsize=11.5, color=INK, va="center")
+        ax.text(x+27, yy-1.45, PENDING[label], fontsize=9.6, color=ORANGE if t > n else DIM, va="center")
     print(f"§CLOSE {title} now={now:.0f} next={nxt:.0f} rows={len(rows)}")
-for lx, c, t in ((5, BLUE, "Today"), (19, ORANGE, "Next on the roadmap"), (48, TRACK, "The gap")):
+for lx, c, t in ((5, BLUE, "Today"), (19, ORANGE, "Pending (named under each bar)"), (48, TRACK, "The gap")):
     bar(lx, 3.1, 3, 1.5, c); ax.text(lx+4, 3.85, t, fontsize=11, color=INK, va="center")
 ax.text(155, 3.85, "December 2026 · the team's own estimates, not measurements · all Alpha", fontsize=10.5, color=DIM, ha="right", va="center")
 fig.savefig(sys.argv[1], facecolor=BG)
