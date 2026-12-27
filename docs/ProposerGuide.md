@@ -322,11 +322,11 @@ Full method, raw results and every limit: [the contract](https://github.com/red1
 |---|---|---|---|
 | **Hospital** | Its own columns, 69 × 55 lines | Not judged: material unreadable | none |
 | **HospitalGarage** | Its own columns, 17 × 29 lines, rotated 2° | Judged: RC, 12 m | `--lattice-boxes` |
-| **SampleHouse**, **Duplex** | Derived from walls | Not judged: no column frame | `--own-grid` |
-| SampleCastle, Clinic, HHS | Derived from walls | Not judged | `--own-grid`, not tested here |
+| **SampleHouse**, **Duplex** | Derived from walls | Not judged: no column frame | none |
+| SampleCastle, Clinic, HHS | Derived from walls | Not judged | none; not tested here |
 | Terminal | Not read | Not read | Not tested here |
 
-- **`--own-grid`** matters: without it, a building with no columns uses the app's default grid, and those lines are not the building's own. `--lines` always states the source, as `app-default` in that case. Do not tell an AI those lines belong to the building.
+- **`--own-grid`** is no longer needed: a building with no columns now opens on the lines derived from its own walls. The flag is still accepted and changes nothing, so an older command still runs. `--lines` always states the source of the lines.
 - **`--lattice-boxes`** matters on a rotated building: ordinary boxes around long members at 2° are metres wide and report overlaps that are not there.
 
 ## Troubleshooting
@@ -336,7 +336,7 @@ Full method, raw results and every limit: [the contract](https://github.com/red1
 | `puppeteer not found` or `puppeteer would not load` | Run `npm install puppeteer@24` in the same folder as `edit_cli.js` |
 | Chrome fails to start on Linux | Chrome's system libraries are missing. Puppeteer's own troubleshooting page lists them |
 | `no building X` | The message lists the names you can use |
-| `no grid line gx99` | Ask `--lines` first. Line ids differ per building, and `--own-grid` changes them |
+| `no grid line gx99` | Ask `--lines` first. Line ids differ per building |
 | `the building did not finish opening within 240 s` | The Hospital needs about a minute on a laptop. Check your connection, as the geometry is downloaded each time |
 | A report says "not judged" everywhere | Nothing moved, so there was nothing to judge. Try a different line |
 

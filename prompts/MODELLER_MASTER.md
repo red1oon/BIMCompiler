@@ -30,7 +30,8 @@ Later: the shipped type library (sweep row 23); family sizes from `.rvt` (sweep 
 **Modelling work is not in the Viewer** (owner 2026-12-24): the Viewer is the 4D-7D-ERP value chain; an edit of the building goes to the Modeller.
 
 ## ▶▶ RESUME HERE — state at 2026-12-27 (rewrite this block in place at each close, §KEEP-IT-SHORT 1)
-**Nothing is running, no open PR in this lane, no work folder left.** All of the work below is merged and live on bim-ootb main. The owner paused the lane here (2026-12-27: *"Pause after present task"*): start NEXT 2 only on his "resume Modeller".
+**Nothing is running, no open PR in this lane, no work folder left.** All of the work below is merged and live on bim-ootb main. Resumed the same day (*"You may resume here but refrain using too much reaources"*): one work folder, one browser run at a time.
+**⚖ PUSH ONCE, AT THE SESSION'S END (owner 2026-12-27, verbatim: *"as directed into memory, delay pushing until session end"*).** Commit and verify locally; branches, pull requests and a docs publish go out together at the close.
 
 ### What stands (bim-ootb; spec = `prompts/SPEC_MOVE_GRID.md` unless said)
 | what | PR | proof |
@@ -48,6 +49,8 @@ Later: the shipped type library (sweep row 23); family sizes from `.rvt` (sweep 
 | `edit_cli` keeps Hospital's page-square lines, `--wings` asks for the others (mends the published guide, broken by #4387) | #4390 | W-EDIT-CLI 28 / 0 |
 | A change gate that blocks on a witness not run, and one runner | #4393, #4394 | JASAD roadmap letter Y |
 | The AI Proposer Guide's examples measured again; the page republished | #4403, BIMCompiler #2204 | W-PROPOSER-GUIDE 16 / 0 on the live site |
+| A wall-bearing building is laid on the lines of its own walls (§14.1); the tool arms Move Grid on it; `--own-grid` accepted, changes nothing | #4411 | W-GRID-WALLS 4 / 0 (main 2 / 2), W-EDIT-CLI 28 / 0; live: SampleHouse `--lines` says `derived:arc-semigrid` with no flag |
+| A single-run page witness prints its one verdict line (the change gate read four passes as NO-VERDICT) | #4411 | `§IMPACT_GATE need=9 pass=9 verdict=PASS` |
 
 ### ⚖ Owner decisions on the grid (2026-12-26, his word to all of it: *"Yes"*). The principle: a grid line carries everything that stands on it, and the program says what no longer fits.
 | | decision |
@@ -64,8 +67,11 @@ Later: the shipped type library (sweep row 23); family sizes from `.rvt` (sweep 
 ### ▶ NEXT, in this order (owner 2026-12-27, to the advice put to him: *"proceed as pointed out"*)
 0. **Before any merge in this lane** (this is how #4387 broke a published page while every gate was green): `code-facts impact --changed --gate`; run every witness that names a changed file, the browser and live-site ones too, with `code-facts run <witness>`. INCONCLUSIVE is not a pass.
 1. ✅ DONE 2026-12-27. **The AI Proposer Guide measured again and republished** (bim-ootb #4403, BIMCompiler #2204). Three examples kept their case with new figures (G3, G4, G6), G8 follows G3, and G5 changed: the shift of `gx67` by 1 m is stopped now, so the example of a shift that goes through and leaves things behind is `--shift gx39 --move -0.1` (12 left). Found by a scan: all 124 Hospital lines shifted +1 m (117 refused, 6 stopped, `gx0` through), then eight other distances on the six open lines, then the candidate alone on a fresh building. W-PROPOSER-GUIDE against the live site and the published page: 16 / 0; `GUIDE_BREAK=1` fails G4; its row left `tests/known_red.json`. The page's "16 single moves, all red" line was dropped, not re-measured. The guide stays on Hospital's page-square ids (`--shift` and the span check are refused on a wing's line, §13 Open).
-2. **The default grid and the old engine** (`modeller/grid_kinematics.js`; the app's A–D × 1–3 lines): SPEC_MOVE_GRID §14, spec written and measured, nothing built. Measured: five residents with no structural columns open on the default lines, which belong to no wall of theirs; on the walls' own lines the new rule gives 0 wrong ends and 0 thickness changes on SampleHouse, Duplex, Clinic and HHS.
-   **DECIDED 2026-12-27 (owner, to the advice "re-pin the examples in the same step, no switch for the old lines": *"agree"*)**, recorded in §14. So the build is unblocked and is the lane's NEXT: §14.1 first, the examples and the `edit_cli` witness cases on SampleHouse `gx1` and Duplex re-pinned in the same pull request, each red first; `--own-grid` stays accepted and does nothing. To judge in the build before anything is switched on: doors and windows in their walls, Clinic's 154 parted wall pairs of 7,740, SampleCastle and Terminal.
+2. **The default grid and the old engine** (SPEC_MOVE_GRID §14; owner 2026-12-27 on its one question, to the advice "re-pin the examples in the same step, no switch for the old lines": *"agree"*).
+   - ✅ §14.1 DONE and live (bim-ootb #4411): the walls' own lines. Five buildings, 142 lines, 284 pulls, 7,666 wall commands, none wrong (SampleCastle measured for the first time). The node witness could not see that the tool never entered Move Grid on a wall-bearing building: the page run did.
+   - **▶ NEXT: §14.2** every line, the default ones too, asked by `GridCarry` (a blank model's lines; the page's `__gridStretch` hook used without entering Move Grid, which W-EDIT-REPORT R10, W-E2E-STRETCH-RIDE, W-BLOCK-SHIFT and W-E2E-VOID-ANCHOR still stand on), **then §14.3** the guards and the tolerance moved, `grid_kinematics.js` (787 lines) and the witnesses that prove only it removed, the lines counted.
+   - Not judged yet: Terminal on its walls' lines; Clinic's parted wall pairs; a blank model.
+   - Held locally for the close, with this block: the Proposer Guide's "Which buildings" table (`--own-grid` no longer needed).
 3. **Stairs** (no spec yet). 4. **Curtain walls** (no spec yet).
 
 ### Open, smaller (each dated; verify before acting)
@@ -164,6 +170,7 @@ where its detail lives. **None of these may be quietly dropped to make a report 
 - **Browser witnesses:** `PUPPETEER_EXECUTABLE_PATH=~/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome`; Playwright ones need `NODE_PATH=~/bim-ootb/tests/node_modules`; two at a time at most (at load average 55 clicks were missed). Wait on a condition or a log mark, never a fixed sleep, never `pgrep -f <own name>`.
 - **`edit_cli.js` and its witness from a work folder:** `NODE_PATH=/home/red1/bim-compiler/node_modules` (puppeteer is not in bim-ootb's modules); without it every command exits 1 and the witness reads 0 / 8. Several `--shift` in ONE call is a cheap scan (a stopped edit is undone); only the first edit that stands is on a clean building, so confirm a find alone. `impact --changed --gate` says NOT-JUDGED when only tests, lists or prompts changed.
 - **Docs publish from a sparse folder:** add `/docs/`, `/mkdocs.yml`, `/overrides/`, `/hooks/`, `/scripts/safe_gh_deploy.sh`, `/scripts/guide/`, and the two prompts that `docs/` links to (`prompts/CODE_ARCHITECTURE_DESIGN.md`, `prompts/JASAD_ROADMAP.md`); `DRY_RUN=1` first, read `build/docs_deploy.log`.
+- **A page witness built on `e2e_harness.js` that runs more than one suite** (`noExit`) must print its own `§… verdict=` line: the harness prints one only for a single run.
 - **A node witness is not the end of the chain:** run a real Open before the PR. Run a new witness on untouched main first (one that passes there is scope-blind). Read the first red, not the count. Judge per model: a sum over models hid Hospital getting worse.
 - **`check --ci --only` takes a step's NAME**, not its number; a wrong one runs nothing and exits 0. Slow steps: "The dictionary reads no less" (4 to 6 min), "Table writers" (3 to 4), "Module lists" and "Saves" (2 to 3).
 - **A new file that writes a table:** commit it FIRST, then `gen_code_dict.js --app modeller --declare` (it skips an untracked file), then `dict_save_freeze.js --new`. After any edit of a precached file: `node scripts/bump.js <file> --write`, then `node scripts/gen_manifest.js --check`.
