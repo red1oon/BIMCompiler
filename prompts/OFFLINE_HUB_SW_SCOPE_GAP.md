@@ -91,3 +91,15 @@ No per-module list to maintain; a new module is covered because the page loaded 
 `§OFFLINE1_VERDICT PASS` (local, server closed): viewer 38 → 0, erp 8 → 0.
 Live (`scripts/film_offline/findings.js`): `§FIND visits=1 app=viewer offline_failed=1` (only the optional `patches/…prebake.json`, 404 online too), `app=erp offline_failed=0`.
 Not run: `tests/specs/38-offline-pwa.spec.js`.
+
+## §GUARANTEE (2026-12-27, owner: "a purposeful user decision to go offline or install fully should guarantee that") — Viewer first, ERP next
+**Gaps read in code** (bim-ootb a4c6c8d3a): 95 of 385 modules are not on the download list; `activate` deletes the old cache and `install` refills only the light set, so an update drops the large libs, staffage and kept files; no `appinstalled` handler; the building step only logs the name then says "All files cached!"; skips are only logged; "ready" checks `DEFERRED_LIBS` only.
+**Spec**
+- G1 LIST: `gen_manifest --sw` writes `OFFLINE_SET` `[url, hash8]` into `viewer/sw.js` from the tracked tree: every file the Viewer can serve under `viewer/` and `common/` (not tests, docs, `.db`, workers, dictionaries, `buildings/patches` of other buildings) plus every `modules.json` target outside them. CDN_ASSETS are added by the worker. No hand list. The hashes are part of CACHE_VERSION.
+- G2 CHOICE: the button, the browser's install (`appinstalled`) or a start as an installed app records the choice in a cache the version purge does not touch.
+- G3 VERIFY BY NAME: every entry is matched in the store; the reply names each missing one. "Ready offline" is shown only when none is missing AND the open building's data is in IndexedDB.
+- G4 UPDATE: on a chosen device a new worker fills its full set during `install` (unchanged hashes are copied from the old cache, not downloaded). Any missing file rejects the install: the old worker and its full cache stay. `skipWaiting` only after that.
+- G5 RECHECK: each open of a chosen device checks again and repairs when online.
+- G6 HONEST LIMITS shown: browser refused persistent storage; online-only features; buildings not chosen. The first visit without the choice stays light (PRECACHE-TRIM, 2026-06-11).
+- Deletion: the old download/verify path in `scene.js` (`_cacheAllAssets`, `_verifyCacheWrite`, `_ensureBuildingCached`) and `GET_OFFLINE_STATUS` go.
+**One implementation:** `common/offline_set.js` (worker half, `importScripts`). **Witness** `tests/witness_offline_guarantee.js` (W-OFFLINE-GUARANTEE): choose offline and open nothing else; every OFFLINE_SET entry answers with the server closed; after an update of one file the set is still complete and only that file was downloaded; an update with one file failing keeps the old version; a removed entry is named, not "ready".
