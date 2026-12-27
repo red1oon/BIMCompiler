@@ -10,6 +10,23 @@ Moved here VERBATIM from MODELLER_MASTER.md on 2026-12-27 (that file had grown t
 "START HERE" in the text below mean MODELLER_MASTER.md; objectives O16 and §2D-AND-PDF are there or in its archive.
 ```
 
+## ▶ NEXT ON RESUME — three drawing items and the detail parts of a `.rvt` (owner 2026-12-27)
+**The owner's words (verbatim):** *"add those 3 to the Modeller 2D lane as next items, and during Revit import of STR etc, any such detail parts should be taken. I know this maybe pending or better now in the other rvt lane so check if it is so."*
+"Those 3" are what the scorecard against Revit marked the drawings layer down for on 2026-12-26 (82 to 75; `scripts/film_long_march_roadmap/revit_gap_chart.py`, row "Drawings & sheets"). The lane stays PAUSED until he says "resume modeller 2D"; these are its first items then. Spec before code, one at a time.
+| # | item | what it is in Revit | ours today (read from this file and the rvt lane's archive, not from a fresh code check) |
+|---|---|---|---|
+| N1 | **View templates** | one saved look (scale, line weights, what shows, detail level) applied to many views; change it once and all follow | a view is a row (`model_views`, bim-ootb #4301) with its own settings; no shared look. A `.rvt`'s templates are read and kept in `rvt_x_view` but not listed (44 on the Structure model) |
+| N2 | **Sheet sets** | the numbered list of sheets, each holding placed views, with title blocks and revisions; issued as one set | one sheet is made (4 views on A1, ISO 7200 title block, vector PDF; bim-ootb `SPEC_SHEETS.md`); no list of sheets above it. A `.rvt`'s sheets and which views sit on each ARE read (Structure: 48 sheets, 263 placed views) |
+| N3 | **Detail drafting** | 2D lines, hatches, notes and standard detail parts drawn on a view, not in the 3D model | nothing: every line on our drawing comes from the model |
+
+**The detail parts at import: CHECKED 2026-12-27, it is PENDING, and it is a reader gap, not a step someone forgot.**
+- The reader gives the view LIST and each view's plane, scale and kind (this file, "What he saw, measured": 3,869 views on the seven models, 666 of them drafting views with no model behind them).
+- What is drawn INSIDE a view is not decoded: 0 dimensions, text notes, tags or detail lines on the Structure model; upstream's own words: the four annotation classes *"decode as generic field lists, with no typed view"* (this file, first steps, item 2). The definitions of a view or sheet (crop, filters, title block): none (bim-ootb `prompts/archive/RVT_LANE_full_2026-12-16_to_27.md`, the layer table, row "views, sheets, schedules (2D)").
+- The rvt lane has not started it. Its record: views, sheets and schedules are *"to be measured when the 2D slice starts"* (same archive, "List-shaped definitions"); the text notes and lines it meets are counted apart as annotations by the owner's ruling of 2026-12-24 (307 on the seven models), not imported. One lead there: a text class (`GText`: its fragments, point, height, font) is proven readable from a file's own class dictionary.
+- A second source, never used for this: the same project's issued drawing set (119 DWG and 119 DXF on this machine) holds the notes and details, and the drawings-IN lane already reads DXF.
+- So N3 has two halves: (a) the place to KEEP 2D detail on a view (rows on `model_views`, here); (b) READING a `.rvt`'s detail lines, filled regions, text and detail parts (the rvt lane's "2D slice", or upstream). (a) can be built and filled from DXF first. This supersedes "Not decided" item 6 below (drafting views and legends: out of scope, or a later lane): they are in scope now.
+- Hand-over to the rvt lane: NOT yet written into its file (a session of that lane was working in it on 2026-12-27). On "resume rvt" or "resume modeller 2D", add one row to bim-ootb `prompts/RVT_LANE.md` §8 that points here.
+
 ## ▶ §MODELLER-2D — "resume modeller 2D" starts here (owner 2026-12-23, after seeing the Jebel Structure model in Revit)
 **Not "resume 2D".** That phrase is the drawings-IN lane (PDF / DXF → BIM, bim-ootb `prompts/PDF2BIM_VECTOR_PROBE.md`). THIS is the Modeller's own 2D: the views of a model on the canvas.
 It builds on objective **O16** and §2D-AND-PDF below (*"The 2D views ARE the architectural drawings ... 2D view is both output AND input surface"*); read those two after this block. Read the log after every run.
