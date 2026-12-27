@@ -201,9 +201,10 @@ Check on main before using (they waited on `feat/jasad-s27-integration` on 2026-
 **Companion files here (bim-compiler `prompts/`):**
 | file | holds | state |
 |---|---|---|
-| `MODELLER_2D.md` | §MODELLER-2D: the Modeller's own 2D views, M2D-VIEW-ROW, M2D-LOCK-ROW, M2D-MINE, M2D-FLOOR-FROM-ROOMS, M2D-ROSETTA, M2D-GRID-MOVE | "resume modeller 2D"; PAUSED 2026-12-24 |
+| `MODELLER_2D.md` | §MODELLER-2D: the Modeller's own 2D views, M2D-VIEW-ROW, M2D-LOCK-ROW, M2D-MINE, M2D-FLOOR-FROM-ROOMS, M2D-ROSETTA, M2D-GRID-MOVE | "resume modeller 2D"; PAUSED 2026-12-24; its next items (owner 2026-12-27): view templates, sheet sets, detail drafting, and a `.rvt`'s detail parts at import |
 | `MODELLER_RVT_SPECS.md` | §REVIT-VAULT-STUDY, §RVT-BRIDGE, §RVT-WASM-MEM, §RVT-OPEN-VIEWER, §RVT-VAULT-HELPER, §RVT-PARAM-CENSUS, §RVT-4D5D-CENSUS, §RVT-WRITEBACK-STUDY, §RVT-PAGE-HANDLER, §RVT-ROUNDTRIP-B, §RVT-READER-COMPARE, §RVT-WRITE-NUMERIC, §RVT-ROUNDTRIP-TOUR, §RVT-TOUR AUDIT, §RVT-TOUR FIXES, §RVT-SCHOOL-ELEC-WALK | reference; the rvt lane owns the work (bim-ootb `RVT_LANE.md`) |
 | `JASAD_ROADMAP.md` | the tooling lane; letter Y = the change gate | "resume JASAD" |
+| `scripts/film_long_march_roadmap/revit_gap_chart.py` | the scorecard against Revit ("How close to Revit?"): one ROWS block, re-scored 2026-12-26: about 59 % now, 67 % when the orange is built; estimates | re-score it when a layer moves; a mark-down is a stricter judgment, not lost work |
 | `FILM_M2D_USER_POV.md`, `FILM_REVIT_LONG_MARCH.md` | the lane's films | done; scripts only |
 | `Modeller/DISC_Walker/*`, `Modeller/*.md` | the walkers (read `docs/internal/WalkerDoctrine.md` first) | "resume walker" |
 | the 15 objective files + the 10 `GRID_*` files | named in the objectives table above; triage table with each file's state at 2026-07-30 in the archive ("TRIAGE") | detail and history; the old grid engine they describe is being replaced (NEXT 2). **Do not delete any of them** |
