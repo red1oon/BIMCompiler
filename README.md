@@ -13,7 +13,7 @@
 [![Tests](https://img.shields.io/badge/Tests-382_PASS_%2F_94_intentional_RED-brightgreen.svg)](#project-stats)
 [![Docs](https://img.shields.io/badge/Docs-78_pages-8CA1AF.svg)](https://red1oon.github.io/BIMCompiler/)
 
-### [▶ Open the app — bim-ootb (zero install)](https://red1oon.github.io/bim-ootb/) · [Read the docs](https://red1oon.github.io/BIMCompiler/) · [Watch the film](https://youtu.be/hnLYNcRihzs)
+### [▶ Open the app — bim-ootb (zero install)](https://red1oon.github.io/bim-ootb/) · [Read the docs](https://red1oon.github.io/BIMCompiler/) · [Film: a Revit file in the browser, to 4D and ERP (2 min)](https://youtu.be/F9U6qZWBWVE)
 
 </div>
 
@@ -86,6 +86,8 @@ The ERP kernel itself (a deterministic fold over a signed operation log) lives i
 
 Read the [technical abstract](https://red1oon.github.io/bim-ootb/erp/OpLogERP.md) · explore the [engine as data — Glassbowl](https://red1oon.github.io/bim-ootb/erp/glassbowl.html) · specs: [AD-in-Browser](https://red1oon.github.io/bim-ootb/erp/ERP.md). This is a proven kernel and architecture, not a finished ERP.
 
+[Film: a purchase, legacy iDempiere beside our twin (6 min)](https://youtu.be/A3RM2Uk0QMU)
+
 ---
 
 ## Live & Online
@@ -96,7 +98,8 @@ Read the [technical abstract](https://red1oon.github.io/bim-ootb/erp/OpLogERP.md
 | [Documentation](https://red1oon.github.io/BIMCompiler/) | 78 pages, full-text search |
 | [Glassbowl](https://red1oon.github.io/bim-ootb/erp/glassbowl.html) | The ERP engine rendered from its own data |
 | [Op-Log ERP abstract](https://red1oon.github.io/bim-ootb/erp/OpLogERP.md) | The fold-over-a-signed-log engine, technical |
-| [The film](https://youtu.be/hnLYNcRihzs) | BIM and ERP, one engine |
+| [Film](https://youtu.be/F9U6qZWBWVE) | A Revit file in the browser, to 4D and ERP (2 min) |
+| [ERP film](https://youtu.be/A3RM2Uk0QMU) | A purchase, legacy iDempiere beside our twin (6 min) |
 | [Pair-programming walkthrough](https://youtu.be/bOcwiILBVUE) | How the Creator pairs with Claude |
 
 ## Quick Start
