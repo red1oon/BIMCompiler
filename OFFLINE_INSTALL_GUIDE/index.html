@@ -3651,10 +3651,16 @@
 <h1 id="fully-offline-air-gapped-install">Fully Offline / Air-Gapped Install<a class="headerlink" href="#fully-offline-air-gapped-install" title="Permanent link">&para;</a></h1>
 <p><strong>▶ Watch:</strong> <a href="https://youtu.be/W9bqVeErmTE">Working with the network off</a> (1:32)</p>
 <div class="admonition note">
-<p class="admonition-title">One online visit per app is enough for what you opened</p>
-<p>Tested 27 December 2026 on the live site: after one visit to the Viewer and one to the ERP, both loaded again with
-the network cut. The only file missing was an optional patch file that the building does not have. A feature you
-never opened online may not be stored; use <strong>Make available offline</strong> for the Viewer's full set.</p>
+<p class="admonition-title">Viewer: choose offline, and it is checked</p>
+<p>Open the building you need, then <strong>Settings → Cache Info → Make available offline → Download</strong> (installing the app does the same).
+It stores the whole app, about 95 MB, and the open building. It says <strong>Ready offline</strong> only after finding every
+file by name, or names what is missing. An app update on that device is taken only when all of it has arrived.
+If the browser has not promised to keep the data, the message says so. Online features, and buildings you did
+not open, are not included. Tested on the live site on 28 December 2026 (816 of 816 files, network off).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">ERP, and visits without that choice</p>
+<p>The ERP has no such button yet. One online visit keeps the files that visit loaded.</p>
 </div>
 <p><em><a href="../USER_GUIDE/">← Back to the <strong>User Guide</strong></a> · <a href="../">Home</a></em></p>
 <p>You can install both the <strong>BIM Viewer</strong> and <strong>Kernel-ERP</strong> once, then cut the network entirely — no
