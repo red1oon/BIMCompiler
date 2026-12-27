@@ -1,5 +1,7 @@
 # AI Proposer Guide
 
+**▶ Watch:** [A story: why an AI needs a checker](https://youtu.be/6Yhz2ZjTNEw) (2:25)
+
 **Let your AI operate a real BIM app, with exact numbers. The app makes each change, checks it, and tells your AI what changed, what was checked, and what was not.**
 
 Our BIM app, the Modeller, offers its actions as a short menu, each one described in plain words. Connect your AI to it, and the AI reads the menu, picks an action, fills in exact numbers, and gets the app's own verdict back. The app has no AI in it. **A change that adds new red is stopped:** it is undone and comes back with its report and the reason. Everything runs on your computer: no account, no server, nothing uploaded. Prefer to script it yourself? The same actions are a [command-line tool](#getting-started). Want one-line commands and small scripts through the same door? See the [Fast Script Guide](FastScriptGuide.md).

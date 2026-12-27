@@ -3,6 +3,8 @@ description: BIM OOTB user guide — view IFC buildings in 3D, author geometry, 
 ---
 # BIM OOTB — User Guide
 
+**▶ Watch:** [One kernel for BIM and ERP, in a minute](https://youtu.be/4EXLpy028X4) (1:08)
+
 One browser. **View** a building · **author** geometry · **run** the ERP. Zero install, all client-side.
 
 !!! privacy "🔒 Data Security Guarantee"

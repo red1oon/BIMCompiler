@@ -1,5 +1,7 @@
 # Fast Script User Guide
 
+**▶ Watch:** [Fast Script for the ERP](https://youtu.be/sWlaWgXVDMo) (4:05)
+
 **One short command at a time, for BIM and ERP, with the app's own answer back. The same words work for you at a terminal and for an AI.**
 
 Think of it as SQL on steroids: one line reads or changes records, but every line goes through the same rules the windows use, and prints what it did. You type short words at one prompt, `red1`. Each word prints the full line it runs (after `→`), so you learn the long form as you go. There is no AI in it.

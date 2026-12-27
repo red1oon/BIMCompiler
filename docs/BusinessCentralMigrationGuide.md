@@ -1,5 +1,7 @@
 # Move from Business Central — now part of the Migration User Guide
 
+**▶ Watch:** [Moving from Microsoft Dynamics](https://youtu.be/-ZE_x6GqN8I) (3:59)
+
 This alpha tester guide is now one section of the **[Migration User Guide](MigrationGuide.md)**, which covers every source (Odoo, Business Central, SAP Business One)
 with the steps they share written once.
 

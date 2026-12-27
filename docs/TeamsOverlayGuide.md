@@ -5,6 +5,8 @@ description: The Teams overlay turns a surface — Modeller or ERP — into a co
 
 # Teams Overlay — Collaboration & Universal Optics  *(ALPHA)*
 
+**▶ Watch:** [A BIM team without a server](https://youtu.be/1SQgi18XkaQ) (4:45) · [Team work in the Modeller](https://youtu.be/X63XbwYI1OU) (2:24)
+
 > **⚠ DEMONSTRATOR — NOT OFFICIAL.** Every screen and generated chart in this guide carries the
 > **`CONTOH — TIDAK RASMI` / `SAMPLE — NOT OFFICIAL`** watermark. The names, documents and numbers are
 > illustrative demo values — this is a demonstrator, **not** a production collaboration system.

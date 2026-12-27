@@ -4,6 +4,8 @@ description: JASAD Technical Guide — how the Code Dictionary is built and how 
 
 # JASAD Technical Guide
 
+**▶ Watch:** [JASAD tutorial 8: the contract](https://youtu.be/LFW6kDgjl44) (1:24) · [JASAD tutorial 10: what did my change break](https://youtu.be/eCv77iBdSxc) (2:18)
+
 *For a developer who wants to know how JASAD works inside, or to extend it. To use it, read the [JASAD Developer Guide](JASADDeveloperGuide.md) first.
 Numbers marked "measured 2026-12-22" are from a dictionary built on bim-ootb `main` @ `1cb007479` (`code-facts dict`).*
 

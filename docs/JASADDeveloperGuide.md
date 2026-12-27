@@ -4,6 +4,8 @@ description: JASAD Developer Guide — how to use Code Facts and the Code Dictio
 
 # JASAD Developer Guide
 
+**▶ Watch:** [JASAD tutorial 1: install](https://youtu.be/8E6TDQD5vs0) (1:28) · [JASAD tutorial 3: ask the code](https://youtu.be/RqqDMROh8Zo) (1:14)
+
 *For a developer who reads or changes the code of the Viewer, the Modeller or the Kernel ERP. Split out of the [Developer Guide](DeveloperGuide.md) on 2026-12-22.*
 
 ---

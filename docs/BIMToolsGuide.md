@@ -1,4 +1,7 @@
 # BIM Tools — User Manual
+
+**▶ Watch:** [BIM Tools, quick single operations](https://youtu.be/au6j_cXlpzw) (3:30)
+
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 
 Small, single-job IFC tools for the chores your own BIM app won't do. **Drop an IFC file; the tool runs.**

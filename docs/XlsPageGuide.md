@@ -1,5 +1,7 @@
 # The /xls page: change a number in your own spreadsheet, where it stands
 
+**▶ Watch:** [Excel files edited in the browser](https://youtu.be/mYgU-SNeZn4) (1:57)
+
 *For anyone who keeps figures in a spreadsheet: an owner, a bookkeeper, a site clerk. Nothing to install, nothing uploaded.*
 
 The **/xls** page ("Spreadsheet, light") opens an Excel workbook (`.xlsx`) in your browser. You change a number, a word or a formula in the cell where it stands. The cells that use that number are worked out again where the page can do it, and the page says plainly which ones it could not. Every change goes on a list inside the file (who, what, when) that you can go back through. You download the workbook and open it in your usual spreadsheet program.

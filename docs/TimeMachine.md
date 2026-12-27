@@ -1,5 +1,7 @@
 # Time Machine — the 4D construction timeline
 
+**▶ Watch:** [The making of the 4D scheduler](https://youtu.be/PGslV8dOSrc) (11:48)
+
 > **See also:** [4D/5D Analysis](4D5DAnalysis.md) (the cost/analytics dashboard) ·
 > [Kernel-ERP User Guide](ERPUserGuide.md) · [BIM Viewer Guide](BIMUserGuide.md)
 > **How the schedule behind this page gets generated:** [The 4D Generator](4DGenerator.md) — the failure

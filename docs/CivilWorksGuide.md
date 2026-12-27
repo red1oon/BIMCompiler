@@ -2,6 +2,9 @@
 description: Get the extra civil-works reports out of a road IFC set in the browser Viewer, step by step — discipline counts and cost, cross-vendor clash, earthworks volume, long and cross sections, and the road Model Check report.
 ---
 # Civil Works — Step by Step (road models)
+
+**▶ Watch:** [Civil Works, BIM to ERP](https://youtu.be/ljf5w9jGvNY) (4:33) · [Project set-up in the ERP](https://youtu.be/sAhNwfjcH0Q) (3:22) · [From bill of quantities to schedules](https://youtu.be/SJJsHkK6TtQ) (3:01)
+
 *[← Back to the **BIM Viewer User Guide**](BIMUserGuide.md) · [User Guide](USER_GUIDE.md) · [Home](index.md)*
 
 This page shows what the Viewer adds **only when the model is a road (civil works)**: the extra

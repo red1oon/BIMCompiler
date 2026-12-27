@@ -1,5 +1,7 @@
 # Kernel-ERP — iDempiere-faithful Browser ERP — User Guide
 
+**▶ Watch:** [A full trade cycle on SQLite WASM](https://youtu.be/4NdpzM330n0) (4:18) · [A purchase, legacy iDempiere beside our twin](https://youtu.be/A3RM2Uk0QMU) (6:12)
+
 *New: [talk to it — the NL tab](NLGuide.md) (type or say what you need; the answer and the next step appear around the box). Now also in the **How To** panel itself: a list as you type, the answer's menu row lights up, its links become buttons, **Talk** answers out loud, and `#number` (or "number" + digits) opens a record — see [Talk in the ERP's own help panel](NLGuide.md#talk-in-the-erps-own-help-panel-no-extra-tab).*
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 

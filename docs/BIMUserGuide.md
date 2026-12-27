@@ -1,5 +1,7 @@
 # BIM OOTB — Browser Viewer User Guide
 
+**▶ Watch:** [A Revit file in the browser, to 4D and ERP](https://youtu.be/F9U6qZWBWVE) (2:07)
+
 *New: [talk to it — the NL tab](NLGuide.md) (type or say what you need; the answer and the next step appear around the box). Now also inside **Find › Ask**: press **Talk**, ask out loud, say a storey or discipline to price it, and say "send to ERP" (then "yes") to make a Project Order — see [Talk in Find › Ask](NLGuide.md#talk-in-the-viewers-own-find-ask).*
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 

@@ -1,5 +1,7 @@
 # The PDF page: your own PDF, changed where it stands, checked, organised, and into the books
 
+**▶ Watch:** [PDF editing with history](https://youtu.be/s5vebdFe3qw) (2:00) · [Editing basics](https://youtu.be/xexZGmV5i8s) (1:58)
+
 *For anyone who works from PDFs and spreadsheets: an owner, a bookkeeper, a site clerk. Nothing to install, nothing uploaded.*
 
 The PDF page opens a PDF in your browser and lets you change it **right on the page**: a figure, a word. Where the page understood a table, its totals follow your change, as in a spreadsheet. You can put the pages in order, take the file away as a PDF or a spreadsheet, and, if you keep books in our ERP, drop the file onto it to make a draft document. Every page here says it itself: **nothing you open is uploaded**; the file stays on your device. These are open-source prototypes.
