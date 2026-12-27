@@ -64,6 +64,10 @@ The order is a *Credit Order* (so the invoice and its journal exist in the new c
 | Send Order, kitchen.html marks done | Q: And the kitchen? A: It sees the order, and answers back. |
 | Trial notice card | A: In one browser this is a trial on demo data. A shop needs the set-up in the guide. |
 
+**Recorded 2026-12-27** (`scripts/film_till_kitchen/`, `~/Videos/Till_And_Kitchen_EN_v3_2026-12-27.mp4`, 82 s, not published). As filmed, where it differs from the table: the order goes to the kitchen
+before payment (Send Order works only on an open ticket); "Open the kitchen screen. The order is there." and "Reopen the till, and it says: ready." replace "It sees the order, and answers back" (open pages do not update each other with no relay);
+the change shows in the Payment dialog and on the receipt, not in a pop-up (the pop-up needs cash as the first tender). Findings: `POS_PLUGIN_LOCAL_FIRST.md` §FILM-TILL-FINDINGS.
+
 ## 5. Working with the network off (~1.5 min) — `docs/OFFLINE_INSTALL_GUIDE.md`
 | On screen | Voice |
 |:--|:--|

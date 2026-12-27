@@ -293,3 +293,20 @@ Read-only extraction (`TEAMWORK_FRAMEWORK.md` §41 agent A). Every line cites a 
 ## ⚠ AD-LAYER NOTE (owner, 2026-11-09)
 *"extra process lens should be avoided to comply for consistent maintainability. It is precisely the idea of legacy plugins to be adopting the AD."* · *"I know some earlier lens adoption broke that rule, but now is the opportunity to begin getting it right."*
 This file is cited by `erp/plugins/friendly_ops.mjs` (its "Receive payment" lens action). A payment taken from a lens must be the dictionary's own payment process re-presented, not behaviour living in the lens; see `ERP_FRIENDLY_OPS_LENS.md` ⚠ AD-LAYER NOTE and `ERP_IDEMPIERE_UX_PARITY.md` §LENS-REGISTER.
+
+## §FILM-TILL-FINDINGS 2026-12-27 (found while filming FILM_GUIDE_SCRIPTS §4; NOT fixed here — for a fix session)
+Live pages `red1oon.github.io/bim-ootb/erp/{till,kitchen}.html` (bim-ootb origin/main dd57ad24e when read), headless Chromium, one fresh profile, no relay (the guide's "Try it now").
+
+### F1 — kitchen: a click on Bump is lost when a redraw falls inside the press
+- **Expected:** a click on Bump marks the order done.
+- **Happened:** lost in 2 of 3 film takes (takes 1 and 3): press delivered inside the button, no `§KDS_BUMP`, count stayed `1 open`, till stayed `Kitchen: waiting`. Takes 2 and 4 worked; take 4 presses right after a redraw on purpose (`§BUMP_AFTER_REDRAW`), so the film does not show this defect.
+- **Measured:** `#k-cards` childList replaced 5 times in 5 s; press held 1200 ms twice -> `1 open`, `1 open`; press held 20 ms -> `§KDS_BUMP ... state=D`, `0 open`.
+- **Cause (read):** `erp/kitchen.js:101` calls `render()` every 1 s while there are cards; `:30` rewrites `#k-cards.innerHTML`, so the button pressed is gone at release and no `click` fires. My estimate, not measured: a 100 ms finger press would be lost about 1 time in 10. Void and line taps sit in the same container.
+- **Reproduce:** ring a line, Send Order, open kitchen.html, `mouse.down()`, wait 1200 ms, `mouse.up()` on Bump.
+
+### F2 — one browser, no relay: an already-open page never sees the other page's writes
+- **Expected** (kitchen empty state: "Orders appear here when a till presses Send Order"; guide §The kitchen: the till checks every 10 s): the open kitchen shows a new order; the open till says READY.
+- **Happened:** kitchen open, Send Order on the till: after 25 s (`poll_s=10`) unchanged; after reload the order is there (`§FIND_LIVE ... kitchen_open_after_25s="0 open" kitchen_reloaded="1 open"`). Bump with the till open: no notice after 25 s (chip `waiting`); after reopening the till `§TILL_KITCHEN_NOTICE order=1 seq=1 state=ready`.
+- **Cause (read, not tested):** `erp/kds_link.js:13-14` peeks the branch relay; with none `peekBranch()` gives nothing (`no-branch`), and nothing re-reads the browser's own store.
+- **Guide:** "Try it now" promises only the *empty* states of the kitchen. Either refresh open pages in the trial, or say on the kitchen screen / in the guide: reopen the page to see news.
+- The film therefore opens the kitchen after Send Order and reopens the till for READY, and says so. The relay set-up was not exercised.
