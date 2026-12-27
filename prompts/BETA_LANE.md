@@ -65,3 +65,24 @@ Owner: "Note also the role of JASAD as sort of it's code fitness as an AI outage
 blackout." C4a `code-facts check --ci`, C4b `code-facts ratchet --gate`, C4c an owner blackout drill per app (no AI, network
 off, guides only), judged by `§IMPACT_GATE`. None run yet. Whether every command works with the network off is part of
 the drill, not yet proven. An agent may prepare a drill task but must not do it for the owner.
+
+## 2026-12-27 owner: a one-page gauge of the Trilogy for followers (handed over by the Modeller session)
+Owner, in the Modeller session, after seeing the scorecard against Revit (`scripts/film_long_march_roadmap/revit_gap_chart.py`): "can u make a similar
+graph progress map but for overall Trilogy?", then "Under each Modeller, BIM4/5/6/7D, ERP, Team Integration, UAT, Friendliness.. etc", then, on a first
+draft: "Put it to the lane to do the map, (as it knows that we have a course ready, IDE JASAD kit etc) but make it more high level for followers to
+have a one page guage."
+So this lane owns the map. What is asked: ONE page a follower reads at a glance, higher level than the draft, by app and feature.
+What the Modeller session made (drafts, not published, nothing judged by a run):
+- `scripts/trilogy_gauge/trilogy_beta_rows.py`: one box per row of the Beta check sheet, 0 of 49 ticked on 2026-12-27. Counts only.
+- `scripts/trilogy_gauge/trilogy_layers_draft.py`: ten layers (Viewer, 4D, 5D, 6D, 7D, Modeller, ERP, Team integration, UAT kit, Friendliness) on one
+  ladder of five steps: on trial, witnessed on samples, witnessed on every building, done by an outsider, Beta. Each row names what it rests on and
+  what the next step needs. Average step 2.7 of 5.
+Known faults of the draft, to mend here:
+- It was placed from one reading. Four rows came from summaries only (Viewer, 7D, Team integration, Friendliness). It did not know of the course that
+  is ready or the JASAD editor kit, so Friendliness and code fitness are likely placed too low; 7D may be too low too (only the offline engine was found).
+- It is too detailed for a follower: ten rows with two lines of small text each.
+- No percentage is on record for any layer but the Modeller (about 59 % of Revit's ground, an estimate). A percentage for another layer needs a
+  yardstick named by the owner first; the ladder was used because a step of proof can be read from a lane's record.
+The owner was advised, and did not object, that the gauge stays its own picture and is not laid over the check sheet: the sheet is a gate that reads
+zero until a person ticks it, the gauge shows how far each layer has come; they meet at the last step, Beta.
+Not decided: the rows of the high-level gauge, whether it shows steps or percentages, and where it is published. One detail at a time.
