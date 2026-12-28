@@ -225,6 +225,7 @@ It runs on your own machine, in a checkout of the project, and needs no host and
 
 - **It reads:** `erp_find`, `erp_read`, `erp_list`, `erp_actions`.
 - **It drafts:** `erp_draft` makes a draft document or adds a line to one, with what the window gives a person (defaults, prices, tax). Status, totals and postings are refused: the system makes them.
+- **It shows:** every answer about a record carries a `link`. `erp_view` opens the ERP page on this machine over the same data, and the link then opens that record in a browser, after a sign-in. It is a view: what you type in that page stays in that page.
 - **It does not prepare or complete.** `erp_prepare` and `erp_complete` are held as a claim. A person sees them with `node common/door/door.js --claims` and runs one with `--confirm <id>`.
 
 What it does not have, said plainly: it works on the data of that checkout (its own record of changes), not on a running host, so the per-identity grant, the limits, `x-expect` and the host's journal on this page belong to the web service, not to this connector. The door keeps its own journal of every call. For an AI that must work against a running host under its own identity, use the web service as described above.
