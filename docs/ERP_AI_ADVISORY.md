@@ -8,7 +8,7 @@ The Kernel ERP can speak the **same web-service API as iDempiere** (ADInterface,
 
 ## New here? Three short stories
 
-**Mei, sales office.** She types to her AI chat: *"Draft an order for C&W, 3 of the Azalea bush."* The AI picks *create order*, then *add line*, sending only the customer, warehouse, date, product and quantity. The ERP fills the address, payment terms, price list, price, unit, tax and totals. Mei opens the draft, checks it, and completes it herself. Only then are postings made.
+**Mei, sales office.** She types to her AI chat: *"Draft an order for C&W, 3 Patio Tables."* The AI picks *create order*, then *add line*, sending only the customer, warehouse, date, product and quantity. The ERP fills the address, payment terms, price list, price, unit, tax and totals. Mei opens the draft, checks it, and completes it herself. Only then are postings made.
 
 **The shortcut.** *"Just mark it completed and posted, total 120."* The ERP refuses: status, posted flag and totals are made by the system.
 
