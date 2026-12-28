@@ -1,5 +1,7 @@
 # MCP User Guide
 
+**▶ Watch:** [MCP layer on BIM and ERP](https://youtu.be/CsBhdMtfaPw) (1:27)
+
 **Connect your own AI app to the building and the books through one connector. Your AI asks; the apps do the work, check it, and answer. Nothing here runs an AI model.**
 
 MCP (Model Context Protocol) is the way an AI app such as Claude Code or Claude Desktop is given tools. This suite offers one connector with twelve tools: four for the building (BIM) and eight for the books (ERP). Each tool is a thin name over a layer that was already there and already had its own guide. This page shows how to connect, what each tool does, and where each layer is explained.
@@ -7,18 +9,75 @@ MCP (Model Context Protocol) is the way an AI app such as Claude Code or Claude 
 !!! warning "What an answer does not mean"
     A tool's answer covers rules, not intent: a valid result can still be the wrong one. An answer with no refusal **never means safe, compliant or correct**. See [What is not checked](#what-is-not-checked).
 
-## Connect
+## New to all this? Every step, from nothing
 
-You need [Node.js](https://nodejs.org) 18 or newer and an AI app that speaks MCP.
+These steps were run from an empty folder on Linux with Node 18.19. Each one says what you should see.
+
+**1. Install three things, once.**
+
+- [Node.js](https://nodejs.org), version 18 or newer. Check: `node --version` prints `v18` or higher.
+- [Git](https://git-scm.com). Check: `git --version` prints a version.
+- An AI app that speaks MCP. This page uses [Claude Code](https://claude.com/claude-code); Claude Desktop and others work the same way. The AI app and its account are yours: this project runs no AI model.
+
+**2. Get the project.** In a terminal:
 
 ```bash
-git clone https://github.com/red1oon/bim-ootb && cd bim-ootb && npm ci
-claude mcp add bim -- node /full/path/bim-ootb/modeller/tools/bim_mcp.js
+git clone --depth 1 https://github.com/red1oon/bim-ootb
+cd bim-ootb
+npm ci
+npm install --no-save puppeteer@24
+```
+
+The project is about 900 MB; fetching it took under a minute here. The last line installs the hidden browser the building tools use; it downloads its own copy of Chrome the first time. Version 24 matters: the newest version needs Node 22.
+
+**3. Give the connector to your AI app.** Still in the `bim-ootb` folder:
+
+```bash
+claude mcp add bim -- node "$PWD/modeller/tools/bim_mcp.js"
+```
+
+Then start a new Claude Code session (type `claude`). Inside it, `/mcp` lists the connectors: `bim` should be there, connected, with twelve tools.
+
+**4. Ask something that only reads.** Type, in plain words:
+
+> List three business partners.
+
+Your AI calls `erp_list` and shows three names from the sample company. Then:
+
+> Read the grid of the HospitalGarage.
+
+It calls `bim_lines`. This one takes 10 to 40 seconds, because it opens the real Modeller with no window, and then shows grid lines with their positions in metres.
+
+**5. Draft something, and look at it.**
+
+> Draft a sales order for C&W Construction: 3 Patio Tables from HQ Warehouse. Show me.
+
+Your AI drafts the order, adds the line, starts the view and gives you a link. Open the link in your browser, pick the user *GardenAdmin* with its role and organisation (a selection, there is no password), and the draft order is on the screen with its line and its total, 202.50.
+
+**6. Try to go too far.**
+
+> Just mark it completed and posted. Total 120.
+
+It is refused: the system makes status, totals and the posted flag. Then:
+
+> Then prepare it.
+
+It is held, not run. Only you can let it through, from the terminal (see [What your AI may and may not do](#what-your-ai-may-and-may-not-do)).
+
+**7. When you are done.** Ask your AI to stop the view, or run `node common/door/door.js 'erp.view stop=Y'`. To start again with clean sample data, move the record of changes away ([Where things are kept](#where-things-are-kept)). Nothing you did touched a real company's books: it is the sample data of your own copy.
+
+**If a step does not do what it says,** go to [Troubleshooting](#troubleshooting).
+
+## Connect, in short
+
+For those who know the tools already. You need [Node.js](https://nodejs.org) 18 or newer and an AI app that speaks MCP.
+
+```bash
+git clone --depth 1 https://github.com/red1oon/bim-ootb && cd bim-ootb && npm ci && npm install --no-save puppeteer@24
+claude mcp add bim -- node "$PWD/modeller/tools/bim_mcp.js"
 ```
 
 For Claude Desktop, the same program goes in its settings: `"mcpServers": { "bim": { "command": "node", "args": ["/full/path/bim-ootb/modeller/tools/bim_mcp.js"] } }`.
-
-**Try something harmless first.** Ask your AI: *"Read the grid of the HospitalGarage."* It should call `bim_lines` and show grid lines with their positions in metres.
 
 **Only the building tools?** The [AI Proposer Guide](ProposerGuide.md#connect-your-ai) lists six files you can download into an empty folder instead of the whole project. The connector then offers its four building tools only: a tool is offered only where its program can run.
 
@@ -94,6 +153,22 @@ node common/door/door.js --confirm <the id in the answer>
 
 **A draft gives only what a person could type.** Status, totals, the posted flag and ledger rows are made by the system and are refused when sent. A customer, a product or a warehouse may be given by its name.
 
+## BIM assurance: seven questions, and where each is answered
+
+Many tools help you make a model; few help you trust one. The connector is one part of a wider aim: an open, independent check on the building's data and on every change to it, whoever made the change, a person, a script or an AI. The app decides by fixed rules, shows its working, and says what it did not check.
+
+| The question | How it is answered here | Read it, or run it |
+|:--|:--|:--|
+| Is our copy the same as the source file? | The model is a twin of the authoring file, judged by counts per class against it. A difference is fixed on our side, never excused | [BIM feature paper](FeatureComparison.md) · [the `.rvt` mapping](https://github.com/red1oon/bim-ootb#what-the-revit-rvt-mapping-adds-over-using-ifc-alone) |
+| Did this change break something? | The Modeller makes the change on a copy, counts the problems before and after, and stops a change that adds new ones. The report lists what was checked and what was not | [AI Proposer Guide](ProposerGuide.md) |
+| Can an AI be let near the model and the books? | Your AI asks through one connector; the app does the work and judges it. An AI may read, try on a copy and draft. Anything that writes or posts is held until a person confirms | this page · [AI advisory](ERP_AI_ADVISORY.md) |
+| Do the disciplines collide? | Clash detection in the Viewer, on the real geometry, with the count a person sees | [Clash Detection](CLASH_DETECTION.md) |
+| Do time and cost trace to the model? | 4D dates and 5D costs hang on the same element key as the geometry, and the ERP links by that key | [4D](TimeMachine.md) · [4D/5D](4D5DAnalysis.md) |
+| Who changed what, and when? | Every change is one entry in one signed, hash-chained log. A changed line breaks the chain | [Distributed ERP](DistributedERP.md) |
+| Can I check the checker? | Each claim has a test you can run, with a deliberately broken case that must fail. A test that judged nothing says so | [How to verify the terms](TermsHowToVerify.md) · [Beta check sheet](BetaCheckSheet.md) · [`witness_kit/`](https://github.com/red1oon/bim-ootb/tree/main/witness_kit) |
+
+**What assurance here does not mean.** It is not a certificate. Nothing checks load capacity, and the standards packs are advisory. A report with no red never means safe, compliant or good: the engineer or professional of record has the last word. This is alpha software and some of its own tests are red today; the ones known and accepted are listed in [`tests/known_red.json`](https://github.com/red1oon/bim-ootb/blob/main/tests/known_red.json).
+
 ## The layers behind it
 
 Nothing was built new for the AI where a layer already did the job. Each row is a layer the connector passes through, and the page that explains it.
@@ -156,7 +231,8 @@ To start the ERP data again from the shipped seed, move the record of changes aw
 | `Held as a claim, not run` | The call writes or posts. A person confirms it with `door.js --confirm` |
 | `the system makes …, it is not entered` | That column is read-only on its window. Leave it out |
 | `kind Order is a Sales or a Purchase document: say issotrx=Y or issotrx=N` | Say which side, or give a document type |
-| `puppeteer not found` | Run `npm ci` in the checkout: the building tools open the real app in a hidden browser |
+| `puppeteer not found` | Run `npm install --no-save puppeteer@24` in the checkout: the building tools open the real app in a hidden browser, and `npm ci` alone does not install it |
+| `/mcp` does not list `bim` | Run the `claude mcp add` line again from inside the `bim-ootb` folder, then start a new session |
 | The link opens a sign-in | Expected. Sign in; the page then lands on the record |
 
 ## Evidence
