@@ -352,13 +352,32 @@ REPLY           the engine's answer + what was not checked, back through the act
 **Order:** (1) create-time editability in the shared check, moved into `erp/` and used by the door and the web service (one function, no copy); (2) harm `draft`; (3) `mcp_name` + one server, delete `erp_mcp.js` and `ws_screen.js`; (4) link + HTML; (5) film.
 **Open:** `mis.new` requires `issotrx`, which also answers the POS-Order question only partly: the default document type still has to be compared with legacy.
 
-### ▶ RESUME MCP (closed 2026-12-28) — start here
-**Built:** bim-ootb `feat/erp-one-path` (DRAFT PR): `erp.draft` (harm `draft`), ERP `mcp_name`, create refuses read-only fields, one server `modeller/tools/bim_mcp.js`. `§EDRAFT_VERDICT PASS`, gate PASS.
+### §ONE-PATH step 1 (2026-12-28, second session) — a tool is offered only where it can run
+**Issue:** the flat download of the Proposer Guide (6 files, no `erp_cli.js`) listed seven `erp_*` tools that could only answer "needs a checkout". W-MCP-DOWNLOAD D1 was red on the branch: 11 tools, 4 published.
+**Rule:** `door.mcpTools` offers a verb when its program file is present, or when the door has a download line for it (`FETCHABLE`: `edit_cli`, `viewer_verbs`, the published four). The ERP line of the connector's instructions is said only where an ERP tool is offered.
+**Witness:** W-MCP-DOWNLOAD D1 (flat folder: the 4 published tools) and new D1b (the same connector in a checkout offers the 7 ERP tools and its instructions name them; no ERP tool in the checkout = INCONCLUSIVE). `§WITNESS_MCP_DOWNLOAD pass=8 fail=0 verdict=PASS`.
+**Left red by the branch, found by running the witnesses that name `door.js`, fixed:** W-MSG-DOOR D1 (the claim text now says read/trial/draft: the change since the base is named in the witness, counted, a rule that matches nothing is INCONCLUSIVE) and D4 (a new literal in `door.js`: removed, the schema uses the vocabulary's own sentence); W-BIM-MCP M1 (counted 4 tools: now the 4 BIM tools beside the ERP ones).
+
+### §ONE-PATH item 4 (2026-12-28) — why an AI's draft Sales Order is a POS Order: legacy's own data, not a difference
+GardenWorld carries `AD_Preference` 116 (client 11, window 143 Sales Order, `C_DocTypeTarget_ID` = 135 POS Order, created 2003-06-05). Legacy reads it at login (`Login.loadPreferences` :615-621) and a new record takes it (`GridField.defaultFromPreference`, user level). Ours does the same (`erp/ad_callout.js` :1038-1042, :768-771). The system default (`#C_DocTypeTarget_ID` = 126 Purchase Order) is cleared by the lookup's validation on both sides; without the preference row the save gives Standard Order (`MOrder.beforeSave` :1311, `erp/model_order.js` :1045).
+**How checked:** legacy source and the seed's rows, read. Not run on a live legacy screen (its database was not up).
+
+### §ONE-PATH step 2 — SPEC (2026-12-28): the web service takes the door's create and edit rules; the second surface goes
+**Issue:** three copies of "what a window lets a person enter": `erp_cli.js` (`notTypable`, `notEditable`, the New / defaults / callouts sequence of `createRecord`), `erp/ws_screen.js` (`fill`), and `typable` in `erp/ws_adinterface.js`. They can drift; `erp/tools/erp_mcp.js` is a second AI entrance.
+**Rule**
+1. The create and edit sequence (pick the tab, load the parents, New, defaults, callouts, each given value as an edit, refuse what a person cannot type) lives in ONE file under `erp/`, taking a query function and a login. `erp_cli.js` calls it; `ws_adinterface.js` calls it for a sources-only identity. A legacy web-service user is saved as sent, as now (twin rule: `W-WS-DIFF-WRITE` unchanged).
+2. Deleted: `erp/ws_screen.js`, `typable` in `ws_adinterface.js`, `erp/tools/erp_mcp.js`, the `--mcp` identity file of `ws_agent.js`.
+3. `witness_erp_mcp.js` M11-M19 (sources-only refusals, the screen's fill, expected against actual) move to a witness that speaks to the web service itself; from `feat/erp-mcp-filled` only what the one path lacks is carried ("sent / filled" is already in the door's answer: `given`, `filled`).
+**Known limit, stated:** the page has its own editability function (`erp/crud_core.js` `effectiveFlags`). Joining it with this one is a later step; this step makes three copies one, not four.
+**Witness first:** W-WS-SCREEN (new): for the same given values, the row the web service saves for a sources-only identity = the row `mis.new` saves, column by column; a status, a total and a ledger row are refused by both with the same reason; a legacy identity's save is byte-equal to before. Deletion budget stated in the PR.
+
+### ▶ RESUME MCP (2026-12-28, second session) — start here
+**Done:** step 1 (above), bim-ootb #4432 ready with auto-merge: VERIFY IT LANDED before anything else, then start step 2 on a fresh branch off `origin/main`. Item 4 answered (above): POS Order is legacy's own GardenWorld data.
 **Next, in order:**
-1. `bim_mcp.js` offers only tools whose CLI file is present (flat download of the Proposer Guide would list ERP tools that cannot run). Then merge.
-2. Web service uses the same create path as the door; then DELETE `erp/tools/erp_mcp.js`, `erp/ws_screen.js`, the guard copy in `ws_adinterface.js` (move its tests M11-M19). Branch `feat/erp-mcp-filled` (pushed, no PR, gate PASS) holds "sent / filled", list limit and "record text is data": carry those into the one path, do not merge it as is.
+2. Step 2, spec above (§ONE-PATH step 2 — SPEC): witness W-WS-SCREEN first. Branch `feat/erp-mcp-filled` (pushed, no PR) is not merged as is.
 3. `link` in the envelope (`idempiere.html?window&record`, data by `?seed=`, proven: after sign-in the AI's order opened) and HTML in `render.js`.
-4. Compare the default order type with legacy iDempiere: a draft comes out as **POS Order** (ships and invoices on complete). Not verified either way.
-5. Rewrite `docs/ERP_AI_ADVISORY.md` MCP section (still names `erp_mcp.js`, which is live).
+5. Rewrite `docs/ERP_AI_ADVISORY.md` MCP section (still names `erp_mcp.js`): after step 2 deletes it.
 6. Film: `prompts/FILM_STOP_AI_SLOP.md` on branch `film/stop-ai-slop`.
+**Red on main, seen 2026-12-28, not of this lane (for 'resume nightly'):** `witness_ninja_exec` E11a · `witness_viewer_download` (the flat folder lacks `msg_core.js` / `messages.json`) · `witness_exportsafe` C2 (`overlay/ninja/ninja_report.js`).
+**Machine notes:** a `/tmp/wt-*` tree needs `node_modules -> ~/bim-ootb/node_modules`, `NODE_PATH=~/bim-compiler/node_modules` (puppeteer 24) and `PUPPETEER_EXECUTABLE_PATH=~/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome` (puppeteer's own Chrome is not installed); Code Facts there runs with `CODE_FACTS_DICT` / `CODE_FACTS_CACHE` under `~/.cache/mcp_dict` so the shared dictionary is not replaced.
 **Owner's wishes recorded:** viewer verbs (go to room, walk, record) after this; Lean (prover) later, checked vs matched vs proven; no reinvention: look for the existing layer first (JASAD `context`/`impact` before editing, `broken`/`advise` lines in the PR).
