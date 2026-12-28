@@ -3979,14 +3979,14 @@
 <p><strong>The shortcut.</strong> <em>"Just mark it completed and posted, total 120."</em> The ERP refuses: status, posted flag and totals are made by the system.</p>
 <p><strong>The surprise.</strong> The AI says it expects a total of 120. The ERP has another figure. The chat shows both and marks them different, so Mei looks before she goes on.</p>
 <h2 id="set-it-up-once">Set it up (once)<a class="headerlink" href="#set-it-up-once" title="Permanent link">&para;</a></h2>
-<p>You need <a href="https://nodejs.org">Node.js</a> 18 or newer, this project, and an AI app that speaks MCP (Claude Code, Claude Desktop and others). You talk to your own AI app; we run no model.</p>
+<p>You need <a href="https://nodejs.org">Node.js</a> 18 or newer, this project, and an AI app or integration that can send web requests. You talk to your own AI app; we run no model. An AI app that speaks MCP (Claude Code, Claude Desktop and others) has a shorter way on your own machine: see <a href="#offer-it-as-tools-mcp">Offer it as tools (MCP)</a>.</p>
 <ol>
 <li><strong>Get the project:</strong> <code>git clone https://github.com/red1oon/bim-ootb &amp;&amp; cd bim-ootb &amp;&amp; npm ci</code></li>
 <li><strong>Make the AI its own identity</strong>, naming what it may do:
-   <code>node erp/ws_agent.js create --dir agents --name assistant --client 11 --org 11 --read C_BPartner:Value,Name --mcp</code></li>
+   <code>node erp/ws_agent.js create --dir agents --name assistant --client 11 --org 11 --read C_BPartner:Value,Name</code></li>
 <li><strong>Switch the service on:</strong> in the ERP, start the <em>Web Services</em> plugin and export its host config as <code>ws_host.json</code>.</li>
 <li><strong>Start the host:</strong> <code>node erp/ws_server.js 8089 --config ws_host.json --agents agents --journal ws_journal.jsonl</code></li>
-<li><strong>Add it to your AI app:</strong> <code>claude mcp add erp -- node /full/path/erp/tools/erp_mcp.js /full/path/agents/mcp-assistant.json</code></li>
+<li><strong>Give your AI app the identity</strong> (the user, the password shown once, the service types) and the request formats under <a href="#step-by-step">Step by step</a>.</li>
 <li><strong>Try something harmless first:</strong> ask it to find the business partner whose value is <code>C&amp;W</code>.</li>
 </ol>
 <p>The identity above can only read. Creating and preparing documents needs more, listed under <a href="#step-by-step">Step by step</a>.</p>
@@ -4155,12 +4155,16 @@ The next call is refused with <code>Error login - User invalid</code> and nothin
 <p><strong>Say what you expect.</strong> Add the header <code>x-expect: {"GrandTotal": 120}</code> to a write or a document action. The host compares it with what it stored and answers in the <code>x-expect-result</code> header; a difference is flagged. Nothing expected is ever stored. Numbers and document status only.</p>
 <p>Every call, reads and refusals included, is written to <code>&lt;journal&gt;.calls.jsonl</code>.</p>
 <h2 id="offer-it-as-tools-mcp">Offer it as tools (MCP)<a class="headerlink" href="#offer-it-as-tools-mcp" title="Permanent link">&para;</a></h2>
-<p>An AI app that speaks MCP (Claude Code, Claude Desktop and others) does not need the request formats below. It can be given named tools instead, one for each service type you granted, and nothing else.</p>
-<div class="highlight"><pre><span></span><code>node<span class="w"> </span>erp/ws_agent.js<span class="w"> </span>create<span class="w"> </span>--dir<span class="w"> </span>agents<span class="w"> </span>--name<span class="w"> </span>assistant<span class="w"> </span>--client<span class="w"> </span><span class="m">11</span><span class="w"> </span>--org<span class="w"> </span><span class="m">11</span><span class="w"> </span>--types<span class="w"> </span>QueryBPartner,ReadBPartner<span class="w"> </span>--mcp
-node<span class="w"> </span>erp/ws_server.js<span class="w"> </span><span class="m">8089</span><span class="w"> </span>--config<span class="w"> </span>ws_host.json<span class="w"> </span>--agents<span class="w"> </span>agents<span class="w"> </span>--journal<span class="w"> </span>ws_journal.jsonl
-claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>erp<span class="w"> </span>--<span class="w"> </span>node<span class="w"> </span>/path/to/erp/tools/erp_mcp.js<span class="w"> </span>/path/to/agents/mcp-assistant.json
+<p>An AI app that speaks MCP (Claude Code, Claude Desktop and others) can be given named tools instead of request formats. There is one connector for the whole suite, the building tools and the ERP tools together:</p>
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>bim<span class="w"> </span>--<span class="w"> </span>node<span class="w"> </span>/path/to/bim-ootb/modeller/tools/bim_mcp.js
 </code></pre></div>
-<p>The tools are a client of the same host, so every rule on this page still applies: the grant, the limits, approval, the journal and the off switch. A document action is fixed by its type and is not an argument. <code>mcp-assistant.json</code> holds the password: keep it private. Not offered as tools: processes and composite operations. The tools take <code>expect</code> as an ordinary argument. Signed per-person identities (<code>--require-principal</code>) are not supported by it yet.</p>
+<p>It runs on your own machine, in a checkout of the project, and needs no host and no identity file. Every tool goes through the same door a person's terminal uses, so the same rules hold:</p>
+<ul>
+<li><strong>It reads:</strong> <code>erp_find</code>, <code>erp_read</code>, <code>erp_list</code>, <code>erp_actions</code>.</li>
+<li><strong>It drafts:</strong> <code>erp_draft</code> makes a draft document or adds a line to one, with what the window gives a person (defaults, prices, tax). Status, totals and postings are refused: the system makes them.</li>
+<li><strong>It does not prepare or complete.</strong> <code>erp_prepare</code> and <code>erp_complete</code> are held as a claim. A person sees them with <code>node common/door/door.js --claims</code> and runs one with <code>--confirm &lt;id&gt;</code>.</li>
+</ul>
+<p>What it does not have, said plainly: it works on the data of that checkout (its own record of changes), not on a running host, so the per-identity grant, the limits, <code>x-expect</code> and the host's journal on this page belong to the web service, not to this connector. The door keeps its own journal of every call. For an AI that must work against a running host under its own identity, use the web service as described above.</p>
 <h2 id="a-system-prompt-to-start-from">A system prompt to start from<a class="headerlink" href="#a-system-prompt-to-start-from" title="Permanent link">&para;</a></h2>
 <p>Give this to the model that will call the API. It does not make the API safer — the identity above does that — it makes the <em>model</em> behave inside it.</p>
 <p><div class="highlight"><pre><span></span><code>You are an assistant connected to a company&#39;s ERP through a web-service API. You act only through the
