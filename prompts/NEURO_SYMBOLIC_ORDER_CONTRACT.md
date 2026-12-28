@@ -380,13 +380,13 @@ GardenWorld carries `AD_Preference` 116 (client 11, window 143 Sales Order, `C_D
 **NOT JUDGED:** a legacy web-service user's save against live legacy (`witness_ws_diff_*` need the legacy server, which was not up). The legacy path's code is not changed: `entry` returns at its first line for a user with no `ws_agent_policy` row. Delete by a sources-only identity (no test reaches `deleteError`).
 **From `feat/erp-mcp-filled`:** nothing carried. The door's answer already names what was sent and what was filled (`given`, `filled`), a list states its total, and the connector's instructions already say record text is data. That branch can be archived.
 
-### ▶ RESUME MCP (2026-12-28, second session) — start here
-**Done:** step 1 (bim-ootb #4432, merged). Item 4 answered: POS Order is legacy's own GardenWorld data. Step 2 built (above).
-**Next, in order:**
-2. Step 2 goes to main TOGETHER with the advisory page (item 5), never before it: the live page still tells readers to run `erp_mcp.js`.
-3. `link` in the envelope (`idempiere.html?window&record`, data by `?seed=`, proven: after sign-in the AI's order opened) and HTML in `render.js`.
-5. Rewrite `docs/ERP_AI_ADVISORY.md` MCP section (still names `erp_mcp.js`): after step 2 deletes it.
-6. Film: `prompts/FILM_STOP_AI_SLOP.md` on branch `film/stop-ai-slop`.
-**Red on main, seen 2026-12-28, not of this lane (for 'resume nightly'):** `witness_ninja_exec` E11a · `witness_viewer_download` (the flat folder lacks `msg_core.js` / `messages.json`) · `witness_exportsafe` C2 (`overlay/ninja/ninja_report.js`).
+### ▶ RESUME MCP (closed 2026-12-28, second session) — start here
+**Done:** step 1 (bim-ootb #4432, merged). Item 4 answered: POS Order is legacy's own GardenWorld data. Step 2 built: bim-ootb **#4433 (DRAFT, held)**.
+**Waiting on the owner, two things:**
+- ⛔ **The advisory page text** (BIMCompiler **#2232**, DRAFT). When it is accepted: mark #4433 and #2232 ready, merge both, publish the page with `scripts/safe_gh_deploy.sh` from a full tree. Never #4433 alone: the live page still tells readers to run `erp_mcp.js`.
+- ⛔ **Step 3, one question:** which program serves the ERP page and the door's current data, so that `link` has an address? (§ONE-PATH decision 4 says "the host"; the link proof of the first session was made by hand and no script of it is in the repo.) What needs no answer and can be built first: `link` as the page's own relative deep link (`idempiere.html?window=<id>&record=<id>`) in an ERP answer, and HTML as one more rendering in `render.js`. Both touch `erp_cli.js`, so they start after #4433 is on main.
+**Then:** 6. Film: `prompts/FILM_STOP_AI_SLOP.md` on branch `film/stop-ai-slop` (re-recorded once the path is whole).
+**For a session with the legacy stack up:** run `witness_ws_diff_*` and `witness_ws_persist` on #4433 (not judged here).
+**Red on main, seen 2026-12-28, not of this lane (for 'resume nightly'):** `witness_erp_ask` P1 (138 vs 137) · `witness_erp_new` N6 · `witness_mis_sum_cur` C4 · `witness_ws_validator` Y7 · `witness_ninja_exec` E11a · `witness_viewer_download` (the flat folder lacks `msg_core.js` / `messages.json`) · `witness_exportsafe` C2 (`overlay/ninja/ninja_report.js`).
 **Machine notes:** a `/tmp/wt-*` tree needs `node_modules -> ~/bim-ootb/node_modules`, `NODE_PATH=~/bim-compiler/node_modules` (puppeteer 24) and `PUPPETEER_EXECUTABLE_PATH=~/.cache/ms-playwright/chromium-1217/chrome-linux64/chrome` (puppeteer's own Chrome is not installed); Code Facts there runs with `CODE_FACTS_DICT` / `CODE_FACTS_CACHE` under `~/.cache/mcp_dict` so the shared dictionary is not replaced.
 **Owner's wishes recorded:** viewer verbs (go to room, walk, record) after this; Lean (prover) later, checked vs matched vs proven; no reinvention: look for the existing layer first (JASAD `context`/`impact` before editing, `broken`/`advise` lines in the PR).
