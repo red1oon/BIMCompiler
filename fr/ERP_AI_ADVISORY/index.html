@@ -4162,6 +4162,7 @@ The next call is refused with <code>Error login - User invalid</code> and nothin
 <ul>
 <li><strong>It reads:</strong> <code>erp_find</code>, <code>erp_read</code>, <code>erp_list</code>, <code>erp_actions</code>.</li>
 <li><strong>It drafts:</strong> <code>erp_draft</code> makes a draft document or adds a line to one, with what the window gives a person (defaults, prices, tax). Status, totals and postings are refused: the system makes them.</li>
+<li><strong>It shows:</strong> every answer about a record carries a <code>link</code>. <code>erp_view</code> opens the ERP page on this machine over the same data, and the link then opens that record in a browser, after a sign-in. It is a view: what you type in that page stays in that page.</li>
 <li><strong>It does not prepare or complete.</strong> <code>erp_prepare</code> and <code>erp_complete</code> are held as a claim. A person sees them with <code>node common/door/door.js --claims</code> and runs one with <code>--confirm &lt;id&gt;</code>.</li>
 </ul>
 <p>What it does not have, said plainly: it works on the data of that checkout (its own record of changes), not on a running host, so the per-identity grant, the limits, <code>x-expect</code> and the host's journal on this page belong to the web service, not to this connector. The door keeps its own journal of every call. For an AI that must work against a running host under its own identity, use the web service as described above.</p>
