@@ -124,6 +124,7 @@ nav:
       - "Modeller — First Steps": ModellerFirstSteps.md
       - "DAGeVu Modeller — User Guide": ModellerGuide.md
       - "AI Proposer Guide (propose an edit, get the proof)": ProposerGuide.md
+      - "MCP User Guide (your AI, one connector, BIM and ERP)": MCPUserGuide.md
       - "Fast Script Guide (one door: commands and scripts)": FastScriptGuide.md
       - "Fast Script Reference (every command with its output)": FastScriptReference.md
       - "2D Drawings → BIM (DXF2BIM)": DXF2BIMGuide.md

@@ -134,6 +134,7 @@ Built on [iDempiere](https://idempiere.org/) ERP conventions and [SQLite](https:
 | Run a till and kitchen screen | [Till & Kitchen User Guide](TillUserGuide.md) |
 | See a building become a project order and a CAPEX dashboard | [BIM → ERP and the CAPEX Dashboard](CapexDashboardGuide.md) · [CAPEX UAT Guide](CapexUATGuide.md) |
 | Let an outside AI propose changes to the Modeller | [AI Proposer Guide](ProposerGuide.md) · [Defensive disclosure](AIProposerDefensiveDisclosure.md) |
+| Connect your AI app to the building and the books (MCP) | [MCP User Guide](MCPUserGuide.md) |
 | Read or change the code | [Developer Guide](DeveloperGuide.md) |
 | Try the prototypes (proofs of concept, sample data only) | [Halal track & trace](HalalTrace.md) · [open it](halal/index.html) · [Retail at scale](RetailScaleStory.html) · [Architecture tour](bim_architecture_viz.html) |
 | Understand the ERP world view | [MANIFESTO — read first](MANIFESTO.md) |
