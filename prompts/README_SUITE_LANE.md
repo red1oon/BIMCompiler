@@ -29,7 +29,7 @@ Owner rules: the last card thanks "Adithya S (India) and Syafiee MR (Malaysia)" 
 2. ERP faults from film 3 (`prompts/ERP_FIRST_SETUP_GUIDE.md` on `film/new-company-erp`): new company tax 9 % (iDempiere 0; twin rule), no cash book, POS order cannot complete, product flash after save, Trial Balance raw names. A tax fix means retaking film 3.
 3. Guides wrong on the live UI: Modeller first steps, ERP first setup, Till, Offline (lists in each film branch's notes).
 4. Film 6. Then list older films that show outdated screens.
-5. Beta: give the nightly run its test browser (`Could not find Chrome 147`; `PUPPETEER_EXECUTABLE_PATH=/usr/bin/google-chrome` works for docs publish), then measure the Viewer. Checked 2026-12-29: NOT FIXED; the cache has Chrome 148, the nightly's puppeteer 24.42.0 wants 147.0.7727.57. Fix: `cd ~/bim-compiler && npx puppeteer browsers install` (not run).
+5. Beta: ~~give the nightly run its test browser~~ DONE 2026-12-29: `cd ~/bim-compiler && npx puppeteer browsers install` put Chrome 147.0.7727.57 in `~/.cache/puppeteer` (puppeteer 24.42.0 wants that build; 148 alone did not serve it); a headless launch from `~/bim-compiler/node_modules` prints `LAUNCH OK Chrome/147.0.7727.57`. The nightly itself has not run since: read its next run before calling it clear. Then measure the Viewer.
 6. ~~bim-ootb #4412: a known-red row for `witness_lf_formfields`~~ MERGED 2026-12-28.
 7. Smaller: `erp/page_status.js` redraws every second (a Retry press may be lost, unmeasured); projects folded before the fix keep level P.
 
