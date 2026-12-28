@@ -371,10 +371,19 @@ GardenWorld carries `AD_Preference` 116 (client 11, window 143 Sales Order, `C_D
 **Known limit, stated:** the page has its own editability function (`erp/crud_core.js` `effectiveFlags`). Joining it with this one is a later step; this step makes three copies one, not four.
 **Witness first:** W-WS-SCREEN (new): for the same given values, the row the web service saves for a sources-only identity = the row `mis.new` saves, column by column; a status, a total and a ledger row are refused by both with the same reason; a legacy identity's save is byte-equal to before. Deletion budget stated in the PR.
 
+### §ONE-PATH step 2 — BUILT (2026-12-28), bim-ootb `feat/erp-one-path-ws`
+**How it was done (differs from the spec in one place, said):** `createRecord` / `updateRecord` in `common/door/erp_cli.js` were split into `prepareNew` / `prepareEdit` (everything up to the row) and the save. The web service calls those two for a sources-only identity and saves in its own transaction. The functions STAY in `erp_cli.js`, they were not moved under `erp/`: their helpers (the tab picker, the role, lookups by name) live with the door, and a move would be a file move with no behaviour in it.
+**Deleted:** `erp/ws_screen.js`, `typable` / `outputError` / `screenFill` in `ws_adinterface.js`, `erp/tools/erp_mcp.js`, `witness_erp_mcp.js`, the `--mcp` identity file of `ws_agent.js`. Lines: +154 / -354.
+**Rule changes a sources-only identity sees (one rule now, the door's):** a column is judged on the ONE window the kind opens in (before: any window that showed it editable); a Sales or Purchase document needs its side, given as IsSOTrx or by a document type's key (`C_DocType.IsSOTrx`, the column `CalloutOrder.docType` reads); mandatory columns still empty after the defaults are refused before the save. The refusal text is "Sources only: " + the door's own sentence.
+**Witness W-WS-SCREEN** (`erp/tests/witness_ws_screen.js`): `§WSSCR_ORDER columns=94 compared=87 different=0` · line ordered 3, total 202.5 on both · a ledger row and a ready-completed order refused by both in the same words · control with `--allow-outputs` · an edit through `prepareEdit` · expected against actual · the copies gone. `§WSSCR_VERDICT PASS judged=9 failed=0 inconclusive=0`. Falsifier `WSSCR_BREAK=noentry` fails S1 to S4.
+**Also green on it:** W-WS-AGENT 8/0, W-WS-ADVISORY 17/0 on master's advisory page, W-WS-PRINCIPAL 9/0, W-WS-LIMITS 8/0, W-ERP-DRAFT, W-MIS-CRUD 10/0. `§CI_LOCAL ran=25 passed=25`.
+**NOT JUDGED:** a legacy web-service user's save against live legacy (`witness_ws_diff_*` need the legacy server, which was not up). The legacy path's code is not changed: `entry` returns at its first line for a user with no `ws_agent_policy` row. Delete by a sources-only identity (no test reaches `deleteError`).
+**From `feat/erp-mcp-filled`:** nothing carried. The door's answer already names what was sent and what was filled (`given`, `filled`), a list states its total, and the connector's instructions already say record text is data. That branch can be archived.
+
 ### ▶ RESUME MCP (2026-12-28, second session) — start here
-**Done:** step 1 (above), bim-ootb #4432 ready with auto-merge: VERIFY IT LANDED before anything else, then start step 2 on a fresh branch off `origin/main`. Item 4 answered (above): POS Order is legacy's own GardenWorld data.
+**Done:** step 1 (bim-ootb #4432, merged). Item 4 answered: POS Order is legacy's own GardenWorld data. Step 2 built (above).
 **Next, in order:**
-2. Step 2, spec above (§ONE-PATH step 2 — SPEC): witness W-WS-SCREEN first. Branch `feat/erp-mcp-filled` (pushed, no PR) is not merged as is.
+2. Step 2 goes to main TOGETHER with the advisory page (item 5), never before it: the live page still tells readers to run `erp_mcp.js`.
 3. `link` in the envelope (`idempiere.html?window&record`, data by `?seed=`, proven: after sign-in the AI's order opened) and HTML in `render.js`.
 5. Rewrite `docs/ERP_AI_ADVISORY.md` MCP section (still names `erp_mcp.js`): after step 2 deletes it.
 6. Film: `prompts/FILM_STOP_AI_SLOP.md` on branch `film/stop-ai-slop`.
