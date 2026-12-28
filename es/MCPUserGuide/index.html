@@ -1294,10 +1294,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#connect" class="md-nav__link">
+  <a href="#new-to-all-this-every-step-from-nothing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Connect
+        New to all this? Every step, from nothing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connect-in-short" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect, in short
       
     </span>
   </a>
@@ -1331,6 +1342,17 @@
     <span class="md-ellipsis">
       
         What your AI may and may not do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bim-assurance-seven-questions-and-where-each-is-answered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BIM assurance: seven questions, and where each is answered
       
     </span>
   </a>
@@ -3624,10 +3646,21 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#connect" class="md-nav__link">
+  <a href="#new-to-all-this-every-step-from-nothing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Connect
+        New to all this? Every step, from nothing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connect-in-short" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connect, in short
       
     </span>
   </a>
@@ -3661,6 +3694,17 @@
     <span class="md-ellipsis">
       
         What your AI may and may not do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bim-assurance-seven-questions-and-where-each-is-answered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BIM assurance: seven questions, and where each is answered
       
     </span>
   </a>
@@ -3767,19 +3811,63 @@
 
 
 <h1 id="mcp-user-guide">MCP User Guide<a class="headerlink" href="#mcp-user-guide" title="Permanent link">&para;</a></h1>
+<p><strong>▶ Watch:</strong> <a href="https://youtu.be/CsBhdMtfaPw">MCP layer on BIM and ERP</a> (1:27)</p>
 <p><strong>Connect your own AI app to the building and the books through one connector. Your AI asks; the apps do the work, check it, and answer. Nothing here runs an AI model.</strong></p>
 <p>MCP (Model Context Protocol) is the way an AI app such as Claude Code or Claude Desktop is given tools. This suite offers one connector with twelve tools: four for the building (BIM) and eight for the books (ERP). Each tool is a thin name over a layer that was already there and already had its own guide. This page shows how to connect, what each tool does, and where each layer is explained.</p>
 <div class="admonition warning">
 <p class="admonition-title">What an answer does not mean</p>
 <p>A tool's answer covers rules, not intent: a valid result can still be the wrong one. An answer with no refusal <strong>never means safe, compliant or correct</strong>. See <a href="#what-is-not-checked">What is not checked</a>.</p>
 </div>
-<h2 id="connect">Connect<a class="headerlink" href="#connect" title="Permanent link">&para;</a></h2>
-<p>You need <a href="https://nodejs.org">Node.js</a> 18 or newer and an AI app that speaks MCP.</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/red1oon/bim-ootb<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>bim-ootb<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>ci
-claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>bim<span class="w"> </span>--<span class="w"> </span>node<span class="w"> </span>/full/path/bim-ootb/modeller/tools/bim_mcp.js
+<h2 id="new-to-all-this-every-step-from-nothing">New to all this? Every step, from nothing<a class="headerlink" href="#new-to-all-this-every-step-from-nothing" title="Permanent link">&para;</a></h2>
+<p>These steps were run from an empty folder on Linux with Node 18.19. Each one says what you should see.</p>
+<p><strong>1. Install three things, once.</strong></p>
+<ul>
+<li><a href="https://nodejs.org">Node.js</a>, version 18 or newer. Check: <code>node --version</code> prints <code>v18</code> or higher.</li>
+<li><a href="https://git-scm.com">Git</a>. Check: <code>git --version</code> prints a version.</li>
+<li>An AI app that speaks MCP. This page uses <a href="https://claude.com/claude-code">Claude Code</a>; Claude Desktop and others work the same way. The AI app and its account are yours: this project runs no AI model.</li>
+</ul>
+<p><strong>2. Get the project.</strong> In a terminal:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/red1oon/bim-ootb
+<span class="nb">cd</span><span class="w"> </span>bim-ootb
+npm<span class="w"> </span>ci
+npm<span class="w"> </span>install<span class="w"> </span>--no-save<span class="w"> </span>puppeteer@24
+</code></pre></div>
+<p>The project is about 900 MB; fetching it took under a minute here. The last line installs the hidden browser the building tools use; it downloads its own copy of Chrome the first time. Version 24 matters: the newest version needs Node 22.</p>
+<p><strong>3. Give the connector to your AI app.</strong> Still in the <code>bim-ootb</code> folder:</p>
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>bim<span class="w"> </span>--<span class="w"> </span>node<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/modeller/tools/bim_mcp.js&quot;</span>
+</code></pre></div>
+<p>Then start a new Claude Code session (type <code>claude</code>). Inside it, <code>/mcp</code> lists the connectors: <code>bim</code> should be there, connected, with twelve tools.</p>
+<p><strong>4. Ask something that only reads.</strong> Type, in plain words:</p>
+<blockquote>
+<p>List three business partners.</p>
+</blockquote>
+<p>Your AI calls <code>erp_list</code> and shows three names from the sample company. Then:</p>
+<blockquote>
+<p>Read the grid of the HospitalGarage.</p>
+</blockquote>
+<p>It calls <code>bim_lines</code>. This one takes 10 to 40 seconds, because it opens the real Modeller with no window, and then shows grid lines with their positions in metres.</p>
+<p><strong>5. Draft something, and look at it.</strong></p>
+<blockquote>
+<p>Draft a sales order for C&amp;W Construction: 3 Patio Tables from HQ Warehouse. Show me.</p>
+</blockquote>
+<p>Your AI drafts the order, adds the line, starts the view and gives you a link. Open the link in your browser, pick the user <em>GardenAdmin</em> with its role and organisation (a selection, there is no password), and the draft order is on the screen with its line and its total, 202.50.</p>
+<p><strong>6. Try to go too far.</strong></p>
+<blockquote>
+<p>Just mark it completed and posted. Total 120.</p>
+</blockquote>
+<p>It is refused: the system makes status, totals and the posted flag. Then:</p>
+<blockquote>
+<p>Then prepare it.</p>
+</blockquote>
+<p>It is held, not run. Only you can let it through, from the terminal (see <a href="#what-your-ai-may-and-may-not-do">What your AI may and may not do</a>).</p>
+<p><strong>7. When you are done.</strong> Ask your AI to stop the view, or run <code>node common/door/door.js 'erp.view stop=Y'</code>. To start again with clean sample data, move the record of changes away (<a href="#where-things-are-kept">Where things are kept</a>). Nothing you did touched a real company's books: it is the sample data of your own copy.</p>
+<p><strong>If a step does not do what it says,</strong> go to <a href="#troubleshooting">Troubleshooting</a>.</p>
+<h2 id="connect-in-short">Connect, in short<a class="headerlink" href="#connect-in-short" title="Permanent link">&para;</a></h2>
+<p>For those who know the tools already. You need <a href="https://nodejs.org">Node.js</a> 18 or newer and an AI app that speaks MCP.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/red1oon/bim-ootb<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>bim-ootb<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>ci<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>--no-save<span class="w"> </span>puppeteer@24
+claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>bim<span class="w"> </span>--<span class="w"> </span>node<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/modeller/tools/bim_mcp.js&quot;</span>
 </code></pre></div>
 <p>For Claude Desktop, the same program goes in its settings: <code>"mcpServers": { "bim": { "command": "node", "args": ["/full/path/bim-ootb/modeller/tools/bim_mcp.js"] } }</code>.</p>
-<p><strong>Try something harmless first.</strong> Ask your AI: <em>"Read the grid of the HospitalGarage."</em> It should call <code>bim_lines</code> and show grid lines with their positions in metres.</p>
 <p><strong>Only the building tools?</strong> The <a href="../ProposerGuide/#connect-your-ai">AI Proposer Guide</a> lists six files you can download into an empty folder instead of the whole project. The connector then offers its four building tools only: a tool is offered only where its program can run.</p>
 <h2 id="the-twelve-tools">The twelve tools<a class="headerlink" href="#the-twelve-tools" title="Permanent link">&para;</a></h2>
 <table>
@@ -3911,6 +3999,55 @@ claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </s
 node<span class="w"> </span>common/door/door.js<span class="w"> </span>--confirm<span class="w"> </span>&lt;the<span class="w"> </span>id<span class="w"> </span><span class="k">in</span><span class="w"> </span>the<span class="w"> </span>answer&gt;
 </code></pre></div>
 <p><strong>A draft gives only what a person could type.</strong> Status, totals, the posted flag and ledger rows are made by the system and are refused when sent. A customer, a product or a warehouse may be given by its name.</p>
+<h2 id="bim-assurance-seven-questions-and-where-each-is-answered">BIM assurance: seven questions, and where each is answered<a class="headerlink" href="#bim-assurance-seven-questions-and-where-each-is-answered" title="Permanent link">&para;</a></h2>
+<p>Many tools help you make a model; few help you trust one. The connector is one part of a wider aim: an open, independent check on the building's data and on every change to it, whoever made the change, a person, a script or an AI. The app decides by fixed rules, shows its working, and says what it did not check.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">The question</th>
+<th style="text-align: left;">How it is answered here</th>
+<th style="text-align: left;">Read it, or run it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Is our copy the same as the source file?</td>
+<td style="text-align: left;">The model is a twin of the authoring file, judged by counts per class against it. A difference is fixed on our side, never excused</td>
+<td style="text-align: left;"><a href="../FeatureComparison/">BIM feature paper</a> · <a href="https://github.com/red1oon/bim-ootb#what-the-revit-rvt-mapping-adds-over-using-ifc-alone">the <code>.rvt</code> mapping</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Did this change break something?</td>
+<td style="text-align: left;">The Modeller makes the change on a copy, counts the problems before and after, and stops a change that adds new ones. The report lists what was checked and what was not</td>
+<td style="text-align: left;"><a href="../ProposerGuide/">AI Proposer Guide</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Can an AI be let near the model and the books?</td>
+<td style="text-align: left;">Your AI asks through one connector; the app does the work and judges it. An AI may read, try on a copy and draft. Anything that writes or posts is held until a person confirms</td>
+<td style="text-align: left;">this page · <a href="../ERP_AI_ADVISORY/">AI advisory</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Do the disciplines collide?</td>
+<td style="text-align: left;">Clash detection in the Viewer, on the real geometry, with the count a person sees</td>
+<td style="text-align: left;"><a href="../CLASH_DETECTION/">Clash Detection</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Do time and cost trace to the model?</td>
+<td style="text-align: left;">4D dates and 5D costs hang on the same element key as the geometry, and the ERP links by that key</td>
+<td style="text-align: left;"><a href="../TimeMachine/">4D</a> · <a href="../4D5DAnalysis/">4D/5D</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Who changed what, and when?</td>
+<td style="text-align: left;">Every change is one entry in one signed, hash-chained log. A changed line breaks the chain</td>
+<td style="text-align: left;"><a href="../DistributedERP/">Distributed ERP</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Can I check the checker?</td>
+<td style="text-align: left;">Each claim has a test you can run, with a deliberately broken case that must fail. A test that judged nothing says so</td>
+<td style="text-align: left;"><a href="../TermsHowToVerify/">How to verify the terms</a> · <a href="../BetaCheckSheet/">Beta check sheet</a> · <a href="https://github.com/red1oon/bim-ootb/tree/main/witness_kit"><code>witness_kit/</code></a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>What assurance here does not mean.</strong> It is not a certificate. Nothing checks load capacity, and the standards packs are advisory. A report with no red never means safe, compliant or good: the engineer or professional of record has the last word. This is alpha software and some of its own tests are red today; the ones known and accepted are listed in <a href="https://github.com/red1oon/bim-ootb/blob/main/tests/known_red.json"><code>tests/known_red.json</code></a>.</p>
 <h2 id="the-layers-behind-it">The layers behind it<a class="headerlink" href="#the-layers-behind-it" title="Permanent link">&para;</a></h2>
 <p>Nothing was built new for the AI where a layer already did the job. Each row is a layer the connector passes through, and the page that explains it.</p>
 <table>
@@ -4048,7 +4185,11 @@ node<span class="w"> </span>common/door/door.js<span class="w"> </span>--confirm
 </tr>
 <tr>
 <td><code>puppeteer not found</code></td>
-<td>Run <code>npm ci</code> in the checkout: the building tools open the real app in a hidden browser</td>
+<td>Run <code>npm install --no-save puppeteer@24</code> in the checkout: the building tools open the real app in a hidden browser, and <code>npm ci</code> alone does not install it</td>
+</tr>
+<tr>
+<td><code>/mcp</code> does not list <code>bim</code></td>
+<td>Run the <code>claude mcp add</code> line again from inside the <code>bim-ootb</code> folder, then start a new session</td>
 </tr>
 <tr>
 <td>The link opens a sign-in</td>
