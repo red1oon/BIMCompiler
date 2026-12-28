@@ -387,7 +387,7 @@ GardenWorld carries `AD_Preference` 116 (client 11, window 143 Sales Order, `C_D
 
 ### ▶ RESUME MCP (closed 2026-12-28, third pass) — start here
 **Done, all on main and live:** step 1 (bim-ootb #4432) · item 4 · step 2 (#4433) · item 5, the advisory page (published) · step 3 (#4434, above).
-**Next: 6. the film**, `prompts/FILM_STOP_AI_SLOP.md` on branch `film/stop-ai-slop` (owner 2026-12-28: "Proceed till film": the list was worked up to it and stopped there). What the one path changes for it: `capture.js` is rewritten on `bim_mcp.js` (`erp_draft`, `erp_view`, the `link`); `link_probe.js` is replaced by W-ERP-LINK's own route; the shortcut scene reads "the system makes GrandTotal, DocStatus, Posted of Order, it is not entered"; expected-against-actual belongs to the web service, not to the connector, so that scene is cut or shown on the web service.
+**6. the film: v1 BUILT 2026-12-28** (`prompts/FILM_STOP_AI_SLOP.md` ▶ RESUME HERE), awaiting the owner's viewing. The list of this lane is at zero.
 **Later, small:** `link` on `mis.read` / `erp.find`.
 **Docs publish from a small tree (measured):** a sparse worktree with `/docs/ /mkdocs.yml /overrides/ /hooks/ /prompts/ /scripts/safe_gh_deploy.sh /scripts/guide/` (plus `pom.xml` and the ten modules for the commit hook) builds the full site.
 **For a session with the legacy stack up:** run `witness_ws_diff_*` and `witness_ws_persist` on #4433 (not judged here).

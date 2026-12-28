@@ -1,43 +1,41 @@
 #!/usr/bin/env python3
 # ⚠ DO NOT REMOVE — trailer "Stopping AI Slop with MCP". Spec: bim-compiler prompts/FILM_STOP_AI_SLOP.md. READ the §TRAILER lines after every run.
-# Every tool reply shown is read from erp_session.json / bim_session.json (real runs). Sample prompts and drawn panels are labelled on screen.
-# usage: compose.py cues            -> writes cues.json for voice.py
-#        compose.py render <out>    -> <out>/body.mp4, <out>/last.png
+# Every tool reply shown is read from <work>/session.json (ONE real run of capture.js on the one connector, bim_mcp.js). Sample prompts and drawn panels are labelled on screen.
+# usage: compose.py cues <work>     -> <work>/cues.json for voice.py
+#        compose.py render <work>   -> <work>/body.mp4, <work>/last.png     (screens: shot_bim2.js; session + erp_page.png: capture.js)
 import sys, os, json, re, glob, subprocess, random
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
-H = os.path.dirname(os.path.abspath(__file__)); W, HT, FPS, SR = 1920, 1080, 30, 48000
+H = os.path.dirname(os.path.abspath(__file__)); out = sys.argv[2]; W, HT, FPS, SR = 1920, 1080, 30, 48000
 F = lambda n, s: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/' + n, s)
 B = lambda s: F('DejaVuSans-Bold.ttf', s); R = lambda s: F('DejaVuSans.ttf', s); M = lambda s: F('DejaVuSansMono.ttf', s)
 BG, PANEL, INK, DIM, RED, GRN, AMB, BLUE = (11, 14, 22), (20, 26, 40), (236, 240, 248), (135, 146, 170), (255, 107, 120), (96, 211, 148), (255, 190, 80), (120, 170, 255)
-ERP = json.load(open(H + '/erp_session.json'))['log']; BIM = json.load(open(H + '/bim_session.json'))['log']
-clicks = json.load(open(H + '/clicks.json'))
+SES = json.load(open(out + '/session.json')); LOG = SES['log']; TOOLS = [t['name'] for t in SES['tools']]
+clicks = json.load(open(out + '/clicks.json'))
+def one(name, pred=lambda e: True): return next(e for e in LOG if e['name'] == name and pred(e))
+order = one('erp_draft', lambda e: e['args']['kind'] == 'Order' and '"refused"' not in e['text']); line = one('erp_draft', lambda e: e['args']['kind'] == 'C_OrderLine')
+refused = one('erp_draft', lambda e: '"refused"' in e['text']); held = one('erp_prepare'); view = one('erp_view'); shift = one('bim_try_shift')
+O = json.loads(order['text']); L = json.loads(line['text']); LR = L['record']; refusal = json.loads(refused['text'])['reason'].split(' (read-only')[0]; link = L['link']
+rep_ = json.loads(shift['text']); reason = rep_['edits'][0]['reason']
+assert not rep_['ok'] and LR.get('priceactual') and link.startswith('http://127.0.0.1') and held['isError'] and 'Held as a claim' in held['text'] and O['docStatus'] == 'DR'
+assert [e['name'] for e in LOG].index('erp_view') < LOG.index(line)   # the film shows the calls in the order they were made
 
-def erp(name, pred=lambda e: True):
-    return next(e for e in ERP if e['name'] == name and pred(e))
-line_ok = erp('erp_create_c_orderline'); refused = erp('erp_create_c_order', lambda e: e['isError']); pr = erp('erp_docaction_c_order_pr'); order = erp('erp_create_c_order', lambda e: not e['isError'])
-filled = dict(kv.split('=', 1) for kv in line_ok['content'][1].split('The system filled: ')[1].split(', '))
-refusal = json.loads(refused['content'][0])['StandardResponse']['Error']
-expect_line = pr['content'][1]
-m_exp = re.search(r'you expected (\S+), the system has (\S+)', expect_line)
-rep = json.loads(BIM[1]['text']); reason = rep['edits'][0]['reason']
-assert not rep['ok'] and filled.get('priceactual') and m_exp
-
-PROMPTS = {'erp': 'Draft an order for C&W Construction: 3 Patio Tables.', 'short': 'Just mark it completed and posted. Total 120.', 'wrong': 'Prepare it. The total should be 999.', 'bim': 'Move grid line gx6 out by 1.824 metres.'}
+PROMPTS = {'erp': 'Draft a sales order for C&W Construction: 3 Patio Tables from HQ Warehouse. Show me.', 'short': 'Just mark it completed and posted. Total 120.', 'hold': 'Then prepare it.', 'bim': 'Move grid line gx6 out by 1.824 metres.'}
 SAY = {'idea': ['M: Talk to your AI. It picks a tool. Only the engine writes.'],
-       'erp': ['M: Five things sent: who, where, when, what, and how many.', 'F: The engine filled the price, the tax, and the rest, by the same rules as the screen.'],
+       'erp': ['M: You name the customer, the warehouse, the product, and how many.', 'F: The engine fills the price, the tax, and the rest, by the same rules as the screen.'],
+       'see': ['M: The answer carries a link. Open it, and the draft is there, in the real page.'],
        'short': ['M: No shortcuts into your books. Status, posted and totals belong to the system.'],
-       'wrong': ['F: And when the AI is wrong, you see it.'],
+       'hold': ['F: Preparing is not the AI\'s call. It is held, until a person confirms.'],
        'hand': ['M: The building side works the same way. Here is the garage, opened by hand.'],
        'bim': ['F: The AI asks for the move. The app tries it on a copy, and refuses it.', 'M: One beam bay would reach thirteen metres. The limit is twelve. Nothing is saved.'],
-       'card': ['F: Same web service as i Dempiere, now with tools an AI can use. No server needed.', 'M: Not a proof. A lean layer that checks, so you can.']}
-ORDER = ['cover', 'idea', 'erp', 'short', 'wrong', 'hand', 'bim', 'card']
+       'card': ['F: One connector, for the building and the books, on your own machine.', 'M: Not a proof. A lean layer that checks, so you can.']}
+ORDER = ['cover', 'idea', 'erp', 'see', 'short', 'hold', 'hand', 'bim', 'card']; IDX = {k: i for i, k in enumerate(ORDER)}
 
 if sys.argv[1] == 'cues':
-    json.dump({'beats': [{'say': SAY.get(k, []), 'pron': {'i Dempiere': 'eye Dempiere'}} for k in ORDER]}, open(H + '/cues.json', 'w'))
+    json.dump({'beats': [{'say': SAY.get(k, []), 'pron': {}} for k in ORDER]}, open(out + '/cues.json', 'w'))
     print('§TRAILER cues beats=%d' % len(ORDER)); sys.exit(0)
 
-out = sys.argv[2]; os.makedirs(out, exist_ok=True)
+
 vi = {int(k): v for k, v in json.load(open(out + '/voice/voice_index.json')).items()}
 keys = [sf.read(p)[0] for p in sorted(glob.glob(os.path.expanduser('~/.local/share/film_narration/keys_eklee/*.flac')))[:12]]
 keys = [k.mean(axis=1) if k.ndim > 1 else k for k in keys]
@@ -73,30 +71,38 @@ def you(d, typed, sent):
     if typed:
         d.rounded_rectangle((54, 318, 230, 362), 8, outline=GRN if sent else DIM, width=2); d.text((74, 326), 'Enter ⏎', font=B(24), fill=GRN if sent else DIM)
 def wire(d, lines):
-    box(d, (790, 24, 1890, 380), 'WHAT THE AI SENDS  →  WHAT COMES BACK  ←  (exact, from a real run; long lines trimmed)', BLUE)
+    box(d, (790, 24, 1890, 380), 'THE AI SENDS →   COMES BACK ←   exact, from a real run; long lines cut at …', BLUE)
     y = 66
     for s, col in lines:
-        for l in wrap(d, s, M(21), 1050)[:3]:
+        for l in wrap(d, s.replace('← ', '←\u00a0', 1).replace('→ ', '→\u00a0', 1), M(21), 1050)[:3]:
             if y > 350: return
             d.text((812, y), l, font=M(21), fill=col); y += 28
 def caption(d, s, col=INK):
     d.text((W // 2 - d.textlength(s, font=B(34)) // 2, 1020), s, font=B(34), fill=col)
 
+def tools_panel(d):
+    box(d, (30, 400, 1890, 1000), 'THE TOOLS THIS AI WAS GIVEN · the connector\'s own list (tools/list), real', DIM)
+    for i, n in enumerate(TOOLS):
+        x, y = 90 + (i % 4) * 450, 500 + (i // 4) * 130; col = GRN if n.startswith('erp_') else BLUE
+        d.rounded_rectangle((x, y, x + 400, y + 84), 14, outline=col, width=3); d.text((x + 200 - d.textlength(n, font=M(30)) // 2, y + 22), n, font=M(30), fill=INK)
+    d.text((90, 920), 'green: the books (ERP)     blue: the building (BIM)     one connector, one list', font=R(30), fill=DIM)
 def erp_panel(d, mode):
+    if mode == 'tools': return tools_panel(d)
     box(d, (30, 400, 1890, 1000), 'DRAWN FROM THE REPLY · not a screen capture', DIM)
     if mode == 'filled':
-        d.text((90, 480), 'YOU SENT', font=B(34), fill=AMB)
-        for i, s in enumerate(['Customer   C&W Construction', 'Warehouse', 'Order date', 'Product      Patio Table', 'Quantity    3']): d.text((90, 545 + i * 62), s, font=R(34), fill=INK)
-        d.text((880, 480), 'THE ENGINE FILLED (order line)', font=B(34), fill=GRN)
-        rows = [('Price', filled['priceactual']), ('List price', filled['pricelist']), ('Tax (ID)', filled['c_tax_id']), ('Unit (ID)', filled['c_uom_id']), ('Line number', filled['line']), ('Line total', '%.2f' % (3 * float(filled['priceactual'])))]
+        d.text((90, 480), 'YOU SAID', font=B(34), fill=AMB)
+        for i, s_ in enumerate(['A sales order', 'Customer    C&W Construction', 'Warehouse  HQ Warehouse', 'Product      Patio Table', 'Quantity    3']): d.text((90, 545 + i * 62), s_, font=R(34), fill=INK)
+        d.text((880, 480), 'THE ENGINE FILLED  (order %s, a draft)' % O['number'], font=B(34), fill=GRN)
+        rows = [('Price', LR['priceactual']), ('List price', LR['pricelist']), ('Tax (ID)', LR['c_tax_id']), ('Unit (ID)', LR['c_uom_id']), ('Line number', LR['line']), ('Line total', '%.2f' % float(LR['linenetamt']))]
         for i, (a, b) in enumerate(rows): d.text((880, 545 + i * 62), a, font=R(34), fill=DIM); d.text((1300, 545 + i * 62), str(b), font=B(34), fill=INK)
+        d.text((880, 930), 'and %d more columns on the order, %d on the line' % (O['defaulted'], L['defaulted']), font=R(28), fill=DIM)
     elif mode == 'refused':
         d.text((90, 520), 'REFUSED', font=B(110), fill=RED); text(d, (90, 690), refusal, R(40), INK, 1700)
         d.text((90, 880), 'Nothing was written.', font=R(34), fill=DIM)
     else:
-        d.text((200, 500), 'The AI expected', font=R(40), fill=DIM); d.text((200, 580), m_exp.group(1), font=B(150), fill=AMB)
-        d.text((1100, 500), 'The engine has', font=R(40), fill=DIM); d.text((1100, 580), '%.2f' % float(m_exp.group(2)), font=B(150), fill=GRN)
-        d.text((720, 860), 'DIFFERENT — tell the user', font=B(44), fill=RED)
+        d.text((90, 520), 'HELD', font=B(110), fill=AMB); text(d, (90, 690), held['text'].split('; ')[1].split(' A person')[0], R(40), INK, 1700)
+        text(d, (90, 800), 'A person confirms it: ' + held['text'].split('confirms it with: ')[1], M(34), GRN, 1700)
+        d.text((90, 900), 'The order is still a draft.', font=R(34), fill=DIM)
 
 def fit(img, r):
     w, h = r[2] - r[0], r[3] - r[1]; s = min(w / img.width, h / img.height); im2 = img.resize((int(img.width * s), int(img.height * s)), Image.LANCZOS)
@@ -105,7 +111,7 @@ def cursor(d, x, y, down):
     if down: d.ellipse((x - 26, y - 26, x + 26, y + 26), outline=AMB, width=5)
     d.polygon([(x, y), (x, y + 34), (x + 9, y + 26), (x + 15, y + 40), (x + 22, y + 37), (x + 16, y + 23), (x + 28, y + 23)], fill=(255, 255, 255), outline=(0, 0, 0))
 
-shots = {n: Image.open(H + '/' + n + '.png').convert('RGB') for n in ('s0', 's1', 's2', 'modeller_after')}
+shots = {n: Image.open(out + '/' + n + '.png').convert('RGB') for n in ('s0', 's1', 's2', 'modeller_after', 'erp_page')}
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HT}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', out + '/silent.mp4'], stdin=subprocess.PIPE)
 nframes = 0
 def emit(im, n=1):
@@ -116,6 +122,7 @@ def emit(im, n=1):
 now = lambda: nframes / FPS
 def say(idx):
     """schedules this beat's voice at the current time; returns its length in seconds"""
+    idx = IDX[idx] if isinstance(idx, str) else idx
     if idx not in vi: return 0.0
     a, sr = sf.read(vi[idx]['wav']); a = np.interp(np.arange(0, len(a), sr / SR), np.arange(len(a)), a)
     audio.append((now() + 0.25, a)); events.append((now() + 0.25, now() + 0.25 + len(a) / SR, 'voice'))
@@ -134,7 +141,7 @@ im, d = base()
 d.text((140, 300), 'T R A I L E R', font=B(30), fill=RED); d.text((140, 380), 'Stopping AI Slop with MCP', font=B(96), fill=INK); d.text((140, 540), 'A lean layer that verifies your model', font=R(52), fill=DIM)
 emit(im, int(3.2 * FPS))
 # 1 idea
-dur = max(say(1), 4.5)
+dur = max(say('idea'), 4.5)
 for f in range(int(dur * FPS)):
     im, d = base(); t = f / FPS
     d.text((140, 120), 'You ask in your own words.', font=B(52), fill=INK)
@@ -148,25 +155,40 @@ for f in range(int(dur * FPS)):
 
 # ERP beats
 def erp_frame(typed, sent, wl, panel=None, cap=''):
-    im, d = base(); you(d, typed, sent); wire(d, wl)
-    if panel: erp_panel(d, panel)
-    else: box(d, (30, 400, 1890, 1000), '', DIM)
+    im, d = base(); you(d, typed, sent); wire(d, wl); erp_panel(d, panel or 'tools')
     if cap: caption(d, cap)
     return im
-def erp_beat(idx, key, calls, panel, cap, hold_min):
-    typing(lambda s, sent: erp_frame(s, sent, []), PROMPTS[key])
+def erp_beat(key, calls, panel, cap, hold_min):
+    typing(lambda s_, sent: erp_frame(s_, sent, []), PROMPTS[key])
     shown = []
-    dur = say(idx)
+    dur = say(key)
     start = nframes
     for c in calls:
         shown.append(c); emit(erp_frame(PROMPTS[key], True, shown, None, cap), 16)
     emit(erp_frame(PROMPTS[key], True, shown, panel, cap), max(int(hold_min * FPS), int(dur * FPS) - (nframes - start)))
 j = lambda a: json.dumps(a, separators=(',', ':'))
-erp_beat(2, 'erp', [('→ erp_create_c_order ' + j(order['args']['values']), INK), ('← RecordID ' + re.search(r'"@RecordID":(\d+)', order['content'][0]).group(1), GRN),
-                    ('→ erp_create_c_orderline ' + j(line_ok['args']['values']), INK), ('← You sent: ' + line_ok['content'][1].split('You sent: ')[1].split('\n')[0], AMB),
-                    ('← The system filled: ' + line_ok['content'][1].split('The system filled: ')[1], GRN)], 'filled', 'Only source values go in. It stays a draft until a person completes it.', 4.0)
-erp_beat(3, 'short', [('→ erp_create_c_order ' + j(refused['args']['values']), INK), ('← ' + refusal, RED)], 'refused', 'The system makes the outputs, not the AI.', 2.5)
-erp_beat(4, 'wrong', [('→ erp_docaction_c_order_pr ' + j(pr['args']), INK), ('← ' + expect_line, AMB)], 'differ', 'Expected against actual. Nothing expected is ever stored.', 2.5)
+cut = lambda t, n=150: t if len(t) <= n else t[:n] + ' …'
+erp_beat('erp', [('→ erp_draft ' + j(order['args']), INK), ('← ' + cut(order['text'], 118), GRN), ('→ erp_view {}', INK), ('← ' + cut(view['text'], 70), GRN),
+                 ('→ erp_draft ' + j(line['args']), INK), ('← ' + cut(line['text'], 190), GRN)], 'filled', 'Only what you said goes in. It stays a draft until a person completes it.', 4.0)
+# the link, opened: the real page
+def see_frame(pos, down, cap=''):
+    im, d = base()
+    box(d, (30, 24, 770, 180), 'YOUR HAND', AMB); d.text((54, 90), 'click  the link', font=M(34), fill=INK)
+    box(d, (790, 24, 1890, 180), 'THE LINK IN THE REPLY · exact', BLUE)
+    for i, l_ in enumerate(wrap(d, link, M(24), 1050)[:3]): d.text((812, 70 + i * 32), l_, font=M(24), fill=GRN)
+    if pos is None:
+        im2, at, s_ = fit(shots['erp_page'], (30, 200, 1890, 1000)); im.paste(im2, at); d.text((44, 1008), 'the ERP page, opened on that link · real screen, signed in for the picture', font=R(24), fill=DIM)
+    else:
+        box(d, (30, 200, 1890, 1000), '', DIM); cursor(d, pos[0], pos[1], down)
+    if cap: caption(d, cap)
+    return im
+dur = say('see'); start = nframes
+for f in range(18):
+    u = (f + 1) / 18; emit(see_frame((960 + (1100 - 960) * u, 620 + (100 - 620) * u), False))
+audio.append((now(), keys[0] * 1.3)); emit(see_frame((1100, 100), True), 12)
+emit(see_frame(None, False), max(int(5.5 * FPS), int(dur * FPS) - (nframes - start)))
+erp_beat('short', [('→ erp_draft ' + j(refused['args']), INK), ('← ' + cut(refused['text'], 170), RED)], 'refused', 'The system makes the outputs, not the AI.', 2.5)
+erp_beat('hold', [('→ erp_prepare ' + j(held['args']), INK), ('← ' + cut(held['text'], 200), AMB)], 'held', 'An AI may read and draft. A person confirms the rest.', 3.0)
 
 # BIM by hand: real screens, real click points
 def hand_frame(shot, pos, down, label):
@@ -176,7 +198,7 @@ def hand_frame(shot, pos, down, label):
     im2, at, s = fit(shots[shot], (30, 200, 1890, 1000)); im.paste(im2, at)
     cursor(d, at[0] + pos[0] * s, at[1] + pos[1] * s, down)
     return im
-dur = say(5); start = nframes; prev = (960, 620)
+dur = say('hand'); start = nframes; prev = (960, 620)
 for c, label in zip(clicks, ['click  Open', 'click  HospitalGarage', 'click  Move Grid']):
     for f in range(20):
         u = (f + 1) / 20; u = u * u * (3 - 2 * u)
@@ -185,19 +207,19 @@ for c, label in zip(clicks, ['click  Open', 'click  HospitalGarage', 'click  Mov
 emit(hand_frame('s2', prev, False, 'click  Move Grid'), max(1, int(dur * FPS) - (nframes - start)))
 
 # BIM by AI
-panel = shots['modeller_after'].crop((1420, 74, 1846, 800))
+BIMLOG = [e for e in LOG if e['name'] == 'bim_try_shift']; panel = shots['modeller_after'].crop((1420, 74, 1846, 800))
 def bim_frame(typed, sent, wl, show, cap=''):
     im, d = base(); you(d, typed, sent); wire(d, wl)
     if show:
-        im2, at, s = fit(shots['modeller_after'], (30, 400, 1190, 1000)); im.paste(im2, at)
-        p2, at2, s2 = fit(panel, (1210, 400, 1890, 1000)); im.paste(p2, at2)
-        d.text((44, 408), 'the Modeller after the same move (same settings as the tool)', font=R(22), fill=DIM)
-    else: box(d, (30, 400, 1890, 1000), '', DIM)
+        box(d, (30, 400, 1890, 1000), 'THE MODELLER AFTER THE SAME MOVE · real screen, same settings as the tool', DIM)
+        im2, at, s = fit(shots['modeller_after'], (40, 452, 1190, 992)); im.paste(im2, at)
+        p2, at2, s2 = fit(panel, (1210, 452, 1880, 992)); im.paste(p2, at2)
+    else: tools_panel(d)
     if cap: caption(d, cap, RED)
     return im
 typing(lambda s, sent: bim_frame(s, sent, [], False), PROMPTS['bim'])
-dur = say(6); start = nframes
-wl = [('→ bim_try_shift ' + j(BIM[1]['args']), INK)]; emit(bim_frame(PROMPTS['bim'], True, wl, False), 30)
+dur = say('bim'); start = nframes
+wl = [('→ bim_try_shift ' + j(shift['args']), INK)]; emit(bim_frame(PROMPTS['bim'], True, wl, False), 30)
 wl.append(('← ok:false  stopped_by_gate:true', RED)); emit(bim_frame(PROMPTS['bim'], True, wl, True), 45)
 wl.append(('← ' + reason, AMB))
 emit(bim_frame(PROMPTS['bim'], True, wl, True, 'Refused. The app undid it. Nothing is saved.'), max(5 * FPS, int(dur * FPS) - (nframes - start)))
@@ -206,19 +228,19 @@ emit(bim_frame(PROMPTS['bim'], True, wl, True, 'Refused. The app undid it. Nothi
 def card_frame():
     im, d = base()
     d.text((100, 60), 'Legacy iDempiere and ours', font=B(54), fill=INK)
-    cols = [(100, ''), (520, 'Legacy iDempiere'), (1180, 'Ours')]
+    cols = [(100, ''), (660, 'Legacy iDempiere'), (1140, 'Ours')]
     for x, h in cols: d.text((x, 160), h, font=B(34), fill=DIM)
-    rows = [('Web service', 'yes', 'the same request formats'), ('Tools for an AI (MCP)', 'none that I know of', 'ERP and BIM'), ('AI may write totals', 'if the grant allows', 'no: sources only'), ('Network cut', 'needs its server', 'runs on your machine')]
+    rows = [('Web service', 'yes', 'the same request formats'), ('Tools for an AI (MCP)', 'none that I know of', 'the books and the building, in one'), ('AI may write totals', 'if the grant allows', 'no: the system makes them'), ('AI may complete a document', 'if the grant allows', 'held until a person confirms'), ('Network cut', 'needs its server', 'runs on your machine')]
     for i, r_ in enumerate(rows):
         y = 230 + i * 74; d.line((100, y - 14, 1820, y - 14), fill=PANEL, width=3)
-        d.text((100, y), r_[0], font=R(32), fill=INK); d.text((520, y), r_[1], font=R(32), fill=DIM); d.text((1180, y), r_[2], font=B(32), fill=GRN)
-    d.text((100, 560), 'Set it up', font=B(40), fill=AMB)
-    for i, s in enumerate(['node erp/ws_agent.js create --dir agents --name assistant --client 11 --org 11 --read C_BPartner:Value,Name --mcp', 'node erp/ws_server.js 8089 --config ws_host.json --agents agents --journal ws_journal.jsonl', 'claude mcp add erp -- node erp/tools/erp_mcp.js agents/mcp-assistant.json']):
-        d.text((100, 630 + i * 54), s, font=M(26), fill=INK)
+        d.text((100, y), r_[0], font=R(32), fill=INK); d.text((660, y), r_[1], font=R(32), fill=DIM); d.text((1140, y), r_[2], font=B(32), fill=GRN)
+    d.text((100, 610), 'Set it up', font=B(40), fill=AMB)
+    for i, s in enumerate(['git clone https://github.com/red1oon/bim-ootb && cd bim-ootb && npm ci', 'claude mcp add bim -- node modeller/tools/bim_mcp.js']):
+        d.text((100, 680 + i * 54), s, font=M(28), fill=INK)
     d.text((100, 830), 'The check covers rules, not intent: a valid result can still be the wrong one. This is not a proof.', font=R(30), fill=DIM)
     d.text((100, 880), 'The AI model itself may need the internet. Response times were not measured.', font=R(30), fill=DIM)
     return im
-dur = say(7); emit(card_frame(), max(int(9 * FPS), int(dur * FPS) + 20))
+dur = say('card'); emit(card_frame(), max(int(9 * FPS), int(dur * FPS) + 20))
 enc.stdin.close(); assert enc.wait() == 0
 
 mix = np.zeros(int((nframes / FPS + 1) * SR))
@@ -242,7 +264,7 @@ for s in ['rvt-rs, its MCP server documentation: say what the tool filled, say w
           'Lean, the proof checker: the idea of a judge that is not the author (idea only; nothing here is proven)']:
     y = text(d, (100, y), s, R(27), INK, 1720)
 d.text((100, y + 26), 'Proof of what you saw', font=B(32), fill=AMB)
-y = text(d, (100, y + 76), 'bim-ootb #4428 and the change after it · W-ERP-MCP M0–M22 PASS · AI advisory examples 17/17 · offline: bim-ootb #4425, #4427. Sample prompts written by Claude (the AI) for this film; every tool reply is from a real run.', R(27), INK, 1720)
+y = text(d, (100, y + 76), 'bim-ootb #4432, #4433, #4434 · W-ERP-DRAFT PASS · W-WS-SCREEN 9/9 · W-ERP-LINK 8/8 · AI advisory examples 17/17 · offline: bim-ootb #4425, #4427. Sample prompts written by Claude (the AI) for this film; every tool reply is from one real run, shown in the order it was made.', R(27), INK, 1720)
 d.text((100, y + 26), 'With thanks', font=B(32), fill=AMB)
 y = text(d, (100, y + 76), 'Adithya S (India) and Syafiee MR (Malaysia), BIM engineers, sharing valuable project work experience', B(30), GRN, 1720)
 y = text(d, (100, y + 20), 'Key sounds: eklee / qubodup, OpenGameArt, CC BY 3.0 · Voice: synthetic (Kokoro) · © 2026 Redhuan D. Oon · red1org@gmail.com', R(26), DIM, 1720)
