@@ -327,3 +327,14 @@ REPLY           the engine's answer + what was not checked, back through the act
 ## STATUS
 2026-11-06 spec. 11-07 extraction, fixes, report, CLI, proposer tests. 11-08 the stop on outside calls, the connector, first film. 11-09 the one-door framework, the vocabulary, the door, the object layer. 11-10 the guide, ERP verbs (X = 4 of 1,157), the object surface, claim confirm, Viewer download, read by number; specs for MIS windows from CSV, results to a file, `!help`, local install; this consolidation.
 **The gate, where it stands:** outside calls are stopped on new red. The Java compile path stays log-only until its rules are proven against extracted buildings (`CompilationPipeline.java:1536`).
+
+## §ONE-PATH (2026-12-28) — the ERP's AI surface joins the door (owner: "more important is architecture"; "max reusability"; "follow your advice")
+**Issue:** `erp/tools/erp_mcp.js` (bim-ootb #4428) is a second surface: its tools come from the web-service grant, not from `common/door/verbs.json`, and it skips the door's actor, harm class, claim/confirm and journal. An AI could Prepare there, which the door holds as a claim.
+**Decided**
+1. **One vocabulary.** ERP verbs in `verbs.json` carry `mcp_name` like the BIM ones; the missing ones (create a record, add a line) are added. One generated MCP server for BIM and ERP; `erp_mcp.js` is deleted.
+2. **The rules sit below every entrance.** Grant, sources-only, screen rules (`ws_screen.js`) and expected-vs-actual move from the web-service host into an ERP layer keyed by the caller, used by the door, MCP and the web service. A legacy web-service user is unchanged (twin rule).
+3. **An AI's draft goes straight in** (owner: "follow your advice"). Prepare, complete and the rest stay claims a person confirms.
+4. **The result can be seen.** Every answer is the door's one JSON envelope; it carries a `link`. HTML is one more rendering of that envelope (`common/door/render.js`, beside list and CSV). The host serves the ERP page and its current data, so the link opens the record with the page's own deep link (`idempiere.html?window=<id>&record=<id>`, data by `?seed=`).
+   - Limit, stated: that is a VIEW of the host's data. The record is not in the person's own browser books; moving it there (the signed journal) is a later step.
+5. **Order of work:** (a) prove the link: a host-exported seed opens the AI's order in the page; (b) verbs and the shared rules layer; (c) delete `erp_mcp.js`; (d) HTML rendering; then the film is re-recorded.
+**JASAD (missed on #4421-#4428, owed from here):** `context`/`impact` before editing; `broken` and `advise` lines in the PR; `ws_screen.js` and `ws_adinterface.js` named on a `PROVES` line.
