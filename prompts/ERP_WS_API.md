@@ -89,3 +89,6 @@ All diffs below are the real pilot vs the twin (raw XML where it matters); `NODE
 - O3 CALLS LOG: every call, reads and refusals too, one line in `<journal>.calls.jsonl` (actor, method, service type, error). Never a password.
 - The MCP server offers `expect` on its write tools and prints the comparison.
 **Witness:** `erp/tests/witness_erp_mcp.js` M11-M16.
+- O4 SCREEN (added 2026-12-28, found by the test): with O1 alone an order line stored `QtyEntered=2, QtyOrdered=0` — the web service saves what it is sent; a screen also runs defaults and callouts. For sources-only identities `erp/ws_screen.js` opens the dictionary tab (ported runtime `ad_callout.js`), takes New, enters the given values in field order and saves what the tab holds. A legacy user is saved as sent.
+**BUILT 2026-12-28:** `§EMCP_VERDICT PASS` M0-M19; `witness_ws_advisory` 17/17 with the revised page. Sent only partner, warehouse, date, product, quantity: location, term, price list, price, UoM, tax, line total filled.
+**NOT done:** an AI-made record has not been compared field by field with one typed in the browser or in legacy iDempiere. With no document type given an order is a SALES order. The `witness_ws_diff_*` tests need the pilot (not run). No AI model has used the tools; Claude Code connects (`claude mcp list`).
