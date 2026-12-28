@@ -351,3 +351,14 @@ REPLY           the engine's answer + what was not checked, back through the act
 | Link proof | the page's deep link opened the AI-made order from a host-exported seed (`§LINK shows_documentno=true`, after sign-in) | — | — |
 **Order:** (1) create-time editability in the shared check, moved into `erp/` and used by the door and the web service (one function, no copy); (2) harm `draft`; (3) `mcp_name` + one server, delete `erp_mcp.js` and `ws_screen.js`; (4) link + HTML; (5) film.
 **Open:** `mis.new` requires `issotrx`, which also answers the POS-Order question only partly: the default document type still has to be compared with legacy.
+
+### ▶ RESUME MCP (closed 2026-12-28) — start here
+**Built:** bim-ootb `feat/erp-one-path` (DRAFT PR): `erp.draft` (harm `draft`), ERP `mcp_name`, create refuses read-only fields, one server `modeller/tools/bim_mcp.js`. `§EDRAFT_VERDICT PASS`, gate PASS.
+**Next, in order:**
+1. `bim_mcp.js` offers only tools whose CLI file is present (flat download of the Proposer Guide would list ERP tools that cannot run). Then merge.
+2. Web service uses the same create path as the door; then DELETE `erp/tools/erp_mcp.js`, `erp/ws_screen.js`, the guard copy in `ws_adinterface.js` (move its tests M11-M19). Branch `feat/erp-mcp-filled` (pushed, no PR, gate PASS) holds "sent / filled", list limit and "record text is data": carry those into the one path, do not merge it as is.
+3. `link` in the envelope (`idempiere.html?window&record`, data by `?seed=`, proven: after sign-in the AI's order opened) and HTML in `render.js`.
+4. Compare the default order type with legacy iDempiere: a draft comes out as **POS Order** (ships and invoices on complete). Not verified either way.
+5. Rewrite `docs/ERP_AI_ADVISORY.md` MCP section (still names `erp_mcp.js`, which is live).
+6. Film: `prompts/FILM_STOP_AI_SLOP.md` on branch `film/stop-ai-slop`.
+**Owner's wishes recorded:** viewer verbs (go to room, walk, record) after this; Lean (prover) later, checked vs matched vs proven; no reinvention: look for the existing layer first (JASAD `context`/`impact` before editing, `broken`/`advise` lines in the PR).
