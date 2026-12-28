@@ -1035,6 +1035,8 @@
       
         
       
+        
+      
     
     
     
@@ -1207,6 +1209,34 @@
     
   
     AI Proposer Guide (propose an edit, get the proof)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCPUserGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP User Guide (your AI, one connector, BIM and ERP)
   
 
     
@@ -4155,7 +4185,7 @@ The next call is refused with <code>Error login - User invalid</code> and nothin
 <p><strong>Say what you expect.</strong> Add the header <code>x-expect: {"GrandTotal": 120}</code> to a write or a document action. The host compares it with what it stored and answers in the <code>x-expect-result</code> header; a difference is flagged. Nothing expected is ever stored. Numbers and document status only.</p>
 <p>Every call, reads and refusals included, is written to <code>&lt;journal&gt;.calls.jsonl</code>.</p>
 <h2 id="offer-it-as-tools-mcp">Offer it as tools (MCP)<a class="headerlink" href="#offer-it-as-tools-mcp" title="Permanent link">&para;</a></h2>
-<p>An AI app that speaks MCP (Claude Code, Claude Desktop and others) can be given named tools instead of request formats. There is one connector for the whole suite, the building tools and the ERP tools together:</p>
+<p>An AI app that speaks MCP (Claude Code, Claude Desktop and others) can be given named tools instead of request formats. The <a href="../MCPUserGuide/">MCP User Guide</a> is the full page for this. There is one connector for the whole suite, the building tools and the ERP tools together:</p>
 <div class="highlight"><pre><span></span><code>claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>bim<span class="w"> </span>--<span class="w"> </span>node<span class="w"> </span>/path/to/bim-ootb/modeller/tools/bim_mcp.js
 </code></pre></div>
 <p>It runs on your own machine, in a checkout of the project, and needs no host and no identity file. Every tool goes through the same door a person's terminal uses, so the same rules hold:</p>
