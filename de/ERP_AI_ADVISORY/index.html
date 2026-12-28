@@ -2353,6 +2353,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#new-here-three-short-stories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New here? Three short stories
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-it-up-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up (once)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-nine-rules" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2476,6 +2498,28 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-ai-gives-sources-the-system-makes-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The AI gives sources; the system makes the results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#offer-it-as-tools-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offer it as tools (MCP)
+      
+    </span>
+  </a>
   
 </li>
       
@@ -3666,6 +3710,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#new-here-three-short-stories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New here? Three short stories
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-it-up-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up (once)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-nine-rules" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3793,6 +3859,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-ai-gives-sources-the-system-makes-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The AI gives sources; the system makes the results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#offer-it-as-tools-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Offer it as tools (MCP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#a-system-prompt-to-start-from" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3886,6 +3974,22 @@
 <p><strong>Read this first — evaluation host.</strong> The web-service host keeps its data <strong>in memory</strong>, separate from the books in your browser. Start it with <code>--journal ws_journal.jsonl</code> and what an AI writes is <strong>replayed from that signed journal when the host restarts</strong> (the chain is verified first; one edited line and the host refuses to start). It is still a standalone host: writing into your browser company's own books is a separate step that is not built. Use it to learn, test an integration, and rehearse the safety controls below; the control model on this page is the part that carries over.</p>
 </blockquote>
 <p>The Kernel ERP can speak the <strong>same web-service API as iDempiere</strong> (ADInterface, XML and JSON). Anything that can make an HTTP call — a script, an automation tool, an AI agent — can use it by changing the base URL. That is useful, and it is also the moment most people hand an AI their own login. <strong>Don't.</strong> This page is the safe way.</p>
+<h2 id="new-here-three-short-stories">New here? Three short stories<a class="headerlink" href="#new-here-three-short-stories" title="Permanent link">&para;</a></h2>
+<p><strong>Mei, sales office.</strong> She types to her AI chat: <em>"Draft an order for C&amp;W, 3 of the Azalea bush."</em> The AI picks <em>create order</em>, then <em>add line</em>, sending only the customer, warehouse, date, product and quantity. The ERP fills the address, payment terms, price list, price, unit, tax and totals. Mei opens the draft, checks it, and completes it herself. Only then are postings made.</p>
+<p><strong>The shortcut.</strong> <em>"Just mark it completed and posted, total 120."</em> The ERP refuses: status, posted flag and totals are made by the system.</p>
+<p><strong>The surprise.</strong> The AI says it expects a total of 120. The ERP has another figure. The chat shows both and marks them different, so Mei looks before she goes on.</p>
+<h2 id="set-it-up-once">Set it up (once)<a class="headerlink" href="#set-it-up-once" title="Permanent link">&para;</a></h2>
+<p>You need <a href="https://nodejs.org">Node.js</a> 18 or newer, this project, and an AI app that speaks MCP (Claude Code, Claude Desktop and others). You talk to your own AI app; we run no model.</p>
+<ol>
+<li><strong>Get the project:</strong> <code>git clone https://github.com/red1oon/bim-ootb &amp;&amp; cd bim-ootb &amp;&amp; npm ci</code></li>
+<li><strong>Make the AI its own identity</strong>, naming what it may do:
+   <code>node erp/ws_agent.js create --dir agents --name assistant --client 11 --org 11 --read C_BPartner:Value,Name --mcp</code></li>
+<li><strong>Switch the service on:</strong> in the ERP, start the <em>Web Services</em> plugin and export its host config as <code>ws_host.json</code>.</li>
+<li><strong>Start the host:</strong> <code>node erp/ws_server.js 8089 --config ws_host.json --agents agents --journal ws_journal.jsonl</code></li>
+<li><strong>Add it to your AI app:</strong> <code>claude mcp add erp -- node /full/path/erp/tools/erp_mcp.js /full/path/agents/mcp-assistant.json</code></li>
+<li><strong>Try something harmless first:</strong> ask it to find the business partner whose value is <code>C&amp;W</code>.</li>
+</ol>
+<p>The identity above can only read. Creating and preparing documents needs more, listed under <a href="#step-by-step">Step by step</a>.</p>
 <h2 id="the-nine-rules">The nine rules<a class="headerlink" href="#the-nine-rules" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>It is off until you turn it on.</strong> The <em>Web Services</em> plugin is installed <strong>stopped</strong>. The host serves nothing (HTTP 404) until you export its config from the plugin.</li>
@@ -3929,8 +4033,8 @@
 <p><div class="highlight"><pre><span></span><code>node<span class="w"> </span>erp/ws_agent.js<span class="w"> </span>create<span class="w"> </span>--dir<span class="w"> </span>agents<span class="w"> </span>--name<span class="w"> </span>sales-assistant<span class="w"> </span>--client<span class="w"> </span><span class="m">11</span><span class="w"> </span>--org<span class="w"> </span><span class="m">11</span><span class="w"> </span>--write<span class="w"> </span>--expires<span class="w"> </span><span class="m">24</span><span class="w"> </span>--max-writes-per-hour<span class="w"> </span><span class="m">20</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--read<span class="w"> </span>C_BPartner:Value,Name,IsCustomer,SO_CreditLimit<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--read<span class="w"> </span>C_Order:DocumentNo,DocStatus,GrandTotal,C_BPartner_ID<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--create<span class="w"> </span>C_Order:AD_Org_ID,C_BPartner_ID,C_BPartner_Location_ID,C_DocTypeTarget_ID,M_Warehouse_ID,M_PriceList_ID,C_Currency_ID,C_PaymentTerm_ID,SalesRep_ID,DateOrdered,DateAcct,DatePromised,Description<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--create<span class="w"> </span>C_OrderLine:AD_Org_ID,C_Order_ID,Line,M_Product_ID,QtyEntered,QtyOrdered,C_UOM_ID,PriceEntered,PriceActual,PriceList,C_Tax_ID<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--create<span class="w"> </span>C_Order:AD_Org_ID,C_BPartner_ID,C_BPartner_Location_ID,C_DocTypeTarget_ID,M_Warehouse_ID,M_PriceList_ID,C_PaymentTerm_ID,SalesRep_ID,DateOrdered,DatePromised,Description<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--create<span class="w"> </span>C_OrderLine:C_Order_ID,Line,M_Product_ID,QtyEntered,C_UOM_ID,PriceEntered,PriceActual,PriceList,C_Tax_ID<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--docaction<span class="w"> </span>C_Order:PR
 </code></pre></div>
 This writes <code>agents/agent-000-sales-assistant.sql</code> and prints the credentials <strong>once</strong> (store the password as a secret). The identity can: read partners and orders (only the columns listed), create an order and its lines, and <strong>Prepare</strong> an order. It cannot complete one, change a partner, or see another organisation. (<code>--docaction C_Order:CO</code> would be refused without <code>--allow-final</code>.) It also expires in 24 hours and may make at most 20 writes an hour. Add <code>--approve-writes</code> to have a person approve every write:</p>
@@ -3981,9 +4085,9 @@ The answer lists only the four columns the type allows. Ask for a column it does
 <span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;AD_Org_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>11<span class="nt">&lt;/val&gt;&lt;/field&gt;&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;C_BPartner_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>117<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
 <span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;C_BPartner_Location_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>112<span class="nt">&lt;/val&gt;&lt;/field&gt;&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;C_DocTypeTarget_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>133<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
 <span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;M_Warehouse_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>103<span class="nt">&lt;/val&gt;&lt;/field&gt;&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;M_PriceList_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>101<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
-<span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;C_Currency_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>100<span class="nt">&lt;/val&gt;&lt;/field&gt;&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;C_PaymentTerm_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>106<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
+<span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;C_PaymentTerm_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>106<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
 <span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;SalesRep_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>101<span class="nt">&lt;/val&gt;&lt;/field&gt;&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;DateOrdered&quot;</span><span class="nt">&gt;&lt;val&gt;</span>2006-12-15<span class="w"> </span>00:00:00<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
-<span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;DateAcct&quot;</span><span class="nt">&gt;&lt;val&gt;</span>2006-12-15<span class="w"> </span>00:00:00<span class="nt">&lt;/val&gt;&lt;/field&gt;&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;DatePromised&quot;</span><span class="nt">&gt;&lt;val&gt;</span>2006-12-15<span class="w"> </span>00:00:00<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
+<span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;DatePromised&quot;</span><span class="nt">&gt;&lt;val&gt;</span>2006-12-15<span class="w"> </span>00:00:00<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
 <span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;Description&quot;</span><span class="nt">&gt;&lt;val&gt;</span>Draft<span class="w"> </span>by<span class="w"> </span>the<span class="w"> </span>sales<span class="w"> </span>assistant<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/DataRow&gt;&lt;/ModelCRUD&gt;</span>
 <span class="w">  </span><span class="nt">&lt;ADLoginRequest&gt;&lt;user&gt;</span>{{USER}}<span class="nt">&lt;/user&gt;&lt;pass&gt;</span>{{PASS}}<span class="nt">&lt;/pass&gt;&lt;lang&gt;</span>en_US<span class="nt">&lt;/lang&gt;&lt;ClientID&gt;</span>{{CLIENT}}<span class="nt">&lt;/ClientID&gt;</span>
@@ -3996,9 +4100,9 @@ Add a line (dates need the full <code>yyyy-mm-dd hh:mm:ss</code> form — iDempi
 <span class="nt">&lt;ModelCRUDRequest</span><span class="w"> </span><span class="na">xmlns=</span><span class="s">&quot;http://idempiere.org/ADInterface/1_0&quot;</span><span class="nt">&gt;</span>
 <span class="w">  </span><span class="nt">&lt;ModelCRUD&gt;&lt;serviceType&gt;</span>AI_{{AGENT}}_Create_C_OrderLine<span class="nt">&lt;/serviceType&gt;&lt;TableName&gt;</span>C_OrderLine<span class="nt">&lt;/TableName&gt;&lt;RecordID&gt;</span>0<span class="nt">&lt;/RecordID&gt;&lt;Action&gt;</span>Create<span class="nt">&lt;/Action&gt;</span>
 <span class="w">    </span><span class="nt">&lt;DataRow&gt;</span>
-<span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;AD_Org_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>11<span class="nt">&lt;/val&gt;&lt;/field&gt;&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;C_Order_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>{{ORDER_ID}}<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
+<span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;C_Order_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>{{ORDER_ID}}<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
 <span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;Line&quot;</span><span class="nt">&gt;&lt;val&gt;</span>10<span class="nt">&lt;/val&gt;&lt;/field&gt;&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;M_Product_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>134<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
-<span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;QtyEntered&quot;</span><span class="nt">&gt;&lt;val&gt;</span>2<span class="nt">&lt;/val&gt;&lt;/field&gt;&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;QtyOrdered&quot;</span><span class="nt">&gt;&lt;val&gt;</span>2<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
+<span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;QtyEntered&quot;</span><span class="nt">&gt;&lt;val&gt;</span>2<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
 <span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;C_UOM_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>100<span class="nt">&lt;/val&gt;&lt;/field&gt;&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;PriceEntered&quot;</span><span class="nt">&gt;&lt;val&gt;</span>60<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
 <span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;PriceActual&quot;</span><span class="nt">&gt;&lt;val&gt;</span>60<span class="nt">&lt;/val&gt;&lt;/field&gt;&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;PriceList&quot;</span><span class="nt">&gt;&lt;val&gt;</span>60<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
 <span class="w">      </span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">column=</span><span class="s">&quot;C_Tax_ID&quot;</span><span class="nt">&gt;&lt;val&gt;</span>104<span class="nt">&lt;/val&gt;&lt;/field&gt;</span>
@@ -4046,6 +4150,17 @@ prints <code>§WS-AUDIT {"ok":true,"entries":…,"actors":{"ws:sales-assistant/c
 <p><div class="highlight"><pre><span></span><code>node<span class="w"> </span>erp/ws_agent.js<span class="w"> </span>revoke<span class="w"> </span>--dir<span class="w"> </span>agents<span class="w"> </span>--name<span class="w"> </span>sales-assistant
 </code></pre></div>
 The next call is refused with <code>Error login - User invalid</code> and nothing is written. To stop the whole service: <strong>Stop</strong> the plugin (or re-export a <em>STOPPED</em> config) — the host answers 404 from then on.</p>
+<h2 id="the-ai-gives-sources-the-system-makes-the-results">The AI gives sources; the system makes the results<a class="headerlink" href="#the-ai-gives-sources-the-system-makes-the-results" title="Permanent link">&para;</a></h2>
+<p>An identity made by <code>ws_agent.js</code> may write only what a person can type on a screen, as the dictionary defines it. It cannot write ledger rows, set a document's status or posted flag, or enter totals, even if the grant names those columns. It then gets what a typist gets: the screen's defaults and follow-on rules fill the rest (for an order line: price, unit, tax, ordered quantity, line total). Sending one of the filled columns is refused, and the message names it. <code>--allow-outputs</code> turns this off, on purpose.</p>
+<p><strong>Say what you expect.</strong> Add the header <code>x-expect: {"GrandTotal": 120}</code> to a write or a document action. The host compares it with what it stored and answers in the <code>x-expect-result</code> header; a difference is flagged. Nothing expected is ever stored. Numbers and document status only.</p>
+<p>Every call, reads and refusals included, is written to <code>&lt;journal&gt;.calls.jsonl</code>.</p>
+<h2 id="offer-it-as-tools-mcp">Offer it as tools (MCP)<a class="headerlink" href="#offer-it-as-tools-mcp" title="Permanent link">&para;</a></h2>
+<p>An AI app that speaks MCP (Claude Code, Claude Desktop and others) does not need the request formats below. It can be given named tools instead, one for each service type you granted, and nothing else.</p>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>erp/ws_agent.js<span class="w"> </span>create<span class="w"> </span>--dir<span class="w"> </span>agents<span class="w"> </span>--name<span class="w"> </span>assistant<span class="w"> </span>--client<span class="w"> </span><span class="m">11</span><span class="w"> </span>--org<span class="w"> </span><span class="m">11</span><span class="w"> </span>--types<span class="w"> </span>QueryBPartner,ReadBPartner<span class="w"> </span>--mcp
+node<span class="w"> </span>erp/ws_server.js<span class="w"> </span><span class="m">8089</span><span class="w"> </span>--config<span class="w"> </span>ws_host.json<span class="w"> </span>--agents<span class="w"> </span>agents<span class="w"> </span>--journal<span class="w"> </span>ws_journal.jsonl
+claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>erp<span class="w"> </span>--<span class="w"> </span>node<span class="w"> </span>/path/to/erp/tools/erp_mcp.js<span class="w"> </span>/path/to/agents/mcp-assistant.json
+</code></pre></div>
+<p>The tools are a client of the same host, so every rule on this page still applies: the grant, the limits, approval, the journal and the off switch. A document action is fixed by its type and is not an argument. <code>mcp-assistant.json</code> holds the password: keep it private. Not offered as tools: processes and composite operations. The tools take <code>expect</code> as an ordinary argument. Signed per-person identities (<code>--require-principal</code>) are not supported by it yet.</p>
 <h2 id="a-system-prompt-to-start-from">A system prompt to start from<a class="headerlink" href="#a-system-prompt-to-start-from" title="Permanent link">&para;</a></h2>
 <p>Give this to the model that will call the API. It does not make the API safer — the identity above does that — it makes the <em>model</em> behave inside it.</p>
 <p><div class="highlight"><pre><span></span><code>You are an assistant connected to a company&#39;s ERP through a web-service API. You act only through the
