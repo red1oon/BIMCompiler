@@ -6,6 +6,28 @@
 
 The Kernel ERP can speak the **same web-service API as iDempiere** (ADInterface, XML and JSON). Anything that can make an HTTP call — a script, an automation tool, an AI agent — can use it by changing the base URL. That is useful, and it is also the moment most people hand an AI their own login. **Don't.** This page is the safe way.
 
+## New here? Three short stories
+
+**Mei, sales office.** She types to her AI chat: *"Draft an order for C&W, 3 of the Azalea bush."* The AI picks *create order*, then *add line*, sending only the customer, warehouse, date, product and quantity. The ERP fills the address, payment terms, price list, price, unit, tax and totals. Mei opens the draft, checks it, and completes it herself. Only then are postings made.
+
+**The shortcut.** *"Just mark it completed and posted, total 120."* The ERP refuses: status, posted flag and totals are made by the system.
+
+**The surprise.** The AI says it expects a total of 120. The ERP has another figure. The chat shows both and marks them different, so Mei looks before she goes on.
+
+## Set it up (once)
+
+You need [Node.js](https://nodejs.org) 18 or newer, this project, and an AI app that speaks MCP (Claude Code, Claude Desktop and others). You talk to your own AI app; we run no model.
+
+1. **Get the project:** `git clone https://github.com/red1oon/bim-ootb && cd bim-ootb && npm ci`
+2. **Make the AI its own identity**, naming what it may do:
+   `node erp/ws_agent.js create --dir agents --name assistant --client 11 --org 11 --read C_BPartner:Value,Name --mcp`
+3. **Switch the service on:** in the ERP, start the *Web Services* plugin and export its host config as `ws_host.json`.
+4. **Start the host:** `node erp/ws_server.js 8089 --config ws_host.json --agents agents --journal ws_journal.jsonl`
+5. **Add it to your AI app:** `claude mcp add erp -- node /full/path/erp/tools/erp_mcp.js /full/path/agents/mcp-assistant.json`
+6. **Try something harmless first:** ask it to find the business partner whose value is `C&W`.
+
+The identity above can only read. Creating and preparing documents needs more, listed under [Step by step](#step-by-step).
+
 ## The nine rules
 
 1. **It is off until you turn it on.** The *Web Services* plugin is installed **stopped**. The host serves nothing (HTTP 404) until you export its config from the plugin.
@@ -38,8 +60,8 @@ In the ERP open **Plugins & Releases**, find **Web Services (ADInterface)** (sta
 node erp/ws_agent.js create --dir agents --name sales-assistant --client 11 --org 11 --write --expires 24 --max-writes-per-hour 20 \
   --read C_BPartner:Value,Name,IsCustomer,SO_CreditLimit \
   --read C_Order:DocumentNo,DocStatus,GrandTotal,C_BPartner_ID \
-  --create C_Order:AD_Org_ID,C_BPartner_ID,C_BPartner_Location_ID,C_DocTypeTarget_ID,M_Warehouse_ID,M_PriceList_ID,C_Currency_ID,C_PaymentTerm_ID,SalesRep_ID,DateOrdered,DateAcct,DatePromised,Description \
-  --create C_OrderLine:AD_Org_ID,C_Order_ID,Line,M_Product_ID,QtyEntered,QtyOrdered,C_UOM_ID,PriceEntered,PriceActual,PriceList,C_Tax_ID \
+  --create C_Order:AD_Org_ID,C_BPartner_ID,C_BPartner_Location_ID,C_DocTypeTarget_ID,M_Warehouse_ID,M_PriceList_ID,C_PaymentTerm_ID,SalesRep_ID,DateOrdered,DatePromised,Description \
+  --create C_OrderLine:C_Order_ID,Line,M_Product_ID,QtyEntered,C_UOM_ID,PriceEntered,PriceActual,PriceList,C_Tax_ID \
   --docaction C_Order:PR
 ```
 This writes `agents/agent-000-sales-assistant.sql` and prints the credentials **once** (store the password as a secret). The identity can: read partners and orders (only the columns listed), create an order and its lines, and **Prepare** an order. It cannot complete one, change a partner, or see another organisation. (`--docaction C_Order:CO` would be refused without `--allow-final`.) It also expires in 24 hours and may make at most 20 writes an hour. Add `--approve-writes` to have a person approve every write:
@@ -105,9 +127,9 @@ Create the header. The answer carries the new `RecordID` (the witness keeps it a
       <field column="AD_Org_ID"><val>11</val></field><field column="C_BPartner_ID"><val>117</val></field>
       <field column="C_BPartner_Location_ID"><val>112</val></field><field column="C_DocTypeTarget_ID"><val>133</val></field>
       <field column="M_Warehouse_ID"><val>103</val></field><field column="M_PriceList_ID"><val>101</val></field>
-      <field column="C_Currency_ID"><val>100</val></field><field column="C_PaymentTerm_ID"><val>106</val></field>
+      <field column="C_PaymentTerm_ID"><val>106</val></field>
       <field column="SalesRep_ID"><val>101</val></field><field column="DateOrdered"><val>2006-12-15 00:00:00</val></field>
-      <field column="DateAcct"><val>2006-12-15 00:00:00</val></field><field column="DatePromised"><val>2006-12-15 00:00:00</val></field>
+      <field column="DatePromised"><val>2006-12-15 00:00:00</val></field>
       <field column="Description"><val>Draft by the sales assistant</val></field>
     </DataRow></ModelCRUD>
   <ADLoginRequest><user>{{USER}}</user><pass>{{PASS}}</pass><lang>en_US</lang><ClientID>{{CLIENT}}</ClientID>
@@ -122,9 +144,9 @@ Add a line (dates need the full `yyyy-mm-dd hh:mm:ss` form — iDempiere's rule,
 <ModelCRUDRequest xmlns="http://idempiere.org/ADInterface/1_0">
   <ModelCRUD><serviceType>AI_{{AGENT}}_Create_C_OrderLine</serviceType><TableName>C_OrderLine</TableName><RecordID>0</RecordID><Action>Create</Action>
     <DataRow>
-      <field column="AD_Org_ID"><val>11</val></field><field column="C_Order_ID"><val>{{ORDER_ID}}</val></field>
+      <field column="C_Order_ID"><val>{{ORDER_ID}}</val></field>
       <field column="Line"><val>10</val></field><field column="M_Product_ID"><val>134</val></field>
-      <field column="QtyEntered"><val>2</val></field><field column="QtyOrdered"><val>2</val></field>
+      <field column="QtyEntered"><val>2</val></field>
       <field column="C_UOM_ID"><val>100</val></field><field column="PriceEntered"><val>60</val></field>
       <field column="PriceActual"><val>60</val></field><field column="PriceList"><val>60</val></field>
       <field column="C_Tax_ID"><val>104</val></field>
@@ -182,6 +204,26 @@ prints `§WS-AUDIT {"ok":true,"entries":…,"actors":{"ws:sales-assistant/client
 node erp/ws_agent.js revoke --dir agents --name sales-assistant
 ```
 The next call is refused with `Error login - User invalid` and nothing is written. To stop the whole service: **Stop** the plugin (or re-export a *STOPPED* config) — the host answers 404 from then on.
+
+## The AI gives sources; the system makes the results
+
+An identity made by `ws_agent.js` may write only what a person can type on a screen, as the dictionary defines it. It cannot write ledger rows, set a document's status or posted flag, or enter totals, even if the grant names those columns. It then gets what a typist gets: the screen's defaults and follow-on rules fill the rest (for an order line: price, unit, tax, ordered quantity, line total). Sending one of the filled columns is refused, and the message names it. `--allow-outputs` turns this off, on purpose.
+
+**Say what you expect.** Add the header `x-expect: {"GrandTotal": 120}` to a write or a document action. The host compares it with what it stored and answers in the `x-expect-result` header; a difference is flagged. Nothing expected is ever stored. Numbers and document status only.
+
+Every call, reads and refusals included, is written to `<journal>.calls.jsonl`.
+
+## Offer it as tools (MCP)
+
+An AI app that speaks MCP (Claude Code, Claude Desktop and others) does not need the request formats below. It can be given named tools instead, one for each service type you granted, and nothing else.
+
+```bash
+node erp/ws_agent.js create --dir agents --name assistant --client 11 --org 11 --types QueryBPartner,ReadBPartner --mcp
+node erp/ws_server.js 8089 --config ws_host.json --agents agents --journal ws_journal.jsonl
+claude mcp add erp -- node /path/to/erp/tools/erp_mcp.js /path/to/agents/mcp-assistant.json
+```
+
+The tools are a client of the same host, so every rule on this page still applies: the grant, the limits, approval, the journal and the off switch. A document action is fixed by its type and is not an argument. `mcp-assistant.json` holds the password: keep it private. Not offered as tools: processes and composite operations. The tools take `expect` as an ordinary argument. Signed per-person identities (`--require-principal`) are not supported by it yet.
 
 ## A system prompt to start from
 Give this to the model that will call the API. It does not make the API safer — the identity above does that — it makes the *model* behave inside it.
