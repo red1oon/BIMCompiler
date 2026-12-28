@@ -215,7 +215,7 @@ Every call, reads and refusals included, is written to `<journal>.calls.jsonl`.
 
 ## Offer it as tools (MCP)
 
-An AI app that speaks MCP (Claude Code, Claude Desktop and others) can be given named tools instead of request formats. There is one connector for the whole suite, the building tools and the ERP tools together:
+An AI app that speaks MCP (Claude Code, Claude Desktop and others) can be given named tools instead of request formats. The [MCP User Guide](MCPUserGuide.md) is the full page for this. There is one connector for the whole suite, the building tools and the ERP tools together:
 
 ```bash
 claude mcp add bim -- node /path/to/bim-ootb/modeller/tools/bim_mcp.js
