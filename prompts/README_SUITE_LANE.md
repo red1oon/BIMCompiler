@@ -21,7 +21,7 @@ Keyword: **resume readme**. Related: `prompts/BETA_LANE.md` (Beta), `prompts/FIL
 Owner rules: the last card thanks "Adithya S (India) and Syafiee MR (Malaysia)" (MR; earlier films keep MF). Batch README updates until films are done unless told otherwise. He uploads and sends the link.
 
 ### Open, in the order to take them
-1. ~~Offline: one visit not enough~~ FIXED 2026-12-27, live (bim-ootb #4421, W-OFFLINE-FIRST-VISIT; record §FIRST-VISIT of `prompts/OFFLINE_HUB_SW_SCOPE_GAP.md`). The guide note says one visit. The root Hub is still dead offline (top of that file). **Offline guarantee for the Viewer** also live (bim-ootb #4425, W-OFFLINE-GUARANTEE); OPEN: the same for the ERP (§GUARANTEE).
+1. ~~Offline: one visit not enough~~ FIXED 2026-12-27, live (bim-ootb #4421, W-OFFLINE-FIRST-VISIT; record §FIRST-VISIT of `prompts/OFFLINE_HUB_SW_SCOPE_GAP.md`). The guide note says one visit. The root Hub is still dead offline (top of that file). **Offline guarantee for the Viewer** also live (bim-ootb #4425, W-OFFLINE-GUARANTEE); ERP too (bim-ootb #4427).
 2. ERP faults from film 3 (`prompts/ERP_FIRST_SETUP_GUIDE.md` on `film/new-company-erp`): new company tax 9 % (iDempiere 0; twin rule), no cash book, POS order cannot complete, product flash after save, Trial Balance raw names. A tax fix means retaking film 3.
 3. Guides wrong on the live UI: Modeller first steps, ERP first setup, Till, Offline (lists in each film branch's notes).
 4. Film 6. Then list older films that show outdated screens.

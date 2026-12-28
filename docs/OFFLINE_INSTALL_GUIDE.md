@@ -12,8 +12,13 @@ description: How to install BIM OOTB and Kernel-ERP so they keep working with th
     If the browser has not promised to keep the data, the message says so. Online features, and buildings you did
     not open, are not included. Tested on the live site on 28 December 2026 (816 of 816 files, network off).
 
-!!! note "ERP, and visits without that choice"
-    The ERP has no such button yet. One online visit keeps the files that visit loaded.
+!!! note "ERP: the same choice"
+    Open the ERP, then **About → Run it yourself (DIY) → Make available offline**. It stores the whole app and needs
+    your books on the device, and says **Ready offline** only after finding every file by name. Tested on the live site
+    on 28 December 2026 (842 of 842 files, network off). Sample databases that some features fetch are not included.
+
+!!! note "Without that choice"
+    One online visit keeps the files that visit loaded.
 
 *[← Back to the **User Guide**](USER_GUIDE.md) · [Home](index.md)*
 
