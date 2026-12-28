@@ -20,6 +20,18 @@ The Kernel ERP can speak the **same web-service API as iDempiere** (ADInterface,
 
 *Why these:* the controls follow the published guidance — [OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) and its [AI Agent Security cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) (least privilege, approval bound to the exact action, budgets and limits, logging), the [MCP security best practices](https://modelcontextprotocol.io/specification/draft/basic/security_best_practices) (scope minimisation, loopback-only plain HTTP), the NSA/CISA *Careful Adoption of Agentic AI Services* (per-agent identity, short-lived credentials, incremental rollout), and Willison's trifecta. None of them says a prompt is a control; neither do we.
 
+## Offer it as tools (MCP)
+
+An AI app that speaks MCP (Claude Code, Claude Desktop and others) does not need the request formats below. It can be given named tools instead, one for each service type you granted, and nothing else.
+
+```bash
+node erp/ws_agent.js create --dir agents --name assistant --client 11 --org 11 --types QueryBPartner,ReadBPartner --mcp
+node erp/ws_server.js 8089 --config ws_host.json --agents agents --journal ws_journal.jsonl
+claude mcp add erp -- node /path/to/erp/tools/erp_mcp.js /path/to/agents/mcp-assistant.json
+```
+
+The tools are a client of the same host, so every rule on this page still applies: the grant, the limits, approval, the journal and the off switch. A document action is fixed by its type and is not an argument. `mcp-assistant.json` holds the password: keep it private. Not offered as tools: processes and composite operations. Signed per-person identities (`--require-principal`) are not supported by it yet.
+
 ## Before you connect
 
 | Check | Why |

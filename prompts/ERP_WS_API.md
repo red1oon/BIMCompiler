@@ -79,3 +79,4 @@ All diffs below are the real pilot vs the twin (raw XML where it matters); `NODE
 - A reply is the host's JSON, unchanged; an `Error` in it is `isError`. Host down or stopped = a tool error that says so.
 - Not covered: signed `--require-principal` identities.
 **Witness** `erp/tests/witness_erp_mcp.js` (W-ERP-MCP): initialize; tools = exactly the grant (no complete action); query returns the known partner; create order + line, Prepare -> order `IP`; a column outside the grant is refused; after revoke the call is refused; with the plugin stopped nothing is served; the journal names the agent.
+**BUILT 2026-12-28:** `§EMCP_VERDICT PASS` M0-M10 (erp/tools/erp_mcp.js). Not exercised: an AI app as the client (the witness speaks the protocol itself), update_data and delete_data through MCP.
