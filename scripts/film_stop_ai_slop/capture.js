@@ -1,0 +1,20 @@
+const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');const R='/tmp/wt-ootb-mcp2/erp/';
+const {start}=require(R+'ws_server.js'),Agent=require(R+'ws_agent.js');
+(async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'trl-'));const s=await start(0,[],{agentsDir:dir,journal:path.join(dir,'j.jsonl')});const url='http://127.0.0.1:'+s.address().port;
+ const made=await Agent.create({dir,name:'assistant',client:11,org:11,write:true,mcp:true,url,read:['C_BPartner:C_BPartner_ID,Value,Name','M_Product:M_Product_ID,Value,Name'],
+  create:['C_Order:AD_Org_ID,C_BPartner_ID,M_Warehouse_ID,DateOrdered,GrandTotal,DocStatus,Posted','C_OrderLine:C_Order_ID,M_Product_ID,QtyEntered'],docaction:['C_Order:PR']});
+ await new Promise(r=>setTimeout(r,900));
+ const p=cp.spawn(process.execPath,[R+'tools/erp_mcp.js',made.mcp],{stdio:['pipe','pipe','ignore']});let buf='',n=0;const w={},log=[];
+ p.stdout.on('data',d=>{buf+=d;let i;while((i=buf.indexOf('\n'))>=0){const m=JSON.parse(buf.slice(0,i));buf=buf.slice(i+1);w[m.id]&&w[m.id](m);}});
+ const rpc=(method,params)=>new Promise(ok=>{const id=++n;w[id]=ok;p.stdin.write(JSON.stringify({jsonrpc:'2.0',id,method,params})+'\n');});
+ const call=async(name,args)=>{const r=(await rpc('tools/call',{name,arguments:args})).result;log.push({name,args,isError:r.isError,content:r.content.map(c=>c.text)});return r.content.map(c=>c.text);};
+ await rpc('initialize',{protocolVersion:'2025-06-18'});const tools=(await rpc('tools/list',{})).result.tools;
+ await call('erp_query_c_bpartner',{filter:"name LIKE 'C&W%'"});await call('erp_query_m_product',{filter:"name='Patio Table'"});
+ const o=await call('erp_create_c_order',{values:{AD_Org_ID:11,C_BPartner_ID:117,M_Warehouse_ID:103,DateOrdered:'2006-12-15 00:00:00'}});const id=Number((/"@RecordID":(\d+)/.exec(o[0])||[])[1]);
+ await call('erp_create_c_orderline',{values:{C_Order_ID:id,M_Product_ID:134,QtyEntered:3}});
+ await call('erp_create_c_order',{values:{AD_Org_ID:11,C_BPartner_ID:117,GrandTotal:120,DocStatus:'CO',Posted:'Y'}});
+ await call('erp_docaction_c_order_pr',{record_id:id,expect:{GrandTotal:999}});
+ fs.writeFileSync(process.argv[2],JSON.stringify({tools,log},null,1));
+ const t=tools.find(x=>x.name==='erp_create_c_orderline');console.log('§TOOLS '+tools.map(x=>x.name).join(' '));console.log('§ONE '+JSON.stringify({name:t.name,description:t.description,values:t.inputSchema.properties.values.description}));
+ for(const e of log)console.log('§CALL '+e.name+' '+JSON.stringify(e.args)+' err='+e.isError+'\n§REPLY '+e.content.join(' || ').slice(0,420));
+ p.kill();s.close();process.exit(0);})().catch(e=>{console.log('§ERR '+e.stack);process.exit(1);});
