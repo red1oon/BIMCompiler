@@ -338,3 +338,16 @@ REPLY           the engine's answer + what was not checked, back through the act
    - Limit, stated: that is a VIEW of the host's data. The record is not in the person's own browser books; moving it there (the signed journal) is a later step.
 5. **Order of work:** (a) prove the link: a host-exported seed opens the AI's order in the page; (b) verbs and the shared rules layer; (c) delete `erp_mcp.js`; (d) HTML rendering; then the film is re-recorded.
 **JASAD (missed on #4421-#4428, owed from here):** `context`/`impact` before editing; `broken` and `advise` lines in the PR; `ws_screen.js` and `ws_adinterface.js` named on a `PROVES` line.
+
+### §ONE-PATH inventory (2026-12-28, read in bim-ootb before any code) — owner: "reengaging the right layers and not reinventing redundancy"
+| Need | Already there | What was built instead (to go) | Still missing |
+|---|---|---|---|
+| Create with screen rules | `mis.new` = `erp_cli.js createRecord`: defaults, callouts, lookups by name, role window/column access, foreign keys, mandatory, model save, op log, `dry=Y`; refuses a Sales/Purchase kind without `issotrx` | `erp/ws_screen.js` | — |
+| Change / delete as a window | `mis.update` / `mis.delete` with `notEditable` (GridField.isEditable, L443-585, ReadOnlyLogic, Processed) | the guard in `ws_adinterface.js` | the same check for NEW records (read-only fields given on create) |
+| Read, list, count, sum | `mis.*`, `object.*` (total always stated) | the MCP limit/total lines | — |
+| Who may do what | door `ACTORS`: AI = read + trial; other calls held as a claim; `erp.prepare`/`complete` already verbs | `erp_mcp.js` bypass | one harm level `draft` for an AI (create/add, never posts) |
+| AI tool names | `mcp_name` in `verbs.json`, `door.mcpTools()` | `erp_mcp.js` | `mcp_name` on the ERP verbs; one server for BIM and ERP |
+| Output | one JSON envelope; `render.js` (list, CSV) | — | HTML rendering + `link` (`idempiere.html?window&record`) |
+| Link proof | the page's deep link opened the AI-made order from a host-exported seed (`§LINK shows_documentno=true`, after sign-in) | — | — |
+**Order:** (1) create-time editability in the shared check, moved into `erp/` and used by the door and the web service (one function, no copy); (2) harm `draft`; (3) `mcp_name` + one server, delete `erp_mcp.js` and `ws_screen.js`; (4) link + HTML; (5) film.
+**Open:** `mis.new` requires `issotrx`, which also answers the POS-Order question only partly: the default document type still has to be compared with legacy.
