@@ -327,3 +327,38 @@ REPLY           the engine's answer + what was not checked, back through the act
 ## STATUS
 2026-11-06 spec. 11-07 extraction, fixes, report, CLI, proposer tests. 11-08 the stop on outside calls, the connector, first film. 11-09 the one-door framework, the vocabulary, the door, the object layer. 11-10 the guide, ERP verbs (X = 4 of 1,157), the object surface, claim confirm, Viewer download, read by number; specs for MIS windows from CSV, results to a file, `!help`, local install; this consolidation.
 **The gate, where it stands:** outside calls are stopped on new red. The Java compile path stays log-only until its rules are proven against extracted buildings (`CompilationPipeline.java:1536`).
+
+## §ONE-PATH (2026-12-28) — the ERP's AI surface joins the door (owner: "more important is architecture"; "max reusability"; "follow your advice")
+**Issue:** `erp/tools/erp_mcp.js` (bim-ootb #4428) is a second surface: its tools come from the web-service grant, not from `common/door/verbs.json`, and it skips the door's actor, harm class, claim/confirm and journal. An AI could Prepare there, which the door holds as a claim.
+**Decided**
+1. **One vocabulary.** ERP verbs in `verbs.json` carry `mcp_name` like the BIM ones; the missing ones (create a record, add a line) are added. One generated MCP server for BIM and ERP; `erp_mcp.js` is deleted.
+2. **The rules sit below every entrance.** Grant, sources-only, screen rules (`ws_screen.js`) and expected-vs-actual move from the web-service host into an ERP layer keyed by the caller, used by the door, MCP and the web service. A legacy web-service user is unchanged (twin rule).
+3. **An AI's draft goes straight in** (owner: "follow your advice"). Prepare, complete and the rest stay claims a person confirms.
+4. **The result can be seen.** Every answer is the door's one JSON envelope; it carries a `link`. HTML is one more rendering of that envelope (`common/door/render.js`, beside list and CSV). The host serves the ERP page and its current data, so the link opens the record with the page's own deep link (`idempiere.html?window=<id>&record=<id>`, data by `?seed=`).
+   - Limit, stated: that is a VIEW of the host's data. The record is not in the person's own browser books; moving it there (the signed journal) is a later step.
+5. **Order of work:** (a) prove the link: a host-exported seed opens the AI's order in the page; (b) verbs and the shared rules layer; (c) delete `erp_mcp.js`; (d) HTML rendering; then the film is re-recorded.
+**JASAD (missed on #4421-#4428, owed from here):** `context`/`impact` before editing; `broken` and `advise` lines in the PR; `ws_screen.js` and `ws_adinterface.js` named on a `PROVES` line.
+
+### §ONE-PATH inventory (2026-12-28, read in bim-ootb before any code) — owner: "reengaging the right layers and not reinventing redundancy"
+| Need | Already there | What was built instead (to go) | Still missing |
+|---|---|---|---|
+| Create with screen rules | `mis.new` = `erp_cli.js createRecord`: defaults, callouts, lookups by name, role window/column access, foreign keys, mandatory, model save, op log, `dry=Y`; refuses a Sales/Purchase kind without `issotrx` | `erp/ws_screen.js` | — |
+| Change / delete as a window | `mis.update` / `mis.delete` with `notEditable` (GridField.isEditable, L443-585, ReadOnlyLogic, Processed) | the guard in `ws_adinterface.js` | the same check for NEW records (read-only fields given on create) |
+| Read, list, count, sum | `mis.*`, `object.*` (total always stated) | the MCP limit/total lines | — |
+| Who may do what | door `ACTORS`: AI = read + trial; other calls held as a claim; `erp.prepare`/`complete` already verbs | `erp_mcp.js` bypass | one harm level `draft` for an AI (create/add, never posts) |
+| AI tool names | `mcp_name` in `verbs.json`, `door.mcpTools()` | `erp_mcp.js` | `mcp_name` on the ERP verbs; one server for BIM and ERP |
+| Output | one JSON envelope; `render.js` (list, CSV) | — | HTML rendering + `link` (`idempiere.html?window&record`) |
+| Link proof | the page's deep link opened the AI-made order from a host-exported seed (`§LINK shows_documentno=true`, after sign-in) | — | — |
+**Order:** (1) create-time editability in the shared check, moved into `erp/` and used by the door and the web service (one function, no copy); (2) harm `draft`; (3) `mcp_name` + one server, delete `erp_mcp.js` and `ws_screen.js`; (4) link + HTML; (5) film.
+**Open:** `mis.new` requires `issotrx`, which also answers the POS-Order question only partly: the default document type still has to be compared with legacy.
+
+### ▶ RESUME MCP (closed 2026-12-28) — start here
+**Built:** bim-ootb `feat/erp-one-path` (DRAFT PR): `erp.draft` (harm `draft`), ERP `mcp_name`, create refuses read-only fields, one server `modeller/tools/bim_mcp.js`. `§EDRAFT_VERDICT PASS`, gate PASS.
+**Next, in order:**
+1. `bim_mcp.js` offers only tools whose CLI file is present (flat download of the Proposer Guide would list ERP tools that cannot run). Then merge.
+2. Web service uses the same create path as the door; then DELETE `erp/tools/erp_mcp.js`, `erp/ws_screen.js`, the guard copy in `ws_adinterface.js` (move its tests M11-M19). Branch `feat/erp-mcp-filled` (pushed, no PR, gate PASS) holds "sent / filled", list limit and "record text is data": carry those into the one path, do not merge it as is.
+3. `link` in the envelope (`idempiere.html?window&record`, data by `?seed=`, proven: after sign-in the AI's order opened) and HTML in `render.js`.
+4. Compare the default order type with legacy iDempiere: a draft comes out as **POS Order** (ships and invoices on complete). Not verified either way.
+5. Rewrite `docs/ERP_AI_ADVISORY.md` MCP section (still names `erp_mcp.js`, which is live).
+6. Film: `prompts/FILM_STOP_AI_SLOP.md` on branch `film/stop-ai-slop`.
+**Owner's wishes recorded:** viewer verbs (go to room, walk, record) after this; Lean (prover) later, checked vs matched vs proven; no reinvention: look for the existing layer first (JASAD `context`/`impact` before editing, `broken`/`advise` lines in the PR).
