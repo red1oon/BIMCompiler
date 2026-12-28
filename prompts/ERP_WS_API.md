@@ -80,3 +80,12 @@ All diffs below are the real pilot vs the twin (raw XML where it matters); `NODE
 - Not covered: signed `--require-principal` identities.
 **Witness** `erp/tests/witness_erp_mcp.js` (W-ERP-MCP): initialize; tools = exactly the grant (no complete action); query returns the known partner; create order + line, Prepare -> order `IP`; a column outside the grant is refused; after revoke the call is refused; with the plugin stopped nothing is served; the journal names the agent.
 **BUILT 2026-12-28:** `§EMCP_VERDICT PASS` M0-M10 (erp/tools/erp_mcp.js). Not exercised: an AI app as the client (the witness speaks the protocol itself), update_data and delete_data through MCP.
+
+## 14. §SOURCES-ONLY (2026-12-28, owner: "go ahead") — an AI gives sources, the engine makes the outputs
+**Issue (measured 2026-12-28):** with a write grant, an AI identity wrote one `Fact_Acct` row (600 -> 601, one-sided) and created a `C_Order` already `CO` / `Posted=Y` / `GrandTotal=12345` with no lines.
+**Spec** (identities with a `ws_agent_policy` row; a legacy user has none and is untouched, so the twin rule stands):
+- O1 A written column must be one a person can type on a screen, per the dictionary: an active, displayed, not read-only field on a not read-only tab, and not a Button. On create the parent link is also allowed; on update the column must be updateable. Delete needs a not read-only tab. No table or column list in code. `ws_agent.js create --allow-outputs` turns this off on purpose.
+- O2 EXPECT: the request header `x-expect` holds `{column: value}` (numbers and status only). After a successful write or doc action the host compares with the stored record and answers in the header `x-expect-result`; the body is legacy's, unchanged. A difference raises a host alert. Nothing expected is ever stored.
+- O3 CALLS LOG: every call, reads and refusals too, one line in `<journal>.calls.jsonl` (actor, method, service type, error). Never a password.
+- The MCP server offers `expect` on its write tools and prints the comparison.
+**Witness:** `erp/tests/witness_erp_mcp.js` M11-M16.
