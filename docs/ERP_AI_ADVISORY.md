@@ -16,14 +16,14 @@ The Kernel ERP can speak the **same web-service API as iDempiere** (ADInterface,
 
 ## Set it up (once)
 
-You need [Node.js](https://nodejs.org) 18 or newer, this project, and an AI app that speaks MCP (Claude Code, Claude Desktop and others). You talk to your own AI app; we run no model.
+You need [Node.js](https://nodejs.org) 18 or newer, this project, and an AI app or integration that can send web requests. You talk to your own AI app; we run no model. An AI app that speaks MCP (Claude Code, Claude Desktop and others) has a shorter way on your own machine: see [Offer it as tools (MCP)](#offer-it-as-tools-mcp).
 
 1. **Get the project:** `git clone https://github.com/red1oon/bim-ootb && cd bim-ootb && npm ci`
 2. **Make the AI its own identity**, naming what it may do:
-   `node erp/ws_agent.js create --dir agents --name assistant --client 11 --org 11 --read C_BPartner:Value,Name --mcp`
+   `node erp/ws_agent.js create --dir agents --name assistant --client 11 --org 11 --read C_BPartner:Value,Name`
 3. **Switch the service on:** in the ERP, start the *Web Services* plugin and export its host config as `ws_host.json`.
 4. **Start the host:** `node erp/ws_server.js 8089 --config ws_host.json --agents agents --journal ws_journal.jsonl`
-5. **Add it to your AI app:** `claude mcp add erp -- node /full/path/erp/tools/erp_mcp.js /full/path/agents/mcp-assistant.json`
+5. **Give your AI app the identity** (the user, the password shown once, the service types) and the request formats under [Step by step](#step-by-step).
 6. **Try something harmless first:** ask it to find the business partner whose value is `C&W`.
 
 The identity above can only read. Creating and preparing documents needs more, listed under [Step by step](#step-by-step).
@@ -215,15 +215,20 @@ Every call, reads and refusals included, is written to `<journal>.calls.jsonl`.
 
 ## Offer it as tools (MCP)
 
-An AI app that speaks MCP (Claude Code, Claude Desktop and others) does not need the request formats below. It can be given named tools instead, one for each service type you granted, and nothing else.
+An AI app that speaks MCP (Claude Code, Claude Desktop and others) can be given named tools instead of request formats. There is one connector for the whole suite, the building tools and the ERP tools together:
 
 ```bash
-node erp/ws_agent.js create --dir agents --name assistant --client 11 --org 11 --types QueryBPartner,ReadBPartner --mcp
-node erp/ws_server.js 8089 --config ws_host.json --agents agents --journal ws_journal.jsonl
-claude mcp add erp -- node /path/to/erp/tools/erp_mcp.js /path/to/agents/mcp-assistant.json
+claude mcp add bim -- node /path/to/bim-ootb/modeller/tools/bim_mcp.js
 ```
 
-The tools are a client of the same host, so every rule on this page still applies: the grant, the limits, approval, the journal and the off switch. A document action is fixed by its type and is not an argument. `mcp-assistant.json` holds the password: keep it private. Not offered as tools: processes and composite operations. The tools take `expect` as an ordinary argument. Signed per-person identities (`--require-principal`) are not supported by it yet.
+It runs on your own machine, in a checkout of the project, and needs no host and no identity file. Every tool goes through the same door a person's terminal uses, so the same rules hold:
+
+- **It reads:** `erp_find`, `erp_read`, `erp_list`, `erp_actions`.
+- **It drafts:** `erp_draft` makes a draft document or adds a line to one, with what the window gives a person (defaults, prices, tax). Status, totals and postings are refused: the system makes them.
+- **It shows:** every answer about a record carries a `link`. `erp_view` opens the ERP page on this machine over the same data, and the link then opens that record in a browser, after a sign-in. It is a view: what you type in that page stays in that page.
+- **It does not prepare or complete.** `erp_prepare` and `erp_complete` are held as a claim. A person sees them with `node common/door/door.js --claims` and runs one with `--confirm <id>`.
+
+What it does not have, said plainly: it works on the data of that checkout (its own record of changes), not on a running host, so the per-identity grant, the limits, `x-expect` and the host's journal on this page belong to the web service, not to this connector. The door keeps its own journal of every call. For an AI that must work against a running host under its own identity, use the web service as described above.
 
 ## A system prompt to start from
 Give this to the model that will call the API. It does not make the API safer — the identity above does that — it makes the *model* behave inside it.
