@@ -32,6 +32,8 @@ The project started here as a deterministic Java compiler: IFC in, Bill of Mater
 
 Also here: append-only SQL [`migration/`](migration/) scripts and the product catalogue in `library/`. `deploy/dev/` holds reader copies that are refreshed **from bim-ootb** (the source since 2026-10-23) for the oracles and tests; it is not the product. Large building databases are not in git; they are distributed through object storage.
 
+**Local dev storage (Ubuntu workstation):** extra data space is a USB stick mounted at `/data` by UUID with `nofail`, set up by the steps in [`prompts/RESTORE_PARTITION.md`](prompts/RESTORE_PARTITION.md). It is a removable drive, so keep a copy of anything important elsewhere.
+
 ## The higher picture, in short
 
 BIM data lives in many tools and every hand-off loses some of it. The role of this project is the **data layer across them**: a building held once, owned once, and proven equal to its source — **one parent per building** (the authoring file), **one owner per field**, our copy a **twin** judged by parity exactly as our ERP kernel is judged against legacy iDempiere. Revit creates; we maintain and interoperate. The easy-read version, with what the `.rvt` mapping adds over IFC alone, is in the [**bim-ootb README**](https://github.com/red1oon/bim-ootb#the-higher-picture--a-bim-data-first-value-model); the full design (fields, owners, validation ladder, Solibri / Navisworks / Synchro / Bentley as parents or consumers) is [`prompts/RVT_FIELDSET.md`](prompts/RVT_FIELDSET.md).
