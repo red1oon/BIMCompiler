@@ -109,3 +109,20 @@ Pass = `WRITE_OK` in the log, the mount shows the expected size, and every other
 1. Read the duplicate re-verification result. If every file has a copy outside the list, delete the 4 folders and re-check C: free space.
 2. Choose the worthy project `.rvt` files; list them in a log; copy them to the USB or a durable folder.
 3. Owner decides Revit 2023 installer and the shrink. Shrink only with the owner's go-ahead and no WSL run live.
+
+### 2026-12-29 (later) — duplicate removal done; shrink size needs the owner
+Logs (outside the repo): `C:\Users\Uzeir\restore_partition_logs\` (`verify_dups.log`, `delete_dups.log`, `rvt_all.tsv`).
+
+**Done**
+- Re-verification: `files_checked=1750 without_copy=0 verdict=PASS`.
+- Deleted 3 of the 4 folders (Navisworks 2024 `(1)`, both Desktop Connector folders).
+- **Kept** the Navisworks 2026 folder: 24 installed-product entries record it as `InstallSource` (repair/uninstall may need it). The earlier plan did not check this; do not delete it.
+- C: free: 98.46 → 103.36 GiB.
+
+**Correction**
+- The "about 118 GB free after duplicate removal" above was wrong. So `SHRINK_MB = 40960` would leave about 63 GiB, under both floors (78 and ~70).
+- At 103.36 GiB free: shrink ≤ 25600 MB leaves ≈ 78 GiB; ≤ 34000 MB leaves ≈ 70 GiB. Re-check free space on the day.
+
+**Open (owner)**
+- `SHRINK_MB`: recommended 25600.
+- `.rvt` candidates: `rvt_all.tsv` lists 174 non-backup files, 8.49 GB (scanned the user profile, `C:\RvtTwin`, `C:\Dev`; not compared with the USB). Route A does not touch them, so no copy is needed before a shrink; copying matters only before Route B or for the IFC export.
