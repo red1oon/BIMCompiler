@@ -18,7 +18,7 @@ Touch nothing outside the chosen route. Owner keyword to start this work from Ub
 
 ## Phase A — Windows side (owner runs, Claude does not) — Route A only
 
-Status: **not yet done.** The amount is the owner's decision; this file does not invent one.
+Status: **not yet done.** `SHRINK_MB = 40960` (40 GB) is the recommended value, set 2026-12-29 by advice; it applies only after the Autodesk duplicate removal, which takes C: free space to about 118 GB. Leaving 40 GB shrink gives about 78 GB free on C:, above the ~70 GB (15% of 476 GB) floor. The owner may change it. Without the duplicate removal, C: has 101 GB free, so the shrink must drop to about 30 GB.
 
 1. Open Disk Management → right-click C: → Shrink Volume → enter `SHRINK_MB` (owner's value).
 2. Leave the new space **unallocated**. Do not create a volume in Windows.
