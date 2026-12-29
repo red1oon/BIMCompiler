@@ -81,3 +81,31 @@ Pass = `WRITE_OK` in the log, the mount shows the expected size, and every other
 
 ## Log of runs
 *(append dated entries here; do not put run status in MEMORY.md)*
+
+### 2026-12-29 — RESUME HERE (state at end of session)
+
+**Decided**
+- Shrink C: by `SHRINK_MB = 40960` (40 GB), **only after** the Autodesk duplicate removal, and **only when the owner says so and no WSL run is live** (the other session asked for this).
+- Keep the Revit 2025 and 2026 installs, `C:\RvtTwin` whole, and the WSL disk (`ext4.vhdx`, 23.9 GB, growing). Keep ≥ 78 GB free on C: after the shrink.
+- Revit 2023 installer: **kept for now; owner's call.** The Revit lane names no use for it.
+- AutoCAD 2024: not installed, so its installers are removable (none found as whole folders).
+
+**Done**
+- Installed Autodesk products checked (Add/Remove Programs). Revit 2023, 2025, 2026 are installed.
+- Whole-folder duplicate plan: 4 folders, 5.97 GB, each file with an identical copy in a kept folder (SHA-256 for the plan).
+- Peer session `Revit Windows switch, LFS limit` answered: keep 2025 + 2026, `C:\RvtTwin` whole, room for WSL to grow.
+- Nothing has been deleted, shrunk, formatted or copied to the USB.
+
+**In progress when this was written**
+- Re-verification of the 4 duplicate folders (each file has an identical copy outside the list) was running in the background. **Its result is not known yet.** Re-run before deleting.
+
+**Open**
+- USB has 103 `.rvt` (5.11 GB), 17.56 GB free. It holds trip scratch and sample copies, and the only copies of 7 trip work files.
+- PC has 238 project `.rvt` files not on the USB (10.21 GB, mostly OneDrive and `C:\RvtTwin\jebel`). Do not copy all of them.
+- **Owner's rule:** export only the worthy project `.rvt` files to IFC for parity. Choose them (no samples, no trip scratch, no experiment outputs), then export.
+- **Route B (format the USB) erases the USB's `.rvt` files and backups.** Do not format until the worthy files are off it.
+
+**Next, in order**
+1. Read the duplicate re-verification result. If every file has a copy outside the list, delete the 4 folders and re-check C: free space.
+2. Choose the worthy project `.rvt` files; list them in a log; copy them to the USB or a durable folder.
+3. Owner decides Revit 2023 installer and the shrink. Shrink only with the owner's go-ahead and no WSL run live.
