@@ -32,7 +32,7 @@ The project started here as a deterministic Java compiler: IFC in, Bill of Mater
 
 Also here: append-only SQL [`migration/`](migration/) scripts and the product catalogue in `library/`. `deploy/dev/` holds reader copies that are refreshed **from bim-ootb** (the source since 2026-10-23) for the oracles and tests; it is not the product. Large building databases are not in git; they are distributed through object storage.
 
-**Local dev storage (Ubuntu workstation):** extra data space is a USB stick mounted at `/data` by UUID with `nofail`, set up by the steps in [`prompts/RESTORE_PARTITION.md`](prompts/RESTORE_PARTITION.md). It is a removable drive, so keep a copy of anything important elsewhere.
+**Local dev storage (Ubuntu workstation):** extra data space is set up at `/data` by the steps in [`prompts/RESTORE_PARTITION.md`](prompts/RESTORE_PARTITION.md) (Route A: partition freed from the Windows disk; Route B: a USB stick). Ubuntu sessions: "restore partition" means read that file on branch `prompts/restore-partition` and run its Phase B. Keep a copy of anything important elsewhere if it lives on the USB stick.
 
 ## The higher picture, in short
 
