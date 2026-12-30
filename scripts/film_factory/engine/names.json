@@ -4,11 +4,12 @@
   "Change this house": "#first-step [data-go=house]",
   "Start from an empty page": "#first-step [data-go=empty]",
   "File": "#bar [data-head=file]", "Build": "#bar [data-head=build]", "Change": "#bar [data-head=change]", "View": "#bar [data-head=view]", "Fill": "#bar [data-head=fill]", "Share": "#bar [data-head=share]",
-  "Drag Item": "#b-itemdrag", "Move": "#b-move", "Wall": "#b-wall", "Save": "#b-save", "Open": "#b-open", "Fit": "#b-fit", "Help": "#m-help",
+  "Drag Item": "#b-itemdrag", "Palette": "#b-palette", "Delete": "#b-del", "Move": "#b-move", "Wall": "#b-wall", "Save": "#b-save", "Open": "#b-open", "Fit": "#b-fit", "Help": "#m-help",
   "the red and blue pill": "#m-pill",
+  "Window": "#rl [data-id=\"architecture/build/window\"]", "Door": "#rl [data-id=\"architecture/build/door\"]",
   "Keep it on this computer": "#keep-line [data-keep]",
   "Close": "#keep-card [data-close]"
  },
- "places": { "the whole page": null, "the card": "#first-step", "the tools": "#bar", "the tabs": "#rl", "the keep card": "#keep-card", "the parts list": "#bonsai-outliner" },
+ "places": { "the whole page": null, "the card": "#first-step", "the tools": "#bar", "the tabs": "#rl", "the keep card": "#keep-card", "the palette": "#palette-panel", "the parts list": "#bonsai-outliner" },
  "refused_words": ["not yet", "cannot", "can't", "missing", "coming soon", "later version", "revit"]
 }

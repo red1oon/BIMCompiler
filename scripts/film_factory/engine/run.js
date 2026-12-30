@@ -49,6 +49,8 @@ async function look(p1, t1, s) {
   const N = TAKE && s ? Math.round(s * FPS / live) : 1; for (let i = 1; i <= N; i++) { const e = ease(i / N), t = c.t.map((v, k) => v + (t1[k] - v) * e), r = a[0] * Math.pow(b[0] / a[0], e), az = a[1] + da * e, el = a[2] + (b[2] - a[2]) * e; await pg.evaluate((p, t) => { A.camera.up.set(0, 0, 1); A.camera.position.set(...p); A.controls.target.set(...t); A.controls.update(); }, [t[0] + r * Math.cos(el) * Math.cos(az), t[1] + r * Math.cos(el) * Math.sin(az), t[2] + r * Math.sin(el)], t); await shot(N > 1); n += N > 1 ? live : 0; }
 }
 
+/** The newest part placed here that still stands: its id, class and box. */
+const newest = () => pg.evaluate(() => { const O = Bonsai.oplog, I = O._geomOps().slice(0, O.cursor).filter(o => o.op_type === 'GEOM_INSERT' && !window.__arcGuidByFid[o.id] && Bonsai.meshFor(o.id)); if (!I.length) return null; const o = I[I.length - 1], b = new THREE.Box3().setFromObject(Bonsai.meshFor(o.id)), P = typeof o.parameters === 'string' ? JSON.parse(o.parameters) : o.parameters; return { id: o.id, n: I.length, cls: P.ifc_class, c: b.getCenter(new THREE.Vector3()).toArray(), min: b.min.toArray(), max: b.max.toArray() }; });
 // ── the verbs ──
 const V = {
   async click(s) { await press(NM.buttons[s.on] || (() => { throw new Error('no such name: ' + s.on); })(), s.on); },
@@ -62,6 +64,14 @@ const V = {
     for (let i = 1; i <= N; i++) { const e = ease(i / N), q = await px(p.c.map((v, k) => v + s.by[k] * e)); at = q; await pg.mouse.move(q[0], q[1]); R.mouse.push([vt(), q[0], q[1]]); await shot(true); if (TAKE) n += live; }
     await hold(.5); await up('let go');
   },
+  /** Choose a row of a list by the words on it, as a person does: the wheel turns until it is in sight, then a click. */
+  async choose(s) {
+    const box = NM.places[s.in], find = () => pg.evaluate((b, t) => { const P = document.querySelector(b); if (!P) return null; const e = [...P.querySelectorAll('.pal-row')].filter(x => x.title.includes(t) || x.textContent.includes(t))[0]; if (!e) return null; const r = e.getBoundingClientRect(), p = [r.x + Math.min(r.width / 2, 110), r.y + r.height / 2], q = document.elementFromPoint(p[0], p[1]), L = P.getBoundingClientRect(); return { p, hit: q === e || e.contains(q), d: r.y + r.height / 2 - (L.y + L.height * .55), l: [L.x + L.width / 2, L.y + L.height * .6], text: e.textContent.trim().slice(0, 60) }; }, box, s.row);
+    let o = await until(find, 20000); if (!o) throw new Error('no row "' + s.row + '" in ' + s.in); if (!o.hit) { await glide(o.l[0], o.l[1], .6); for (let i = 0; i < 40 && !o.hit; i++) { await pg.mouse.wheel({ deltaY: Math.sign(o.d) * Math.min(120, Math.abs(o.d)) }); await sleep(120); await shot(true); if (TAKE) n += 1; o = await find(); } }
+    if (!o.hit) throw new Error('row "' + s.row + '" stays out of sight'); R.facts.row = o.text; await glide(o.p[0], o.p[1], .7); await down(); await shot(); n += 3; await up(); await sleep(200);
+  },
+  /** A click on a point of the model; `takes`: what must be under the hand there. */
+  async point(s) { const a = await px(s.at), f = await under(a); if (f == null || /^page/.test(f)) throw new Error('the click at ' + J(s.at) + ' would land on ' + f); R.under = f; R.last = await newest(); await glide(a[0], a[1], .9); await down(); await shot(); n += 3; await up(); await sleep(200); },
   async hold(s) { await hold(s.s || 1); }
 };
 // ── what must be true after a step, read from the model ──
@@ -71,6 +81,11 @@ const CHECK = {
   /** The wall is open where the part is and closed where it was (or the other way round after an undo). */
   async hole(c) { const a = R.was[c.part].c, z = a.map((v, i) => v + c.by[i]), f = async p => wallAt(p, c.across), ok = await until(async () => { const o = await f(c.at === 'new' ? z : a), s = await f(c.at === 'new' ? a : z); return o === 0 && s > 0 ? [o, s] : null; }, 15000) || [await f(c.at === 'new' ? z : a), await f(c.at === 'new' ? a : z)]; return [ok[0] === 0 && ok[1] > 0, 'wall faces met where the hole must be=' + ok[0] + ', where it must be closed=' + ok[1]]; },
   async shows(c) { const s = NM.places[c.place] || NM.buttons[c.place], v = await until(() => pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).display !== 'none' ? e.textContent.trim().slice(0, 60) || 'shown' : null; }, s), 12000); return [!!v, c.place + ': ' + v]; },
+  /** One more part stands near the point clicked, of the class named, and the wall is open behind it. */
+  async placed(c) { const b = R.last, p = await until(async () => { const q = await newest(); return q && (!b || q.id !== b.id) ? q : null; }, 25000); if (!p) return [false, 'nothing was placed']; (R.placed = R.placed || []).push(p); const w = await until(async () => await wallAt(p.c, c.across) === 0 ? 'open' : null, 15000), d = Math.hypot(...[0, 1].map(i => p.c[i] - c.near[i])); return [p.cls === c.cls && d < .6 && w === 'open', p.cls + ' #' + p.id + ' ' + d.toFixed(2) + ' m from the click, wall behind it ' + (w || 'closed') + ' box=' + J([p.min, p.max].map(a => a.map(v => +v.toFixed(2))))]; },
+  /** The last part placed is gone, and the wall is closed where it stood. */
+  async taken(c) { const p = R.placed[R.placed.length - 1], g = await until(async () => !(await pg.evaluate(f => !!Bonsai.meshFor(f), p.id)) && await wallAt(p.c, c.across) > 0, 20000); return [!!g, '#' + p.id + (g ? ' is gone and the wall is closed there' : ' still stands, or the hole does')]; },
+  async picked(c) { const p = R.placed[R.placed.length - 1], v = await until(() => pg.evaluate(f => Bonsai._selSet && Bonsai._selSet.size === 1 && Bonsai._selSet.has(f), p.id), 8000); return [!!v, 'picked #' + p.id + '=' + !!v]; },
   /** The page's own status line says it. */
   async says(c) { const v = await until(() => pg.evaluate(t => { const x = document.getElementById('stat').textContent; return x.includes(t) ? x : null; }, c.text), 8000) || await pg.evaluate(() => document.getElementById('stat').textContent); return [v.includes(c.text), 'status line: ' + v]; },
   async gone(c) { const s = NM.places[c.place] || NM.buttons[c.place]; return [!!await until(() => pg.evaluate(s => { const e = document.querySelector(s); return !e || !e.getBoundingClientRect().height; }, s), 8000), c.place + ' is gone']; }
@@ -88,6 +103,7 @@ async function near(w) {
   pg.on('console', m => log.push(m.text())); pg.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   const app = ['modeller.html', 'tool_rail.js', 'bonsai_itemdrag.js', 'first_step.js', 'project_browser.js', 'bonsai_outliner.js'].reduce((h, f) => h.update(fs.readFileSync(path.join(OO, 'modeller', f))), crypto.createHash('sha1')).digest('hex').slice(0, 12); R.app = app; R.lesson_sha = crypto.createHash('sha1').update(J(L)).digest('hex').slice(0, 12);
   try {
+    if (L.visited) await pg.evaluateOnNewDocument(() => { try { localStorage.setItem('mod_start_choice', 'house'); localStorage.setItem('mod_keep_offered', '1'); } catch (e) { } });   // a second visit: no welcome card
     await pg.goto(base + L.open, { waitUntil: 'load', timeout: 60000 }); const ready = await until(async () => log.some(x => /^§OPEN-FIT (building=|skipped)/.test(x)) && await pg.evaluate(() => Bonsai.group().children.length > 100), 60000); await sleep(2500); await pg.mouse.move(...at); judge(0, !!ready, 'opened ' + L.open + ' in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s, parts=' + (R.facts.parts = await pg.evaluate(() => window.BOMTreeOutliner.parts().length)));
     R.mouse.push([0, at[0], at[1]]); await hold(.6);
     for (let i = 0; i < L.steps.length; i++) {

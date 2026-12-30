@@ -57,6 +57,8 @@ So the time goes into writing a script and a cutter for each film, and into recu
 - **The Modeller's own toolbar, not the Ribbon layout:** the ribbon is the parity instrument, its grey commands ARE the gaps. This replaces "taught in the lens" (MODELLER_MASTER, order of 2026-12-30) and nothing waits for it any more.
   Owner, 2026-12-30, night: *"Tell the rvt session to show more of the Ribbon Revit parity and your session just treat the series as a normal course guide"*. So the series is a plain how-to: no comparison with Revit, no parity count, in a film or a page of it. The ribbon beside Revit is shown by the rvt lane (told the same night).
   One exception (owner, same night: *"OK"*): the first film shows the pill once, for a few seconds, on and off; the pages carry a small ribbon icon beside a step whose command works. Details: `MODELLER_COURSE.md`, "The ribbon as a small aid".
+- **From lesson 2 on: the ribbon** (owner, 2026-12-31, after lesson 1: *"can we do it via the Ribbon menu instead for lesson 2?"*). Lesson 2 begins with the pill and works from the tabs; the page names the round tools' way in brackets. Still a plain how-to: no comparison, no count, no word about the grey commands.
+  Asked for lesson 2; whether the later lessons follow is to be asked with it.
 - **Nothing false in place of a gap:** no claim of being complete, or equal to another product. A learner who asks finds the limits in the guide, which keeps them.
 
 ## §5 Checks, one set, each shown failing once
