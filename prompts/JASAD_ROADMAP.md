@@ -3395,3 +3395,31 @@ Z1 → Z3 step 1 (inside Z1's PR) → Z2 (after X) → Z3 step 2 → Z4 → Z3 s
 - **C1 ✅ `code-facts ratchet` + ONE baseline file** (bim-ootb #4206, PR #4207 → main `307bd8f6c`). Re-run on main: `§RATCHET ratchets=13 measured=11 not_measured=2 same=11 better=0 worse=0 failed=0 no_baseline=0 verdict=PASS` · `§RATCHET_W ratchets=13 measured=11 not_measured=2 same=11 better=0 worse=0 planted=2/2 red=4/4 verdict=PASS`. Baselines (measured on the PR tree over main `c46d63a97`): phantom 137, untied 0, parse_errors 0, undeclared 0, viewer boot eager 4,245,278 / boot fetch 6,771,145 (pointed at `scripts/boot_weight_baseline.json`: ONE baseline, the one CI's `boot_weight --check` reads), witnesses with a PROVES line 32, functions outlined 20,217, F-2 start-up bytes viewer 6,592,469 · modeller 2,136,747 · erp 6,304,373 (from `code-facts cost`, 1 %: boot_weight's own margin), F-2 heap per million vertices and §INIT time `manual:` → NOT MEASURED. **Against the spec:** a line also carries `read` (the regex that takes the number from the command's output) and `sum` (add every match: the three apps' `undeclared=`); a baseline with no value yet is `NO BASELINE` and the line says INCONCLUSIVE until `--write`. **Limit:** the F-2 cost ratchets need VS Code's TypeScript (`deploy_cost`): on a machine without it the command prints no number and the ratchet FAILS (never 0).
 - **D2 ✅ `scripts/dev.js` builds the dictionary** (bim-ootb #4210, PR #4211 → main `18fc1615c`). Step D2b: `dictFile()` built when missing or stale (another HEAD, or a tracked viewer / modeller / erp / common `.js` newer than it): `§DEV_DICT built why=missing|stale-head|stale-files ms=` · `§DEV_DICT skipped=fresh` · `--dry-run`: `would build`; a shared dictionary built from ANOTHER tree is never replaced (`skipped=another-tree` + the fix); `§DEV steps=6`. W-DEV-START with its own `$CODE_FACTS_DICT`: `DEV9-dict-built OK` · `DEV9-dict-fresh OK` · `DEV9-dict-touched OK` · `DEV9-dict-red-deleted OK`; DEV1 / DEV2-urls / DEV3 / DEV4 OK. **Against the spec:** states are `built` / `skipped=fresh` / `skipped=another-tree` (no "skipped=present": a present file is fresh or stale). **Not mine, on main too:** `DEV2-index-and-server` FAILS because `devtools/hover/gen_trace_index.js` refuses `dxf2bim_import:stair@modeller/dxf2bim_import.js:789,…:803` (a key at two lines): handed to the Modeller lane. Not re-run on main (owner: fewer runs at close).
 - **CI note (#4201):** `live-json-editor` red on the first branch run (`§LIVE_WAIT ready TIMEOUT ms=180008`, the G14 flake; no viewer file changed), green on `gh run rerun --failed`.
+
+---
+
+## §J6-NEXT — separation of concern: version tags generated, shared files in `common/` (recorded 2026-12-31, owner: "can the codebase gain more separation of concern?" · "should this be in JASAD lane?")
+
+Continues J6-L3 (`<app>/sw.js` generated, not committed). NOT STARTED; spec before code.
+
+**Measured (bim-ootb, last 200 first-parent commits of main):** 260 diffs of `viewer.html` / `modeller.html` / `idempiere.html`, **156 only `?v=` codes**. 140 code commits: 47 stayed in one app (+ its tests/scripts), 44 touched two or more apps, 20 one app + shared, 29 shared only.
+Files referring into another app (includes comment mentions, so an upper bound): modeller→viewer 14, viewer→erp 12, viewer→modeller 4, erp→viewer 2, modeller→erp 2, erp→modeller 1.
+
+1. **Generate the `?v=` codes at deploy.** ⚠ `scripts/bump.js` also carries the ERP parity gate and the touch gate: both need a new home first (CI or deploy), never dropped.
+2. **Move files two apps use into `common/`**, a few at a time.
+3. **Then lane selection** (CI and the merge gate): a change inside one app folder runs that app's witnesses; anything shared runs all. CI/witness time items: `CODE_ARCHITECTURE_DESIGN.md` §CI-WASTE.
+
+---
+
+## §CI-NEXT — witness / CI waste still pending (handed to the JASAD lane 2026-12-31, owner: "can those pending be included in JASAD lane? Then we close here and resume there")
+
+Start cold here. Done already and the measurements: `CODE_ARCHITECTURE_DESIGN.md` §CI-WASTE. Order = top to bottom.
+
+1. **Slow witnesses to the night** (owner: *"let nightly do the heavy long work"*). 41 recorded witnesses take over 120 s = 59% of witness time; the nightly's 16 entries run the Modeller suite (`modeller/tests/run_all_witnesses.js`) but **none of the slow ones outside it**. Build both halves together, never the gate half alone: (a) a tracked list in bim-ootb (`tests/nightly_heavy.json`); (b) a nightly entry that runs the non-Modeller ones via `code-facts run`; (c) `devtools/code-facts/gate.js`: a listed PROVES witness with no record on this tree = state `NIGHTLY` (listed, not blocking); a recorded non-PASS on this tree still blocks. Witness: a case in `witness_impact_gate.js` with a red control. Consequence, to say in the PR: such a break is found the next idle night, on main.
+2. **Every witness a clear verdict:** of 665 recorded, 42 FAIL, 29 INCONCLUSIVE, 80 NO-VERDICT. Fix, list in `tests/known_red.json` with the reason, or retire. Known: `witness_sw_generated` G1/G2 red on main, in no CI list.
+3. **Lane selection** (owner: *"need not run every test not in its lane?"*): change inside one app folder (+ its tests) runs that app's witnesses; anything shared runs all. Covers ~1/3 of code commits today (§J6-NEXT raises it).
+4. **A pass lasts until the witness's own inputs change**; then **one header per witness** (proves, seconds, needs, processors) feeding CI, the fast list, bump.js and the gate.
+5. **Ratchet step is CI's longest** (~175-200 s of 233 s): time its parts, then speed it.
+6. Other waste: bump.js parity gate = ~15 min for any byte change and no preflight when legacy is down · "BIM tools" macOS jobs hit the 15 min limit (3 of 3) · bim-compiler CI's 501 s step has no timings, its ERP bundle passes 0/39 on a clean runner every run.
+7. Loose ends: `jobq` is advisory and counts jobs, not processors (a software-rendered browser test used ~9) · the session-start CI-reds hook passed its witness but has not yet been seen in a new real session · open reds left for their lanes: bim-compiler #238.
+8. Then §J6-NEXT.
