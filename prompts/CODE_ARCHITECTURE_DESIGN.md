@@ -11,6 +11,8 @@
 
 ## ▶▶ RESUME HERE FIRST
 
+**▶ PENDING FROM THE 2026-12-31 CI SESSION: `JASAD_ROADMAP.md` §CI-NEXT** (witness / CI waste, in order; slow witnesses to the nightly first), then §J6-NEXT.
+
 ### KEYWORDS (rebuild the context from these before thinking; each names a rule written elsewhere, none is new)
 
 **THE FRAME: RECOGNITION, NOT LEARNING.** For an iDempiere person this codebase is a PORT of a system already known, the Java class cited at
