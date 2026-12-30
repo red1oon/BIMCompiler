@@ -79,6 +79,9 @@ def resolve():
     for k, v in F.items(): print(f"§FILM_CW FACT {k}={v['value']} kind={v['kind']} src={v['src']}")
 FACTS = json.load(open(f'{B}/facts.json')) if os.path.exists(f'{B}/facts.json') else {}
 UNIT_WORDS = {'m': 'metres', 'kN': 'kilonewtons', 'mm': 'millimetres'}
+MONTHS = 'January February March April May June July August September October November December'.split()
+ORD = ['x', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth',
+       'eighteenth', 'nineteenth', 'twentieth', 'twenty-first', 'twenty-second', 'twenty-third', 'twenty-fourth', 'twenty-fifth', 'twenty-sixth', 'twenty-seventh', 'twenty-eighth', 'twenty-ninth', 'thirtieth', 'thirty-first']
 def spoken(fid):
     f = FACTS[fid]; v = f['value']
     if f['kind'] == 'int': return words(int(v))
@@ -94,12 +97,17 @@ def spoken(fid):
         if x >= 1e6: return 'about ' + words(int(round(x / 1e6))) + ' million taka'
         return words(int(round(x))) + ' taka'
     if f['kind'] == 'half': return 'half' if float(v) == 0.5 else words(int(float(v)))
+    if f['kind'] == 'date':   # film 3: 2027-01-23 -> 'the twenty-third of January twenty twenty-seven' (a date is a fact, never typed)
+        y, mo, d = (int(x) for x in v.split('-')); return f"the {ORD[d]} of {MONTHS[mo - 1]} {words(y // 100)} {words(y % 100) if y % 100 >= 10 else 'oh ' + words(y % 100)}"
+    if f['kind'] == 'approx3':   # film 3: three significant figures, spoken with 'about' (within 0.5 %; exact on screen): 83118.15 -> about eighty-three thousand one hundred
+        x = float(v); r = int(round(x, -(len(str(int(x))) - 3))) if x >= 1000 else int(round(x)); return 'about ' + words(r)
     if f['kind'] == 'kilo':   # rounded in words to the thousand, exact on screen (PLAYBOOK C §2)
         return 'about ' + words(int(round(float(v) / 1000.0))) + ' thousand'
     raise ValueError(fid)
 def shown(fid):
     f = FACTS[fid]; v = f['value']
     if f['kind'] == 'int': return f'{int(v):,}'
+    if f['kind'] == 'approx3': return f'{float(v):,.2f}'.rstrip('0').rstrip('.')
     if f['kind'] == 'myr': return f'MYR {float(v):,.2f}'
     if f['kind'] == 'bdt': return f'Tk {float(v):,.2f}'
     return v
@@ -201,7 +209,7 @@ def tsv(path, windows):
             for t in (d['short'], d['detail']): guard_digits(t, n)
             a, b = windows[n]; f.write(f"{n}\t{a:.3f}\t{b:.3f}\t{d.get('src', '')}\t{expand(d['short'], spoken)}\t{expand(d['detail'], spoken)}\n")
 def run_fit(dirn, film_sec):
-    os.makedirs(dirn, exist_ok=True); sh('cp', f'{PROMPTS}/../build/film_migrating_accounting/fit0/ass_head.txt', dirn)
+    os.makedirs(dirn, exist_ok=True); sh('cp', f'{PROMPTS}/film_narration_ass_head.txt', f'{dirn}/ass_head.txt')   # byte-identical to the file films 1-2 copied from a scratch build dir (cmp 2026-12-19)
     env = dict(os.environ, FILM_SEC=f'{film_sec:.2f}', FILM_VOX_F='af_heart', FILM_VOX_M='am_adam')
     r = subprocess.run([VENV, f'{PROMPTS}/film_narration_fit_kokoro_v3.py', f'{B}/narr.tsv', 'cw', '1.0'], cwd=dirn, capture_output=True, text=True, env=env)
     open(f'{dirn}/fit.log', 'w').write(r.stdout + r.stderr)

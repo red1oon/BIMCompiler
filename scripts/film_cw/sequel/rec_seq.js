@@ -24,7 +24,8 @@ const SEED = 'CivilWorksSequel.db';
 const server = http.createServer((req, res) => {
   const p = decodeURIComponent(req.url.split('?')[0]);
   const fp = p === '/erp/' + SEED ? FILM_DB : path.join(REPO, p);
-  fs.stat(fp, (e, st) => { if (e || st.isDirectory()) { res.writeHead(404); res.end('404 ' + p); return; } res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream', 'Content-Length': st.size }); fs.createReadStream(fp).pipe(res); });
+  fs.stat(fp, (e, st) => { if (/logo/i.test(p)) say('§SEQ_HTTP ' + p + ' -> ' + ((e || st.isDirectory()) ? 404 : 200));   // the logo the ERP page asks for (ZK_LOGO_*): 200 or 404, on the record
+    if (e || st.isDirectory()) { res.writeHead(404); res.end('404 ' + p); return; } res.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream', 'Content-Length': st.size }); fs.createReadStream(fp).pipe(res); });
 });
 const CURSOR = `(() => { const go = () => { if (document.getElementById('__fc')) return;
   const c = document.createElement('div'); c.id = '__fc';
