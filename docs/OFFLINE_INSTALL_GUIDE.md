@@ -17,6 +17,13 @@ description: How to install BIM OOTB and Kernel-ERP so they keep working with th
     your books on the device, and says **Ready offline** only after finding every file by name. Tested on the live site
     on 28 December 2026 (842 of 842 files, network off). Sample databases that some features fetch are not included.
 
+!!! note "Modeller: three ways to keep it, simplest first"
+    1. **Keep it for use without the network.** Open **[the Modeller](https://red1oon.github.io/bim-ootb/modeller/)**, then **? Help → Keep it on this computer → Keep it for use without the network**
+       (the page also offers it once, after your first change). It stores the whole app, about 70 MB, and the sample building you opened, and says **Ready offline** only after finding every file by name.
+       Your own drawing is kept in the browser already.
+    2. **Install it as an app.** The same card, when your browser offers it; else use the browser's own menu (on an iPhone or iPad: Share, then Add to Home Screen). It gets its own window and icon.
+    3. **Download everything and run it yourself**, for a place with no network at all: [Self-Host](SYSTEMS_INSTALLER_GUIDE.md). It serves the same pages from your own computer.
+
 !!! note "Without that choice"
     One online visit keeps the files that visit loaded.
 
@@ -29,8 +36,8 @@ here is aspirational.
 
 !!! warning "The one thing that trips people up"
     **A fresh, cold, zero-network visit to the site root will fail.** The landing page ("the Hub") has no
-    service worker of its own yet. Offline only works once you have opened a specific app — the Viewer or
-    the ERP — at least once while online. **Bookmark the app URL directly** (see §Setup below), not the
+    service worker of its own yet. Offline only works once you have opened a specific app — the Viewer, the ERP
+    or the Modeller — at least once while online. **Bookmark the app URL directly** (see §Setup below), not the
     front door, and you're covered.
 
 ## What "offline" actually means here
