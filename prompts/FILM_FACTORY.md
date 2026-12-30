@@ -3,7 +3,7 @@
 
 ```
 SCOPE: how the Modeller course's films are made fast (lane of prompts/MODELLER_MASTER.md; the lessons = prompts/MODELLER_COURSE.md).
-SPEC, 2026-12-30: decided and measured, NOT BUILT. House style stays prompts/FILM_NARRATION.md; where this file is silent, that one rules.
+BUILT 2026-12-31: `scripts/film_factory/` (`engine/build.sh` holds the whole route). House style stays prompts/FILM_NARRATION.md; where this file is silent, that one rules.
 Read the log after every run. Films are never pushed, only scripts, lessons and logs. No graphics card, no bake, no window on the owner's screen.
 ```
 Owner, 2026-12-30 (verbatim): *"OK, thus craft the course on what we have without showing those gaps.. We do that on new session. Decide if you can devise a factory format to produce the films more rapidly"*
@@ -64,6 +64,12 @@ every step's `expect` in the take's own log · the hand strip holds only keys an
 
 ## §6 Kept from the films the owner liked
 The three bands with the exact hand on top, F the user and M the colleague, one number a beat, real key sounds, `scripts/film_closer/`. Taken as they are: `film_two_clicks_up/kit.js` (branch `film/two-clicks-up-s8168`: picture-by-picture take, holds set by the voice), `voice.py`, `keys.py`, `k2.py`. The cutter and the cards are written ONCE, from `film_author_on_the_fly/`.
+
+## §6a The pilot, lesson 1 "Your first change" (2026-12-31)
+Owner, after watching the first cut: *"i seen the first film, it looks good."* So the engine stands and the other lessons follow (§7, 3 is done).
+Measured on a busy machine: the test 32 s · the take 610 s (130 pictures, 75 moving of 150 allowed) · the cut about 90 s · 66 s of film before the closer. Written for this film alone: one lesson file of 23 lines.
+**What building it taught:** the verb `pull` (take a part by its middle, pull it so many metres) was added, for all lessons · a step's words are said first, then the hand moves, so no word can fall on a key · a check may be a fact of the model: the door moved by 1.8 m, the wall open where it stands and closed where it was, both turned round by Ctrl+Z ·
+a check that prints nothing has not passed (the key check read a file that was not there) · **a fault of the app, open:** the cost line ("Δ 1 edit …", `#s8-delta-pin`) lies over the card "Keep it on this computer" and covers its third choice; the film asks for the card after Ctrl+Z, when the line is gone. Mend it in `modeller/`.
 
 ## §7 Order of work
 1. **The door library first** (MODELLER_MASTER, item 0a): unit 4 is written on it.
