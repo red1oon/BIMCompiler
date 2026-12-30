@@ -3408,3 +3408,18 @@ Files referring into another app (includes comment mentions, so an upper bound):
 1. **Generate the `?v=` codes at deploy.** ⚠ `scripts/bump.js` also carries the ERP parity gate and the touch gate: both need a new home first (CI or deploy), never dropped.
 2. **Move files two apps use into `common/`**, a few at a time.
 3. **Then lane selection** (CI and the merge gate): a change inside one app folder runs that app's witnesses; anything shared runs all. CI/witness time items: `CODE_ARCHITECTURE_DESIGN.md` §CI-WASTE.
+
+---
+
+## §CI-NEXT — witness / CI waste still pending (handed to the JASAD lane 2026-12-31, owner: "can those pending be included in JASAD lane? Then we close here and resume there")
+
+Start cold here. Done already and the measurements: `CODE_ARCHITECTURE_DESIGN.md` §CI-WASTE. Order = top to bottom.
+
+1. **Slow witnesses to the night** (owner: *"let nightly do the heavy long work"*). 41 recorded witnesses take over 120 s = 59% of witness time; the nightly's 16 entries run the Modeller suite (`modeller/tests/run_all_witnesses.js`) but **none of the slow ones outside it**. Build both halves together, never the gate half alone: (a) a tracked list in bim-ootb (`tests/nightly_heavy.json`); (b) a nightly entry that runs the non-Modeller ones via `code-facts run`; (c) `devtools/code-facts/gate.js`: a listed PROVES witness with no record on this tree = state `NIGHTLY` (listed, not blocking); a recorded non-PASS on this tree still blocks. Witness: a case in `witness_impact_gate.js` with a red control. Consequence, to say in the PR: such a break is found the next idle night, on main.
+2. **Every witness a clear verdict:** of 665 recorded, 42 FAIL, 29 INCONCLUSIVE, 80 NO-VERDICT. Fix, list in `tests/known_red.json` with the reason, or retire. Known: `witness_sw_generated` G1/G2 red on main, in no CI list.
+3. **Lane selection** (owner: *"need not run every test not in its lane?"*): change inside one app folder (+ its tests) runs that app's witnesses; anything shared runs all. Covers ~1/3 of code commits today (§J6-NEXT raises it).
+4. **A pass lasts until the witness's own inputs change**; then **one header per witness** (proves, seconds, needs, processors) feeding CI, the fast list, bump.js and the gate.
+5. **Ratchet step is CI's longest** (~175-200 s of 233 s): time its parts, then speed it.
+6. Other waste: bump.js parity gate = ~15 min for any byte change and no preflight when legacy is down · "BIM tools" macOS jobs hit the 15 min limit (3 of 3) · bim-compiler CI's 501 s step has no timings, its ERP bundle passes 0/39 on a clean runner every run.
+7. Loose ends: `jobq` is advisory and counts jobs, not processors (a software-rendered browser test used ~9) · the session-start CI-reds hook passed its witness but has not yet been seen in a new real session · open reds left for their lanes: bim-compiler #238.
+8. Then §J6-NEXT.
