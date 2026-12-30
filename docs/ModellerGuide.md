@@ -314,6 +314,45 @@ Raise the level later and they follow. **Ctrl+C / Ctrl+V** copies them. On expor
 
 **Known limits:** a round section is drawn with 64 sides; a beam ends at the column's centre and is not trimmed at its face; no sloped beams.
 
+### Stair — a straight flight between two levels
+*Commits one `GEOM_STAIR` row, and one `GEOM_CUT` row for each floor or ceiling it opens: one Ctrl+Z takes all of it.*
+
+You give the stair its place and its type. The Modeller counts the steps.
+
+1. Tap **Stair** and choose the level it stands on. It rises to the next level above.
+2. Pick a stair type, or type one: `0.2x0.25` is the highest riser you allow and the tread depth, in metres; `0.2x0.25x0.9` adds the width.
+   With nothing typed the values come from the defaults table (riser 0.175, tread 0.25, width 1.0).
+3. Click the **foot** (the middle of the first riser), then click the **direction** it rises in. After the first click the outline under
+   your hand is the size the stair will have.
+
+**The count.** It takes the fewest risers that keep each one at or under your limit, and divides the rise evenly, so the top lands exactly
+on the floor above. On the Duplex, from Level 1 to Level 2 (3.1 m) with `0.2x0.25`: 16 risers of 194 mm and 15 treads, a run of 3.75 m.
+Nobody types a step count.
+
+**The floor above opens by itself.** Where a floor of the level above lies over the flight, its opening is cut in the same action, through
+the slab, its finishes and the ceiling that hangs under it. The opening is read from the stair: widen the stair, change its type, move or
+turn it, raise a level, and the opening follows. A floor of an opened file that is not a plain box cannot be cut: the stair is placed and
+that floor is named (on the Duplex 18 of its 21 floors can be cut).
+
+**A stair that does not fit is placed, and says so.** Through a wall, with part of it off its floor, or arriving where the level above has
+no floor: the stair stands where you clicked, and the **What this edit did** panel lists each of these, the wall by its name in your file
+(`It passes through wall "Basic Wall:Exterior - Brick on Block:138157" #110`). The panel also lists the floors and ceilings it opened, and what it
+did **not** check: headroom, columns, beams, furniture and services in its way, another stair in the same place, rails. It stays until
+the model changes.
+
+**Change it later.** Select the stair and type in the dimension field: `w=1.1` (width), `riser=0.18` (its limit), `tread=0.28`,
+`waist=0.18` (the thickness under the steps), `z=0.1` (base). **Edit type** changes the same values on the type, and every stair of the
+type is counted again. Raise a level and its stairs are counted again too.
+
+On export it is an `IfcStair` holding one `IfcStairFlight` (the number of risers and treads, the riser height and the tread length
+stated), with its `IfcStairType`, and one `IfcOpeningElement` for each floor or ceiling it opened.
+
+![A stair drawn under the Duplex's upper floor, seen from above with the storey over it hidden: the floor is open over the flight, and the panel lists the seven floors and the ceiling it opened, each by its name in the file](img/modeller/stair-opening.png)
+
+**Known limits:** one straight flight only: no landings, no turns, no rails yet. A stair is not copied or mirrored. A floor drawn after
+the stair, or a stair moved under another floor later, gets no opening by itself. Stair types are not yet read from an opened file:
+type one.
+
 ### Room — a room and its area from your walls
 *Commits one `GEOM_SLAB` row of kind room; it leaves the file as an `IfcSpace`.*
 
@@ -1656,6 +1695,7 @@ The toolbar is a **⋯ pill rail** at the right edge: the rail starts open (**�
 | **Slab** | Draw a floor, ceiling or flat roof by outline, rectangle or picked walls (`GEOM_SLAB`); `o=0.5` moves its edge out |
 | **Column** | Stand a column in one of the building's own sections or a typed one (`GEOM_COLUMN`, see [Column and Beam](#column-and-beam-by-section)) |
 | **Beam** | Two clicks; near a column it takes the column's centre (`GEOM_BEAM`) |
+| **Stair** | One straight flight between two levels: click its foot, then its direction; the steps are counted from the type's highest riser, and the floor above is opened (`GEOM_STAIR`, see [Stair](#stair-a-straight-flight-between-two-levels)) |
 | **Roof** | A pitched roof from any outline, an L, U or T too, with one pitch; click an edge for a gable (`GEOM_ROOF`) |
 | **Copy into wall** | Place a copy of the selected door/window into a wall you click, cutting its opening (see [Copy into wall](#copy-into-wall-a-door-or-window-with-its-own-opening)) |
 | **Palette** | Your own models' types: **Add this model's types**, then draw with a wall, floor or roof type, place doors, windows and furniture, or pick a column or beam section, offline too (see [Palette](#palette-draw-and-place-with-your-own-models-types)) |
