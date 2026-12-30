@@ -84,6 +84,10 @@ O, P, R (but R4, R7b), T, V1 / V1b / V2 rows 1 to 4, X's J1 to J3, Y1 + Y3 are b
    58 PASS, 3 INCONCLUSIVE by their own conditions, 4 red with a known cause each (two = the Check verb on a module worker, fixed and re-run PASS; one = the
    walkthrough before the page was on master, PASS after; W-RATCHET = red on main, a known-red row); the logs are in the lane's session cache
    (`~/.cache/jasad_s27/int/s29/`: `summary.all.txt`, `w/`, `last/`, `main/`).
+   **Re-run on main itself, in the owner's checkout (`a8f2dd5ef`):** `§CODE_DICT_HOME … readers_through_one_function=15/15 red=5/5 verdict=PASS` ·
+   `§ABOUT_W … says_same=5/5 says_real=1/1 … verdict=PASS` · `§CODE_DICT_CONCEPTS_W files=1 concepts=3 rows=31 … verdict=PASS` ·
+   `§JS_SYNTAX_W planted=5/5 real_files=1724 real_modules=2 real_failed=0 red=1/1 verdict=PASS`; and the two answers a person would ask for:
+   `code-facts about floor hole` → `says hole modeller/stair_geom.js`, `says stairHoles modeller/bonsai_kernel.js`; `code-facts q @concept room` → 14 rows.
 2. **For the owner (ask once each, his words decide):** (a) the docs publish, if the line above says it is not done · (b) **one prompt for typing**
    (the red1 shell forwards a word family to Code Facts, `code ad C_Order.DocStatus`; it changes the shell, shipped behaviour): asked 2026-12-24, not
    answered · (c) the roadmap's ⛔ list (G1 for `bump.js`, G3 a released add-on, G4, G5, K3) · (d) the films of 2026-12-24 are PROTOTYPES, not for upload
