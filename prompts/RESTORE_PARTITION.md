@@ -144,3 +144,9 @@ Logs (outside the repo): `C:\Users\Uzeir\restore_partition_logs\` (`verify_dups.
 Scripts in `C:\Users\Uzeir\restore_partition_logs\`: `phase1.ps1` (page file + hibernation off, saves `settings_before.json`), then restart, then **`phase2.ps1`** elevated:
 `Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\Users\Uzeir\restore_partition_logs\phase2.ps1'`
 It runs `shrink.ps1` and restores the settings. Read `shrink.log` and `phase2.log`, then restart once more. Until `phase2.log` shows `restore_verdict=PASS`, the page file is off: keep heavy apps closed.
+
+### 2026-12-30 08:27 — Phase A DONE: C: shrunk by 30 GB
+- `shrink.log`: `shrunk_by=32212254720 unallocated=32212254720 free_on_C=94519963648`, `verdict=PASS`. EFI, Reserved and Recovery are unchanged in the log.
+- `phase2.log`: `restored: auto=True hiberboot=0`, `restore_verdict=PASS`. The page file returns at the next Windows restart; Fast Startup stays off.
+- The free 30 GB block sits **between C: and the Recovery partition**, not at the end of the disk as B1 says. Phase B: use that block (offset 478687526912, size 32212254720).
+- Next: restart Windows once, eject the USB stick properly, boot Ubuntu, run Phase B (`restore partition`, Route A).
