@@ -7,9 +7,10 @@
   "Drag Item": "#b-itemdrag", "Palette": "#b-palette", "Delete": "#b-del", "Move": "#b-move", "Wall": "#b-wall", "Save": "#b-save", "Open": "#b-open", "Fit": "#b-fit", "Help": "#m-help",
   "the red and blue pill": "#m-pill",
   "Window": "#rl [data-id=\"architecture/build/window\"]", "Door": "#rl [data-id=\"architecture/build/door\"]",
+  "Component": "#rl [data-drop=\"Build/Component\"]", "Place a Component": "#rl-menu [data-id=\"architecture/build/component/place-a-component\"]",
   "Keep it on this computer": "#keep-line [data-keep]",
   "Close": "#keep-card [data-close]"
  },
- "places": { "the whole page": null, "the card": "#first-step", "the tools": "#bar", "the tabs": "#rl", "the keep card": "#keep-card", "the palette": "#palette-panel", "the parts list": "#bonsai-outliner" },
+ "places": { "the whole page": null, "the card": "#first-step", "the tools": "#bar", "the tabs": "#rl", "the keep card": "#keep-card", "the palette": "#palette-panel", "the parts list": "#bonsai-outliner", "the project browser": "#bonsai-outliner", "the component menu": "#rl-menu" },
  "refused_words": ["not yet", "cannot", "can't", "missing", "coming soon", "later version", "revit"]
 }
