@@ -23,13 +23,13 @@ The card goes and the house is yours to change. Nothing you do can harm it: ever
 
 ### Step 3 — Only if the house is not there: open it by hand
 
-If you have worked here before, the page opens where you left off. Then click the **folder** button (**📂 Open**) on the right edge and choose **Duplex · wall-bearing**.
+If you have worked here before, the page opens where you left off. Then click **File** (the folder) at the right edge, **📂 Open** in it, and choose **Duplex · wall-bearing**.
 
-![The Open list, with the folder button highlighted on the right](img/modeller/first-steps-step2-open-panel.png)
+![The Open list, with the Open button highlighted on the right](img/modeller/first-steps-step2-open-panel.png)
 
 ### Step 4 — Click Fit
 
-Click the **square-corners** button (**Fit**), or press **F**. The whole house is now centred in view
+Press **F**, or click **View** (the eye) at the right edge and **Fit** in it. The whole house is now centred in view
 (all 196 elements on screen).
 
 ![After Fit: the whole Duplex centred on the grid](img/modeller/first-steps-step4-fit.png)
@@ -47,7 +47,7 @@ at the bottom-left says `selected feature #…`. Exactly one thing is selected.
 
 ### Step 6 — Click the Move button
 
-Click the **four-arrow** button (**Move**). Three coloured arrows and a yellow ring appear on the wall.
+Click **Change** (the pencil) at the right edge, then the **four arrows** (**Move**). Three coloured arrows and a yellow ring appear on the wall.
 The **red arrow** moves it sideways (X).
 
 ![The Move handles on the selected wall: red X arrow, green, blue, and the yellow ring](img/modeller/first-steps-step6-move-gizmo.png)
@@ -70,9 +70,9 @@ Press **Ctrl + Z**. The wall jumps back to exactly where it was and the status l
 
 ### Step 9 — Click Save
 
-Click the **floppy-disk** button at the top of the right-hand column (**Save**).
+Click **File** at the right edge, then the **floppy disk** (**Save**).
 
-![The Save button, top of the right-hand column](img/modeller/first-steps-step9-save-button.png)
+![The Save button, in the File group](img/modeller/first-steps-step9-save-button.png)
 
 The app checks the model for clashes, then writes a snapshot. After a few seconds the status line reads
 **`Saved — v0 (1 version)`**. (The snapshot was about 150 KB.)
@@ -125,7 +125,7 @@ Press **Ctrl + Z**. The line reads **`Δ 0 — edit undone (no quantity change)`
 
 ### 2.5 — See the same numbers in the Viewer
 
-Tap **Connect** in the Modeller, open the [Viewer](https://red1oon.github.io/bim-ootb/viewer/viewer.html?connect=1)
+Tap **Share ▸ Connect** in the Modeller, open the [Viewer](https://red1oon.github.io/bim-ootb/viewer/viewer.html?connect=1)
 in another tab, switch on **hover name** (press `'`) and rest the pointer on the same wall. The Viewer shows the
 **identical** line — the same code computes it on both sides (the test compares the text byte for byte):
 
@@ -204,7 +204,7 @@ Click the **▶** on the **PLB** row. After a few seconds the fixtures are place
 status line reads **`PLB — 18 placed across 6/21 spaces · 22 nn-chains`**. Measured on the live site: **18 fixtures**, **22 pipe
 runs** all drawn, **22** written to the signed history, 5 bend fittings, one history step **"Walk PLB (45)"**, and the
 building itself untouched (196 elements before, 196 after). The pipes sit inside the solid building, so press **X-ray**
-(the pill in the right-hand rail, or the **X** key): the structure goes glass and the plumbing shows.
+(in **View** at the right edge, or the **X** key): the structure goes glass and the plumbing shows.
 
 ![The Duplex after the PLB walk and X-ray: fixtures and pipe runs inside the building](img/modeller/first-steps-mep3-walk-done.png)
 
@@ -261,14 +261,14 @@ when a bay passes the limit. Walked step by step on **HospitalGarage**, a concre
 
 ### 4.1 — Open HospitalGarage
 
-Open the Modeller, click the folder (Open) and click **HospitalGarage** (as in Part 1). The Modeller reads the material from the building's own
+Open the Modeller, click **File ▸ Open** and click **HospitalGarage** (as in Part 1). The Modeller reads the material from the building's own
 beam names: concrete, RC (166 of its 195 beams).
 
 ![HospitalGarage opened](img/modeller/first-steps-span1-open.png)
 
 ### 4.2 — Click Move Grid and grab a gridline
 
-Click **Move Grid**. The building's own column lines appear as the grid (17 × 29 lines). Press on a gridline between two columns, here line 8,
+Click **Change ▸ Move Grid**. The building's own column lines appear as the grid (17 × 29 lines). Press on a gridline between two columns, here line 8,
 and keep the button down.
 
 ![A gridline grabbed](img/modeller/first-steps-span2-grab.png)
