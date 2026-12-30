@@ -18,7 +18,7 @@ tools hold no knowledge of the code themselves: an answer is a row, or a named r
 
 | Part | File (bim-ootb) | Job |
 |---|---|---|
-| The generator | `scripts/gen_code_dict.js` | parses the three apps and writes the dictionary |
+| The generator | `scripts/gen_code_dict.js` | parses the three apps and the shared folder `common/`, and writes the dictionary |
 | The field index | `scripts/gen_app_surface.js` | every write and read of the shared object `APP` / `A` |
 | The dictionary | `~/.cache/bim_code_facts/code_facts.db`, or the file named in `$CODE_FACTS_DICT` | generated on your machine, never committed |
 | The query class | `devtools/code-facts/query.js` | a read-only port of iDempiere's `org.compiere.model.Query`; it builds `SELECT`s only |
@@ -41,7 +41,7 @@ when it reads a statement. The coded columns are explained in [§3](#3-the-coded
 
 | Table | One row per | Columns you will ask most |
 |---|---|---|
-| `CF_App` | app | `Name` (viewer, modeller, erp) |
+| `CF_App` | app | `Name` (viewer, modeller, erp, and common: the shared folder `common/`, read as a fourth app) |
 | `CF_Module` | code file | `Name` / `File`, `App`, `IsInManifest`, `LoadMode`, `Owner`, `DepsCount` |
 | `CF_Function` | named function | `Name`, `Line`, `CF_Module_ID` |
 | `CF_Table` | table any statement names | `Name`, `Apps`, `Kind`, `Source`, `Columns`, `Readers`, `Writers` |
@@ -52,6 +52,14 @@ when it reads a statement. The coded columns are explained in [§3](#3-the-coded
 | `CF_Global` / `CF_GlobalUse` | module a file publishes (`Bonsai`, `ModelTrade` …) / place another file uses it | `GlobalName`, `Member`, `Mode` (`C` calls, `R` reads, `W` sets), `File`, `Line`, `FunctionName` |
 | `CF_DataName` | place where a property-set or property NAME stands as a literal in a data role | `Name`, `Kind` (`pset`, `prop`), `Of`, `Role` (`WRITE`, `READ`, `KEEP`, `DROP`, `TEST`), `File`, `Line`, `FunctionName`, `Certainty`, `Form`. Ask it with `q @pset-flow <name>` |
 | `CF_Witness` / `CF_WitnessProof` | a witness / a file it proves | `WitnessFile`, `File`, `Rules`, `Strength` (`PROVES`: its header says so; `NAMES`: its text names the file in a string). The last verdict is not stored: `code-facts q @proofs-of <file>` reads it live |
+| `CF_WitnessName` | place where an app file's header cites a witness name (`W-GRID-DRAG`) | `Name`, `CitedIn`, `CitedLine`, `ResolvesTo` (the witness whose own header declares that name; empty: none in this repository) |
+| `CF_TestNeed` | file a test requires or reads that is not in the tree | `TestFile`, `Line`, `Kind` (`REQUIRE`, `READ`), `Needs`, `IsInTry`. Only paths the text fixes are judged; the build's `§CODE_DICT_UNPROVEN` line counts the rest as `not_judged` |
+| `CF_Answer` | producer of a fact | `Fact`, `Role`, `File`, `Line`, `FunctionName`, `Note`, `Source` (`tag`: the comment above the function says so; `row`: only the fact's line names it) |
+| `CF_Fact` / `CF_FactData` | fact / column that carries it | `Name`, `Means`, `Owner`, `Status` (`owner`, `owner undecided`, `second owner`, `no line`), `ProducerCount`, `DerivesCount` / `TableName`, `ColumnName`, `WhereText`, `Means`, `Was` |
+| `CF_Says` | file header, or comment standing directly above a named function | `File`, `Line`, `FunctionName`, `FunctionLine`, `Kind` (`file`, `function`), `Text` (the whole comment as one line). What `code-facts about` searches for its rows `says` |
+| `CF_Port` | place where a comment cites a legacy Java class with a line | `JavaClass`, `JavaLine`, `JavaEndLine`, `JavaPath`, `File`, `Line`, `FunctionName`, `Tie` (`above`: the comment stands above the function · `beside` · `in` · empty: a file header) |
+| `CF_EngineLiteral` | table name the ERP's window engine compares or lists | `File`, `Line`, `TableName`, `Shape` (`===`, `case`, `array`, `object-key` …), `Class` (`legacy_hardcode`, `ours`, `uncited`), `Citation` |
+| `CF_Concept` | row of a lane's `concepts.json`: a concept at one stage | `Concept`, `StageSeq`, `StageName`, `Kind` (`table`, `symbol`, `witness`, `none` …), `ItemName`, `WhereFile`, `Note`, `Source` (the JSON file) |
 | `CF_Touch` (a view) | anything a function touches | `What` (`table`, `field`, `tag`, `module`), `Name`, `Mode`, `File`, `Line`, `FunctionName`, `App` |
 | `CF_FunctionKind` (a view) | function that touches something | `Kind`, `WritesTables`, `ReadsTables`, `SetsFields`, `ReadsFields`, `Tags`, `Modules` |
 | `CF_Meta` | fact about this build | `head` (the commit it was built from), `generated`, `stats`, `refs` |
@@ -61,35 +69,44 @@ when it reads a statement. The coded columns are explained in [§3](#3-the-coded
 `Readers` and `Writers` on `CF_Table` count places; `Writers` includes the `DDL` places. `Source` says where the table's shape was read from:
 `db:<file>` (a real database), `code:<file:line>` (the code creates it), or that no schema here has it.
 
-**Every column** (read from the built database; rows measured 2026-12-22, the three apps):
+**Every column** (read from the built database; rows measured 2026-12-30, the four apps):
 
 | Table | Rows | Columns, in order |
 |---|---|---|
-| `CF_App` | 3 | `CF_App_ID`, `Name` |
-| `CF_Module` | 961 | `CF_Module_ID`, `CF_App_ID`, `Name`, `App`, `File`, `IsInManifest`, `LoadMode`, `Owner`, `DepsCount` |
-| `CF_Function` | 21,159 | `CF_Function_ID`, `CF_Module_ID`, `Name`, `Line`, `EndLine` |
-| `CF_Table` | 453 | `CF_Table_ID`, `Name`, `TableName`, `Apps`, `Source`, `Kind`, `Columns`, `Readers`, `Writers` |
-| `CF_TableAccess` | 5,513 | `CF_TableAccess_ID`, `CF_App_ID`, `CF_Table_ID`, `CF_Module_ID`, `CF_Function_ID`, `Name`, `Module`, `FunctionName`, `FunctionLine`, `TableName`, `Mode`, `File`, `Line`, `DbHandle`, `Certainty`, `Why`, `SqlText` |
-| `CF_ModuleTable` | 2,847 | `CF_ModuleTable_ID`, `CF_Module_ID`, `CF_Table_ID`, `Name`, `Mode`, `Sites` |
-| `CF_Field` | 2,039 | `CF_Field_ID`, `Name`, `Apps`, `Kind`, `Writers`, `Readers` |
-| `CF_FieldAccess` | 19,400 | `CF_FieldAccess_ID`, `CF_Field_ID`, `CF_Module_ID`, `Name`, `FieldName`, `Mode`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Certainty` |
-| `CF_Tag` | 4,734 | `CF_Tag_ID`, `Name`, `Apps`, `Sites` |
-| `CF_TagSite` | 8,559 | `CF_TagSite_ID`, `CF_Tag_ID`, `CF_Module_ID`, `Name`, `TagName`, `File`, `Line`, `FunctionName`, `FunctionLine` |
-| `CF_Global` | 438 | `CF_Global_ID`, `Name`, `PublishedBy`, `Publishers`, `Apps`, `Uses` |
-| `CF_GlobalUse` | 4,193 | `CF_GlobalUse_ID`, `CF_Global_ID`, `CF_Module_ID`, `Name`, `GlobalName`, `Member`, `Mode`, `Via`, `File`, `Line`, `FunctionName`, `FunctionLine` |
-| `CF_Step` | 232,467 | `CF_Step_ID`, `CF_Function_ID`, `CF_Module_ID`, `Name`, `File`, `FunctionName`, `FunctionLine`, `Seq`, `Depth`, `Line`, `EndLine`, `Kind`, `Step`, `Calls`, `Touches` |
-| `CF_Call` | 46,112 | `CF_Call_ID`, `CF_Function_ID`, `CF_Module_ID`, `Name`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Callee`, `How`, `Certainty`, `TargetFile`, `TargetFunction`, `TargetLine` |
-| `CF_DataName` | 31 | `CF_DataName_ID`, `CF_Module_ID`, `Name`, `Kind`, `Of`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Role`, `Certainty`, `Form`, `Gate`, `Stmt`, `TableName` |
-| `CF_Witness` | 1,923 | `CF_Witness_ID`, `Name`, `App`, `ProvesLines`, `InFastTier` |
-| `CF_WitnessProof` | 3,330 | `CF_WitnessProof_ID`, `CF_Witness_ID`, `CF_Module_ID`, `Name`, `WitnessFile`, `File`, `Rules`, `Strength` |
+| `CF_App` | 4 | `CF_App_ID`, `Name` |
+| `CF_Module` | 1,086 | `CF_Module_ID`, `CF_App_ID`, `Name`, `App`, `File`, `IsInManifest`, `LoadMode`, `Owner`, `DepsCount`, `LoadedBy` |
+| `CF_Function` | 23,939 | `CF_Function_ID`, `CF_Module_ID`, `Name`, `Line`, `EndLine` |
+| `CF_Table` | 489 | `CF_Table_ID`, `Name`, `TableName`, `Apps`, `Source`, `Kind`, `Columns`, `Readers`, `Writers` |
+| `CF_TableAccess` | 6,303 | `CF_TableAccess_ID`, `CF_App_ID`, `CF_Table_ID`, `CF_Module_ID`, `CF_Function_ID`, `Name`, `Module`, `FunctionName`, `FunctionLine`, `TableName`, `Mode`, `File`, `Line`, `DbHandle`, `Certainty`, `Why`, `SqlText` |
+| `CF_ModuleTable` | 3,160 | `CF_ModuleTable_ID`, `CF_Module_ID`, `CF_Table_ID`, `Name`, `Mode`, `Sites` |
+| `CF_Field` | 2,051 | `CF_Field_ID`, `Name`, `Apps`, `Kind`, `Writers`, `Readers` |
+| `CF_FieldAccess` | 19,765 | `CF_FieldAccess_ID`, `CF_Field_ID`, `CF_Module_ID`, `Name`, `FieldName`, `Mode`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Certainty` |
+| `CF_Tag` | 4,916 | `CF_Tag_ID`, `Name`, `Apps`, `Sites` |
+| `CF_TagSite` | 8,859 | `CF_TagSite_ID`, `CF_Tag_ID`, `CF_Module_ID`, `Name`, `TagName`, `File`, `Line`, `FunctionName`, `FunctionLine` |
+| `CF_Global` | 493 | `CF_Global_ID`, `Name`, `PublishedBy`, `Publishers`, `Apps`, `Uses` |
+| `CF_GlobalUse` | 2,933 | `CF_GlobalUse_ID`, `CF_Global_ID`, `CF_Module_ID`, `Name`, `GlobalName`, `Member`, `Mode`, `Via`, `File`, `Line`, `FunctionName`, `FunctionLine` |
+| `CF_Step` | 258,109 | `CF_Step_ID`, `CF_Function_ID`, `CF_Module_ID`, `Name`, `File`, `FunctionName`, `FunctionLine`, `Seq`, `Depth`, `Line`, `EndLine`, `Kind`, `Step`, `Calls`, `Touches` |
+| `CF_Call` | 52,832 | `CF_Call_ID`, `CF_Function_ID`, `CF_Module_ID`, `Name`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Callee`, `How`, `Certainty`, `TargetFile`, `TargetFunction`, `TargetLine` |
+| `CF_DataName` | 36 | `CF_DataName_ID`, `CF_Module_ID`, `Name`, `Kind`, `Of`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Role`, `Certainty`, `Form`, `Gate`, `Stmt`, `TableName` |
+| `CF_Witness` | 2,034 | `CF_Witness_ID`, `Name`, `App`, `ProvesLines`, `InFastTier` |
+| `CF_WitnessProof` | 4,009 | `CF_WitnessProof_ID`, `CF_Witness_ID`, `CF_Module_ID`, `Name`, `WitnessFile`, `File`, `Rules`, `Strength` |
+| `CF_EngineLiteral` | 109 | `CF_EngineLiteral_ID`, `CF_Module_ID`, `Name`, `File`, `Line`, `TableName`, `Shape`, `Class`, `Citation` |
+| `CF_Answer` | 24 | `CF_Answer_ID`, `CF_Module_ID`, `Name`, `Fact`, `Role`, `Note`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Source` |
+| `CF_Fact` | 15 | `CF_Fact_ID`, `Name`, `App`, `Means`, `Owner`, `Status`, `ProducerCount`, `DerivesCount`, `Spec` |
+| `CF_FactData` | 3 | `CF_FactData_ID`, `CF_Fact_ID`, `Name`, `Fact`, `TableName`, `ColumnName`, `WhereText`, `Means`, `Was`, `Owner`, `ProducerCount` |
+| `CF_WitnessName` | 765 | `CF_WitnessName_ID`, `CF_Module_ID`, `CF_Witness_ID`, `Name`, `CitedIn`, `CitedLine`, `ResolvesTo` |
+| `CF_TestNeed` | 116 | `CF_TestNeed_ID`, `Name`, `TestFile`, `Line`, `Kind`, `Needs`, `IsInTry` |
+| `CF_Port` | 717 | `CF_Port_ID`, `CF_Module_ID`, `Name`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Tie`, `JavaClass`, `JavaLine`, `JavaEndLine`, `JavaPath` |
+| `CF_Says` | 8,866 | `CF_Says_ID`, `CF_Module_ID`, `Name`, `File`, `Line`, `FunctionName`, `FunctionLine`, `Kind`, `Text` |
+| `CF_Concept` | 31 | `CF_Concept_ID`, `CF_Module_ID`, `Name`, `Concept`, `StageSeq`, `StageName`, `Kind`, `ItemName`, `WhereFile`, `Note`, `Source` |
 | `CF_Meta` | 5 | `Name`, `Value` |
-| `CF_Touch` | 37,614 | `What`, `Name`, `Mode`, `File`, `Line`, `FunctionName`, `FunctionLine`, `App` |
-| `CF_FunctionKind` | 6,265 | `File`, `FunctionName`, `FunctionLine`, `App`, `WritesTables`, `ReadsTables`, `SetsFields`, `ReadsFields`, `Tags`, `Modules`, `Kind` |
+| `CF_Touch` | 37,802 | `What`, `Name`, `Mode`, `File`, `Line`, `FunctionName`, `FunctionLine`, `App` |
+| `CF_FunctionKind` | 6,688 | `File`, `FunctionName`, `FunctionLine`, `App`, `WritesTables`, `ReadsTables`, `SetsFields`, `ReadsFields`, `Tags`, `Modules`, `Kind` |
 
 `CF_Touch` and `CF_FunctionKind` are views: they hold no rows of their own. `CF_Touch` joins four tables (`CF_TableAccess`, `CF_FieldAccess`, `CF_TagSite`,
 `CF_GlobalUse`), and `CF_FunctionKind` counts it per function. A column ending in `_ID` is a key, named the iDempiere way: `CF_Module_ID` points at
 `CF_Module`. `FunctionLine` tells two functions of one name in a file apart. Code outside every named function has the function name `(top level)`.
-`CF_Table` holds the 442 tables plus 11 stand-in rows: names built at run time, and `(none)` for statements that name no table.
+`CF_Table` holds the 429 tables plus 60 stand-in rows: names built at run time, and `(none)` for statements that name no table.
 
 ---
 
@@ -152,6 +169,30 @@ A coded value is written by the generator, never by hand. This table covers stat
 | `CF_FieldAccess` | 18,025 | `PROBABLE` 1,346 · `TEXT` 29 |
 | `CF_Call` | 43,947 | `PROBABLE` 982 · `AMBIGUOUS` 1,183 |
 | `CF_DataName` | 22 | `PARTIAL` 9 |
+
+**`Role` in `CF_Answer`.** `owner`: the one implementation others should call. `asks`: takes the owner's answer and uses its own rule only when the
+owner has none. `states`: holds the value the source file states. `derives`: computes the fact on its own; the note says why it cannot ask the owner.
+`listed`: named by the fact's line, no tag in the code. The ratchet `facts_derived_independently` counts the `derives` tags; it is reported, not gating.
+
+**The tag.** `@answers {role} <fact>[ — <note>]`, on one line of a `/** … */` block that directly precedes a named function. The fact is plain
+lower-case words, the same in every tag. The tag is read from the parser's comment list, so one inside a string is no tag. A tag that cannot be read
+(unknown role, no function below it) is printed with its reason (`§CODE_DICT_ANSWERS_BAD`), never dropped.
+
+**What `CF_Says` reads, and what it leaves.** A file's header is its first comment that is not a licence line, with the comment lines directly under
+it (six lines at most). A function's comment is the block that ends on the line above the function (or a comment at the end of a one-line
+function): the same tie rule as `CF_Port`'s `above` and `beside`, one implementation (`scripts/lib/ports.js` `ties`). A comment in the middle of a
+function, one with a blank line under it, and one beside a plain variable are not read. A comment inside a string is not a comment: the parser says so.
+
+**`layer`, and `Class` in `CF_EngineLiteral`.** The engine is whatever `erp/modules.json` declares `"layer": "engine"`; a page declares it on its
+`inline` rows, and then all its inline scripts are read. `layer` is one of `engine`, `model`, `callout`, `process`, `overlay`, `plugin`, `dev`: what the
+file IS. A row without it is counted (`layer_undeclared=`), never refused. A literal is a row when it equals a table name of the started ERP's
+dictionary and is compared (`===`, `==`, `!==`, `!=`, `case`) or listed (two or more in an array, or as keys of one object). `Class` is
+`legacy_hardcode` when the line carries `// LEGACY: <Class>.java:<line>`, `ours` when it carries `// OURS: <why>`, else `uncited`.
+
+**A concept file.** Any tracked file named `concepts.json` of the shape `{stages: {n: name}, rows: [{concept, stage, kind, name, where, note}]}` is
+read: a file declares itself by its name and shape, and no lane's path is written into the tool. A row without `concept`, `stage`, `kind` or `name`
+is printed (`§CODE_DICT_CONCEPTS_BAD`), never dropped; a row of kind `none` says that a stage has nothing for the concept and needs no name. A
+table row's writers are not copied into `CF_Concept`: `q @concept` and `q @concepts-of` join `CF_TableAccess` when asked.
 
 ---
 
@@ -229,10 +270,14 @@ that way, on purpose).
 
 | You do | What happens |
 |---|---|
-| a new file writes a declared table | `contract` fails and prints the file and the table. So does CI, for each of the three apps |
+| a new file writes a declared table | `contract` fails and prints the file and the table. So does CI, for each of the three apps and for `common/` |
 | `code-facts advise <file> --fix`, or the editor's quick fix | the file is added to that table's line |
 | `code-facts dict --declare` | every missing line and owner is added. It never removes one: a person removes |
 | an owner no longer writes the table | it is listed as `stale`; that alone does not fail. An owner file that no longer exists does |
+
+**One line per fact**, in the same file, judged by the same function:
+`{"question":"answers storey floor level","means":"…","owner":"<file> <function>","owners":["<file>", …],"data":[{"column":"<table>.<column>","where":"…","means":"…","was":[{"until":"…","means":"…"}]}],"spec":"…"}`.
+A tagged function in a file that is not on the line fails, and so does a second `{owner}`. A fact with no owner yet is listed as "owner undecided"; that does not fail.
 
 Several declared writers on one table are allowed. Only an undeclared one is red. The witness is `scripts/tests/witness_table_contract.js` (W-TABLE-CONTRACT); the
 editor's warning calls the same function, so the two cannot disagree.
@@ -259,18 +304,31 @@ A verdict is `SAME`, `BETTER` or `WORSE`. A command that prints no number is a F
 
 **The gated ones** say how much of the code the dictionary can read:
 
-| Ratchet | Counts | Baseline |
+| Ratchet | Counts | Baseline (2026-12-30) |
 |---|---|---|
-| `app_surface_phantom` | fields of the shared object read somewhere, set nowhere | 137, down |
+| `app_surface_phantom` | fields of the shared object read somewhere, set nowhere | 133, down |
 | `app_surface_untied` | files whose `A` / `APP` the parse cannot tie to the shared object | 0, down |
 | `code_dict_parse_errors` | app files the dictionary cannot parse | 0, down |
-| `code_dict_dynamic` | statements whose table name is built at run time | 360, down |
-| `code_dict_handles` | distinct database handle names that SQL is called through | 245, down |
-| `code_dict_calls_ambiguous` | calls that land on more than one function | 385, down |
+| `code_dict_dynamic` | statements whose table name is built at run time | 431, down |
+| `code_dict_handles` | distinct database handle names that SQL is called through | 257, down |
+| `hand_written_row_saves` | row saves of the Viewer and the Modeller written by hand, not through the dictionary save | 102, down |
+| `code_dict_calls_ambiguous` | calls that land on more than one function | 381, down |
 | `functions_outlined_pct` | named functions with an outline, in percent | 95.78, up (tolerance 0.5) |
 | `table_contract_undeclared` | table writers not declared | 0, down |
+| `erp_engine_table_literals` | table names compared or listed in the ERP window engine's files | 109, down |
+| `erp_engine_table_literals_uncited` | the same, on a line that carries neither `// LEGACY:` nor `// OURS:` | 109, down |
 
-The others (start-up bytes, memory, file length, vendored copies, the hand-written row saves of the Viewer and the Modeller: 200, down …) are measured locally and
+**The window engine names no table** (the AD-layer law as two numbers; both gate): `erp_engine_table_literals` and
+`erp_engine_table_literals_uncited` may only fall. Adding a table name to a file of layer `engine` fails CI and names the line
+(`code-facts q @engine-literals [<file>]` lists them). To classify a line that must stay, write `// LEGACY: <Class>.java:<line>` or `// OURS: <why>` on
+the same line as the name. Where nothing can be judged the build prints `NOT_JUDGED` and the ratchet fails; it never reads 0.
+
+**Two counts of names that prove nothing** (reported, not gating): `witness_names_unresolved` (a witness name cited in a file's header that no
+witness here declares; one that lives in another repository counts too) and `tests_that_cannot_start` (a test that requires or reads a file that is
+not in the tree). `code-facts q @unproven --limit 0` lists both. To lower the first, write the name at the head of the witness that proves the file,
+or take it out of the file's header; to lower the second, point the test at the file's new place, or delete the test.
+
+The others (start-up bytes, memory, file length, vendored copies …) are measured locally and
 do not stop a pull request. All of them on one page:
 `code-facts ratchet --scorecard` ([Developer Guide §9.2](DeveloperGuide.md#92-changes-that-break-speed-or-memory)). What to do about a WORSE:
 [JASAD Developer Guide §5.4](JASADDeveloperGuide.md#54-when-the-gate-says-worse).
@@ -367,11 +425,21 @@ without `_ID` (`MLookupFactory.java:812-823`), and only when the dictionary has 
 | Rows a plugin stages in a browser session | not in the app's own answer: save the tenant and ask it with `--ad <file>` |
 | `@unported` counts against the dictionary alone | a class that legacy's own jars lack is counted too (legacy refuses it as well); the summary row says "the dictionary names" |
 | `@code-of-window`'s Reads and Writes are statements that NAME the table | the ERP's generic engine writes most tables by a name built at run time: those are `DYNAMIC` rows, not counted on a table |
-| Inside VS Code | not yet: a saved question that names `AD` says "ask it in a terminal" (roadmap V2 brings the hover and the completion) |
+| Inside VS Code | the hover, the completion and F12 on a column in a SQL string ask it (below); a saved question that names `AD` still says "ask it in a terminal" |
 | `devtools/code-facts/tests/witness_cf_query.js` run with `CODE_FACTS_DICT` set | its `dict --app viewer` case writes that file: run it without the variable (it keeps its own temporary folder) |
 
 The witness is `devtools/code-facts/tests/witness_ad_ref.js` (W-AD-REF): every list, table, table-direct and search column against hand
 SQL; the staged rows; `@unported` against the engine's own count (`erp/ad_callout.js` `coverageScan`); two red controls.
+
+**In the editor.** `devtools/code-facts/ad_editor.js` finds the place with the parser (the string, its `+` pieces, the statement's scopes and
+aliases). The add-on cannot start the kernel (it has no dependencies), so it asks `code-facts ad <Table>[.<Column>] --json` in a child process and
+keeps each answer per table and column until the window is reloaded. `codeFacts.adDatabase` (or `CODE_FACTS_AD`) asks a saved tenant file.
+Limits: a hover never waits, so the dictionary part of a table or column appears from the second hover; completion and F12 wait, up to 60
+seconds, and a child that never answers is killed and said; two children at most, the latest hover first; a file that does not parse offers
+nothing; values are offered after `=`, `<>` and `!=` only, not inside `IN (…)`; outside SQL strings nothing is shown. The witness is
+`devtools/code-facts/tests/witness_ad_editor.js` (W-AD-EDITOR): 40 real places against hand SQL, the add-on against the verb, a staged table
+seen with nothing rebuilt, and "never waits" with its red control. It prints INCONCLUSIVE, not FAIL, when the Code Dictionary is older than
+the tree: completion refuses a stale dictionary by design.
 
 ---
 
