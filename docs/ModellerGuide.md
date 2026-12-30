@@ -150,6 +150,17 @@ canvas shows, especially on a large building.
 - The tree stays responsive on large buildings — rows render only as you scroll near them, so opening a
   building with thousands of elements doesn't stall the panel.
 
+### With the ribbon on: change what you select
+
+Click a part. The tab **Modify | Walls** (or Doors, Floors, Furniture …) opens by itself, with **Move**, **Rotate**, **Copy**, **Scale** and **Delete**. Click on nothing, or press **Esc**, and the tab you had comes back.
+
+- **A size:** the boxes at the bottom left hold the part's sizes in metres. Type a new one, press **Enter**. This works with the ribbon off too.
+- **Move:** click **Move**, a start point, an end point. Or, after the start point, point the way, type the distance, **Enter**. Hold **Shift** to keep to one direction.
+- **Rotate:** click **Rotate**, type the angle, **Enter**.
+- **Take it back:** **Ctrl + Z**, one press for one change.
+
+A grey command is one the Modeller does not have; rest the pointer on it and it says what to use instead. The Modeller's own tools stand in the box at the foot of the left column, by group.
+
 ### With the ribbon on: the Project Browser
 
 Press the red and blue pill and the same panel becomes the **Project Browser**, in the order a Revit user looks for things:
