@@ -16,6 +16,7 @@ def grab(t, f=B): return Image.open(io.BytesIO(subprocess.run(['ffmpeg', '-nostd
 def ocr(im, psm=7): b = io.BytesIO(); im.save(b, 'png'); return ' '.join(subprocess.run(['tesseract', '-', '-', '--psm', str(psm)], input=b.getvalue(), capture_output=True).stdout.decode().split())
 sq = lambda s: re.sub(r'[il1|]', 'l', re.sub(r'[^a-z0-9|]', '', s.lower()))   # the reader takes i, l and 1 for each other
 def left(im, u):   # what the band says beyond the record of the 3 s before
+    if np.asarray(im.crop((195, 4, 1920, 92)).convert('L')).max() < 45: return ''   # nothing is drawn there: the reader makes letters out of plain dark
     s = sq(ocr(im.crop((195, 4, 1920, 92)).resize((3450, 176)))); E = [e for e in T['events'] if u - 3 <= e['t'] <= u + .05]
     for w in [sq(x) for x in ('press and pull', 'let go', 'click')] if any(e['k'] != 'key' for e in E) else []: s = s.replace(w, '', 1)
     for c in [''.join(sq(e['cap']) for e in E if e['k'] == 'key')] + [sq(e['cap']) for e in E if e['k'] == 'key']: s = s.replace(c, '', 1) if c else s

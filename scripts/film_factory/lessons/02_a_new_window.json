@@ -1,7 +1,7 @@
-{ "unit": 2, "slug": "a-new-window", "title": "A new window", "sub": "pick one from the library, click the wall, and the opening is cut",
+{ "unit": 2, "slug": "a-new-window", "title": "A new window", "sub": "pick it from the library, click the wall, and the opening is cut",
   "tip": "Click Window (or Door), pick one from the library, then click the wall it goes into. The opening is cut with it.",
   "outcome": "You can put a window or a door from the library into any wall, and take it out again.",
-  "address": "red1oon.github.io/bim-ootb/modeller", "open": "/modeller/", "visited": true,
+  "address": "red1oon.github.io/bim-ootb/modeller", "open": "/modeller/", "visited": true, "numbers": { "one": "plain" },
   "parts": { "the front door": "146596" },
   "cover": ["F: My house is a little dark on one side."],
   "steps": [
@@ -14,7 +14,9 @@
     { "say": ["F: Then one more, beside it."], "do": "choose", "in": "the palette", "row": "1830 x 0915mm", "expect": "§PALETTE pick .*\"1830 x 0915mm\"", "book": "Click the same window again.", "rest": 0.1 },
     { "do": "point", "at": [8.7, -9.9, 1.6], "check": { "is": "placed", "cls": "IfcWindow", "wide": 1.83, "near": [8.7, -9.9], "across": 0 }, "book": "Click the wall beside the first.", "see": "Two windows" },
     { "say": ["F: Hmm. That may be too much."], "do": "point", "at": [8.95, -9.9, 1.6], "check": { "is": "picked" }, "book": "Changed your mind? Click the window to pick it.", "see": "It is highlighted" },
-    { "say": ["M: Press Delete. The wall closes again."], "do": "key", "press": "Delete", "check": { "is": "taken", "across": 0 }, "book": "Press **Delete**.", "see": "The window is gone, and the wall is whole again" },
-    { "say": ["F: And a door?", "M: Just the same. Pick it, and click the wall."] },
-    { "do": "look", "at": "the house", "from": [24, -12, 11], "move": 2.4, "say": ["F: Light in the room, and I only clicked. Now, what shall I put inside?"] }
+    { "say": ["M: Then press Delete."], "do": "key", "press": "Delete", "check": { "is": "taken", "across": 0 }, "book": "Press **Delete**.", "see": "The window is gone, and the wall is whole again" },
+    { "do": "look", "at": "the front door", "from": [15, 0.5, 4.5], "aim": [0, 5, 0.9], "move": 1.4, "say": ["F: Gone, and the wall is whole again!"] },
+    { "say": ["F: And could I have a door there instead?", "M: Just the same. Pick it, and click the wall."], "do": "choose", "in": "the palette", "row": "0915 x 2134mm_Wood", "expect": "§PALETTE pick .*cls=IfcDoorType .*\"0915 x 2134mm_Wood\"", "book": "A door goes in the same way: click one under **Door types**." },
+    { "do": "point", "at": [8.7, -8.8, 1.1], "check": { "is": "placed", "cls": "IfcDoor", "wide": 0.92, "near": [8.7, -8.8], "across": 0 }, "book": "Click the wall.", "see": "The door stands on the floor, in its own opening", "rest": 0.8 },
+    { "do": "look", "at": "the house", "from": [24, -12, 11], "move": 2.4, "say": ["F: A window and a door, and I only clicked. Now, what shall I put inside?"] }
   ] }
