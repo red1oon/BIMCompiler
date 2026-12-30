@@ -1955,7 +1955,7 @@
   <span class="md-ellipsis">
     
   
-    JASAD hands-on: the developer tools in 43 steps
+    JASAD hands-on: the developer tools in 47 steps
   
 
     
@@ -3678,7 +3678,12 @@ O, P, R (but R4, R7b), T, V1 / V1b / V2 rows 1 to 4, X's J1 to J3, Y1 + Y3 are b
   of other lanes' app files: a row of <code>tests/known_red.json</code> now, with the values.
 - <strong>Guides realigned:</strong> the Quick Start's steps 30 to 38 were out of date (three apps, 19 saved questions, one shared dictionary); corrected, four steps
   added (44 to 47: ask first, the business dictionary, the column hover, run + gate); the two JASAD guides carry every tool above.
-  <strong>The docs are NOT published:</strong> the guides are on BIMCompiler master (#2243 → <code>ede267b7d</code>); the deploy waits for the owner's yes (asked at the close).</p>
+  <strong>The docs ARE published</strong> (owner 2026-12-30: <em>"yes"</em>): 2026-12-30 05:08 UTC, from master <code>919c99f56</code>, gh-pages <code>f9c6f39d8</code>; <code>§GUARD result=PASS</code>
+  live=1367 new=1367, canaries 200, both PDFs equal the checked ones. The guard first ABORTED on ONE page and its seven language copies,
+  <code>JASAD_PROMPT/index.html</code> 115,378 → 98,886 B: this file, cut short on purpose that day; published with <code>ALLOW_SHRINK=1 paths=…</code> naming the eight.
+  Fetched back: <code>/JASADQuickStart/</code> "in 47 steps" and step 44, <code>/JASADDeveloperGuide/</code> §4.6 and §5.7, <code>/JASADTechnicalGuide/</code> <code>CF_Says</code> and
+  <code>CF_Concept</code>, <code>/JASAD_ROADMAP/</code> letter W3, <code>/JASAD_PROMPT/</code> this block. <strong>One leftover:</strong> the Quick Start's menu and tab title said "43 steps"
+  (<code>mkdocs.yml</code>'s nav line; corrected on master with this line, it shows at the next publish).</p>
 <p><strong>▶ NEXT SESSION, in order</strong> (each a build spec in <code>prompts/JASAD_ROADMAP.md</code>; read that letter's STATUS first). Merges are bunched at the close.
 1. <strong>Check what the close left:</strong> bim-ootb #4445 MERGED (main <code>a8f2dd5ef</code>; all three CI jobs green on its head); BIMCompiler #2243 (the guides) MERGED, and the one that
    carries this line. BIMCompiler #2170 (the twenty-eighth session's hand-over, never merged) is CLOSED: its text is in the archive. On the owner's machine:
@@ -3692,7 +3697,7 @@ O, P, R (but R4, R7b), T, V1 / V1b / V2 rows 1 to 4, X's J1 to J3, Y1 + Y3 are b
    <code>§ABOUT_W … says_same=5/5 says_real=1/1 … verdict=PASS</code> · <code>§CODE_DICT_CONCEPTS_W files=1 concepts=3 rows=31 … verdict=PASS</code> ·
    <code>§JS_SYNTAX_W planted=5/5 real_files=1724 real_modules=2 real_failed=0 red=1/1 verdict=PASS</code>; and the two answers a person would ask for:
    <code>code-facts about floor hole</code> → <code>says hole modeller/stair_geom.js</code>, <code>says stairHoles modeller/bonsai_kernel.js</code>; <code>code-facts q @concept room</code> → 14 rows.
-2. <strong>For the owner (ask once each, his words decide):</strong> (a) the docs publish, if the line above says it is not done · (b) <strong>one prompt for typing</strong>
+2. <strong>For the owner (ask once each, his words decide):</strong> (a) done: the docs are published (above) · (b) <strong>one prompt for typing</strong>
    (the red1 shell forwards a word family to Code Facts, <code>code ad C_Order.DocStatus</code>; it changes the shell, shipped behaviour): asked 2026-12-24, not
    answered · (c) the roadmap's ⛔ list (G1 for <code>bump.js</code>, G3 a released add-on, G4, G5, K3) · (d) the films of 2026-12-24 are PROTOTYPES, not for upload
    until he says; <code>~/.cache/film_jasad_case</code> (306 MB) waits for his word to delete.
@@ -3776,8 +3781,10 @@ start-up bytes; T0b and <code>§JASAD</code> of <code>MODELLER_MASTER.md</code> 
   blocks the whole command. <code>&lt; /dev/null</code> on every <code>node</code> in a loop. bim-ootb's <code>logs/</code> ignores <code>*.log</code> only: add files by name, never
   <code>git add -A</code>. <code>code-facts ratchet --help</code> is not a help: it runs the whole measurement (about five minutes).
 - <em>CI and merges.</em> bim-ootb's bot turns auto-merge back on: hold a PR back as a DRAFT. Every push to an open BIMCompiler PR restarts
-  <code>system-is-real</code> (~10 min). The docs guard aborts on <code>glassbowl_data.db</code> (live but untracked): copy the live bytes in for the run
-  (<code>git show origin/gh-pages:glassbowl_data.db &gt; docs/glassbowl_data.db</code>), remove after.
+  <code>system-is-real</code> (~10 min). The docs deploy needs NO <code>glassbowl_data.db</code> copy any more (the file left gh-pages; on 2026-12-30 the old
+  recipe wrote an EMPTY file into <code>docs/</code> and the first dry run died on it). Publish from a docs-only sparse worktree of master: <code>/docs/</code>,
+  <code>/mkdocs.yml</code>, <code>/overrides/</code>, <code>/hooks/</code>, <code>/scripts/safe_gh_deploy.sh</code>, <code>/scripts/guide/</code>, the two prompt files; <code>DRY_RUN=1</code> first; the
+  live address follows the push by one to three minutes, so fetch back after that, not at once.
 - <em>The parity gate</em> runs the bridge witnesses that read the bumped tree plus the changed file's own witnesses (up to ~16 min); pass
   <code>--compiler-root</code> at a current bim-compiler.
 - <em>The installed add-on is a packed copy:</em> after a pull, <code>node devtools/vscode/pack.js --install</code>, then <em>Developer: Reload Window</em>.</p>
