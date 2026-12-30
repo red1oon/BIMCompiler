@@ -436,8 +436,18 @@ anything that is not a wall. On export it adds its own `IfcOpeningElement`, `Ifc
 ### Palette — draw and place with your own models' types
 *Adds nothing to the model by itself; drawing with a type writes the type (`GEOM_TYPE`) in the same gesture as its first element.*
 
-The types already in your models (wall, floor, ceiling and roof build-ups, doors, windows, furniture, column and beam sections) become a palette you draw and place with,
-in any model, offline too.
+**A library is there at the first click**, with no model opened: tap **Palette** and, under **Library**, pick a door, a window, a piece of furniture, or a wall, floor, ceiling or roof build-up.
+It holds 102 types taken from three sample buildings (Duplex, SampleHouse and Hospital): 21 doors, 8 windows, 32 pieces of furniture, 29 build-ups and 12 column and beam sections.
+
+- Doors and windows are listed open; click another heading, such as **Wall types (14)**, to open it.
+- Each row gives the size of its opening and the wall it was made for (`0.915 × 2.134 m · from a 0.123 m wall`): of two rows with one name, take the one nearest your wall's thickness.
+- **(other hand)** after a name is the mirror image of the row with the same name.
+- The library needs the network once, the first time you open it; after that it works with no network.
+
+![The Library on a new, empty model: the doors listed, and one of them placed in a wall with its opening cut](img/modeller/palette-library.png)
+
+**Your own models add to it.** The types already in them (wall, floor, ceiling and roof build-ups, doors, windows, furniture, column and beam sections) become a palette you draw and place with,
+in any model, offline too. They are listed first, under **Your types**.
 
 1. Open a model you have (**📂 Open**, a resident or your own `.ifc`).
 2. Tap **Palette** and then **Add this model's types**. The panel lists the model's types by kind (walls, slabs,
@@ -448,7 +458,7 @@ in any model, offline too.
 3. **Draw with a wall, floor, ceiling or roof type:** click its row. The matching tool turns on with that type and takes its thickness from it. For a wall type: The Wall tool turns on with that type; draw as usual. Each wall is
    as thick as its layers add up to, and the type remembers which model it came from.
 4. **Place a door or window:** click a door or window type row, then click a wall. The door goes in at that point with
-   its own real shape, and its opening is cut, in **one** step (one Ctrl+Z). **Esc** cancels.
+   its own real shape, at the height above the floor it had in the building it came from, and its opening is cut, in **one** step (one Ctrl+Z). **Esc** cancels.
 
 ![A palette door placed into a wall drawn with a palette wall type, on an empty model; the opening is cut](img/modeller/palette-door.png)
 
@@ -486,8 +496,9 @@ Measured on Duplex (2026-12-13, the film's recording run): **Add** took 27 types
 1 roof, 6 door, 6 window); four walls of *Basic Wall:Interior - Plumbing (152mm Stud)* came out 0.184 m, the sum of its
 three layers; the door *0762 x 2032mm* went into one of them in 22 ms.
 
-**Not yet:** **Add types from a file…** (bringing the types of a file you downloaded from **Find on…** into the palette) is specified, not built, so a downloaded file does not come back through the palette yet; a door or window cannot stand free of a wall; a type whose openings were never authored in the
-source model is greyed with the reason (on Duplex, one window type: `entry-no-opening`).
+**Not yet:** **Add types from a file…** (bringing the types of a file you downloaded from **Find on…** into the palette) is specified, not built, so a downloaded file does not come back through the palette yet; a door or window cannot stand free of a wall; a type with no opening to copy is
+greyed with the reason (`entry-no-opening`). Where a model names the wall but states no opening, the opening is measured from the hole in that wall; greyed are those with no such hole, or one that is not a clean rectangle
+(on Duplex, one roof window; on Hospital, its glass walls and window bands).
 
 ### Sketch → Extrude — a free-form solid (placeholder)
 *Commits `GEOM_EXTRUDE_POLY` (a real occt B-rep solid).*
@@ -1698,7 +1709,7 @@ The toolbar is a **⋯ pill rail** at the right edge: the rail starts open (**�
 | **Stair** | One straight flight between two levels: click its foot, then its direction; the steps are counted from the type's highest riser, and the floor above is opened (`GEOM_STAIR`, see [Stair](#stair-a-straight-flight-between-two-levels)) |
 | **Roof** | A pitched roof from any outline, an L, U or T too, with one pitch; click an edge for a gable (`GEOM_ROOF`) |
 | **Copy into wall** | Place a copy of the selected door/window into a wall you click, cutting its opening (see [Copy into wall](#copy-into-wall-a-door-or-window-with-its-own-opening)) |
-| **Palette** | Your own models' types: **Add this model's types**, then draw with a wall, floor or roof type, place doors, windows and furniture, or pick a column or beam section, offline too (see [Palette](#palette-draw-and-place-with-your-own-models-types)) |
+| **Palette** | A library of doors, windows, furniture and build-ups, and your own models' types (**Add this model's types**): draw with a wall, floor or roof type, place doors, windows and furniture, or pick a column or beam section, offline too (see [Palette](#palette-draw-and-place-with-your-own-models-types)) |
 | **Sketch** | Start a 2D sketch (a free-form placeholder solid) |
 | **Extrude** | Push a sketch profile into a solid (`GEOM_EXTRUDE_POLY`) |
 | **Axis** | Set the constraint intent the solver enforces on the sketch (Rect / Square / Circle) |
@@ -1738,7 +1749,7 @@ always a safe retreat.
 | **I want to "make an opening" but there's no Opening tool** | Opening is not a separate authoring tool — the real "cut a window/door" is the **Cut** tool (`GEOM_CUT`). | Select the wall, tap **Cut**. `GEOM_OPENING` is only a legacy sample primitive, never a user action. |
 | **Fillet won't pick an edge** | Fillet needs a **B-rep solid**; a seeded ARC insert has no worker edges to round. | Author a solid first (Sketch → Extrude), select it, then **Fillet** — its edges become pickable markers. |
 | **A wall I drew stands far below the building** | With "no level" chosen, new walls stand on height 0 of the model; some buildings' ground floor sits high above it (Hospital: about 165 m). | Pick the building's level in the **Level** list of the Wall tool first (see [Levels and corners](#levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls)); Ctrl+Z removes the wall. |
-| **A palette row is greyed** | The source model never authored that type's opening or real shape (the reason is on the row, e.g. `entry-no-opening`). | Pick another type of the same kind; nothing is guessed for a greyed one. |
+| **A palette row is greyed** | The source model has no opening to copy for that type, or no real shape (the reason is on the row, e.g. `entry-no-opening`). | Pick another type of the same kind; nothing is guessed for a greyed one. |
 | **"Update ready — tap to refresh" appears at the bottom** | A new version of the Modeller was released and is stored in your browser; the page you are on still runs the one it opened with. | Tap it when it suits you: the page reloads once and your model comes back from its saved history. The **✕** puts it off; nothing reloads by itself. A tab left open for days learns of a release when you come back to it. |
 | **An edit didn't land the way I expected** | Every edit is a signed op; nothing is silently applied. | Drag the **history scrubber** back one notch to undo it exactly, then retry. There is no separate undo buffer to drift out of sync. |
 
