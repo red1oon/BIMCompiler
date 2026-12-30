@@ -694,3 +694,22 @@ The builder stopped on its usage limit after its witness (`§LFB_VERDICT PASS pa
 - form, info window, workflow: title, labels, kinds of editor, buttons (text, tooltip, enabled), list headers, tabs.
 **Resources:** ONE browser in a scope with a memory cap, at most three pages in it, no graphics card; before each batch of 20 entries the free memory and the memory pressure are read, and the walk waits when less than 6 GB is free; under the pilot lock, never beside a press or a bridge run.
 **Then the comparison** `erp/tests/witness_lf_walk.js` (W-LF-WALK) opens the same entries on ours and prints, per kind and per part, `equal X of N`, then every difference. A value that depends on the data (a stored row's text) is listed apart from a difference of the screen. A row judged on nothing says INCONCLUSIVE. The differences are the work list; closing them is each its own slice in the generic layer.
+
+## §LF-WALK RESULT (2026-12-30; bim-ootb `lf/formfields-open`; logs in the main checkout `build/erp/logs_s14/`, the walk's own under `walk/`)
+**Legacy:** 604 of 604 entries accounted for: 594 recorded, 7 refused by legacy itself (six Swing-only forms "Failed to open …"; the Reference window with an SQL error on the pilot), 3 OS tasks never opened. GardenAdmin 539, System 65. Fixture `erp/tests/fixtures/legacy_walk.json`.
+**Ours beside it** (`erp/tests/witness_lf_walk.js`, 601 entries, `§LFWALK_VERDICT FAIL`: it is a work list; falsifiers label, missing, run each caught; differences `lfw_all.json`):
+
+| Part | equal | what differs |
+|---|---|---|
+| menu entries | 531 of 531, and 0 of 70 of Manufacturing Management | that module is a plugin on ours, not installed in the page measured |
+| window opens · toolbar in order · Find labels | 331 of 331 · 331 of 331 · 79 of 79 | nothing |
+| window: fields shown by both | 4,539 of 4,828 | 203 fields in 30 windows editable on ours, read-only on legacy (Task, Country, Document Type …: rows of the System tenant are the likely reason, NOT yet read in the source); 28 labels; 17 password fields shown as plain text in 14 windows |
+| window: Find dialog first | 319 of 331 | 12 windows ask first on legacy only |
+| same fields on the same record · detail tabs · form or grid first | 170 of 174 · 326 of 331 · 328 of 331 | the comparison stands on legacy's record in 174 of 281 windows; the other 107 judge only the fields both show |
+| process, report: a dialog first | 148 of 159 | **11 run on the click: no parameters, so `_openProcessNow` goes straight to `runProcess`; one of them executed ("Verify Document Types"), ten have no handler. Legacy shows the dialog and waits for OK** |
+| process dialog: parameter labels · help text · options · buttons | 593 of 625 · 1 of 148 · 148 of 564 · 148 of 590 | ours shows "Process · AD_Process 119 …" where legacy shows the help; no Run as Job, View Report, Print Format, Language, Summary; "Run" for OK |
+| info windows · workflows from the menu | 0 of 4 · 0 of 12 | the menu's click handler has no case for either (`idempiere.html:1960-1962`): nothing happens |
+| forms | 3 of 22 open | 19 say "Not available"; Import File Loader, Material Transactions, Matching open with other parts |
+
+**A fault of the recorder, repaired:** three pages signed in at once as a user with no stored preferences; legacy saved each preference three times and then refused System and SuperUser at the web sign-in (`UserPreference.java:157`, `firstOnly`), 13:44 to about 14:16. The 33 rows this lane had made were deleted by SQL on the pilot (copy: `walk/pilot_preference_rows_removed.json`). The recorder now signs in one page at a time; every other tool that opens the pilot in parallel must do the same.
+**Order proposed:** (1) the process dialog, one generic slice: dialog always first, help text, options, buttons (148 + 11 entries); (2) the read-only rows (read the source first); (3) menu cases for info windows and workflows; (4) password fields masked, Find first on the 12; (5) the 19 forms, core ones first (Payment Allocation, Payment Selection, Payment Print/Export).
