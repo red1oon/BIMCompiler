@@ -1739,6 +1739,7 @@ always a safe retreat.
 | **Fillet won't pick an edge** | Fillet needs a **B-rep solid**; a seeded ARC insert has no worker edges to round. | Author a solid first (Sketch → Extrude), select it, then **Fillet** — its edges become pickable markers. |
 | **A wall I drew stands far below the building** | With "no level" chosen, new walls stand on height 0 of the model; some buildings' ground floor sits high above it (Hospital: about 165 m). | Pick the building's level in the **Level** list of the Wall tool first (see [Levels and corners](#levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls)); Ctrl+Z removes the wall. |
 | **A palette row is greyed** | The source model never authored that type's opening or real shape (the reason is on the row, e.g. `entry-no-opening`). | Pick another type of the same kind; nothing is guessed for a greyed one. |
+| **"Update ready — tap to refresh" appears at the bottom** | A new version of the Modeller was released and is stored in your browser; the page you are on still runs the one it opened with. | Tap it when it suits you: the page reloads once and your model comes back from its saved history. The **✕** puts it off; nothing reloads by itself. A tab left open for days learns of a release when you come back to it. |
 | **An edit didn't land the way I expected** | Every edit is a signed op; nothing is silently applied. | Drag the **history scrubber** back one notch to undo it exactly, then retry. There is no separate undo buffer to drift out of sync. |
 
 ---
