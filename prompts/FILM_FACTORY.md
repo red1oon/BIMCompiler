@@ -1,5 +1,5 @@
 <!-- Copyright (c) 2025-2026 Redhuan D. Oon <red1org@gmail.com> · SPDX-License-Identifier: MIT -->
-# ⚠ DO NOT REMOVE — FILM FACTORY: one lesson file in, the test, the book page and the film out
+# ⚠ DO NOT REMOVE — FILM FACTORY: one lesson file in; the test, the online help page, the panel's tip and the film out
 
 ```
 SCOPE: how the Modeller course's films are made fast (lane of prompts/MODELLER_MASTER.md; the lessons = prompts/MODELLER_COURSE.md).
@@ -20,7 +20,7 @@ Owner, 2026-12-30 (verbatim): *"OK, thus craft the course on what we have withou
 So the time goes into writing a script and a cutter for each film, and into recuts. The factory removes the first and makes the second cheap.
 
 ## §1 The principle
-**A lesson is a list of steps. The same rows are the test, the book page and the film.** What the book says "you should see" is what the test asserts and what the film shows. No lesson holds code; a need the rows cannot say is added once to the engine, for all lessons.
+**A lesson is a list of steps. The same rows are the test, the online help page, the Help panel's quick tip and the film** (the last two added by the owner's flow, MODELLER_COURSE §1a)**.** What the book says "you should see" is what the test asserts and what the film shows. No lesson holds code; a need the rows cannot say is added once to the engine, for all lessons.
 
 ## §2 The lesson file — `scripts/film_factory/lessons/NN_name.json`
 ```
@@ -46,7 +46,8 @@ So the time goes into writing a script and a cutter for each film, and into recu
 | 3 take | the page shot picture by picture; the voice's length sets the holds | 3.3 s a MOVING picture; a held one is one shot |
 | 4 cut | ONE cutter: hand strip, page, words; the pointer, clicks and key sounds are drawn from the take's record | one route for all |
 | 5 check | ONE set of checks (§5) | |
-| 6 page | the book's exercise with its pictures, from the same rows | |
+| 6 page | the help page (and the book's exercise) with its pictures, and the panel's one-line `tip`, from the same rows | |
+| 7 hand over | a folder per film: the file, a title, a description with the page's link. The owner posts it; his link goes into `films.json`, which the pages and the panel read. No link = no film shown | |
 - **The picture budget:** at most 150 moving pictures a lesson (about 8 min), 12 a second doubled to 24. Motion is spent where it teaches: the outline under the hand, one turn of the camera at the end. The pointer moves in the cut, not in the page, so it costs nothing. The log says how many were used; over the budget the take is refused.
 - **One house, kept at each unit's end** (`from` / `save`): any unit can be taken alone, in any order, two at a time (each in its own capped scope). A changed step makes later units stale by the content of the saved house, not by a guess.
 - **Stale = rebuilt, nothing else:** each output remembers the lesson, the engine and the app's build it came from. After an app change stage 1 runs over all lessons: it is also a daily test of the course.
@@ -64,7 +65,8 @@ The three bands with the exact hand on top, F the user and M the colleague, one 
 
 ## §7 Order of work
 1. **The door library first** (MODELLER_MASTER, item 0a): unit 4 is written on it.
-2. The engine, `scripts/film_factory/engine/`, with ONE pilot, end to end (unit 2, or the first unit of §STRATEGY-START if the owner says yes).
+1b. **The first step** (MODELLER_COURSE §1b): one address, the house on screen, three choices, "keep it on this computer".
+2. The engine, `scripts/film_factory/engine/`, with ONE pilot, end to end (the first unit: open the Duplex, change one thing, undo it, keep it).
 3. The owner watches the pilot ONCE. His notes go into the engine, so every lesson gets them.
 4. The other units, as rows. All ten get a short film (the plan's six was a limit of cost that no longer holds).
 5. The book page and its PDF from the same rows; published on the owner's word about the guides.
