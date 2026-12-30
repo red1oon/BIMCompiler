@@ -3371,6 +3371,23 @@ Z1 → Z3 step 1 (inside Z1's PR) → Z2 (after X) → Z3 step 2 → Z4 → Z3 s
 ### STATUS — Z (the builder appends here)
 - 2026-12-25: measured, spec written (twenty-seventh session); pasted here 2026-12-30. Nothing built. The parity lane was told the contract plan the same day.
 
+## AA — A TOOL FOR EVERY TASK, IN THE EDITOR   (owner 2026-12-31: *"JASAD supposed to add tooling to assist any task"*; with *"all tutorials are as IDE friendly"*)
+**The rule:** a step a developer has to type in the terminal is a gap in the tools. A film shows the editor; it never works around a missing command.
+
+### AA1 — The save move in the editor (dev-side add-on only; one PR; spec before code)
+Today: keep the old statement, record why one stays and run the save test are terminal commands. Three commands over the SAME scripts (one implementation each):
+- **Code Facts: Keep this save before moving it** (cursor on the line): runs `scripts/dict_save_freeze.js <file>:<line>`; its own FROZEN / REFUSED line is shown.
+- **Code Facts: Write this save as a dictionary save**: the `DictSave.<verb>(…)` call built from the frozen row, ONLY for `UPDATE … SET c=? … WHERE k=? [AND …]`,
+  `INSERT [OR REPLACE|IGNORE] INTO t (cols) VALUES (?…)`, `DELETE FROM t [WHERE k=? …]`; before editing, the engine's `sqlOf` of the new call must equal the frozen
+  statement, else it refuses and says why (the tooling never guesses). The edit is one undoable editor edit.
+- **Code Facts: Prove the moved saves**: runs `common/tests/witness_dict_save.js`; each FAIL is a Problems row at the line it names; on "left beside a moved one" a
+  quick fix **Record why this save stays** (asks the reason, runs the freeze with `--rev HEAD --stays`). The verdict line is shown, never the exit code.
+**Witness W-SAVE-MOVE:** the call built from EVERY frozen row of `common/tests/dict_save_sites.json` gives back that row's statement and the call a person
+wrote for it (X of N; a row outside the three forms is counted as refused, never guessed) · red: a value written inside the SQL is refused, and no edit is made
+with no kept row. End to end = the commands run in the real VS Code by film 11's rehearsal (`§STEP` lines).
+**STATUS AA1, 2026-12-31:** built on the local branch `feat/jasad-aa1-save-move` (NOT pushed: the owner's push stop). `§SAVE_MOVE_W pass=6 fail=0` ·
+`rows=111 built=55 refused=56 same_as_the_hand_written_move=55/55`. Refused = prepared statements run in loops.
+
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
 - **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new
   failures only, 10-minute budget (§F.33). With A3 it could also run the witnesses of files that READ what the change WRITES.

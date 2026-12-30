@@ -28,7 +28,7 @@ A signed report is not re-issued. A later change that matters goes into a dated 
 
 | # | Confirm | Viewer | Modeller | ERP |
 |:--|:--|:--|:--|:--|
-| C1 | A course workshop guide: exercises a class can do in order, each with its expected result | ☐ not written | ☐ not written | ☐ not written |
+| C1 | A course workshop guide: exercises a class can do in order, each with its expected result | ☐ not written | ☐ started: [lesson 1](https://red1oon.github.io/BIMCompiler/course/your-first-change/), [lesson 2](https://red1oon.github.io/BIMCompiler/course/a-new-window/) | ☐ not written |
 | C2 | Film demos of the main tasks, on the current screens | ☐ not confirmed | ☐ not confirmed | ☐ not confirmed |
 
 The [JASAD course](JASADCourse.md) is the pattern for C1. A first-steps page is a start, not yet a course.
@@ -54,7 +54,7 @@ the code stays ours to change. It is fit only if a person can actually pick it u
 |:--|:--|:--|:--|:--|:--|
 | C4a | Run `code-facts check --ci` | `§CI_LOCAL ... verdict=PASS` | ☐ | ☐ | ☐ |
 | C4b | Run `code-facts ratchet --gate` | the code tables read no less than before | ☐ | ☐ | ☐ |
-| C4c | The owner makes one small change to the app, using only the guides and `code-facts` | `§IMPACT_GATE ... verdict=PASS`, and the change works | ☐ | ☐ | ☐ |
+| C4c | The owner makes one small change to the app, using only the guides and `code-facts` | `§IMPACT_GATE` does not say `BLOCKED`, every witness it lists as `NIGHTLY` has been run by hand and passed, and the change works | ☐ | ☐ | ☐ |
 
 C4c is the real test: it is a blackout drill. Note where you got stuck; each such place is a gap in the guide or the tables.
 The [course](JASADCourse.md) is where to practise first.
@@ -100,7 +100,7 @@ A person who did not build the app completes its rows using the guide alone. The
 | M4 | Stretch a wall and hover it | the change in material cost | not yet | ☐ |
 | M5 | Generate a Project Order | an order number and amount; it opens in the ERP | not yet | ☐ |
 | M6 | Walk plumbing on Duplex | fixtures and pipe runs appear | not yet | ☐ |
-| M7 | Convert 2D drawings | a model from the sheets | `modeller_runner`: **FAIL** | ☐ |
+| M7 | Convert 2D drawings | a model from the sheets | 28 Dec, `modeller_runner`: **FAIL** (5 of 157) | ☐ |
 
 ## ERP ([first setup](ERP_FirstSetup.md))
 | # | Do | Confirm | Nightly | Tick |
@@ -116,11 +116,11 @@ A person who did not build the app completes its rows using the guide alone. The
 ## Across all three
 | # | Do | Confirm | Nightly | Tick |
 |:--|:--|:--|:--|:--|
-| T1 | Run the [CAPEX UAT](CapexUATGuide.md) chain, building to ERP | the checker says PASS | `uat_chain`: **INCONCLUSIVE** | ☐ |
+| T1 | Run the [CAPEX UAT](CapexUATGuide.md) chain, building to ERP | the checker says PASS | 28 Dec, `uat_chain` and its checker: PASS | ☐ |
 | T2 | Save work, take the next release, open it | it opens as it was | not yet | ☐ |
 
-## The last nightly run (22 December 2026)
-5 checks passed, 9 were inconclusive and 2 failed. In the Modeller's set, 103 tests passed, 40 failed and 14 were skipped.
-37 of the 40 failures say the test browser was not found on the test machine, so those 37 say nothing yet about the app.
+## The last nightly run (28 December 2026)
+12 checks ran: 10 passed, 1 was inconclusive and 1 failed. In the Modeller's set of 157 tests, 138 passed, 5 failed, 10 could not run on the test
+machine and 4 were skipped. The test browser that was missing on 22 December is in place.
 
 Found something wrong? [Report it here](https://github.com/red1oon/bim-ootb/issues).
