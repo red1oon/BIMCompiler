@@ -134,3 +134,8 @@ Logs (outside the repo): `C:\Users\Uzeir\restore_partition_logs\` (`verify_dups.
 - Keep `C:\RvtTwin`, the WSL distro `Ubuntu-24.04` and `C:\Users\Uzeir\.cache\rvt_windows`.
 
 **Owner's decision 2026-12-30 (supersedes the 50 GB line above):** "Give Ubuntu less. Play safe." `SHRINK_MB = 30720` (30 GB). Leaves about 51 GiB free on C: at 81.51 GiB measured. Hibernation stays on. Phase B gate A: free block of at least 30720 MB.
+
+### 2026-12-30 08:20 — shrink attempted (owner: "You do it for me"), nothing changed
+- Log: `C:\Users\Uzeir\restore_partition_logs\shrink.log`: `STOP: Windows can only shrink 2591367168 bytes`, `verdict=FAIL`. Script: `shrink.ps1` beside it (elevated, guarded against shrinking twice).
+- Blocker (Application event 259): `\pagefile.sys::$DATA`.
+- Fix, awaiting the owner's go for a restart: (1) as admin, turn off automatic page file, remove it, `powercfg /h off`; (2) restart; (3) run `shrink.ps1`; (4) restore automatic page file and `powercfg /h on`; restart again.
