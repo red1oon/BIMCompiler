@@ -367,6 +367,13 @@ No word of the film stands in it or beside it: not the scene's name, not "your t
 is a string of `take.json`'s key or click events; a planted caption in the band FAILS. The four films of 2026-12-24 stay as they are: he
 accepted them as PROTOTYPES; they are not re-cut for this unless he asks.
 
+## ▶ HOUSE STYLE — A COST ON SCREEN SAYS WHAT IT IS (owner, 2026-12-31, on "Jebel, under the ribbon", which stays as posted: *"They can stay as i already posted. Note for any future films."*)
+He asked what "+731 material" and "labour +984 s" meant. The sums were right, the words hid them. In a chip or a line of ours:
+- Money carries its currency and its sum: "Material + USD 731 (1.41 m at USD 520 a metre)". Never a bare "+731 material".
+- Labour in man-hours, with the crew: "Labour + 1.1 man-hours (crew of 4, 16 min)". The page's seconds are ONE CREW's time: man-hours = seconds x crew size / 3600.
+- Say "estimate". The rate is one price a class from the page's rate pack, whatever the part's section or material.
+- "Jebel" is an allowed name on titles, cards and in voice: *"Jebel as label has been allowed for long time, your caution is stale."* (owner, the same day).
+
 ## ▶ PLAYBOOK — "make a narrated / dialogue film" (read this first; written 2026-10-03 after 7 films shipped)
 **What red1 likes (settled, don't re-ask):** a LIVELY two-voice DIALOGUE (F asks/reacts, M explains), not a monologue
 readout. Every pause filled where the picture allows. Questions must sound like questions (measured, §NARR_TONE).
