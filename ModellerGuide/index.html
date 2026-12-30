@@ -1422,6 +1422,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#stair-a-straight-flight-between-two-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stair — a straight flight between two levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#room-a-room-and-its-area-from-your-walls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4696,6 +4707,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#stair-a-straight-flight-between-two-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stair — a straight flight between two levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#room-a-room-and-its-area-from-your-walls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5802,6 +5824,37 @@ agree on the size (<code>31 of 167 agree</code>). You can also type a section: <
 <p>Raise the level later and they follow. <strong>Ctrl+C / Ctrl+V</strong> copies them. On export they are an <code>IfcColumn</code> or <code>IfcBeam</code> with their type.</p>
 <p><img alt="Two columns and a beam in the Garage's own sections, drawn beside it: the beam runs from column centre to column centre" src="../img/modeller/column-beam.png" /></p>
 <p><strong>Known limits:</strong> a round section is drawn with 64 sides; a beam ends at the column's centre and is not trimmed at its face; no sloped beams.</p>
+<h3 id="stair-a-straight-flight-between-two-levels">Stair — a straight flight between two levels<a class="headerlink" href="#stair-a-straight-flight-between-two-levels" title="Permanent link">&para;</a></h3>
+<p><em>Commits one <code>GEOM_STAIR</code> row, and one <code>GEOM_CUT</code> row for each floor or ceiling it opens: one Ctrl+Z takes all of it.</em></p>
+<p>You give the stair its place and its type. The Modeller counts the steps.</p>
+<ol>
+<li>Tap <strong>Stair</strong> and choose the level it stands on. It rises to the next level above.</li>
+<li>Pick a stair type, or type one: <code>0.2x0.25</code> is the highest riser you allow and the tread depth, in metres; <code>0.2x0.25x0.9</code> adds the width.
+   With nothing typed the values come from the defaults table (riser 0.175, tread 0.25, width 1.0).</li>
+<li>Click the <strong>foot</strong> (the middle of the first riser), then click the <strong>direction</strong> it rises in. After the first click the outline under
+   your hand is the size the stair will have.</li>
+</ol>
+<p><strong>The count.</strong> It takes the fewest risers that keep each one at or under your limit, and divides the rise evenly, so the top lands exactly
+on the floor above. On the Duplex, from Level 1 to Level 2 (3.1 m) with <code>0.2x0.25</code>: 16 risers of 194 mm and 15 treads, a run of 3.75 m.
+Nobody types a step count.</p>
+<p><strong>The floor above opens by itself.</strong> Where a floor of the level above lies over the flight, its opening is cut in the same action, through
+the slab, its finishes and the ceiling that hangs under it. The opening is read from the stair: widen the stair, change its type, move or
+turn it, raise a level, and the opening follows. A floor of an opened file that is not a plain box cannot be cut: the stair is placed and
+that floor is named (on the Duplex 18 of its 21 floors can be cut).</p>
+<p><strong>A stair that does not fit is placed, and says so.</strong> Through a wall, with part of it off its floor, or arriving where the level above has
+no floor: the stair stands where you clicked, and the <strong>What this edit did</strong> panel lists each of these, the wall by its name in your file
+(<code>It passes through wall "Basic Wall:Exterior - Brick on Block:138157" #110</code>). The panel also lists the floors and ceilings it opened, and what it
+did <strong>not</strong> check: headroom, columns, beams, furniture and services in its way, another stair in the same place, rails. It stays until
+the model changes.</p>
+<p><strong>Change it later.</strong> Select the stair and type in the dimension field: <code>w=1.1</code> (width), <code>riser=0.18</code> (its limit), <code>tread=0.28</code>,
+<code>waist=0.18</code> (the thickness under the steps), <code>z=0.1</code> (base). <strong>Edit type</strong> changes the same values on the type, and every stair of the
+type is counted again. Raise a level and its stairs are counted again too.</p>
+<p>On export it is an <code>IfcStair</code> holding one <code>IfcStairFlight</code> (the number of risers and treads, the riser height and the tread length
+stated), with its <code>IfcStairType</code>, and one <code>IfcOpeningElement</code> for each floor or ceiling it opened.</p>
+<p><img alt="A stair drawn under the Duplex's upper floor, seen from above with the storey over it hidden: the floor is open over the flight, and the panel lists the seven floors and the ceiling it opened, each by its name in the file" src="../img/modeller/stair-opening.png" /></p>
+<p><strong>Known limits:</strong> one straight flight only: no landings, no turns, no rails yet. A stair is not copied or mirrored. A floor drawn after
+the stair, or a stair moved under another floor later, gets no opening by itself. Stair types are not yet read from an opened file:
+type one.</p>
 <h3 id="room-a-room-and-its-area-from-your-walls">Room — a room and its area from your walls<a class="headerlink" href="#room-a-room-and-its-area-from-your-walls" title="Permanent link">&para;</a></h3>
 <p><em>Commits one <code>GEOM_SLAB</code> row of kind room; it leaves the file as an <code>IfcSpace</code>.</em></p>
 <ol>
@@ -7264,6 +7317,10 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 <tr>
 <td><strong>Beam</strong></td>
 <td>Two clicks; near a column it takes the column's centre (<code>GEOM_BEAM</code>)</td>
+</tr>
+<tr>
+<td><strong>Stair</strong></td>
+<td>One straight flight between two levels: click its foot, then its direction; the steps are counted from the type's highest riser, and the floor above is opened (<code>GEOM_STAIR</code>, see <a href="#stair-a-straight-flight-between-two-levels">Stair</a>)</td>
 </tr>
 <tr>
 <td><strong>Roof</strong></td>
