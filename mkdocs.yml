@@ -121,6 +121,7 @@ nav:
   - The 3 Apps:
       - "BIM Viewer Guide": BIMUserGuide.md
       - "Viewer Ask — First Steps": AskFirstSteps.md
+      - "The Modeller, step by step (short lessons with films)": course/index.md
       - "Modeller — First Steps": ModellerFirstSteps.md
       - "DAGeVu Modeller — User Guide": ModellerGuide.md
       - "AI Proposer Guide (propose an edit, get the proof)": ProposerGuide.md

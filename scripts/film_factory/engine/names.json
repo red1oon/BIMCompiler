@@ -13,5 +13,6 @@
   "Close": "#keep-card [data-close]"
  },
  "places": { "the whole page": null, "the card": "#first-step", "the tools": "#bar", "the tabs": "#rl", "the keep card": "#keep-card", "the palette": "#palette-panel", "the parts list": "#bonsai-outliner", "the project browser": "#bonsai-outliner", "the component menu": "#rl-menu", "the wall menu": "#rl-menu", "the wall boxes": "#dim-row", "level": "#dim-level", "thickness": "#dim-wall-t", "height": "#dim-wall-h" },
+ "names_with_digits": ["Level 1", "Level 2", "3D"],
  "refused_words": ["not yet", "cannot", "can't", "missing", "coming soon", "later version", "revit"]
 }

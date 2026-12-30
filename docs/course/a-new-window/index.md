@@ -71,3 +71,6 @@ You should see: The door stands on the floor, in its own opening.
 **In one line:** Click Window (or Door), pick one from the library, then click the wall it goes into. The opening is cut with it.
 
 [The whole Modeller guide](../../ModellerGuide.md)
+
+<!-- lessons: written by film_factory/engine/index.py -->
+← [1. Your first change](../your-first-change/index.md) · [All lessons](../index.md)

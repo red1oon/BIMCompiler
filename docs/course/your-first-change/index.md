@@ -73,3 +73,6 @@ You should see: The round tools are back.
 **In one line:** Open Change, take Drag Item, and pull a door or a window along its wall. Its hole goes with it. Ctrl+Z takes it back.
 
 [The whole Modeller guide](../../ModellerGuide.md)
+
+<!-- lessons: written by film_factory/engine/index.py -->
+[All lessons](../index.md) · [2. A new window](../a-new-window/index.md) →
