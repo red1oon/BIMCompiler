@@ -6,6 +6,7 @@ numbers, no invented claims. Spec before code; a witness proves the track, not a
 **→ Making another narrated/dialogue film (any language)? Jump to `## ▶ PLAYBOOK` below — voices, steps, commands, pitfalls.**
 **→ VOICE TEMPO for upcoming films (owner 2026-12-05, after the NL-tab Part 1 cuts):** *"The male voice got to be faster for upcoming films. This is fine."* — the Kokoro fitter default (`SPK M=0.97`, speed 0.92) sounds slow; v1 of that film at M ×1.10 was "too low tone" to the owner, so for the NEXT film try a faster male tempo first and confirm by ear on a 20 s sample before the full cut (fitter knob `FILM_SPK_M`, `prompts/film_narration_fit_kokoro_v3.py`).
 **→ Making a PRODUCT / EXPLAINER film (an add-on, a feature, a proof)? Read `## ▶ PLAYBOOK C` first — the layout red1 called "impressive in its screenplay … tempo and flow" (2026-11-03).**
+**→ Making a SERIES of teaching films (the Modeller course)? `prompts/FILM_FACTORY.md`: one lesson file = the test, the page and the film; no builder is copied.**
 **→ Making a STORY DOCUMENTARY (cards, not screen recordings — the "why" films)? That is FILM STYLE 2: read `## ▶ PLAYBOOK D` first (owner 2026-12-10).**
 
 ## ▶▶▶ RESUME (2026-10-06 17:45) — latest road film = `~/Videos/CivilWorks_film_v6_narrated_AFTER.mp4` (§11.v6). Next steps live in

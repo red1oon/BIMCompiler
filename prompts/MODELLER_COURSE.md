@@ -3,8 +3,7 @@
 
 ```
 SCOPE: the plan of the Modeller course (lane of prompts/MODELLER_MASTER.md, "resume Modeller"). PLAN ONLY: no film,
-no page, no guide edit yet. NOTHING is recorded until the Architecture tab of the Revit lens is live
-(bim-ootb prompts/SPEC_REVIT_LENS.md §6 step 4). Read the log after every run.
+no page, no guide edit yet. Taught with the Modeller's own toolbar; made by prompts/FILM_FACTORY.md. Read the log after every run.
 ```
 Written 2026-12-30. Line numbers are of origin/master that day. "G" = docs/ModellerGuide.md, "FS" = docs/ModellerFirstSteps.md,
 "JC" = docs/JASADCourse.md, "JR" = prompts/JASAD_ROADMAP.md. No step below has been run yet.
@@ -32,7 +31,7 @@ command list (JC 991) becomes a list of tools and keys.
 
 ## 2. The units: one ordinary two-storey building, from an empty page
 Typed sizes are the lesson's own choice. Results are written only after a script has run the step.
-Tool places are named as on today's screen; the lens names and places are filled in when its Architecture tab is live.
+Tool places are named as on today's screen (the Modeller's own toolbar).
 ### Unit 1. The empty page — after it you can find your way, undo and save
 | exercise | one line | tool | proof |
 |---|---|---|---|
@@ -102,11 +101,10 @@ Tool places are named as on today's screen; the lens names and places are filled
 | 10.2 A drawing sheet | Plan and front on one sheet, as PDF | 2D drawings, Sheets | G 1456 |
 | 10.3 What it costs | Stretch a wall, read the change | Move handles, hover | G 1366 |
 
-### Not there yet (no tool found in G; never taught, listed in the book's "About")
-Curtain walls · stair landings, turns, rails (G 352) · ramps · dormers, a second pitch (G 292) · cutting a floor hole by hand
-(Cut is for walls, G 551) · footings · ground or site · a door standing free of a wall, door types from a downloaded file
-(G 489) · wall-hung furniture (G 455) · splitting slabs or roofs, copying a drawn slab or roof (G 421) · copying a whole storey
-in one step · notes and dimensions placed on the model by hand. A tool that lands gets its exercise then.
+### For this lane only, never shown to a learner (owner 2026-12-30: *"craft the course on what we have without showing those gaps"*)
+Not taught because no tool does it: curtain walls · stair landings, turns, rails · ramps · dormers, a second pitch · a floor hole by hand ·
+footings · site · wall-hung furniture · splitting slabs or roofs, copying a drawn slab or roof · copying a storey in one step · notes and
+dimensions placed on the model by hand. The book has no such list; a tool that lands gets its exercise then.
 
 ## 3. Sample exercise, in the book's form
 ### Exercise 2.2 — Four outside walls to size
@@ -137,7 +135,7 @@ in one step · notes and dimensions placed on the model by hand. A tool that lan
 **Checkpoint.** Four walls stand, closed. **Review.** 1. How many Ctrl+Z take all four away? 2. What closes the loop?
 **Put it back** (only to practise again): press **Ctrl+Z** once.
 Answer key: 1. One (one drawing action, G 232-236). 2. A click on the first point (G 238).
-"You should see" is what G says should happen, not yet run. Each row gets its picture; exact screen words and the lens places are filled from the rehearsal run.
+"You should see" is what G says should happen, not yet run. Each row gets its picture; exact screen words are filled from the rehearsal run.
 
 ## 4. The present guides: PROPOSALS ONLY. The owner decides, one page at a time. Nothing is edited before that.
 "Keep" = stays as the reference the course links to. "Fold" = its teaching moves into a unit, then the section goes.
@@ -175,7 +173,7 @@ Answer key: 1. One (one drawing action, G 232-236). 2. A click on the first poin
 Count: keep 19, fold 3, retire 2 (24 rows). Before any section goes: fix links to it, and the Help panel branch that lists
 the guide's sections (MODELLER_MASTER item 3c).
 
-## 5. Films (short, one highlight each; details stay in the book)
+## 5. Films: made by `prompts/FILM_FACTORY.md` (one lesson file = the test, the page and the film; all ten units get a short one)
 | unit | highlight |
 |---|---|
 | 1 | Open, pick a file, the whole model appears, clear to an empty page, pick the first tool (waiting cut, no step hidden) |
@@ -185,15 +183,15 @@ the guide's sections (MODELLER_MASTER item 3c).
 | 7 | One press of Enter and the house has its roof |
 | 10 | The finished house goes out and comes back as an IFC file |
 
-Units 3, 5, 8, 9 have no film. The owner's opening direction for any film of the series: MODELLER_MASTER ▶▶ RESUME item 3.
-Films are not pushed to GitHub.
+Units 3, 5, 8, 9: their highlight is written with their lesson. The owner's opening direction for any film of the series: MODELLER_MASTER
+▶▶ RESUME item 3. Films are not pushed to GitHub.
 
-## 6. Order of work, after the lens's Architecture tab is live
-1. Run unit 1 and 2 on the page by script; fill places, words and results; drop what does not behave.
-2. Exercise rows + generator + witness (copy JR 381-571), then the other units.
-3. Page and PDF, then films. Publish only on the owner's word about the guides.
+## 6. Order of work
+FILM_FACTORY §7: the door library, the engine with unit 2 as the pilot, the owner's one look, the other units, the book.
 
-## 7. Open questions for the owner (one word each)
-1. Door and window types come from the Duplex sample (4.1). Still "from an empty page"? **Recommend: yes.**
-2. Only the Architecture tab will be live; undo, section, export sit elsewhere. Teach those with our own buttons, not wait? **Recommend: yes.**
-3. Should the Help panel read the course instead of the guide? **Recommend: no** (look-up is the guide's job).
+## 7. The owner's answers
+1. Doors and windows from a sample, still "from an empty page"? **"OK"** (2026-12-30), and then: *"But why isn't our library organised to give
+   doors when we go so many embedded models to draw from??"* So unit 4 uses the library (MODELLER_MASTER item 0a), and 4.1 "Borrow types" becomes
+   "Pick a door from the library".
+2. Our own buttons, not the ribbon: decided in FILM_FACTORY §4 (the ribbon's grey commands are the gaps he does not want shown).
+3. ⛔ Still open, one word: should the Help panel read the course instead of the guide? Advised: no (look-up is the guide's job).
