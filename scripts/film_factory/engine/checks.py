@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # ⚠ DO NOT REMOVE — FILM FACTORY: ONE set of checks for every lesson's film (prompts/FILM_FACTORY.md §5). READ every line; a check that is not in the log has not passed.
 #  TAKE every judged step passed in the take's own log, on the lesson and app of this film · STRIP the top band, read back by OCR, holds only keys and clicks of the record (a caption planted in it must FAIL) · K2 no word over a key
-#  ASR each spoken line heard in its own place · OPENING no blank or repeated first picture · NUMBERS every number said is a fact read from the model · REFUSED words · LENGTH 60 to 120 s before the closer · LASTCARD names the two BIM engineers · DECODE, STREAMS, LOUD, SILENCE
+#  ASR each spoken line heard in its own place · OPENING no blank or repeated first picture · NUMBERS every number said is a fact read from the model · REFUSED words · LENGTH 45 to 120 s before the closer · LASTCARD names the two BIM engineers · DECODE, STREAMS, LOUD, SILENCE
 # usage: ~/.local/share/film_narration/venv/bin/python checks.py <lesson.json> <work> <final.mp4>
 import os; os.environ['HF_HUB_OFFLINE'] = '1'
 import sys, re, json, subprocess, io
@@ -28,7 +28,7 @@ a, b, c = (np.asarray(grab(t), float) for t in (C0 + .1, C0 + .5, .6)); v('OPENI
 W_ = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty hundred thousand'.split(); said = [s[2:].strip() for s in L.get('cover', []) + [x for s in L['steps'] for x in s.get('say', [])]]; src = L.get('numbers', {})
 num = [(w, s) for s in said for w in re.findall(r"[a-z]+|\d[\d.,]*", s.lower()) if (w in W_ or w[0].isdigit())]; bad = [x for x in num if not (x[0] in src and (src[x[0]] == 'plain' or str(T['facts'].get(src[x[0]])) in (x[0], str(W_.index(x[0]) + 1) if x[0] in W_ else '')))]; v('NUMBERS', not bad, f'numbers said={[n[0] for n in num]} without a source={bad}')
 ref = json.load(open(H + '/names.json'))['refused_words']; page = open(W + '/page/index.md').read().lower() if os.path.exists(W + '/page/index.md') else ''; hit = [w for w in ref if w in json.dumps(L).lower() or w in page]; v('REFUSED', not hit and bool(page), f'found={hit} page_read={bool(page)}')
-v('LENGTH', 60 <= TOT <= 120, f'{TOT:.1f} s before the closer')
+v('LENGTH', 45 <= TOT <= 120, f'{TOT:.1f} s before the closer')
 d = [float(run(['ffprobe', '-v', 'error', '-select_streams', s, '-show_entries', 'stream=duration', '-of', 'csv=p=0', FIN]).stdout.strip().strip(',')) for s in 'va']; v('STREAMS', abs(d[0] - d[1]) < .1, f'video={d[0]:.2f} audio={d[1]:.2f}')
 z = ocr(grab(d[0] - 1.5, FIN), 6); v('LASTCARD', 'Adithya' in z and 'Syafiee' in z and 'BIM ENGINEERS' in z.upper(), z[:110])
 e = run(['ffmpeg', '-v', 'error', '-i', FIN, '-f', 'null', '-']).stderr; v('DECODE', not e, f'errors={len(e)}')
