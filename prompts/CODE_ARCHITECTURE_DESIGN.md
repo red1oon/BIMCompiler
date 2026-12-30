@@ -11,7 +11,7 @@
 
 ## ▶▶ RESUME HERE FIRST
 
-**▶ PENDING FROM THE 2026-12-31 CI SESSION: `JASAD_ROADMAP.md` §CI-NEXT** (witness / CI waste, in order; slow witnesses to the nightly first), then §J6-NEXT.
+**▶ PENDING FROM THE 2026-12-31 CI SESSION: `JASAD_ROADMAP.md` §CI-NEXT** (witness / CI waste, in order; item 1 done 2026-12-31, **next is item 2**), then §J6-NEXT. First read the night's `heavy:*` results.
 
 ### KEYWORDS (rebuild the context from these before thinking; each names a rule written elsewhere, none is new)
 
