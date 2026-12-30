@@ -18,12 +18,20 @@ const iso = t => new Date(t).toISOString().replace('T', ' ').slice(0, 16) + 'Z';
 // ── N1 the due rule: pure, every input given ──
 function dueRule(st, now, env) {
   if (env.locked) return { go: false, why: 'a run is going (lock)' };
-  if (st.last_completed && now - st.last_completed < DAY && !process.env.NIGHTLY_BREAK_24H) return { go: false, why: 'last completed ' + ((now - st.last_completed) / H).toFixed(1) + ' h ago (< 24 h)' };
+  // new code since the last completed run = due at the next 20 min idle (owner 2026-12-31: "each time 20 mins idle, it can do so when there is code change"); no new code = at most once a day
+  if (st.last_completed && now - st.last_completed < DAY && !env.newCode && !process.env.NIGHTLY_BREAK_24H) return { go: false, why: 'last completed ' + ((now - st.last_completed) / H).toFixed(1) + ' h ago (< 24 h), no new code' };
   if (st.postpone_until && now < st.postpone_until) return { go: false, why: 'postponed until ' + iso(st.postpone_until) };
   if (env.load > env.cpus / 2) return { go: false, why: 'load ' + env.load.toFixed(1) + ' > ' + env.cpus / 2 + ' (half the CPUs)' };
   if (env.claude) return { go: false, why: 'a Claude Code session is active' };
   if (st.last_claude_seen && now - st.last_claude_seen < IDLE) return { go: false, why: 'Claude Code went idle ' + Math.round((now - st.last_claude_seen) / 60e3) + ' min ago (< 20)' };
   return { go: true, why: 'due' };
+}
+/** Has origin moved past the heads the last completed run judged? Asked only inside the 24 h (after it the run is due anyway). Unreadable = no. */
+function newCode(st, now) {
+  if (!st.last_completed || now - st.last_completed >= DAY || !st.heads) return false;
+  const C = rd(CONF, {});
+  return [['ootb', C.OOTB_REPO, 'main'], ['bc', C.BC_REPO, 'master']].some(([k, repo, br]) => {
+    try { const h = sh('git -C ' + repo + ' ls-remote origin refs/heads/' + br, { timeout: 30000 }).split(/\s+/)[0]; return !!h && h !== st.heads[k]; } catch (e) { return false; } });
 }
 // ── N2 + N3 the selection: pure ──
 // changed = { ootb: [files], bc: [files] } (null = no change in that repo); inputsChanged = [set names]; map = { id: ['ootb:viewer/nlp.js', 'ootb:viewer/', ...] }
@@ -63,6 +71,9 @@ function splitRunner(out) {   // the Modeller runner's own per-witness lines: "P
 function splitChecks(out) {
   const r = {}; String(out).split('\n').forEach(l => { const m = /^§[A-Z][\w-]*\s+([A-Za-z][\w.'-]{0,11})\s.*?\s(PASS|FAIL)(?:\s+\{|\s*$)/.exec(l); if (m && !/VERDICT|RESULT/.test(l)) r[m[1]] = m[2]; }); return r;
 }
+// the file of a split runner's sub-result: a row of the entry's list (JASAD_ROADMAP §CI-NEXT item 1: tests/nightly_heavy.json), else the Modeller suite's folder
+function subFile(sub, listed) { return (listed || []).find(f => path.basename(f, '.js') === sub) || 'modeller/tests/' + sub + '.js'; }
+function listOf(w, root) { return w && w.list && root ? ((rd(path.join(root, w.list), {}).witnesses) || []).map(x => x.file) : []; }
 function diff(prev, cur) {
   const nw = [], fixed = [], still = [], first = [];
   Object.keys(cur).sort().forEach(k => { const a = prev[k], b = cur[k];
@@ -75,6 +86,10 @@ function ownersOf(text) {
   const head = String(text).split('\n').slice(0, 25).join('\n'), r = [], seen = {};
   (head.match(/prompts\/[A-Za-z0-9_\/.-]+\.md(?:\s*§\s*[\w.'-]*\w)?/g) || []).forEach(m => { const k = m.replace(/\s+/g, ' '); if (!seen[k]) { seen[k] = 1; r.push(k); } });
   return r;
+}
+// one witness command, at low priority (a session may start while a run is going): its folder, its time limit and room for its whole output
+function runOne(cmd, cwd, seconds, env) {
+  return cp.spawnSync('nice', ['-n', '19', 'bash', '-c', cmd], { cwd: cwd, encoding: 'utf8', timeout: seconds * 1000, maxBuffer: 256e6, env: env });
 }
 function firstFail(out) { const l = String(out).split('\n').find(x => /(^|\s)(§FAIL|FAIL |❌)/.test(x) && !/VERDICT|§ALLWITNESS/.test(x)); return l ? l.trim().slice(0, 300) : null; }
 // ── N5 the session notice: pure (returns the text and the state marks to set) ──
@@ -122,7 +137,7 @@ function cmdDue() {
   fs.mkdirSync(DIR, { recursive: true });
   const st = rd(STATE(), {}), now = Date.now(), act = claudeActive(), claude = act.active;
   if (claude) { st.last_claude_seen = now; wr(STATE(), st); }
-  const r = dueRule(st, now, { locked: !!lockInfo(), load: os.loadavg()[0], cpus: os.cpus().length, claude: claude });
+  const r = dueRule(st, now, { locked: !!lockInfo(), load: os.loadavg()[0], cpus: os.cpus().length, claude: claude, newCode: newCode(st, now) });
   log(path.join(DIR, 'due.log'), iso(now) + ' §NIGHTLY_DUE ' + (r.go ? 'yes' : 'no ' + r.why + (act.why ? ' [' + act.why + ']' : '')));
   if (!r.go) return;
   fs.mkdirSync(path.dirname(BROWSER_LOCK), { recursive: true });
@@ -135,6 +150,8 @@ function prepWorktree(repoDir, wt, ref) {
   else sh('git -C ' + wt + ' checkout -q --detach ' + ref + ' && git -C ' + wt + ' clean -qfd', { env: Object.assign({}, process.env, { GIT_LFS_SKIP_SMUDGE: '1' }) });
   return sh('git -C ' + wt + ' rev-parse HEAD');
 }
+// the run's checkout borrows the main checkout's installed modules (the root's and the test folder's, where the browser lives)
+function linkModules(repoDir, wt) { ['node_modules', path.join('tests', 'node_modules')].forEach(d => { const from = path.join(repoDir, d), to = path.join(wt, d); if (fs.existsSync(from) && !fs.existsSync(to)) fs.symlinkSync(from, to); }); }
 
 function cmdRun() {
   fs.mkdirSync(DIR, { recursive: true });
@@ -146,7 +163,7 @@ function cmdRun() {
   try {
     const WT = { ootb: path.join(DIR, 'wt-ootb'), bc: path.join(DIR, 'wt-bc') };
     const heads = { ootb: prepWorktree(C.OOTB_REPO, WT.ootb, 'origin/main'), bc: prepWorktree(C.BC_REPO, WT.bc, 'origin/master') };
-    if (!fs.existsSync(path.join(WT.ootb, 'node_modules'))) fs.symlinkSync(path.join(C.OOTB_REPO, 'node_modules'), path.join(WT.ootb, 'node_modules'));
+    linkModules(C.OOTB_REPO, WT.ootb);
     const changed = {}; ['ootb', 'bc'].forEach(r => { const old = (st.heads || {})[r];
       changed[r] = !old ? ['(first run)'] : old === heads[r] ? [] : sh('git -C ' + WT[r] + ' diff --name-only ' + old + '..' + heads[r]).split('\n').filter(Boolean); });
     const sets = Object.keys(C.SETS || {}), hashes = {}; sets.forEach(n => { hashes[n] = [].concat(C.SETS[n]).map(hashSet).join('.'); });   // a set = one path or a list of input paths (never a folder the runs write into)
@@ -164,8 +181,7 @@ function cmdRun() {
         const cmd = w.cmd.replace(/\$\{(\w+)\}/g, (m, k) => V[k] !== undefined ? V[k] : m);
         const cov = path.join(RUN, 'cov', id); fs.mkdirSync(cov, { recursive: true });
         const t0 = Date.now(); let out = '', code = 0, timedOut = false;
-        const r = cp.spawnSync('bash', ['-c', cmd], { cwd: WT[w.repo], encoding: 'utf8', timeout: (w.timeout || 900) * 1000, maxBuffer: 256e6,
-          env: Object.assign({}, process.env, { NODE_PATH: path.join(C.BC_REPO, 'node_modules'), NODE_V8_COVERAGE: cov, LOG: path.join(RUN, id + '.detail.log') }) });
+        const r = runOne(cmd, WT[w.repo], w.timeout || 900, Object.assign({}, process.env, { NODE_PATH: path.join(C.BC_REPO, 'node_modules'), NODE_V8_COVERAGE: cov, LOG: path.join(RUN, id + '.detail.log') }));
         out = (r.stdout || '') + (r.stderr || ''); code = r.status === null ? -1 : r.status; timedOut = !!(r.error && r.error.code === 'ETIMEDOUT') || r.signal === 'SIGTERM';
         fs.writeFileSync(path.join(RUN, id + '.log'), out);
         const v = verdictOf(out, code, w.expect, timedOut); results[id] = v;
@@ -184,11 +200,12 @@ function cmdRun() {
     const prev = st.results || {}, merged = Object.assign({}, prev, results), d = diff(prev, results);
     const unreg = (() => { try { const known = new Set(reg.map(w => (/(\S*witness_[\w.]+\.(js|py))/.exec(w.cmd) || [])[1]).filter(Boolean));
       const all = sh('cd ' + WT.ootb + ' && git ls-files "*witness_*.js" | grep -v node_modules || true').split('\n').filter(Boolean).concat(sh('cd ' + WT.bc + ' && git ls-files "*witness_*.py" "*witness_*.js" || true').split('\n').filter(Boolean));
+      reg.forEach(w => listOf(w, WT[w.repo]).forEach(f => known.add(f)));
       return all.filter(f => !known.has(f)).length; } catch (e) { return '?'; } })();
     // N6 triage: every failing result traced to its witness file, its log, its first failing line and the prompts file(s) its header names
     const triage = d.nw.concat(d.still, d.first).map(k => {
       const [id, sub] = k.split(':'), w = reg.find(x => x.id === id) || {};
-      const wf = sub && /^witness_/.test(sub) ? 'modeller/tests/' + sub + '.js' : ((/(\S*witness_[\w.]+\.(?:js|py))/.exec(w.cmd || '') || [])[1] || null);
+      const wf = sub && /^witness_/.test(sub) ? subFile(sub, listOf(w, WT[w.repo || 'ootb'])) : ((/(\S*witness_[\w.]+\.(?:js|py))/.exec(w.cmd || '') || [])[1] || null);
       const repo = w.repo || 'ootb', abs = wf ? path.join(WT[repo], wf) : null;
       let owners = []; try { if (abs) owners = ownersOf(fs.readFileSync(abs, 'utf8')); } catch (e) {}
       let ff = null; try { const lg = fs.readFileSync(path.join(RUN, id + '.log'), 'utf8'); ff = sub && /^witness_/.test(sub) ? (lg.split('\n').find(l => l.indexOf(sub) >= 0 && /^FAIL/.test(l)) || '').trim().slice(0, 300) : firstFail(lg); } catch (e) {}
@@ -254,6 +271,11 @@ function selftest() {
     if (save === undefined) delete process.env.NIGHTLY_ACTIVITY_DIRS; else process.env.NIGHTLY_ACTIVITY_DIRS = save; fs.rmSync(td, { recursive: true, force: true });
     ok('N1g', fresh && !stale, 'a transcript written now -> active; the same file 40 min old (terminal open but idle) -> idle'); }
   ok('N1f', due({ last_completed: now - 25 * H, last_claude_seen: now - 25 * 60e3 }).go && due({}).go, 'all clear (or never run) -> start');
+  ok('N1h', due({ last_completed: now - 2 * H }, { newCode: true }).go && !due({ last_completed: now - 2 * H }, { newCode: false }).go && !due({ last_completed: now - 2 * H }, { newCode: true, claude: true }).go, 'new code -> due inside 24 h, but never beside an active session');
+  { const td = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'nrun-')));
+    const r = runOne('pwd; nice; head -c 3000000 /dev/zero | tr "\\0" x', td, 60, process.env), slow = runOne('sleep 30', td, 1, process.env), out = String(r.stdout);
+    ok('N8a', out.split('\n')[0] === td && out.split('\n')[1] === '19' && out.length > 3000000 && r.status === 0, 'a witness runs in its own folder, at nice 19, with 3 MB of output kept: ' + out.split('\n').slice(0, 2).join(' ') + ' bytes=' + out.length + ' status=' + r.status);
+    ok('N8b', !!slow.error && slow.error.code === 'ETIMEDOUT', 'a witness over its limit is stopped'); fs.rmSync(td, { recursive: true, force: true }); }
   const reg = [{ id: 'chain', core: true, inputs: ['SHED'] }, { id: 'cost', core: true, needs: ['chain'] }, { id: 'nl', }, { id: 'mod' }, { id: 'eight', weekly: true, core: true }];
   const map = { nl: ['ootb:viewer/nlp.js', 'ootb:viewer/tests/witness_nlp_theme.js'], mod: ['ootb:modeller/'] };
   const s0 = select(reg, { ootb: [], bc: [] }, [], map, false);
@@ -283,6 +305,13 @@ function selftest() {
   const ow = ownersOf('// ⚠ DO NOT REMOVE — W-UAT-B0 (bim-ootb prompts/PDF2BIM_VECTOR_PROBE.md §91; prompts/CAPEX_DASHBOARD.md §5.87)\n// spec prompts/CAPEX_DASHBOARD.md §5.87 again\ncode');
   ok('N6a', ow.length === 2 && ow[0] === 'prompts/PDF2BIM_VECTOR_PROBE.md §91' && ow[1] === 'prompts/CAPEX_DASHBOARD.md §5.87', 'a failing witness names its owners from its own header (deduplicated): ' + JSON.stringify(ow));
   ok('N6b', ownersOf('no header here').length === 0 && firstFail('ok\n§FAIL K1a the manifest X\n§UATCK_VERDICT FAIL') === '§FAIL K1a the manifest X', 'no citation -> no owner (said so in the summary); the first failing line, never the verdict line');
+  const hv = splitRunner('PASS  witness_a  (1 s, PASS) x verdict=PASS\nSKIP  witness_b  (1 s, NO-VERDICT) x\nFAIL  witness_c  (1 s, FAIL) x\n§NIGHTLY_HEAVY listed=3 pass=1 fail=1 not_judged=1 verdict=FAIL');
+  ok('N7a', hv.witness_a === 'PASS' && hv.witness_b === 'SKIP' && hv.witness_c === 'FAIL' && verdictOf('§NIGHTLY_HEAVY listed=3 pass=3 fail=0 not_judged=0 records=/x verdict=PASS', 0) === 'PASS' && verdictOf('§NIGHTLY_HEAVY listed=3 pass=2 fail=0 not_judged=1 records=/x verdict=INCONCLUSIVE', 1) === 'INCONCLUSIVE', 'the night runner\'s lines are sub-results and its summary is the entry\'s verdict');
+  ok('N7b', subFile('witness_c', ['erp/tests/witness_c.js']) === 'erp/tests/witness_c.js' && subFile('witness_dxf_x', []) === 'modeller/tests/witness_dxf_x.js', 'a failing listed witness is traced to its own folder, a suite one to modeller/tests');
+  { const td = fs.mkdtempSync(path.join(os.tmpdir(), 'nlink-')), a = path.join(td, 'main'), b = path.join(td, 'wt');
+    fs.mkdirSync(path.join(a, 'node_modules'), { recursive: true }); fs.mkdirSync(path.join(a, 'tests', 'node_modules'), { recursive: true }); fs.mkdirSync(path.join(b, 'tests'), { recursive: true });
+    linkModules(a, b); linkModules(a, b);
+    ok('N7c', fs.lstatSync(path.join(b, 'node_modules')).isSymbolicLink() && fs.lstatSync(path.join(b, 'tests', 'node_modules')).isSymbolicLink(), 'the run checkout gets both module folders, twice without error'); fs.rmSync(td, { recursive: true, force: true }); }
   // falsifiers: each rule broken -> its check must fail
   process.env.NIGHTLY_BREAK_24H = '1'; ok('F1', due({ last_completed: now - 23 * H, last_claude_seen: now - H }).go, 'BREAK the 24 h rule -> N1a would start (the rule is what stops it)'); delete process.env.NIGHTLY_BREAK_24H;
   ok('F3', select(reg.map(w => Object.assign({}, w, { core: false })), { ootb: ['viewer/nlp.js'], bc: [] }, [], Object.assign({}, map, { chain: ['ootb:modeller/'], cost: ['ootb:modeller/'] }), false).ids.indexOf('chain') < 0, 'without the core flag, a modeller-mapped witness is NOT picked by viewer/nlp.js (the map is what selects)');

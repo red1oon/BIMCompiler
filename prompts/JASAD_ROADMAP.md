@@ -3416,6 +3416,13 @@ Files referring into another app (includes comment mentions, so an upper bound):
 Start cold here. Done already and the measurements: `CODE_ARCHITECTURE_DESIGN.md` §CI-WASTE. Order = top to bottom.
 
 1. **Slow witnesses to the night** (owner: *"let nightly do the heavy long work"*). 41 recorded witnesses take over 120 s = 59% of witness time; the nightly's 16 entries run the Modeller suite (`modeller/tests/run_all_witnesses.js`) but **none of the slow ones outside it**. Build both halves together, never the gate half alone: (a) a tracked list in bim-ootb (`tests/nightly_heavy.json`); (b) a nightly entry that runs the non-Modeller ones via `code-facts run`; (c) `devtools/code-facts/gate.js`: a listed PROVES witness with no record on this tree = state `NIGHTLY` (listed, not blocking); a recorded non-PASS on this tree still blocks. Witness: a case in `witness_impact_gate.js` with a red control. Consequence, to say in the PR: such a break is found the next idle night, on main.
+   **Build decisions for 1 (session, 2026-12-31, spec before code; bim-ootb #4467):**
+   - **D1 the list** = every recorded witness over 120 s whose last run PRINTED a PASS and that `run_all_witnesses.js` does not already run. A witness that
+     gives no verdict, or is red or inconclusive, is NOT listed: "left to the night" must mean the night can judge it (those are item 2; the gate keeps asking for them).
+   - **D2 the runner** `tests/run_nightly_heavy.js` runs them one at a time through `gate.run`, one line each (`PASS|FAIL|SKIP witness_x`), limit 3 x its recorded
+     seconds (at least 15 min). Its records go to a folder of the night's run, never the shared store: a night on main must not overwrite what a session recorded on its branch.
+   - **D3 the gate:** a listed PROVES witness with no record on this tree is `NIGHTLY` (MISSING or STALE alike); a record on this tree that is not PASS stays `NOT-PASS`.
+   - **D4 the nightly** (`scripts/nightly/`): one `core` + `split` entry; its checkout gets `tests/node_modules` linked beside `node_modules`.
 2. **Every witness a clear verdict:** of 665 recorded, 42 FAIL, 29 INCONCLUSIVE, 80 NO-VERDICT. Fix, list in `tests/known_red.json` with the reason, or retire. Known: `witness_sw_generated` G1/G2 red on main, in no CI list.
 3. **Lane selection** (owner: *"need not run every test not in its lane?"*): change inside one app folder (+ its tests) runs that app's witnesses; anything shared runs all. Covers ~1/3 of code commits today (§J6-NEXT raises it).
 4. **A pass lasts until the witness's own inputs change**; then **one header per witness** (proves, seconds, needs, processors) feeding CI, the fast list, bump.js and the gate.
