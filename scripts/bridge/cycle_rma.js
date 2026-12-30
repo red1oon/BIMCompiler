@@ -37,7 +37,9 @@ module.exports = function makeRMA(X) {
       if (s.state === 'CONFIRMED') return { ok: true, id: link.store.idmap(u)[0].server_id };
       if (/not allowed|No permission|Unknown web service/i.test(s.error || '')) throw new Error('§WS_CONFIG ' + s.error);
       await new Promise(r => setTimeout(r, 1200)); let key = '';                                                       // the WebService answers "Cannot save record"; the AD_Message key is in the server's log
-      try { const b = fs.readFileSync(SRVLOG).subarray(off).toString(), m = [...b.matchAll(/saveError: ([^\n[]+?) - /g)]; key = m.length ? m[m.length - 1][1].trim() : ''; } catch (e) { /* unknown */ }
+      let grown = 0; try { const b = fs.readFileSync(SRVLOG).subarray(off).toString(), m = [...b.matchAll(/saveError: ([^\n[]+?) - /g)]; grown = b.length; key = m.length ? m[m.length - 1][1].trim() : ''; } catch (e) { /* said below */ }
+      // a refused save always writes to that log: when it did not grow, the pilot writes elsewhere and the reason is unknown, which is no gap of ours (2026-12-30: two runs reported one)
+      if (!grown) throw new Error(`§PILOT_LOG ${SRVLOG} did not grow on a refused save: start the pilot with its output in that file (start.sh), or set PILOT_SERVER_LOG`);
       return { ok: false, error: `${s.error}${key ? ' [' + key + ']' : ''}` }; },
     act: async (type, t, id, a) => docAction(cfg, type, t, id, a),
     posted: async id => { for (let i = 0; i < 10; i++) { const h = (await legacy.rows('m_inout', `M_InOut_ID=${id}`))[0]; if (h.docstatus !== 'CO' || ['Y', 'E'].includes(h.posted) || h.posted === true) return; await new Promise(r => setTimeout(r, 1500)); } },
