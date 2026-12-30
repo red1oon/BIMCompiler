@@ -119,6 +119,10 @@ start-up bytes; T0b and `§JASAD` of `MODELLER_MASTER.md` · the rvt lane: U1 is
 
 
 **Standing rules.**
+- **This lane oversees ALL online documentation** (owner 2026-12-31: *"Your lane can be overseeing all online documentation as you are user and developer
+  facing"*): review it against what is true today, correct it or name the owning prompt (the map for the Beta sheet is at the end of `BETA_LANE.md`). Publishing
+  still needs the owner's yes each time.
+- **A tool for every task, in the editor** (owner, same day): roadmap letter AA. Tutorials are IDE friendly.
 - Design questions of this lane: the session decides, says it in one line, records it (owner 2026-12-20: *"keep using your advice on arising
   questions as I am no such expert coder"*; bias: easy for BIM and ERP developers, table-first). Still his: money, shipped behaviour, the laws.
 - Push and merge (owner 2026-12-20: *"merge only when fully tested or more done"*): slices of one sitting go up as ONE PR, pushed once; no
