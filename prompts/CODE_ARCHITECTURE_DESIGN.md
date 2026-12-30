@@ -73,7 +73,12 @@ O, P, R (but R4, R7b), T, V1 / V1b / V2 rows 1 to 4, X's J1 to J3, Y1 + Y3 are b
   of other lanes' app files: a row of `tests/known_red.json` now, with the values.
 - **Guides realigned:** the Quick Start's steps 30 to 38 were out of date (three apps, 19 saved questions, one shared dictionary); corrected, four steps
   added (44 to 47: ask first, the business dictionary, the column hover, run + gate); the two JASAD guides carry every tool above.
-  **The docs are NOT published:** the guides are on BIMCompiler master (#2243 → `ede267b7d`); the deploy waits for the owner's yes (asked at the close).
+  **The docs ARE published** (owner 2026-12-30: *"yes"*): 2026-12-30 05:08 UTC, from master `919c99f56`, gh-pages `f9c6f39d8`; `§GUARD result=PASS`
+  live=1367 new=1367, canaries 200, both PDFs equal the checked ones. The guard first ABORTED on ONE page and its seven language copies,
+  `JASAD_PROMPT/index.html` 115,378 → 98,886 B: this file, cut short on purpose that day; published with `ALLOW_SHRINK=1 paths=…` naming the eight.
+  Fetched back: `/JASADQuickStart/` "in 47 steps" and step 44, `/JASADDeveloperGuide/` §4.6 and §5.7, `/JASADTechnicalGuide/` `CF_Says` and
+  `CF_Concept`, `/JASAD_ROADMAP/` letter W3, `/JASAD_PROMPT/` this block. **One leftover:** the Quick Start's menu and tab title said "43 steps"
+  (`mkdocs.yml`'s nav line; corrected on master with this line, it shows at the next publish).
 
 **▶ NEXT SESSION, in order** (each a build spec in `prompts/JASAD_ROADMAP.md`; read that letter's STATUS first). Merges are bunched at the close.
 1. **Check what the close left:** bim-ootb #4445 MERGED (main `a8f2dd5ef`; all three CI jobs green on its head); BIMCompiler #2243 (the guides) MERGED, and the one that
@@ -88,7 +93,7 @@ O, P, R (but R4, R7b), T, V1 / V1b / V2 rows 1 to 4, X's J1 to J3, Y1 + Y3 are b
    `§ABOUT_W … says_same=5/5 says_real=1/1 … verdict=PASS` · `§CODE_DICT_CONCEPTS_W files=1 concepts=3 rows=31 … verdict=PASS` ·
    `§JS_SYNTAX_W planted=5/5 real_files=1724 real_modules=2 real_failed=0 red=1/1 verdict=PASS`; and the two answers a person would ask for:
    `code-facts about floor hole` → `says hole modeller/stair_geom.js`, `says stairHoles modeller/bonsai_kernel.js`; `code-facts q @concept room` → 14 rows.
-2. **For the owner (ask once each, his words decide):** (a) the docs publish, if the line above says it is not done · (b) **one prompt for typing**
+2. **For the owner (ask once each, his words decide):** (a) done: the docs are published (above) · (b) **one prompt for typing**
    (the red1 shell forwards a word family to Code Facts, `code ad C_Order.DocStatus`; it changes the shell, shipped behaviour): asked 2026-12-24, not
    answered · (c) the roadmap's ⛔ list (G1 for `bump.js`, G3 a released add-on, G4, G5, K3) · (d) the films of 2026-12-24 are PROTOTYPES, not for upload
    until he says; `~/.cache/film_jasad_case` (306 MB) waits for his word to delete.
@@ -176,8 +181,10 @@ start-up bytes; T0b and `§JASAD` of `MODELLER_MASTER.md` · the rvt lane: U1 is
   blocks the whole command. `< /dev/null` on every `node` in a loop. bim-ootb's `logs/` ignores `*.log` only: add files by name, never
   `git add -A`. `code-facts ratchet --help` is not a help: it runs the whole measurement (about five minutes).
 - *CI and merges.* bim-ootb's bot turns auto-merge back on: hold a PR back as a DRAFT. Every push to an open BIMCompiler PR restarts
-  `system-is-real` (~10 min). The docs guard aborts on `glassbowl_data.db` (live but untracked): copy the live bytes in for the run
-  (`git show origin/gh-pages:glassbowl_data.db > docs/glassbowl_data.db`), remove after.
+  `system-is-real` (~10 min). The docs deploy needs NO `glassbowl_data.db` copy any more (the file left gh-pages; on 2026-12-30 the old
+  recipe wrote an EMPTY file into `docs/` and the first dry run died on it). Publish from a docs-only sparse worktree of master: `/docs/`,
+  `/mkdocs.yml`, `/overrides/`, `/hooks/`, `/scripts/safe_gh_deploy.sh`, `/scripts/guide/`, the two prompt files; `DRY_RUN=1` first; the
+  live address follows the push by one to three minutes, so fetch back after that, not at once.
 - *The parity gate* runs the bridge witnesses that read the bumped tree plus the changed file's own witnesses (up to ~16 min); pass
   `--compiler-root` at a current bim-compiler.
 - *The installed add-on is a packed copy:* after a pull, `node devtools/vscode/pack.js --install`, then *Developer: Reload Window*.
