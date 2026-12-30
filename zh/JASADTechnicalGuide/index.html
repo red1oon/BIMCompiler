@@ -3842,7 +3842,7 @@ tools hold no knowledge of the code themselves: an answer is a row, or a named r
 <tr>
 <td>The generator</td>
 <td><code>scripts/gen_code_dict.js</code></td>
-<td>parses the three apps and writes the dictionary</td>
+<td>parses the three apps and the shared folder <code>common/</code>, and writes the dictionary</td>
 </tr>
 <tr>
 <td>The field index</td>
@@ -3909,7 +3909,7 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 <tr>
 <td><code>CF_App</code></td>
 <td>app</td>
-<td><code>Name</code> (viewer, modeller, erp)</td>
+<td><code>Name</code> (viewer, modeller, erp, and common: the shared folder <code>common/</code>, read as a fourth app)</td>
 </tr>
 <tr>
 <td><code>CF_Module</code></td>
@@ -3962,6 +3962,46 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 <td><code>WitnessFile</code>, <code>File</code>, <code>Rules</code>, <code>Strength</code> (<code>PROVES</code>: its header says so; <code>NAMES</code>: its text names the file in a string). The last verdict is not stored: <code>code-facts q @proofs-of &lt;file&gt;</code> reads it live</td>
 </tr>
 <tr>
+<td><code>CF_WitnessName</code></td>
+<td>place where an app file's header cites a witness name (<code>W-GRID-DRAG</code>)</td>
+<td><code>Name</code>, <code>CitedIn</code>, <code>CitedLine</code>, <code>ResolvesTo</code> (the witness whose own header declares that name; empty: none in this repository)</td>
+</tr>
+<tr>
+<td><code>CF_TestNeed</code></td>
+<td>file a test requires or reads that is not in the tree</td>
+<td><code>TestFile</code>, <code>Line</code>, <code>Kind</code> (<code>REQUIRE</code>, <code>READ</code>), <code>Needs</code>, <code>IsInTry</code>. Only paths the text fixes are judged; the build's <code>§CODE_DICT_UNPROVEN</code> line counts the rest as <code>not_judged</code></td>
+</tr>
+<tr>
+<td><code>CF_Answer</code></td>
+<td>producer of a fact</td>
+<td><code>Fact</code>, <code>Role</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>Note</code>, <code>Source</code> (<code>tag</code>: the comment above the function says so; <code>row</code>: only the fact's line names it)</td>
+</tr>
+<tr>
+<td><code>CF_Fact</code> / <code>CF_FactData</code></td>
+<td>fact / column that carries it</td>
+<td><code>Name</code>, <code>Means</code>, <code>Owner</code>, <code>Status</code> (<code>owner</code>, <code>owner undecided</code>, <code>second owner</code>, <code>no line</code>), <code>ProducerCount</code>, <code>DerivesCount</code> / <code>TableName</code>, <code>ColumnName</code>, <code>WhereText</code>, <code>Means</code>, <code>Was</code></td>
+</tr>
+<tr>
+<td><code>CF_Says</code></td>
+<td>file header, or comment standing directly above a named function</td>
+<td><code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Kind</code> (<code>file</code>, <code>function</code>), <code>Text</code> (the whole comment as one line). What <code>code-facts about</code> searches for its rows <code>says</code></td>
+</tr>
+<tr>
+<td><code>CF_Port</code></td>
+<td>place where a comment cites a legacy Java class with a line</td>
+<td><code>JavaClass</code>, <code>JavaLine</code>, <code>JavaEndLine</code>, <code>JavaPath</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>Tie</code> (<code>above</code>: the comment stands above the function · <code>beside</code> · <code>in</code> · empty: a file header)</td>
+</tr>
+<tr>
+<td><code>CF_EngineLiteral</code></td>
+<td>table name the ERP's window engine compares or lists</td>
+<td><code>File</code>, <code>Line</code>, <code>TableName</code>, <code>Shape</code> (<code>===</code>, <code>case</code>, <code>array</code>, <code>object-key</code> …), <code>Class</code> (<code>legacy_hardcode</code>, <code>ours</code>, <code>uncited</code>), <code>Citation</code></td>
+</tr>
+<tr>
+<td><code>CF_Concept</code></td>
+<td>row of a lane's <code>concepts.json</code>: a concept at one stage</td>
+<td><code>Concept</code>, <code>StageSeq</code>, <code>StageName</code>, <code>Kind</code> (<code>table</code>, <code>symbol</code>, <code>witness</code>, <code>none</code> …), <code>ItemName</code>, <code>WhereFile</code>, <code>Note</code>, <code>Source</code> (the JSON file)</td>
+</tr>
+<tr>
 <td><code>CF_Touch</code> (a view)</td>
 <td>anything a function touches</td>
 <td><code>What</code> (<code>table</code>, <code>field</code>, <code>tag</code>, <code>module</code>), <code>Name</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>App</code></td>
@@ -3990,7 +4030,7 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 </table>
 <p><code>Readers</code> and <code>Writers</code> on <code>CF_Table</code> count places; <code>Writers</code> includes the <code>DDL</code> places. <code>Source</code> says where the table's shape was read from:
 <code>db:&lt;file&gt;</code> (a real database), <code>code:&lt;file:line&gt;</code> (the code creates it), or that no schema here has it.</p>
-<p><strong>Every column</strong> (read from the built database; rows measured 2026-12-22, the three apps):</p>
+<p><strong>Every column</strong> (read from the built database; rows measured 2026-12-30, the four apps):</p>
 <table>
 <thead>
 <tr>
@@ -4002,88 +4042,133 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 <tbody>
 <tr>
 <td><code>CF_App</code></td>
-<td>3</td>
+<td>4</td>
 <td><code>CF_App_ID</code>, <code>Name</code></td>
 </tr>
 <tr>
 <td><code>CF_Module</code></td>
-<td>961</td>
-<td><code>CF_Module_ID</code>, <code>CF_App_ID</code>, <code>Name</code>, <code>App</code>, <code>File</code>, <code>IsInManifest</code>, <code>LoadMode</code>, <code>Owner</code>, <code>DepsCount</code></td>
+<td>1,086</td>
+<td><code>CF_Module_ID</code>, <code>CF_App_ID</code>, <code>Name</code>, <code>App</code>, <code>File</code>, <code>IsInManifest</code>, <code>LoadMode</code>, <code>Owner</code>, <code>DepsCount</code>, <code>LoadedBy</code></td>
 </tr>
 <tr>
 <td><code>CF_Function</code></td>
-<td>21,159</td>
+<td>23,939</td>
 <td><code>CF_Function_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>Line</code>, <code>EndLine</code></td>
 </tr>
 <tr>
 <td><code>CF_Table</code></td>
-<td>453</td>
+<td>489</td>
 <td><code>CF_Table_ID</code>, <code>Name</code>, <code>TableName</code>, <code>Apps</code>, <code>Source</code>, <code>Kind</code>, <code>Columns</code>, <code>Readers</code>, <code>Writers</code></td>
 </tr>
 <tr>
 <td><code>CF_TableAccess</code></td>
-<td>5,513</td>
+<td>6,303</td>
 <td><code>CF_TableAccess_ID</code>, <code>CF_App_ID</code>, <code>CF_Table_ID</code>, <code>CF_Module_ID</code>, <code>CF_Function_ID</code>, <code>Name</code>, <code>Module</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>TableName</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>DbHandle</code>, <code>Certainty</code>, <code>Why</code>, <code>SqlText</code></td>
 </tr>
 <tr>
 <td><code>CF_ModuleTable</code></td>
-<td>2,847</td>
+<td>3,160</td>
 <td><code>CF_ModuleTable_ID</code>, <code>CF_Module_ID</code>, <code>CF_Table_ID</code>, <code>Name</code>, <code>Mode</code>, <code>Sites</code></td>
 </tr>
 <tr>
 <td><code>CF_Field</code></td>
-<td>2,039</td>
+<td>2,051</td>
 <td><code>CF_Field_ID</code>, <code>Name</code>, <code>Apps</code>, <code>Kind</code>, <code>Writers</code>, <code>Readers</code></td>
 </tr>
 <tr>
 <td><code>CF_FieldAccess</code></td>
-<td>19,400</td>
+<td>19,765</td>
 <td><code>CF_FieldAccess_ID</code>, <code>CF_Field_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>FieldName</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Certainty</code></td>
 </tr>
 <tr>
 <td><code>CF_Tag</code></td>
-<td>4,734</td>
+<td>4,916</td>
 <td><code>CF_Tag_ID</code>, <code>Name</code>, <code>Apps</code>, <code>Sites</code></td>
 </tr>
 <tr>
 <td><code>CF_TagSite</code></td>
-<td>8,559</td>
+<td>8,859</td>
 <td><code>CF_TagSite_ID</code>, <code>CF_Tag_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>TagName</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code></td>
 </tr>
 <tr>
 <td><code>CF_Global</code></td>
-<td>438</td>
+<td>493</td>
 <td><code>CF_Global_ID</code>, <code>Name</code>, <code>PublishedBy</code>, <code>Publishers</code>, <code>Apps</code>, <code>Uses</code></td>
 </tr>
 <tr>
 <td><code>CF_GlobalUse</code></td>
-<td>4,193</td>
+<td>2,933</td>
 <td><code>CF_GlobalUse_ID</code>, <code>CF_Global_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>GlobalName</code>, <code>Member</code>, <code>Mode</code>, <code>Via</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code></td>
 </tr>
 <tr>
 <td><code>CF_Step</code></td>
-<td>232,467</td>
+<td>258,109</td>
 <td><code>CF_Step_ID</code>, <code>CF_Function_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>File</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Seq</code>, <code>Depth</code>, <code>Line</code>, <code>EndLine</code>, <code>Kind</code>, <code>Step</code>, <code>Calls</code>, <code>Touches</code></td>
 </tr>
 <tr>
 <td><code>CF_Call</code></td>
-<td>46,112</td>
+<td>52,832</td>
 <td><code>CF_Call_ID</code>, <code>CF_Function_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Callee</code>, <code>How</code>, <code>Certainty</code>, <code>TargetFile</code>, <code>TargetFunction</code>, <code>TargetLine</code></td>
 </tr>
 <tr>
 <td><code>CF_DataName</code></td>
-<td>31</td>
+<td>36</td>
 <td><code>CF_DataName_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>Kind</code>, <code>Of</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Role</code>, <code>Certainty</code>, <code>Form</code>, <code>Gate</code>, <code>Stmt</code>, <code>TableName</code></td>
 </tr>
 <tr>
 <td><code>CF_Witness</code></td>
-<td>1,923</td>
+<td>2,034</td>
 <td><code>CF_Witness_ID</code>, <code>Name</code>, <code>App</code>, <code>ProvesLines</code>, <code>InFastTier</code></td>
 </tr>
 <tr>
 <td><code>CF_WitnessProof</code></td>
-<td>3,330</td>
+<td>4,009</td>
 <td><code>CF_WitnessProof_ID</code>, <code>CF_Witness_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>WitnessFile</code>, <code>File</code>, <code>Rules</code>, <code>Strength</code></td>
+</tr>
+<tr>
+<td><code>CF_EngineLiteral</code></td>
+<td>109</td>
+<td><code>CF_EngineLiteral_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>File</code>, <code>Line</code>, <code>TableName</code>, <code>Shape</code>, <code>Class</code>, <code>Citation</code></td>
+</tr>
+<tr>
+<td><code>CF_Answer</code></td>
+<td>24</td>
+<td><code>CF_Answer_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>Fact</code>, <code>Role</code>, <code>Note</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Source</code></td>
+</tr>
+<tr>
+<td><code>CF_Fact</code></td>
+<td>15</td>
+<td><code>CF_Fact_ID</code>, <code>Name</code>, <code>App</code>, <code>Means</code>, <code>Owner</code>, <code>Status</code>, <code>ProducerCount</code>, <code>DerivesCount</code>, <code>Spec</code></td>
+</tr>
+<tr>
+<td><code>CF_FactData</code></td>
+<td>3</td>
+<td><code>CF_FactData_ID</code>, <code>CF_Fact_ID</code>, <code>Name</code>, <code>Fact</code>, <code>TableName</code>, <code>ColumnName</code>, <code>WhereText</code>, <code>Means</code>, <code>Was</code>, <code>Owner</code>, <code>ProducerCount</code></td>
+</tr>
+<tr>
+<td><code>CF_WitnessName</code></td>
+<td>765</td>
+<td><code>CF_WitnessName_ID</code>, <code>CF_Module_ID</code>, <code>CF_Witness_ID</code>, <code>Name</code>, <code>CitedIn</code>, <code>CitedLine</code>, <code>ResolvesTo</code></td>
+</tr>
+<tr>
+<td><code>CF_TestNeed</code></td>
+<td>116</td>
+<td><code>CF_TestNeed_ID</code>, <code>Name</code>, <code>TestFile</code>, <code>Line</code>, <code>Kind</code>, <code>Needs</code>, <code>IsInTry</code></td>
+</tr>
+<tr>
+<td><code>CF_Port</code></td>
+<td>717</td>
+<td><code>CF_Port_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Tie</code>, <code>JavaClass</code>, <code>JavaLine</code>, <code>JavaEndLine</code>, <code>JavaPath</code></td>
+</tr>
+<tr>
+<td><code>CF_Says</code></td>
+<td>8,866</td>
+<td><code>CF_Says_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>Kind</code>, <code>Text</code></td>
+</tr>
+<tr>
+<td><code>CF_Concept</code></td>
+<td>31</td>
+<td><code>CF_Concept_ID</code>, <code>CF_Module_ID</code>, <code>Name</code>, <code>Concept</code>, <code>StageSeq</code>, <code>StageName</code>, <code>Kind</code>, <code>ItemName</code>, <code>WhereFile</code>, <code>Note</code>, <code>Source</code></td>
 </tr>
 <tr>
 <td><code>CF_Meta</code></td>
@@ -4092,12 +4177,12 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 </tr>
 <tr>
 <td><code>CF_Touch</code></td>
-<td>37,614</td>
+<td>37,802</td>
 <td><code>What</code>, <code>Name</code>, <code>Mode</code>, <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>App</code></td>
 </tr>
 <tr>
 <td><code>CF_FunctionKind</code></td>
-<td>6,265</td>
+<td>6,688</td>
 <td><code>File</code>, <code>FunctionName</code>, <code>FunctionLine</code>, <code>App</code>, <code>WritesTables</code>, <code>ReadsTables</code>, <code>SetsFields</code>, <code>ReadsFields</code>, <code>Tags</code>, <code>Modules</code>, <code>Kind</code></td>
 </tr>
 </tbody>
@@ -4105,7 +4190,7 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 <p><code>CF_Touch</code> and <code>CF_FunctionKind</code> are views: they hold no rows of their own. <code>CF_Touch</code> joins four tables (<code>CF_TableAccess</code>, <code>CF_FieldAccess</code>, <code>CF_TagSite</code>,
 <code>CF_GlobalUse</code>), and <code>CF_FunctionKind</code> counts it per function. A column ending in <code>_ID</code> is a key, named the iDempiere way: <code>CF_Module_ID</code> points at
 <code>CF_Module</code>. <code>FunctionLine</code> tells two functions of one name in a file apart. Code outside every named function has the function name <code>(top level)</code>.
-<code>CF_Table</code> holds the 442 tables plus 11 stand-in rows: names built at run time, and <code>(none)</code> for statements that name no table.</p>
+<code>CF_Table</code> holds the 429 tables plus 60 stand-in rows: names built at run time, and <code>(none)</code> for statements that name no table.</p>
 <hr />
 <h2 id="3-the-coded-values-and-how-sure-a-row-is">3. The coded values, and how sure a row is<a class="headerlink" href="#3-the-coded-values-and-how-sure-a-row-is" title="Permanent link">&para;</a></h2>
 <p>A coded value is written by the generator, never by hand. This table covers statements and files:</p>
@@ -4329,6 +4414,25 @@ when it reads a statement. The coded columns are explained in <a href="#3-the-co
 </tr>
 </tbody>
 </table>
+<p><strong><code>Role</code> in <code>CF_Answer</code>.</strong> <code>owner</code>: the one implementation others should call. <code>asks</code>: takes the owner's answer and uses its own rule only when the
+owner has none. <code>states</code>: holds the value the source file states. <code>derives</code>: computes the fact on its own; the note says why it cannot ask the owner.
+<code>listed</code>: named by the fact's line, no tag in the code. The ratchet <code>facts_derived_independently</code> counts the <code>derives</code> tags; it is reported, not gating.</p>
+<p><strong>The tag.</strong> <code>@answers {role} &lt;fact&gt;[ — &lt;note&gt;]</code>, on one line of a <code>/** … */</code> block that directly precedes a named function. The fact is plain
+lower-case words, the same in every tag. The tag is read from the parser's comment list, so one inside a string is no tag. A tag that cannot be read
+(unknown role, no function below it) is printed with its reason (<code>§CODE_DICT_ANSWERS_BAD</code>), never dropped.</p>
+<p><strong>What <code>CF_Says</code> reads, and what it leaves.</strong> A file's header is its first comment that is not a licence line, with the comment lines directly under
+it (six lines at most). A function's comment is the block that ends on the line above the function (or a comment at the end of a one-line
+function): the same tie rule as <code>CF_Port</code>'s <code>above</code> and <code>beside</code>, one implementation (<code>scripts/lib/ports.js</code> <code>ties</code>). A comment in the middle of a
+function, one with a blank line under it, and one beside a plain variable are not read. A comment inside a string is not a comment: the parser says so.</p>
+<p><strong><code>layer</code>, and <code>Class</code> in <code>CF_EngineLiteral</code>.</strong> The engine is whatever <code>erp/modules.json</code> declares <code>"layer": "engine"</code>; a page declares it on its
+<code>inline</code> rows, and then all its inline scripts are read. <code>layer</code> is one of <code>engine</code>, <code>model</code>, <code>callout</code>, <code>process</code>, <code>overlay</code>, <code>plugin</code>, <code>dev</code>: what the
+file IS. A row without it is counted (<code>layer_undeclared=</code>), never refused. A literal is a row when it equals a table name of the started ERP's
+dictionary and is compared (<code>===</code>, <code>==</code>, <code>!==</code>, <code>!=</code>, <code>case</code>) or listed (two or more in an array, or as keys of one object). <code>Class</code> is
+<code>legacy_hardcode</code> when the line carries <code>// LEGACY: &lt;Class&gt;.java:&lt;line&gt;</code>, <code>ours</code> when it carries <code>// OURS: &lt;why&gt;</code>, else <code>uncited</code>.</p>
+<p><strong>A concept file.</strong> Any tracked file named <code>concepts.json</code> of the shape <code>{stages: {n: name}, rows: [{concept, stage, kind, name, where, note}]}</code> is
+read: a file declares itself by its name and shape, and no lane's path is written into the tool. A row without <code>concept</code>, <code>stage</code>, <code>kind</code> or <code>name</code>
+is printed (<code>§CODE_DICT_CONCEPTS_BAD</code>), never dropped; a row of kind <code>none</code> says that a stage has nothing for the concept and needs no name. A
+table row's writers are not copied into <code>CF_Concept</code>: <code>q @concept</code> and <code>q @concepts-of</code> join <code>CF_TableAccess</code> when asked.</p>
 <hr />
 <h2 id="4-how-the-generator-reads-the-code">4. How the generator reads the code<a class="headerlink" href="#4-how-the-generator-reads-the-code" title="Permanent link">&para;</a></h2>
 <p><strong>The principle: two readers that must agree.</strong> A small tokenizer names the tables of a statement from its text. SQLite itself is then asked the same
@@ -4423,7 +4527,7 @@ that way, on purpose).</p>
 <tbody>
 <tr>
 <td>a new file writes a declared table</td>
-<td><code>contract</code> fails and prints the file and the table. So does CI, for each of the three apps</td>
+<td><code>contract</code> fails and prints the file and the table. So does CI, for each of the three apps and for <code>common/</code></td>
 </tr>
 <tr>
 <td><code>code-facts advise &lt;file&gt; --fix</code>, or the editor's quick fix</td>
@@ -4439,6 +4543,9 @@ that way, on purpose).</p>
 </tr>
 </tbody>
 </table>
+<p><strong>One line per fact</strong>, in the same file, judged by the same function:
+<code>{"question":"answers storey floor level","means":"…","owner":"&lt;file&gt; &lt;function&gt;","owners":["&lt;file&gt;", …],"data":[{"column":"&lt;table&gt;.&lt;column&gt;","where":"…","means":"…","was":[{"until":"…","means":"…"}]}],"spec":"…"}</code>.
+A tagged function in a file that is not on the line fails, and so does a second <code>{owner}</code>. A fact with no owner yet is listed as "owner undecided"; that does not fail.</p>
 <p>Several declared writers on one table are allowed. Only an undeclared one is red. The witness is <code>scripts/tests/witness_table_contract.js</code> (W-TABLE-CONTRACT); the
 editor's warning calls the same function, so the two cannot disagree.</p>
 <hr />
@@ -4494,14 +4601,14 @@ with ONE baseline file, <code>devtools/code-facts/ratchets.json</code>.</p>
 <tr>
 <th>Ratchet</th>
 <th>Counts</th>
-<th>Baseline</th>
+<th>Baseline (2026-12-30)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>app_surface_phantom</code></td>
 <td>fields of the shared object read somewhere, set nowhere</td>
-<td>137, down</td>
+<td>133, down</td>
 </tr>
 <tr>
 <td><code>app_surface_untied</code></td>
@@ -4516,17 +4623,22 @@ with ONE baseline file, <code>devtools/code-facts/ratchets.json</code>.</p>
 <tr>
 <td><code>code_dict_dynamic</code></td>
 <td>statements whose table name is built at run time</td>
-<td>360, down</td>
+<td>431, down</td>
 </tr>
 <tr>
 <td><code>code_dict_handles</code></td>
 <td>distinct database handle names that SQL is called through</td>
-<td>245, down</td>
+<td>257, down</td>
+</tr>
+<tr>
+<td><code>hand_written_row_saves</code></td>
+<td>row saves of the Viewer and the Modeller written by hand, not through the dictionary save</td>
+<td>102, down</td>
 </tr>
 <tr>
 <td><code>code_dict_calls_ambiguous</code></td>
 <td>calls that land on more than one function</td>
-<td>385, down</td>
+<td>381, down</td>
 </tr>
 <tr>
 <td><code>functions_outlined_pct</code></td>
@@ -4538,9 +4650,27 @@ with ONE baseline file, <code>devtools/code-facts/ratchets.json</code>.</p>
 <td>table writers not declared</td>
 <td>0, down</td>
 </tr>
+<tr>
+<td><code>erp_engine_table_literals</code></td>
+<td>table names compared or listed in the ERP window engine's files</td>
+<td>109, down</td>
+</tr>
+<tr>
+<td><code>erp_engine_table_literals_uncited</code></td>
+<td>the same, on a line that carries neither <code>// LEGACY:</code> nor <code>// OURS:</code></td>
+<td>109, down</td>
+</tr>
 </tbody>
 </table>
-<p>The others (start-up bytes, memory, file length, vendored copies, the hand-written row saves of the Viewer and the Modeller: 200, down …) are measured locally and
+<p><strong>The window engine names no table</strong> (the AD-layer law as two numbers; both gate): <code>erp_engine_table_literals</code> and
+<code>erp_engine_table_literals_uncited</code> may only fall. Adding a table name to a file of layer <code>engine</code> fails CI and names the line
+(<code>code-facts q @engine-literals [&lt;file&gt;]</code> lists them). To classify a line that must stay, write <code>// LEGACY: &lt;Class&gt;.java:&lt;line&gt;</code> or <code>// OURS: &lt;why&gt;</code> on
+the same line as the name. Where nothing can be judged the build prints <code>NOT_JUDGED</code> and the ratchet fails; it never reads 0.</p>
+<p><strong>Two counts of names that prove nothing</strong> (reported, not gating): <code>witness_names_unresolved</code> (a witness name cited in a file's header that no
+witness here declares; one that lives in another repository counts too) and <code>tests_that_cannot_start</code> (a test that requires or reads a file that is
+not in the tree). <code>code-facts q @unproven --limit 0</code> lists both. To lower the first, write the name at the head of the witness that proves the file,
+or take it out of the file's header; to lower the second, point the test at the file's new place, or delete the test.</p>
+<p>The others (start-up bytes, memory, file length, vendored copies …) are measured locally and
 do not stop a pull request. All of them on one page:
 <code>code-facts ratchet --scorecard</code> (<a href="../DeveloperGuide/#92-changes-that-break-speed-or-memory">Developer Guide §9.2</a>). What to do about a WORSE:
 <a href="../JASADDeveloperGuide/#54-when-the-gate-says-worse">JASAD Developer Guide §5.4</a>.</p>
@@ -4738,7 +4868,7 @@ without <code>_ID</code> (<code>MLookupFactory.java:812-823</code>), and only wh
 </tr>
 <tr>
 <td>Inside VS Code</td>
-<td>not yet: a saved question that names <code>AD</code> says "ask it in a terminal" (roadmap V2 brings the hover and the completion)</td>
+<td>the hover, the completion and F12 on a column in a SQL string ask it (below); a saved question that names <code>AD</code> still says "ask it in a terminal"</td>
 </tr>
 <tr>
 <td><code>devtools/code-facts/tests/witness_cf_query.js</code> run with <code>CODE_FACTS_DICT</code> set</td>
@@ -4748,6 +4878,15 @@ without <code>_ID</code> (<code>MLookupFactory.java:812-823</code>), and only wh
 </table>
 <p>The witness is <code>devtools/code-facts/tests/witness_ad_ref.js</code> (W-AD-REF): every list, table, table-direct and search column against hand
 SQL; the staged rows; <code>@unported</code> against the engine's own count (<code>erp/ad_callout.js</code> <code>coverageScan</code>); two red controls.</p>
+<p><strong>In the editor.</strong> <code>devtools/code-facts/ad_editor.js</code> finds the place with the parser (the string, its <code>+</code> pieces, the statement's scopes and
+aliases). The add-on cannot start the kernel (it has no dependencies), so it asks <code>code-facts ad &lt;Table&gt;[.&lt;Column&gt;] --json</code> in a child process and
+keeps each answer per table and column until the window is reloaded. <code>codeFacts.adDatabase</code> (or <code>CODE_FACTS_AD</code>) asks a saved tenant file.
+Limits: a hover never waits, so the dictionary part of a table or column appears from the second hover; completion and F12 wait, up to 60
+seconds, and a child that never answers is killed and said; two children at most, the latest hover first; a file that does not parse offers
+nothing; values are offered after <code>=</code>, <code>&lt;&gt;</code> and <code>!=</code> only, not inside <code>IN (…)</code>; outside SQL strings nothing is shown. The witness is
+<code>devtools/code-facts/tests/witness_ad_editor.js</code> (W-AD-EDITOR): 40 real places against hand SQL, the add-on against the verb, a staged table
+seen with nothing rebuilt, and "never waits" with its red control. It prints INCONCLUSIVE, not FAIL, when the Code Dictionary is older than
+the tree: completion refuses a stale dictionary by design.</p>
 <hr />
 <h2 id="8-the-dictionary-saves-engine">8. The dictionary save's engine<a class="headerlink" href="#8-the-dictionary-saves-engine" title="Permanent link">&para;</a></h2>
 <p><strong>State, 2026-12-22: merged (bim-ootb pull requests #4262 and #4267); a pilot on five Viewer tables.</strong> How to call it:

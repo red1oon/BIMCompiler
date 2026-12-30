@@ -3465,7 +3465,7 @@
 <p>Owner, 2026-12-20: <em>"Triage out the roadmap in complete specs in the prompts/# for agent to implement."</em>
 Written by the seventeenth software-lane session after G13 / G14 (bim-ootb main <code>241a51d3c</code>). Every number below was measured
 that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN.md</code> §M).</p>
-<p><strong>⏸ PAUSED BY THE OWNER, 2026-12-24</strong> (until Modeller and Parity work is further on). The order he was given for the return: B1b → (one prompt for typing, his yes first) → V2 → lesson 11 → T0, T1 + T2. The explanation of each, and the three hovers told apart: <code>prompts/CODE_ARCHITECTURE_DESIGN.md</code>, the block above "▶ NEXT SESSION".</p>
+<p><strong>RESUMED BY THE OWNER, 2026-12-30</strong> (<em>"resume JASAD, as much has been done by other code work, realign while work on any pending"</em>; paused 2026-12-24 to 2026-12-30). Of the order he was given for the return, B1b, V2 (rows 1 to 4), T0 and T1 + T2 are on main; one prompt for typing waits for his yes; lesson 11 is not made. The explanation of each, and the three hovers told apart: <code>prompts/CODE_ARCHITECTURE_DESIGN.md</code>, the block above "▶ NEXT SESSION".</p>
 <h2 id="triage-work-top-to-bottom-work-to-zero-an-item-ends-with-its-witness-line-or-with-one-question">TRIAGE (work top to bottom; WORK-TO-ZERO: an item ends ✅ with its witness line, or ⛔ with one question)<a class="headerlink" href="#triage-work-top-to-bottom-work-to-zero-an-item-ends-with-its-witness-line-or-with-one-question" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3517,7 +3517,7 @@ that day on that tree; re-measure before quoting (<code>CODE_ARCHITECTURE_DESIGN
 <td>B1b</td>
 <td>A dictionary belongs to the checkout it was built from: a build in one tree cannot overwrite another tree's (the shared one was overwritten again on 2026-12-24, by another lane's worktree)</td>
 <td>4 One door</td>
-<td>READY, small</td>
+<td>✅ bim-ootb #4445</td>
 <td>nothing</td>
 </tr>
 <tr>
@@ -4104,6 +4104,7 @@ readers_through_one_function=&lt;n&gt;/&lt;n&gt; red=&lt;n&gt;/&lt;n&gt; verdict
 byte-identical · <strong>red:</strong> the old default (one file) changes it · a reader that spells the path itself is found by a parse of
 <code>devtools/</code> and <code>scripts/</code> (planted: one).
 <strong>Guide:</strong> JASAD Technical Guide §1 (where the dictionary lives); the README's <code>dict</code> line; the lane's traps lose a line.</p>
+<p><strong>STATUS — B1b ✅ (2026-12-30; built 2026-12-25 by its builder, merged with the nine slices, bim-ootb #4445 → main <code>a8f2dd5ef</code>).</strong> The default dictionary is keyed by the checkout, through the one function <code>lib/code_dict.js</code> <code>dictFile(root)</code>; the old machine-wide file is moved once to the tree it was built from; a build removes the folders of worktrees that are gone. On the merged tree: <code>§CODE_DICT_HOME trees=2 own_written=Y other_untouched=Y (bytes and mtime the same) adopted=Y env_wins=Y stale_folder_removed=Y packed_copy_same=Y readers_through_one_function=15/15 red=5/5 verdict=PASS</code>. Two readers named no tree after the merge of main (the witness of V2, and the <code>run</code> verb of Y3): the witness found both, both fixed. <strong>The trap "a build from a worktree replaces the owner's dictionary" is closed:</strong> <code>CODE_FACTS_DICT</code> is no longer needed for safety, only to name a file of your own.</p>
 <h2 id="c1-code-facts-ratchet-one-baseline-file-ready">C1 — <code>code-facts ratchet</code> + ONE baseline file   (READY)<a class="headerlink" href="#c1-code-facts-ratchet-one-baseline-file-ready" title="Permanent link">&para;</a></h2>
 <p><strong>Source.</strong> <code>prompts/SCALE_SUSTAIN_RATCHETS.md</code> §ASSESSMENT 2026-12-19 ("still unowned, and worth doing", three groups) and the
 F-2 ceilings promised for 2026-11-30 (<code>CODE_ARCHITECTURE_DESIGN.md</code> §F.3). Read both before building.
@@ -6405,6 +6406,11 @@ naming a command the add-on does not register FAILS.</p>
 </ul>
 <h3 id="status-r-the-builder-appends-here">STATUS — R (the builder appends here)<a class="headerlink" href="#status-r-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>2026-12-30: R3, R5b, R6 ✅ merged (bim-ootb #4445 → main <code>a8f2dd5ef</code>); built 2026-12-25 (twenty-seventh and twenty-eighth sessions), verified on the merged tree by the twenty-ninth.</strong>
+  <strong>R3 <code>code-facts review</code></strong> (the review of a branch as rows Kind / File / Line / What / Verdict / Do, <code>--md</code> for the pull request; the add-on's <em>Review my branch</em>): <code>§REVIEW_W kinds=10/10 rows=15 same_as_parts=3/3 planted=24 caught=24/24 md_same=Y addon_same=Y quiet_on_main=Y says_not_judged=Y range=sql:3/3,worse:4/4,broken:0,saves:0,gate_numbers:9_same red=2/2 verdict=PASS</code>. The JASAD rule's line 5 now names it ("paste <code>code-facts review --md</code> and the <code>§IMPACT_GATE</code> line").
+  <strong>R5b</strong> (a changed table is judged against the code's own CREATE, also when a reference database holds a table of that name): <code>§BROKEN_W cases=6 same_lines=6/6 verdicts=6/6 unread_planted=Y alias_reader_red=Y real_field=BARE_METAL_PBR real_sites=3/3 comb_classes=11/11 comb_cut_clean=Y wrong_cut_caught=Y keep_classes=5/5 keep_mark=Y keep_red=Y defined_twice_planted=Y cli_path_narrows=Y addon_problems=2/2 addon_cleared=Y addon_unread_hints=1 ignored_file=not_read ignored_file_red=Y table_cases=9/9 table_red_fields_only=CLEAN held_cases=15/15 held_red_old_rule=INCONCLUSIVE:sites=0 addon_tables=4/4 cli_tables=Y blind_compare_sees=0:Y verdict=PASS</code>.
+  <strong>R6 <code>CF_Port</code></strong> (<code>q @ports-of</code>, <code>@port</code>, <code>@ported-twice</code>; a citation in a comment is a link when <code>bimDevtools.legacyRoot</code> is set): <code>§CODE_DICT_PORTS citations=717 tied=493 classes=266 no_function=224 hand=36/36 links_same=Y bad_line=71 planted=Y red=FAILS verdict=PASS</code>.
+  Left of R: R4 (the dictionary save in the editor), R7b.</li>
 <li>2026-12-23: specced by the review's session.</li>
 <li><strong>R1 ✅ built, checked by the lead, HELD AS A DRAFT for the close</strong> (bim-ootb issue #4308, draft PR #4316, head <code>9ab0b033b</code>; one
   Sonnet builder; CI green on <code>fast-checks</code>, <code>live-json-editor</code>, <code>e2e-tests</code>). <code>common/</code> is the fourth app:
@@ -6724,8 +6730,36 @@ folder, each relative <code>require('…')</code> resolved by the parser. Two re
 <strong>Witness:</strong> the three names and five tests above are the first population (re-measured: a name fixed since is not counted);
 planted: a name in a string is not a citation; a <code>require</code> inside a <code>try</code> is still resolved · <strong>red:</strong> a text search for "W-"
 counts prose.</p>
+<h3 id="t0b-about-reads-what-the-code-says-a-files-header-line-and-the-comment-above-a-function-measured-2026-12-30-twenty-ninth-session-ready-small-one-bim-ootb-pr-dev-side-only">T0b — <code>about</code> reads what the code SAYS: a file's header line and the comment above a function   (MEASURED 2026-12-30, twenty-ninth session; READY; small; one bim-ootb PR, dev-side only)<a class="headerlink" href="#t0b-about-reads-what-the-code-says-a-files-header-line-and-the-comment-above-a-function-measured-2026-12-30-twenty-ninth-session-ready-small-one-bim-ootb-pr-dev-side-only" title="Permanent link">&para;</a></h3>
+<p><strong>Why (the owner's requirement of 2026-12-25: the tools must let him carry on the Modeller by hand).</strong> <code>code-facts about</code> (T0) finds a thing by its NAME.
+Asked the day after "a stair cuts its opening in the floor above" was merged (bim-ootb #4441), <code>about floor hole</code> answered no function at all and <code>about grid wing</code>
+two witnesses: the functions are called <code>stairHoles</code>, <code>hole</code>, <code>swbWingSpec</code>. What the code does is written in its comments, and the dictionary drops them.
+Of the functions the Modeller's own lane changed since 2026-12-25 (39 files, 1,328 functions) only 306 have a touch row (a table, a shared field, a § tag,
+a module member): geometry leaves no row, so for authoring code the name and the comment are most of what there is to ask.
+<strong>Measured on the merged tree (bim-ootb main <code>5b853fc4f</code> + the nine slices; by the parser's comment list, licence lines left out; probe <code>t0b_measure.js</code>, log beside it in the lane's session cache):</strong>
+| App | Files with a header line | Functions | With a comment directly above (the probe's loose rule) | As built (the strict tie rule of R6) |
+|---|---|---|---|---|
+| viewer | 316 of 341 | 8,414 | 3,237 (38.5 %) | 2,813 (33.4 %) |
+| modeller | 178 of 187 | 4,655 | 1,907 (41.0 %) | 1,397 (30.0 %) |
+| erp | 394 of 406 | 7,947 | 3,920 (49.3 %) | 3,093 of 8,851 (34.9 %) |
+| common | 78 of 92 | 2,019 | 746 (36.9 %) | 535 (26.5 %) |
+Nine phrases a person would type, every word in ONE comment: <code>slab hole</code> 0 by name → 5 places · <code>stair hole</code> → <code>modeller/bonsai_kernel.js stairHoles</code> first · <code>grid wing</code> 8 · <code>pitched roof</code> 2 (<code>dxf2shell.js gableRoof</code>) · <code>column section</code> 13 · <code>lost room</code> 3 (<code>modeller/edit_rooms.js</code>, its header) · <code>stated height</code> 8 · <code>export wing</code> 3 · <code>beam column centre</code> 2 (one of them noise: a lighting function whose comment holds the three words).
+<strong>Build.</strong>
+- <code>scripts/lib/code_says.js</code> (one reader, called by <code>gen_code_dict.js</code> beside the <code>@answers</code> reader, from the SAME parsed comment list): for each file its header (the first comment, not the licence, with the comment lines that follow it directly, six lines at most) and for each function of <code>CF_Function</code> the block of comments that ends on the line above it, or the comment at the end of a one-line function (R6's tie rule, <code>scripts/lib/ports.js</code> <code>ties</code>: one implementation). A comment inside a string is not a comment: the parser says so.
+- Table <code>CF_Says</code> (<code>CF_Module_ID | File | Line | FunctionName | FunctionLine | Kind</code> file / function <code>| Text</code>, the whole comment as one line: a cut would lose a word late in a long comment; 2.8 MB in all). Nothing else is kept: a comment in the middle of a function is not read (it belongs to a step; <code>q @outline</code> shows the step).
+- <code>about</code>: a new kind <code>says</code>, after <code>function</code>: a place whose comment holds EVERY word (pieces as for names, the same singular / plural rule) and that no row above already names. <code>Why</code> = the comment, cut around the first word found. Order: headers first, then functions; inside each by how many of the words stand in the first 80 characters. Shown 8 by default, <code>--all</code> for the rest. The add-on's command and <code>context</code>'s "Related by name" get it through the one lib.
+- Saved question <code>q @says &lt;word&gt;</code> (the plain rows, for a person who wants them all).
+<strong>Not built here:</strong> no stemming beyond T0's rule, no synonyms, no ranking by meaning (the tooling never guesses) · comments of tests · a hint while typing.
+<strong>Witness (W-ABOUT, extended):</strong> hand side = an independent read of the same files (the parser's comments and function places, this witness's own rule and word test) for five phrases, places equal · <code>about floor hole</code> names <code>modeller/bonsai_kernel.js</code> (<code>stairHoles</code>), which no name finds · a function found by name is not listed twice (<code>about stair hole</code>) · planted: a word inside a string, a licence line, a comment in the middle of a function, one beside a variable and one over a blank line give no row; a header, a block above a function and a comment beside a one-line function give one each · <strong>red:</strong> the dictionary with <code>CF_Says</code> emptied answers <code>floor hole</code> with 0 <code>says</code> rows.</p>
 <h3 id="status-t-the-builder-appends-here">STATUS — T (the builder appends here)<a class="headerlink" href="#status-t-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>2026-12-30: T0, T1 + T2, T4 ✅ merged (bim-ootb #4445 → main <code>a8f2dd5ef</code>); built 2026-12-25, verified on the merged tree.</strong>
+  <strong>T0 <code>code-facts about</code></strong>: <code>§ABOUT_W words=storey+floor,storey+elevation,cost+rate,bom+line,kernel+op rows=1946 same_as_hand_sql=5/5 writers_of_named_tables=94 ranked=Y tipoffs=2/2 noise_pct=5.5 planted=4/4 red=1/1 says_same=5/5 says_rows=17 says_real=1/1 once=Y says_planted=5/5 says_red=1/1 verdict=PASS</code>. <code>ask-first</code> stays off (noise above the 3 % rule).
+  <strong>T1 + T2 <code>@answers</code></strong> (<code>CF_Answer</code>, <code>CF_Fact</code>, <code>CF_FactData</code>; <code>q @answers</code>, <code>@facts</code>, <code>@facts-of</code>; the ANSWERS block of <code>context</code>, the lens, the table hover): <code>§CODE_DICT_FACTS facts=15 tagged=5 owners=15 undecided=0 derives=2 same_as_hand=5/5 undeclared_caught=Y lens_same=Y context_same=Y planted=6/6 red=4/4 verdict=PASS</code>. 15 facts, 5 tagged producers (the storey floor), 19 producers a fact row names that carry no tag (4D files: their lane's).
+  <strong>T4</strong> (<code>CF_WitnessName</code>, <code>CF_TestNeed</code>, <code>q @unproven</code>; two reported ratchets): <code>§CODE_DICT_NAMES_W names=499 resolved=373 unresolved=126 tests_judged=1869/2622 cannot_start=30 not_judged=4421 same_as_hand=27/27 stated_pairs=66/66 planted=9/9 red=3/3 verdict=PASS</code>. Now <code>witness_names_unresolved</code> 126, <code>tests_that_cannot_start</code> 30.</li>
+<li><strong>2026-12-30: T0b ✅ built and merged (bim-ootb #4445 → main <code>a8f2dd5ef</code>), twenty-ninth session.</strong> <code>scripts/lib/code_says.js</code> → <code>CF_Says</code> (8,866 rows: 1,028 headers, 7,838 comments above a function, 32.7 % of the functions; 2.8 MB of text); <code>about</code> gains the kind <code>says</code>; <code>q @says</code>. The same W-ABOUT line above carries it: <code>says_same=5/5</code> (the lib = a hand read of the files, for five phrases), <code>says_real=1/1</code> (<code>about floor hole</code>: 0 rows by a name, <code>modeller/bonsai_kernel.js stairHoles</code> and <code>modeller/stair_geom.js hole</code> by what the code says), <code>once=Y</code>, <code>says_planted=5/5</code>, <code>says_red=1/1</code>.
+  <strong>Against the spec:</strong> the tie rule is R6's (<code>ports.js</code> <code>ties</code>, now exported: one implementation), stricter than the probe's, so 32.7 % of the functions have a row, not 41 % · the text is kept whole, not cut at 400 characters · the real case is <code>floor hole</code>, not <code>slab hole</code> (the code says "floor"; <code>slab hole</code> finds three functions of the DXF route, rightly).
+  <strong>Open:</strong> a reported ratchet "functions with a comment above" per app (measure the noise first) · the tip-off at the tag hover · comments of tests are not read.</li>
 <li>2026-12-23: specced. The tag's shape (T1 points 1 and 2) was given to the Modeller 2D session the same hour; it plants the five
   storey-floor tags in its next pull request. R1's pull request carries the <code>schemaOf</code> rule and the pilot's move.</li>
 <li>2026-12-23, later: <strong>the first five tags are planted</strong> by the Modeller 2D session (bim-ootb branch <code>chore/m2d-storey-floor-answers</code>,
@@ -6781,6 +6815,24 @@ Nothing in today's tools blocks that turn; it needs the table above and R1 / R1b
 <code>lib/</code>, which the dictionary does not read yet).
 <strong>When.</strong> Not before the rvt lane has its overlay rows on main for more than views. The first build step, when it comes, is the
 SQL editor's twin summary: it serves that lane's own measuring at once.</p>
+<h3 id="u1-the-concept-rows-in-the-dictionary-cf_concept-asked-by-the-rvt-lane-on-the-owners-word-2026-12-27-spec-2026-12-30-twenty-ninth-session-ready-small-one-bim-ootb-pr-dev-side-only">U1 — The concept rows in the dictionary: <code>CF_Concept</code>   (asked by the rvt lane on the owner's word, 2026-12-27; spec 2026-12-30, twenty-ninth session; READY; small; one bim-ootb PR, dev-side only)<a class="headerlink" href="#u1-the-concept-rows-in-the-dictionary-cf_concept-asked-by-the-rvt-lane-on-the-owners-word-2026-12-27-spec-2026-12-30-twenty-ninth-session-ready-small-one-bim-ootb-pr-dev-side-only" title="Permanent link">&para;</a></h3>
+<p><strong>What was asked.</strong> The owner asked the rvt lane for a knowledge graph of rooms, storeys and grids, <em>"marked by JASAD protocol"</em>. That lane made the rows
+(bim-ootb <code>tools/rvt-readers/concepts.json</code>, 31 rows: a concept over six stages, 1 Revit's category · 2 the reader's rule · 3 the IFC class · 4 the Viewer's tables ·
+5 a derived layer · 6 the witnesses; its own checker <code>concept_map.py --check</code>, W-CONCEPT-MAP; spec and result: bim-ootb <code>prompts/archive/RVT_LANE_full_2026-12-16_to_27.md</code>
+§RVT-CONCEPT-MAP) and asked this lane for the two readings: the rows as a table of the dictionary, and <code>impact</code> naming the concepts of a changed file.
+This is the first step of the advice above ("keep the inventory as ROWS in the repo; every tool is a reading of it"): the rows exist now.
+<strong>Decided (session; do not re-open).</strong> The dictionary reads EVERY tracked file named <code>concepts.json</code> whose shape is <code>{stages, rows: [{concept, stage, kind, name, where, note}]}</code>:
+a file declares itself by its name and shape, as a witness does by its <code>PROVES:</code> line. No path of the rvt lane is written into the tool, and another lane's concept file (a wall
+from the DXF route, a posting from the ERP) is read the day it is added. The rows are copied as they are; a table row's writers and readers are NOT copied (they are the
+dictionary's own rows, joined when asked). The rvt lane's checker stays its own (CM1 to CM5): one implementation.
+<strong>Build.</strong>
+- <code>scripts/lib/code_concepts.js</code> (one reader, called by <code>gen_code_dict.js</code>): → <code>CF_Concept</code> (<code>CF_Module_ID | Concept | Stage | StageName | Kind | ItemName | WhereFile | Note | Source</code>,
+  <code>Source</code> = the JSON file). A row without <code>concept</code>, <code>stage</code>, <code>kind</code> or <code>name</code> is printed as <code>§CODE_DICT_CONCEPTS_BAD &lt;file&gt; row=&lt;n&gt; why=</code>, never dropped in silence. Build line <code>§CODE_DICT_CONCEPTS files= concepts= rows= bad=</code>.
+- <code>q @concept &lt;name&gt;</code>: the chain, stage by stage; under a <code>table</code> row, its writers from <code>CF_TableAccess</code> (file, line, function), read at the moment of the question.
+- <code>q @concepts-of &lt;file&gt;</code>: the concepts a file belongs to: a row names it (<code>WhereFile</code>), or the dictionary says it writes one of a concept's tables. <code>code-facts context &lt;file&gt;</code> ends its facts with that line; <code>impact --changed</code> prints one line <code>§IMPACT_CONCEPTS concepts=…</code> for the changed files.
+<strong>Not built here:</strong> the twin summary in the SQL editor (the advice above; it waits for the rvt lane's overlay rows) · a hover.
+<strong>Witness (W-CODE-DICT-CONCEPTS):</strong> rows = an independent read of the JSON (count by concept and stage) · <code>@concept room</code>'s writers = hand SQL on <code>CF_TableAccess</code> · <code>@concepts-of</code> a file a row names, and a file that only WRITES a concept's table, both answer the concept; a file that does neither answers none · planted: a row without a name is reported bad; a <code>concepts.json</code> of another shape is not read and said so · <strong>red:</strong> with the writers join off, the file that only writes the table is missed.
+<strong>STATUS — U1 ✅ built and merged (bim-ootb #4445 → main <code>a8f2dd5ef</code>), 2026-12-30.</strong> <code>scripts/lib/code_concepts.js</code> (the reader) and <code>devtools/code-facts/concepts.js</code> (the asking side); <code>CF_Concept</code> 31 rows, 3 concepts, from the rvt lane's file. <code>§CODE_DICT_CONCEPTS_W files=1 concepts=3 rows=31 same_as_json=Y chain_writers_same=4/4 of_file=3/3 planted=5/5 red=2/2 verdict=PASS</code>. <code>q @concept room</code>: 14 rows over six stages, the writers of its 4 tables = hand SQL (41 places). <code>q @concepts-of viewer/nf_tree_lens.js</code> → room, storey (a row names it); <code>common/ifc_grid_read.js</code> → grid (it only writes <code>ifc_grid_axis</code>: found through the dictionary's writers, which the lane's own file cannot say). <strong>Against the spec:</strong> a row of kind <code>none</code> (a stage that has nothing for the concept, said in its note) needs no name: the rvt lane's file has one, and it is a row, not a bad one · <code>q @concept</code> is a plain Query (the writers of a table row are asked with <code>@writers</code>; the lib's <code>chain()</code> joins them for <code>context</code>) · <code>StageSeq</code> is the stage's number (a column name ending in <code>Seq</code> is stored as a number). The rvt lane was told.</p>
 <h3 id="u2-lenses-the-viewers-layers-turned-towards-the-code-owner-2026-12-23-a-thought-in-his-words-yet-to-exist-or-grasp-conceptually-dont-stretch-yourself-a-note-not-a-spec">U2 — LENSES: the Viewer's layers, turned towards the code   (owner 2026-12-23, a thought, in his words "yet to exist or grasp conceptually … don't stretch yourself"; a NOTE, not a spec)<a class="headerlink" href="#u2-lenses-the-viewers-layers-turned-towards-the-code-owner-2026-12-23-a-thought-in-his-words-yet-to-exist-or-grasp-conceptually-dont-stretch-yourself-a-note-not-a-spec" title="Permanent link">&para;</a></h3>
 <p><strong>Owner:</strong> <em>"ie the 4D, room, geometric frames, that can bring more layering to our VSC as a developer lens into it. I know that we
 turn our Viewer model into many layers such as Clash, Find, Structural, Baking - canvas-centric, but if we can lateral think out a
@@ -6971,6 +7023,8 @@ letter U's twin map. "Asked, never copied" would mean: completion and hover on a
 developer names with <code>--db</code>. Left until V1 to V4 show what the pattern is worth.</p>
 <h3 id="status-v-the-builder-appends-here">STATUS — V (the builder appends here)<a class="headerlink" href="#status-v-the-builder-appends-here" title="Permanent link">&para;</a></h3>
 <ul>
+<li><strong>2026-12-30: V2 rows 1 to 4 ✅ merged (bim-ootb #4445 → main <code>a8f2dd5ef</code>); built 2026-12-25, verified on the merged tree.</strong> <code>devtools/code-facts/ad_editor.js</code> (one lib for the verb <code>complete</code> and the add-on): hover a column in a SQL string, the list's values after <code>= '</code>, F12 to a reference's table, the windows on a table's hover. <code>§AD_EDITOR_W places=40 hover_same=10/10 values_same=10/10 f12_same=10/10 table_same=10/10 offered_untied=0 addon_same=6/6 staged_seen=6/6 never_waits=Y first_hover_ms=26 planted=3/3 red=2/2 verdict=PASS</code>. A hover never waits (the dictionary part comes on the second hover); the asking child is killed after 60 s and said. V0c measured: 262 places in 35 files name a column outside SQL (row 6, not built). Row 5: a layer's line is a link; the Java link is not built. No real-editor run.
+  <strong>Why this witness read FAIL at two closes (2026-12-25, and first on 2026-12-30):</strong> the dictionary was one commit older than the tree. Completion refuses a stale dictionary by design (<code>complete.js</code> <code>staleFor</code>), every completion row came back empty, and the witness called it a fault of the code (<code>addon_same=3/6 staged_seen=3/6 never_waits=N</code>). It now asks <code>staleFor</code> first and prints <code>verdict=INCONCLUSIVE why="completion answers nothing on this dictionary: the dictionary is older than this tree …"</code>. Rule for a run: build the dictionary AFTER the last commit, commit nothing while the witnesses run.</li>
 <li>2026-12-23: the idea measured and specced by the lead (twenty-sixth session). Nothing built.</li>
 <li><strong>V1b ✅ MERGED, bim-ootb PR #4338 → main <code>2867c7134</code></strong> (CI three jobs green on the synced head; on that tree, after a new Parity commit had raised main's count: <code>unknown_before=540 unknown_after=288 newly_judged=253 newly_exact=247 newly_partial=6 newly_diff=0 … same_as_kernel_explain=253/253 … red=2/2 verdict=PASS</code>, contracts 4 / 4, <code>§RATCHET_GATE … worse=0</code>; issue #4332; 8 files, +222 / −15, no app file; one Opus builder, cut once by the usage limit
   and resumed). The Code Dictionary judges ERP statements against the STARTED kernel's database (<code>scripts/lib/erp_schema.js</code>: the
@@ -7179,6 +7233,178 @@ merge with today's main (never pushed). With the lane's own tools on the shared 
 <li>2026-12-24: the review made; F1 → V1b specced and dispatched; F2 told to the Parity lane. The Modeller 2D session had closed before its verdict could be sent: this letter is its record.</li>
 </ul>
 <hr />
+<h2 id="w2-the-review-of-2026-12-25-do-the-changes-merged-since-letter-w-keep-to-the-frame-and-do-they-break-our-code-insights-owner-2026-12-25-expedite-any-review-twenty-seventh-session-a-review-nothing-built-written-as-letter-y-that-day-and-pasted-here-on-2026-12-30-as-w2-because-y-was-given-to-the-change-gate-on-2026-12-27">W2 — THE REVIEW OF 2026-12-25: do the changes merged since letter W keep to the frame, and do they break our code insights?   (owner 2026-12-25, "expedite any review"; twenty-seventh session; a review, nothing built; written as "letter Y" that day and pasted here on 2026-12-30 as W2, because Y was given to the change gate on 2026-12-27)<a class="headerlink" href="#w2-the-review-of-2026-12-25-do-the-changes-merged-since-letter-w-keep-to-the-frame-and-do-they-break-our-code-insights-owner-2026-12-25-expedite-any-review-twenty-seventh-session-a-review-nothing-built-written-as-letter-y-that-day-and-pasted-here-on-2026-12-30-as-w2-because-y-was-given-to-the-change-gate-on-2026-12-27" title="Permanent link">&para;</a></h2>
+<p><strong>What was read.</strong> bim-ootb <code>2867c7134..8732e49ea</code>, seven commits: Parity <code>f2103f63e</code> (#4339), <code>292899eba</code> (#4340), <code>4a026901e</code> (#4341), <code>614df9c1e</code> (#4342); RVT / import <code>1a011e449</code> (#4336), <code>e63d75c3f</code> (#4343); <code>8732e49ea</code> (#4344, prompts only). With the lane's own tools and a private four-app dictionary, and by hand (app hunks sampled by search, not every line read).
+<strong>Where it ran.</strong> The reviewer's worktree <code>/tmp/wt-ootb-jasad-review</code> was gone after a pause. The read-only verbs ran in the shared checkout, on <code>main</code> at <code>8732e49ea</code> (same HEAD and same <code>git status --porcelain</code> before and after; it holds 10 untracked entries, among them <code>.claude/</code> and prompts files). Logs: <code>~/.cache/jasad_s27/review/</code> on the owner's machine.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Line read</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code-facts dict</code></td>
+<td><code>§CODE_DICT app=viewer+modeller+erp+common files=1071 parse_errors=0 … same_as_sqlite=4565/4565 (exact=4450 partial=115) diff=0 dynamic=426 unknown=281 (no_column=36 no_table=106 syntax=126 …) … handles=257 hand_row_saves=102</code></td>
+<td>it still reads all of it</td>
+</tr>
+<tr>
+<td><code>code-facts contract</code></td>
+<td><code>§TABLE_CONTRACT_ALL apps=4/4 viewer=PASS modeller=PASS erp=PASS common=PASS verdict=PASS</code></td>
+<td>every writer the dictionary sees is declared (F3 is what it does not see)</td>
+</tr>
+<tr>
+<td><code>code-facts pure</code></td>
+<td><code>§CORE_PURE files=133 parse_fail=0 forbidden=0 red_control=detected verdict=PASS</code></td>
+<td>CLOCK RULE kept in the core list</td>
+</tr>
+<tr>
+<td><code>code-facts broken --base 2867c7134 --tables</code></td>
+<td><code>§BROKEN … fields=2105-&gt;2107 gone=0 lost_writer=0 new_no_writer=0 … set_never_read=288-&gt;288 … verdict=CLEAN</code> · <code>§BROKEN_TABLES … statements=5179-&gt;5272 prepared_at_base=4478 refused_now=0 … already_unknown=278 new_unknown=3 ddl_changed=4 not_judged=0 parse_errors=0 … verdict=CLEAN</code></td>
+<td>nothing that worked is broken</td>
+</tr>
+<tr>
+<td><code>code-facts unread --twice</code></td>
+<td><code>§UNREAD fields=2107 set_never_read=288 … defined_twice=6</code></td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>W-DICT-SAVE</td>
+<td><code>§DICT_SAVE_W sites=117 … moved_proved=117/117 … new=2 new_proved=2/2 … stays=22 … red=13/13 verdict=PASS</code></td>
+<td>no save moved or lost</td>
+</tr>
+<tr>
+<td>W-ERP-HOVER (page part off)</td>
+<td><code>E1 callout 17/17 · process 63/63 · model 67/67 · validator 72/72</code> · <code>E2 fields=12215 … wrong_line=0 unresolved=0</code> · <code>E2b false_unported=0</code> · <code>VERDICT PASS fail=0</code></td>
+<td>every registration is found at its line</td>
+</tr>
+<tr>
+<td>W-AD-REF</td>
+<td><code>§AD_REF_W … same_as_hand_sql=9971/9971 … failed=0 not_judged=0 verdict=PASS</code></td>
+<td>the AD answers</td>
+</tr>
+<tr>
+<td><code>code-facts advise --rules all</code>, 47 changed app <code>.js</code> / <code>.html</code></td>
+<td>47 <code>§ADVISE</code> lines: warning=0 information=2 hint=0 (<code>.html</code> pages answer "not a file the dictionary reads", rules_on=0)</td>
+<td>the 2 lines (<code>erp/report_overlay.js:936</code>, <code>viewer/wh_walk.js:132</code>) date from June, not from this range</td>
+</tr>
+<tr>
+<td><code>code-facts cost 2867c7134</code></td>
+<td><code>§DEPLOY_COST app=erp … boot_bytes=6730684 boot_delta=+177605 … new_boot=6</code> · modeller <code>boot_delta=0</code> · viewer <code>boot_delta=+386</code></td>
+<td>the ERP's start-up grew by 177,605 bytes in this range (F1)</td>
+</tr>
+<tr>
+<td><code>code-facts ratchet</code> (all 30)</td>
+<td><code>§RATCHET ratchets=30 measured=26 not_measured=4 same=19 better=3 worse=4 failed=0 no_baseline=0 verdict=FAIL</code></td>
+<td>WORSE: <code>f2_boot_bytes_erp</code> 6,304,373 → 6,730,684 · <code>f2_boot_bytes_modeller</code> 2,136,747 → 2,164,527 · <code>sustain_own_files_over_2000_lines</code> 17 → 18 · <code>sustain_longest_own_file_lines</code> 4,921 → 4,938. Only the first moved in this range (F1); the 18th file is <code>viewer/grid_overlay.js</code> (1,933 at the ratchet's base, already 2,008 at <code>2867c7134</code>). All 9 gated ratchets are SAME against today's ceilings. Better: <code>witnesses_with_proves</code> 33 → 69, <code>functions_outlined</code> 20,217 → 22,722, <code>sustain_cochanged_pairs</code> 16 → 15</td>
+</tr>
+<tr>
+<td>statements the dictionary cannot judge</td>
+<td>letter V1b: <code>unknown</code> 288 · now 281</td>
+<td>3 statements are new, all built with <code>${}</code>: <code>erp/ad_shell_overlay.js:13</code> and <code>:18</code> (<code>ad_system</code>, column list joined), <code>erp/model_master.js:594</code> (<code>ad_workflow</code>, <code>IN ${}</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict by change (by hand).</strong>
+- <strong><code>f2103f63e</code> (toolbar states, kernel gaps, G11): the dictionary holds, one ceiling was raised.</strong> <code>code_dict_dynamic</code> 422 → 426 was re-accepted in this commit with its why (the Ninja stage writes every dictionary table through one writer; the NOT NULL step takes its tables from legacy's list). <code>erp/model_master.js</code> cites Java on 11 added lines, <code>ad_toolbar.js</code> 3, <code>ninja_stage.js</code> 4, <code>PaymentTermValidate.js</code> its class and lines. Table literals added: <code>common/door/erp_cli.js:258-259</code> (<code>t === 'ad_field'</code>, <code>t === 'ad_column'</code>), the command line, not the window engine. New clock read outside the core list: <code>erp/ninja_stage.js:50</code> <code>stamp()</code> uses <code>new Date()</code> when the caller passes no time (<code>:65</code>, Created / Updated of staged rows).
+- <strong><code>292899eba</code> (Doc_Order whole): in the frame.</strong> <code>erp/model_post.js</code> +134 with 14 added lines citing Java; no table literal comparison added; W-CORE-PURE PASS.
+- <strong><code>4a026901e</code> (form buttons, role access): in the frame, with a model-file exception to note.</strong> <code>erp/model_post.js:1324</code> and <code>:1326</code> compare <code>table === 'm_inout'</code> / <code>'c_invoice'</code> in <code>manualPosting</code>, a port that cites <code>acct/Doc.java:261-330</code> above it (a model file under letter X's layers, not the window engine). <code>erp/ad_docfsm.js:208</code> gains one entry (727, <code>M_InOutConfirm</code>) in a map keyed by table id. <code>erp/ad_role_access_overlay.js</code> writes six access tables, all six declared, and its contract lines pass.
+- <strong><code>614df9c1e</code> (desktop shell): in the frame.</strong> <code>desktop_user.js</code>, <code>ad_userdef.js</code>, <code>desktop_frame.js</code>, <code>idempiere.html</code>, <code>idmp_session.js</code> cite their Java classes and lines; no added comparison of a table or window name with a literal in the engine files searched; both new files are read by the dictionary (11 and 4 accesses, all EXACT).
+- <strong><code>1a011e449</code> (RVT reader, spline profiles): no dictionary-visible app change</strong> (patches, the wasm, witnesses).
+- <strong><code>e63d75c3f</code> (import: alarms and controllers drawn): in the frame</strong> (<code>viewer/import.js</code>, <code>import_worker.js</code>; advise and the checks above say nothing).
+- <strong><code>8732e49ea</code>: prompts only.</strong>
+The literal count is a text search over added lines (<code>==</code>, <code>===</code>, <code>!==</code> against a table-shaped literal; tests, JSON, patches and <code>_rows.js</code> left out): it would not see a regex or a list of names.</p>
+<p><strong>The five shape changes of letter X's notes.</strong>
+1. <strong><code>erp/model_post.js</code>, a list of facts per schema: not read as a shape.</strong> <code>Fact.prototype.next</code> (<code>:70</code>) is a function row; no <code>CF_</code> table describes the list. <code>commitmenttype</code> is read off a row object (<code>:471-473</code>), and no <code>CF_TableAccess</code> row of the file names <code>c_acctschema</code>: the file's 57 rows are all mode R through <code>trx.q</code> / <code>t.q</code>. A tool would need to read the model layer's <code>trx.get / find / insert / update</code> calls (F3).
+2. <strong><code>erp/ad_role_access_overlay.js</code>, the map of literal statements: read</strong> (6 W and 6 R rows, EXACT). The 6 writes sit at <code>(top level)</code> with no handle: the dictionary does not tie them to <code>ensure</code>, which runs them. A tool would need to follow a statement held in a map to the call that runs it.
+   <strong><code>erp/boot_overlays.js</code> <code>arrival</code> / <code>arrived</code>: not read.</strong> <code>CF_Call</code> of the file holds only its <code>log</code> calls; <code>e.of().ensure(db)</code> is computed, and no caller of <code>AdRoleAccessOverlay.ensure</code> is listed. The dependency is in <code>erp/modules.json</code> <code>uses</code>. A tool would need to read a list of <code>{ file, of, arrival }</code> rows as calls.
+   <strong><code>updateAccessRecords</code> workflow kind: read, not judged</strong> (<code>model_master.js:594</code>, <code>IN ${}</code>).
+3. <strong>One dialog code for Document Action (<code>_docActionOk</code>): not read.</strong> <code>CF_Function</code> holds no <code>_docActionOk</code> / <code>_sqlRows</code> / <code>buildDocActionBar</code>: the dictionary does not read <code>erp/idempiere.html</code>'s inline scripts (no <code>CF_Module</code> row for the page). A tool would need those scripts as modules (<code>erp/modules.json</code> already names them <code>idempiere.html#inlineN</code>).
+4. <strong><code>erp/desktop_user.js</code>, <code>erp/ad_userdef.js</code> through <code>q(sql)</code>: read</strong> (EXACT, handle <code>q</code>). The note's question stands: the page's <code>_sqlRows</code> is not a handle the dictionary knows, for the reason in 3.
+5. <strong><code>lf/toolbar-report-label</code>: not in the range</strong> (held, not shipped): not judged.</p>
+<p><strong>Findings.</strong>
+- <strong>F1. The ERP's start-up grew by 177,605 bytes in this range</strong> (6 new start-up files: <code>ad_notnull_rows.js</code> 34,285 bytes of generated rows, <code>desktop_user.js</code> 19,929, <code>ad_role_access_overlay.js</code> 7,095, <code>boot_overlays.js</code> 7,320, <code>ad_userdef.js</code> 5,593, <code>processes/PaymentTermValidate.js</code> 1,673; grown: <code>idempiere.html</code> +25,919, <code>ad_message_overlay.js</code> +22,351, <code>desktop_frame.js</code> +10,403). The same remark as letter W's F2: rows shipped as a start-up script (<code>ad_notnull_rows.js</code>, <code>ad_message_overlay.js</code>, <code>ad_shell_rows.js</code>) cost every start. No gate says so. <strong>Information for the Parity lane.</strong>
+- <strong>F2. Two table-name branches were added in a model port</strong> (<code>erp/model_post.js:1324</code>, <code>:1326</code>). Letter X's J ratchet is not built, so nothing classifies them yet: under its <code>layer</code> split a model file keeps them with their Java citation. <strong>Information for the Parity lane and for X's J1 – J3.</strong>
+- <strong>F3. The dictionary does not see the model layer's row calls</strong> (older than this range): a text count in <code>erp/*.js</code>, <code>erp/processes/</code>, <code>erp/callouts/</code> finds 376 <code>trx.insert / update / delete(</code> in 42 files of the first two, and 1,241 <code>trx.find / row / byId / get(</code>; none is a <code>CF_TableAccess</code> row. So <code>"writes fact_acct"</code> in <code>erp/questions.json</code> names four files and not <code>model_post.js</code>, and <code>code-facts broken --tables</code> cannot judge those calls. <strong>Information for the JASAD lane.</strong>
+- <strong>F4. Letter X's notes, shapes 2 (arrival) and 3 (page inline scripts) are invisible to the dictionary</strong> (above). <strong>Information for the JASAD lane; the Parity lane's question in note 4 is answered: <code>_sqlRows</code> is not known because the page is not read.</strong></p>
+<h3 id="status-w2">STATUS — W2<a class="headerlink" href="#status-w2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>2026-12-25: the review made; no check of the lane's gates fails (<code>§TABLE_CONTRACT_ALL … verdict=PASS</code>, <code>§CORE_PURE … verdict=PASS</code>, <code>§BROKEN_TABLES … verdict=CLEAN</code>), the full ratchet reads <code>worse=4</code> (none of them a dictionary number); F1, F2 are information for the Parity lane, F3, F4 for JASAD.</li>
+</ul>
+<hr />
+<h2 id="w3-the-review-of-2026-12-30-what-other-lanes-merged-while-this-lane-was-paused-read-with-its-own-tools-owner-2026-12-30-as-much-has-been-done-by-other-code-work-realign-twenty-ninth-session">W3 — THE REVIEW OF 2026-12-30: what other lanes merged while this lane was paused, read with its own tools   (owner 2026-12-30: <em>"as much has been done by other code work, realign"</em>; twenty-ninth session)<a class="headerlink" href="#w3-the-review-of-2026-12-30-what-other-lanes-merged-while-this-lane-was-paused-read-with-its-own-tools-owner-2026-12-30-as-much-has-been-done-by-other-code-work-realign-twenty-ninth-session" title="Permanent link">&para;</a></h2>
+<p><strong>What was read.</strong> bim-ootb <code>8732e49ea..5b853fc4f</code>, 98 commits: the Modeller (Move Grid on the building's own lines and its old engine removed, a column and a beam by section, pitched roofs over L / U / T outlines, a stair and its opening in the floor above, small elements drawn together), the Viewer (the document canvas and the hidden grid drag removed, merged Revit files keep their rooms), the ERP (toolbar Report / Label, the return cycle, the signed backup, the offline guarantee, the ERP as tools for an AI), the rvt lane, and this lane's own Y1 + Y3. Read on the merged tree (main + the nine slices), with a private four-app dictionary; logs in the lane's session cache (<code>jasad_s27/int/s29/review/</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Line read</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code-facts dict</code></td>
+<td><code>§CODE_DICT app=viewer+modeller+erp+common files=1086 parse_errors=0 … same_as_sqlite=4631/4631 (exact=4516 partial=115) diff=0 dynamic=430 unknown=281 … handles=257 hand_row_saves=102</code></td>
+<td>it still reads all of it; <code>unknown</code> is where it was on 2026-12-25 (281)</td>
+</tr>
+<tr>
+<td>every changed app file is read</td>
+<td>111 of 111 changed <code>.js</code> files of the four apps are rows of <code>CF_Module</code> (modeller 39, viewer 26, common 6, erp 40)</td>
+<td>no new file fell outside the dictionary</td>
+</tr>
+<tr>
+<td><code>code-facts contract</code></td>
+<td><code>§TABLE_CONTRACT_ALL apps=4/4 viewer=PASS modeller=PASS erp=PASS common=PASS verdict=PASS</code> (the ERP: <code>stale=1</code>, one declared owner no longer writes its table: listed, not a fail)</td>
+<td>every writer is declared</td>
+</tr>
+<tr>
+<td><code>code-facts pure</code></td>
+<td><code>§CORE_PURE files=133 parse_fail=0 forbidden=0 red_control=detected verdict=PASS</code></td>
+<td>CLOCK RULE kept</td>
+</tr>
+<tr>
+<td><code>code-facts broken --base 8732e49ea --tables</code></td>
+<td><code>§BROKEN … fields=2107-&gt;2105 gone=6 lost_writer=0 new_no_writer=0 read_sites=0 … set_never_read=288-&gt;288 … verdict=CLEAN</code> · <code>§BROKEN_TABLES … statements=5272-&gt;5342 prepared_at_base=4565 refused_now=0 … already_unknown=277 new_unknown=4 ddl_changed=3 … verdict=CLEAN</code></td>
+<td>nothing that worked is broken; the two removals (document canvas, grid drag) left no reader behind</td>
+</tr>
+<tr>
+<td><code>code-facts unread --twice</code></td>
+<td><code>§UNREAD fields=2105 set_never_read=288 … defined_twice=6</code></td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td><code>code-facts cost 8732e49ea</code></td>
+<td>erp <code>boot_delta=+94570 new_boot=7</code> · modeller <code>boot_delta=+55266 new_boot=3</code> · viewer <code>boot_delta=+5294 new_boot=2</code></td>
+<td>start-up bytes grew in the ERP and the Modeller (F2)</td>
+</tr>
+<tr>
+<td><code>code-facts ratchet</code> (all 35)</td>
+<td><code>§RATCHET ratchets=35 measured=31 not_measured=4 same=18 better=7 worse=6 … verdict=FAIL</code></td>
+<td>WORSE, none a dictionary number of other lanes' making: <code>f2_boot_bytes_erp</code> 6,304,373 → 6,825,254 · <code>f2_boot_bytes_modeller</code> 2,136,747 → 2,219,793 · <code>sustain_longest_own_file_lines</code> 4,921 → 4,937 · <code>sustain_cochanged_pairs</code> 16 → 18 · and the engine guard's two (its own first measure: STATUS — X). BETTER: <code>witnesses_with_proves</code> 33 → 129, <code>functions_outlined</code> 20,217 → 22,962, <code>code_dict_calls_ambiguous</code> 381 → 376, <code>code_dict_dynamic</code> 431 → 430, <code>sustain_sw_commit_share_pct</code> 50 → 45, <code>witness_names_unresolved</code> 127 → 126, <code>tests_that_cannot_start</code> 32 → 30</td>
+</tr>
+<tr>
+<td><code>code-facts ratchet --gate</code> (the 11 gated)</td>
+<td><code>§RATCHET_GATE ratchets=11 measured=11 not_measured=0 same=7 better=2 worse=2 …</code>: the two WORSE are the engine guard's new lines at their first measure (108 → 109, set to 109)</td>
+<td>no gated number of the dictionary moved against other lanes' work</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Findings.</strong>
+- <strong>F1. For authoring code the dictionary knows a function by its name, outline and calls, and by nothing else.</strong> Of the 1,328 functions in the 39 files the Modeller lane changed, 306 have a touch row (a table, a shared field, a § tag, a module member); geometry leaves none. <code>code-facts about</code> searched names only: <code>about floor hole</code> found no function the day after bim-ootb #4441. This is the gap for the owner's requirement of 2026-12-25 (the tools must let him carry on the Modeller by hand). <strong>Closed for what the code SAYS by T0b, built the same day</strong> (STATUS — T). Still open: typed-array and mesh writes are in no row (the honest limit of PART G).
+- <strong>F2. Start-up bytes: the ERP +94,570, the Modeller +55,266 since 2026-12-25</strong> (reported ratchets, no gate). The same remark as letters W and W2 for the ERP: rows shipped as a start-up script cost every start. <strong>Information for the Parity and Modeller lanes</strong> (told 2026-12-30).
+- <strong>F3. The guides had fallen behind main, not the code.</strong> The Quick Start said three apps, 19 saved questions, one shared dictionary and "about 25 verbs" (steps 30 to 33, 37, 38); main has had four apps since bim-ootb #4316. <strong>Corrected, and four steps added (44 to 47)</strong>; W-QUICKSTART-DOC runs every checked step against the merged tree. The walkthrough in the add-on is generated from the page again.
+- <strong>F4. A witness of this lane called a stale dictionary a fault of the code</strong> (W-AD-EDITOR, red at two closes): STATUS — V.
+- <strong>F5. <code>impact --changed --gate</code> judges nothing for a change of the tools themselves</strong> (<code>changed_files=0 … verdict=NOT-JUDGED</code> on this lane's own merge: 53 files, two of them app files, both JSON lists, <code>erp/modules.json</code> and <code>viewer/questions.json</code>): its tree is "the changed files with a named function of the dictionary", and the dictionary does not read <code>devtools/</code> or <code>scripts/</code>. Known since Y1 ("Left of Y1"); here it is measured on a real pull request. The lane's own witnesses were run by hand, all of them.
+- <strong>F6. CI's "JS syntax check" read one file of each batch, and the add-on's Check called a module worker a syntax error.</strong> Found because two of this lane's witnesses went red the moment main's newest Modeller commit entered the comparison (it changes <code>modeller/bonsai_kernel_worker.js</code>). Two faults behind it. (a) The CI step was <code>find viewer modeller -name '*.js' ! -path '*/lib/*' -exec node --check {} +</code>: <code>node --check a.js b.js</code> reads <code>a.js</code> only, so the step was green whatever stood in every other file of a batch (measured on Node 18.19: a file holding <code>var b = ;</code> as the second argument, exit 0; CI runs Node 20). (b) <code>code-facts check</code> (the add-on's <em>Check</em>, Quick Start step 6) ran <code>node --check &lt;file&gt;</code> on each changed file, which reads a <code>.js</code> file as a script: it stopped at "syntax" on any change that held one of the two ES-module workers (<code>modeller/bonsai_kernel_worker.js</code>, <code>viewer/rvt_worker.js</code>; 2 of 1,043 app files). <strong>Fixed the same day:</strong> <code>scripts/ci/js_syntax.js</code> checks each file alone, a script, else an ES module, by the one rule of <code>ship.js</code> <code>syntaxOf</code>; the CI step calls it (4 s for 1,722 files: the parser of the running node first, the whole rule in a child process for the 17 it refuses). No file of the tree fails today. The live sessions were told once: a syntax error in <code>viewer/</code> or <code>modeller/</code> now fails CI, as the step's name always said.
+- <strong>F7. W-RATCHET is red on main</strong>, on its row "none is WORSE on this tree": four REPORTED ratchets moved by app files of other lanes (F2's two, <code>sustain_longest_own_file_lines</code> 4,921 → 4,937, <code>sustain_cochanged_pairs</code> 16 → 18; the same four measured on main <code>3ad2590cc</code>). Every other row of the witness passes. It is a row of <code>tests/known_red.json</code> now, with the four numbers as its reason (4 rows of 4 allowed), until each lane lowers or accepts its own.</p>
+<h3 id="status-w3">STATUS — W3<a class="headerlink" href="#status-w3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>2026-12-30: the review made on the merged tree; no gate of the lane fails on other lanes' work; F1 answered by T0b, F3 by the guide corrections, F4 by the witness fix, F6 by the syntax check made real (<code>§JS_SYNTAX_W planted=5/5 real_files=1722 real_modules=2 real_failed=0 red=1/1 verdict=PASS</code>; <code>§SHIP_PANEL … module_worker_read=Y module_red=Y … verdict=PASS</code>); F2 and F7 told; F5 stays with Y1's list.</li>
+</ul>
+<hr />
 <h2 id="x-the-ad-layer-law-as-facts-the-window-engine-names-no-table-checked-by-the-dictionary-owner-2026-12-25-spec-only-nothing-built">X — THE AD-LAYER LAW AS FACTS: the window engine names no table, checked by the dictionary   (owner 2026-12-25; spec only, nothing built)<a class="headerlink" href="#x-the-ad-layer-law-as-facts-the-window-engine-names-no-table-checked-by-the-dictionary-owner-2026-12-25-spec-only-nothing-built" title="Permanent link">&para;</a></h2>
 <p>Owner, to the parity lane: <em>"JASAD can institute the design and enforce it for code sanity during VSC work."</em> The spec is kept ONCE, in <code>prompts/ERP_IDEMPIERE_UX_PARITY.md</code> §AD-ALIGN SPEC, rows <strong>J1 – J7</strong>: <code>layer</code> as a column of <code>erp/modules.json</code>; the fact <code>engine_table_literals</code> (cited / ours / uncited); the ratchets <code>erp_engine_table_literals_uncited</code> and <code>legacy_methods_ported_twice</code>; an <code>advise</code> row while typing; <code>code-facts new hook</code>; <code>§ENGINE_DELTA</code>. Census at the time of writing: 30 comparisons and 4 hand lists, all in <code>erp/idempiere.html</code> and <code>erp/crud_overlay.js</code>. First slice = J1 – J3 with W-AD-ALIGN-CENSUS.
 <strong>Owner's decision on it (2026-12-25, verbatim): <em>"yes i agree on improving what legacy does not ie custom coded instead of meta-data and reusable pattern that can be abstract for JASAD to align and maintain. Put a note to JASAD in the end any shape changes."</em></strong> So legacy's own hardcodes become meta-data or one pattern too (target 0 table literals in the engine), and the parity lane leaves a line here for every shape it changes.
@@ -7189,7 +7415,13 @@ merge with today's main (never pushed). With the lane's own tools on the shared 
 - 2026-12-25, bim-ootb #4341, the form's buttons: one dialog code for Document Action (<code>_docActionOk</code>) called by the form's button and the toolbar's Process list; <code>buildDocActionBar</code>, <code>ACTION_LABEL</code>, <code>_postedLabel</code> are gone from <code>erp/idempiere.html</code>; tests share <code>erp/tests/doc_action.js</code>.
 - 2026-12-25, bim-ootb #4342 (desktop shell), <code>erp/desktop_user.js</code>, <code>erp/ad_userdef.js</code>: two new engine files that read through <code>q(sql)</code> over the page host's reader (<code>F().host().rows</code>), the handle <code>desktop_frame.js</code> uses; a first cut called <code>H().rows(...)</code> directly and raised <code>code_dict_handles</code> 257 → 258. Asked of JASAD: the page's inline <code>_sqlRows</code> (in <code>erp/idempiere.html</code>) is not a handle the dictionary knows, because it does not read the page's inline scripts; a session cannot tell that without asking <code>CF_TableAccess</code>.
 - 2026-12-25, bim-ootb <code>lf/toolbar-report-label</code> (local, held, not shipped): <code>erp/idempiere.html</code> gains a lazy module map for toolbar features (<code>_tbMods</code> / <code>_tbLoad</code>), a field <code>_curQ.noQuery</code> on the tab's current query, and one more boot overlay (<code>AdPrintFontOverlay</code>); three modules were missing from <code>erp/modules.json</code> and are declared. Its first cut also built a table name at run time (caught by W-RATCHET-GATE, rewritten as three literal statements).</p>
-<h2 id="y-promises-what-another-layer-relies-on-as-rows-and-a-change-gate-that-blocks-owner-2026-12-27-how-do-we-elegantly-organize-all-this-then-go-ahead-spec-only-nothing-built">Y — PROMISES: what another layer relies on, as rows; and a change gate that blocks   (owner 2026-12-27: <em>"How do we elegantly organize all this?"</em>, then <em>"Go ahead"</em>; spec only, nothing built)<a class="headerlink" href="#y-promises-what-another-layer-relies-on-as-rows-and-a-change-gate-that-blocks-owner-2026-12-27-how-do-we-elegantly-organize-all-this-then-go-ahead-spec-only-nothing-built" title="Permanent link">&para;</a></h2>
+<h3 id="status-x-the-builder-appends-here">STATUS — X (the builder appends here)<a class="headerlink" href="#status-x-the-builder-appends-here" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>2026-12-30: J1 to J3 ✅ merged (bim-ootb #4445 → main <code>a8f2dd5ef</code>); built 2026-12-25, the <code>layer</code> column and the two ratchets applied on the merged tree.</strong> <code>erp/modules.json</code>: <code>layer</code> on 270 of 367 module rows and on the page's 3 inline rows (engine 47 with those three · model 31 · callout 28 · process 66 · overlay 32 · plugin 68 · dev 1; 97 rows have none: infrastructure, counted <code>layer_undeclared</code>). <code>CF_EngineLiteral</code>, <code>q @engine-literals</code>. Build line: <code>§CODE_DICT_ENGINE engine_files=45 engine_table_literals=109 legacy_hardcode=0 ours=0 uncited=109 lists=12 layer_undeclared=97</code>. <code>§AD_ALIGN_CENSUS engine_files=45 literals=109 by_file=ad_callout.js:19,ad_detailpane.js:1,ad_display.js:2,ad_parser.js:10,ad_rule.js:2,ad_sorttab.js:1,ad_toolbar.js:21,crud_core.js:6,crud_overlay.js:19,idempiere.html:28 lists=12 same_as_second_read=Y classes=uncited:109 planted=7/7 red=1/1 layer_undeclared=97 verdict=PASS</code>. Two GATING ratchets: <code>erp_engine_table_literals</code> 109, <code>erp_engine_table_literals_uncited</code> 109.
+  <strong>The baseline is 109, not the 108 of 2026-12-25:</strong> the parity lane's eleven new files were given their layer by the same rule (engine: <code>ad_dialog</code>, <code>ad_helpwindow</code>, <code>ad_labels</code>, <code>ad_messagebox</code>, <code>ad_sorttab</code>, <code>ad_tab_context</code>, <code>ad_treetab</code>, <code>create_from</code> · model: <code>ad_printformat</code> · none: <code>ad_theme_icons</code>, <code>create_from_statement</code>), and one of them holds the guard's first catch: <code>erp/ad_sorttab.js:30</code> compares <code>d.table === 'AD_PrintFormatItem'</code>, legacy's own hardcode (<code>ADSortTab.java:434</code>). The parity lane was told the names, the numbers and the line the same day; it cites the line on its side (the file is theirs) and confirmed the layers.
+  <strong>Open:</strong> J4 to J7 · <code>create_from_statement.js</code> is a per-table form registered on a hook: the list of layers has no word for it.</li>
+</ul>
+<h2 id="y-promises-what-another-layer-relies-on-as-rows-and-a-change-gate-that-blocks-owner-2026-12-27-how-do-we-elegantly-organize-all-this-then-go-ahead-y1-and-y3-built-y2-not-status-y">Y — PROMISES: what another layer relies on, as rows; and a change gate that blocks   (owner 2026-12-27: <em>"How do we elegantly organize all this?"</em>, then <em>"Go ahead"</em>; Y1 and Y3 built, Y2 not: STATUS — Y)<a class="headerlink" href="#y-promises-what-another-layer-relies-on-as-rows-and-a-change-gate-that-blocks-owner-2026-12-27-how-do-we-elegantly-organize-all-this-then-go-ahead-y1-and-y3-built-y2-not-status-y" title="Permanent link">&para;</a></h2>
 <p><strong>The incident (Modeller lane, bim-ootb #4387, 2026-12-26, measured).</strong> A change to which grid lines a building gets (Hospital: 30 lines wing by wing, ids <code>gn…</code>, in place of 124 page-square ones, ids <code>gx…</code> / <code>gy…</code>) was merged with <code>check --ci</code> 25 / 25, <code>broken</code> CLEAN and <code>contract</code> PASS. It broke three things no gate asked:
 W-GRID-STEP-COST (read <code>G.xs</code> on Hospital) · <code>edit_cli --lines</code> (called Hospital's lines "app-default") · <strong>the published AI Proposer Guide</strong> (two of its eight commands, G1 and G2, name Hospital's <code>gx38</code> and its 124 lines; live, the tool answered "no grid line gx38").
 Mended 2026-12-27: <code>edit_cli</code> keeps the page-square lines the guide names, <code>--wings</code> asks for the others. <strong>And the same run showed an older break nobody had seen:</strong> on the commit BEFORE that change four more of the guide's commands (G3 to G6) already fail on the repo's own files: their numbers went stale when the file's structure became held (the guide prints "6 moved elements against 7362", the tool says 7 against 14,400). W-PROPOSER-GUIDE runs against the live site, on no schedule and in no gate.
@@ -7233,32 +7465,189 @@ The first two were found by running the impact list by hand, the third only afte
   <strong>Left of Y1:</strong> CI does not check the <code>§IMPACT_GATE</code> line in a pull request (tell the live sessions once, then one step in <code>ci.yml</code>) · the count of known reds is checked by the witness against <code>max</code>, not by <code>code-facts ratchet</code> · <code>tree</code> is the changed files with a named function, so a change in a file the dictionary does not read (a test, a page's inline script) has no tree · W-CF-QUERY fails Q7 and Q12 when started with <code>CODE_FACTS_DICT</code> set (the same on main; CI's own run passes): the runner should clear it for that witness or the witness should set its own.
   <strong>Left of Y3:</strong> the runner starts one witness at a time; "two browsers at most" is not built. <strong>Y2 (promises as rows): not built</strong>; the PROVES lines above are its stand-in for the guide. The lane is PAUSED by the owner since 2026-12-24; the order for the return is his. Advice: Y1 before B1b, because it would have stopped the merge on its own.</li>
 </ul>
-<h2 id="owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer">⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)<a class="headerlink" href="#owner-items-specced-so-that-a-yes-starts-the-work-nothing-is-built-before-the-answer" title="Permanent link">&para;</a></h2>
+<h2 id="z-the-model-layer-and-the-page-the-writes-the-dictionary-does-not-see-measured-2026-12-25-specs-nothing-built">Z — THE MODEL LAYER AND THE PAGE: the writes the dictionary does not see   (measured 2026-12-25; specs, nothing built)<a class="headerlink" href="#z-the-model-layer-and-the-page-the-writes-the-dictionary-does-not-see-measured-2026-12-25-specs-nothing-built" title="Permanent link">&para;</a></h2>
+<p><strong>The issue.</strong> The Code Dictionary answers "who reads and writes table X" from SQL text. The ERP saves the way <code>PO.save()</code> does
+(<code>PO.java:2421</code> → <code>saveNew</code> <code>:3520</code> / <code>saveUpdate</code> <code>:3050</code>): <code>trx.insert('fact_acct', …)</code>, <code>ML.save(trx, 'c_invoice', …)</code>. No SQL
+string holds that table name, so <code>q @writers fact_acct</code> does not name <code>erp/model_post.js</code>, the file that posts. The page
+<code>erp/idempiere.html</code> keeps its code in inline scripts, which are not read at all. The writers contract (<code>&lt;app&gt;/questions.json</code>, a
+CI gate) is green over what it cannot see. Found by review W2 (F3, F4) and by X (<code>"Found, not mine"</code>).</p>
+<p><strong>Measured on bim-ootb main <code>8732e49ea</code></strong> (by the parser and the scopes; probes and logs <code>~/.cache/jasad_s27/z0/</code>).
+| What | Count |
+|---|---|
+| calls that read or write a table with no SQL text | 2,913 in 144 files: <strong>977 write</strong> (100 files) · 1,907 read · 29 a new record whose save is not tied |
+| of the 977 writes, the table is | named 832 (a literal 797 · a variable with one literal, outer scope 30 · a list of literals 5) · a parameter 89 · run-time 56 |
+| of the 1,907 reads | named 1,832 · a parameter 49 · run-time 26 |
+| the direct calls again, by tokens (the independent side) | <code>trx.</code> insert 52 · update 353 · del 43 · get 1,178 · find 504 · committed 7: the same as the parse |
+| table → writer-file pairs those writes give | 325 on 171 tables; the dictionary lists 24 of them today |
+| not declared in <code>questions.json</code> | <strong>300</strong> (293 without the pairs that rest on a document action only): erp 281, viewer 8, common 4; 105 tables need a new line |
+| tables with no ERP writer listed today that have one | 97 (<code>c_payment</code>, <code>m_transaction</code>, <code>m_costdetail</code> …) |
+| <code>fact_acct</code> | today 4 files; missing <code>erp/model_post.js</code> (<code>:1257</code>, <code>:1306</code>), <code>erp/model_match.js</code> (<code>:211</code>), <code>erp/model_order.js</code> (<code>:306</code>, <code>:335</code>) |
+| column names a call carries as a literal | 901 calls judged, 1 name the table lacks (<code>erp/model_trade.js:262</code> <code>m_storageonhand.m_warehouse_id</code>) |
+| pages with inline script, five folders | 23 pages, 87 scripts, 23,785 lines (<code>modeller.html</code> 8,664, <code>idempiere.html</code> 8,153); 35 declared in a manifest's <code>inline</code> |
+| SQL in them, judged by the dictionary's own <code>build()</code> | 302 statements (exact 245, partial 5, dynamic 39, unknown 13, diff 0); 16 new handle names; 7 undeclared table → page pairs |</p>
+<p>The first text count said 376 writes: it looked for <code>trx.delete</code>, and the method is <code>trx.del</code>. The numbers are a floor: 207 calls hand
+a transaction and a table name to a function the probe did not follow; at least 17 of them are saves (<code>P.PSTK.saveEx</code>, <code>PAY.saveRow</code>, …:
+a function under a second name, or <code>.apply(m, arguments)</code>).</p>
+<h3 id="decided-session-under-the-owners-standing-line-do-not-re-open_3">Decided (session, under the owner's standing line; do not re-open)<a class="headerlink" href="#decided-session-under-the-owners-standing-line-do-not-re-open_3" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>G1 the gate runs the impact's witnesses.</strong> Today <code>scripts/bump.js</code>'s touch gate runs the changed file's OWN witnesses, new
+<li><strong>(i) The SAME table.</strong> These calls are rows of <code>CF_TableAccess</code>, with one new column <strong><code>Via</code></strong>: <code>SQL</code> · <code>DictSave</code> · <code>Model</code>. The
+  question is "who writes C_Payment"; an iDempiere developer does not ask by which road. <code>q @writers</code>, <code>impact</code>, the hover, Find All
+  References, the touch panel, <code>window-of</code> and the ERP window read this table already and gain the rows with no code. A table of
+  their own would make every one of them ask twice. <code>Mode</code> stays <code>R</code> / <code>W</code>. <code>DbHandle</code> is the METHOD (<code>Trx.insert</code>, <code>ModelLayer.save</code>,
+  <code>PO.get</code>), not the text as written: 106 spellings become the few methods they are.</li>
+<li><strong>The text of the row is the engine's.</strong> As G2a: a call becomes a statement unit through <code>DictSave.sqlOf(…)</code> (a read: `SELECT * FROM
+<br />
+<table> WHERE <literal keys>`) and the existing path judges it. So a wrong column name is `UNKNOWN no_column` at build. This is worth
+  more here than in SQL, because the layer is quiet: `ws_kernel.js` `applier` drops a field the table lacks, and `Trx.find` catches the
+  SQL error and answers no rows.
+- **The methods are EXTRACTED, not listed.** A function whose PARAMETER reaches the table argument of `Trx.prototype.insert / update /
+  del / get / find / committed`, or the `table` of an op object (`{ op_type: 'CRUD_…', table }`), is itself such a method. Read by that
+  rule from three definitions: `erp/model_layer.js` (`Trx`, and `save` `saveEx` `saveReplica` `saveReplicaEx` `remove` `removeReplica`
+  `processIt` `runWorkflow` …), `erp/ad_process.js` `PO_HELPERS`, `erp/ad_callout.js` `makePO`. `newRecord` / `po` give a record
+  handle: a write only where that handle's `.save()` / `.saveEx()` / `.deleteEx()` is tied, else counted `handles_open=`. The same rule
+  inside one file ties its local helpers (`function put(trx, table, f)`: the caller that names the table is the writer, as for `DictSave`).
+- **What makes a receiver a transaction** (stated on the row, in `Why`): it is made by `new …Trx(…)`, or a tied call hands it one, or it
+  is called `trx`. A model-layer name (`ML.save`) counts when an argument is a transaction. The table is the argument right AFTER it.
+  By name because `CF_Call` ties only 9 of these calls: `ML` is mostly a factory parameter, a function (`ML()`) or a
+  member (`ctx.docAction` in a plugin).
+- **(ii) A run-time table name stays `DYNAMIC`, in two kinds, never guessed.** `Why = parameter`: a helper; its callers are the rows
+  (89 writes). `Why = run_time`: the generic engine itself (56 writes: `ws_adinterface.js`, `idempiere.html`, `model_layer.js` …). This is
+  the AD-LAYER LAW working, not a fault: the line says `engine_writes=56`, and `q @run-time` lists them. They are NOT in
+  `code_dict_dynamic` (that ratchet means hand-written SQL).
+- **The old numbers keep their meaning.** `§CODE_DICT` and its ratchets count `Via` `SQL` / `DictSave` only; the model rows have their
+  own line `§CODE_DICT_MODEL`. Otherwise `code_dict_dynamic` and `code_dict_handles` turn CI red for work nobody did.
+- **A document action is listed, not declared.** `processIt` / `runWorkflow` write the document through its own model class: a `W` row, but
+  the contract does not ask the caller to be an owner (7 pairs). As in legacy: a button that completes an invoice is not a writer of `C_Invoice`.
+- **(iii) The contract in four steps** (Z3): reported → frozen in ONE commit → judged → the editor's warning. One commit, because
+  `erp/questions.json` is in the ERP worker's version key (`manifest_source.js` `SW_KEY_SKIP`, read, not run): every edit makes ERP
+  users fetch again once.
+- **(iv) An inline script is a module of its page.** `CF_Module.Name` = `erp/idempiere.html#inline4` (the manifest's own name and
+  counting), `File` = `erp/idempiere.html`, `Line` = the line in the `.html`. The contract names the PAGE: a block's number moves when a tag is
+  added. ONE reader: X's `pieces()` (`scripts/lib/engine_literals.js`) moves to `scripts/lib/page_scripts.js`, and both call it.
+- **The hover's index stays what it is.** `devtools/hover/erp_sites.js` / `erp_index.json` hold REGISTRATIONS (338: model 92, validator
+  70, process 63, callout 18 + 44 methods + 14 per column, docaction 19, handler 18), not reads or writes. Nothing of it is rebuilt here,
+  and no row here says "registered". "What else runs when this file saves C_Order" is a join of the two at the question (Z4).
+
+### Z1 — The model layer's calls are rows   (READY; one PR; no app file)
+**Build.** `scripts/lib/model_calls.js` (new): `methods(root)` (the extraction above, one parse per definition file) and `units(ast,
+names, methods)` → statement units `{ text, line, pos, fn, call, via:'Model', why }`. `gen_code_dict.js`: `scanFile` appends them;
+`stats` kept per `Via`; `Via` in `tablesOf`, `EMPTY_COLS` and the window sheet; the line. `scopes`: take the trap below from
+`global_binding.js` if it has it. `queries.json`: `@writers` / `@readers` show `Via`; `@run-time` shows `Why`.
+`judgeWriters` skips `Via = Model` for now and says so (`model_not_judged=<pairs>`).
+**Line:** `§CODE_DICT_MODEL app= methods= calls= write= read= named= parameter= engine_writes= engine_reads= handles_open=
+helpers_followed= not_followed= no_column= model_layer=read|absent`. `not_followed` = a transaction and then a known table name
+handed to a function the rule did not tie (207 in the probe, before a builder removes `newPO` and `copyValues`, which write nothing).
+**Witness W-CODE-DICT-MODEL** (`scripts/tests/witness_code_dict_model.js`), `§CODE_DICT_MODEL_W direct= same_as_tokens= fact_acct=
+extracted_same= columns_judged= no_column= old_numbers_same= planted= red= verdict=`:
+- **Issue it proves:** the file that posts is not named as a writer of `fact_acct`. **Independent side:** a TOKEN count of
+  `trx . <method> (` per file and method, no scopes, no shared code, equal to the rows (today 2,137); and the three sites of
+  `fact_acct` typed from the files by hand.
+- `extracted_same`: the extracted `ModelLayer` names against its `return { … }` block: a table-taking export missed is named.
+- **Old numbers:** `§CODE_DICT` (statements, dynamic, unknown, handles, hand_row_saves) is identical before and after.
+- **Planted:** a literal · a variable with one literal · a list in `forEach` · `a ? 'x' : 'y'` · a local helper that lower-cases its
+  parameter · an op object · a run-time name; NOT rows: a comment, a string, `Map.get('c_tax')`. A wrong column → `UNKNOWN no_column`.
+- **Red:** without the unit rule `model_post.js` is lost · with the old rule for a script's top-level names (eslint-scope leaves them
+  untied) the local helper is lost: the probe's own first version failed exactly there. **INCONCLUSIVE:** `erp/model_layer.js`
+  absent, no method extracted, or 0 calls.
+**Neighbours to run:** W-ADVISE, W-BROKEN, W-TABLE-CONTRACT, W-CF-QUERY, the `witness_code_dict*` set (the editor's `unknown-column` line
+appears at once for `model_trade.js:262`: one Information line). **Ratchets:** none of the existing ones may move. New, reported only: `model_calls_not_followed` (down). `engine_writes` is printed, no ratchet.
+**Deletion budget:** nothing to delete; about 150 lines in the new file, 15 in the generator. A hand list of methods is a defect.
+**Guide.** Developer Guide §4: *"A save through the model layer (`trx.insert`, `ML.save`) is a row like an SQL statement: `Via` says which
+road, and `code-facts q @writers fact_acct` names the file that posts."* Technical Guide §2 (`Via`), §3 (`parameter`, `run_time`), §4 (the step).
+
+### Z2 — The page's inline scripts are read   (READY after X's J1 – J3 are on main; one PR)
+**Build.** `scripts/lib/page_scripts.js` (X's `pieces()` moved, its caller changed) · `listFiles` gives the pages of the four apps, `build()`
+scans each script with the page's line offset · `CF_Module` one row per script (`LoadMode` `inline`, `IsInManifest` from the
+manifest's `inline`) · the ids are keyed by module, the `File` column by page · `broken_tables.js` `wanted()` takes `.html` · the
+contract witness's file pattern takes `.html`. `broken --tables` then judges a page's SQL too.
+**A trap met in the probe:** a page is full of UI text, and SQLite reads "Select Role" as a column of nothing (`no_column`, 4 of the 13
+unknown). A text that names NO table and has no run-time part is not SQL: the rule beside `syntax`, in `build()`, once. It also takes some of
+the 6 such rows the `.js` files give today: measure them.
+**Witness W-CODE-DICT-PAGE**, `§CODE_DICT_PAGE pages= scripts= statements= lines_same= sqlrows_calls= prose= planted= red= verdict=`.
+**Issue:** the ERP page's SQL is invisible. **Independent side:** for each row of a page, the RAW `.html` line holds the statement's
+first words (a plain text read: it proves the offset); the count of `_sqlRows(` by tokens (141). **Planted:** a page with two scripts, a JSON
+block (`type` not JavaScript), an `INSERT` in the second. **Red:** the offset taken from the block's start, not the page → the lines
+differ. **INCONCLUSIVE:** no page read.
+**Ratchets (estimates; the builder measures, then accepts each with the why "JASAD Z2: the pages are read"):**
+`code_dict_dynamic` 426 → 465 · `code_dict_handles` 257 → 273 · `hand_written_row_saves` 102 → 103 (`viewer/boq_charts.html:1305`) ·
+`code_dict_calls_ambiguous` 380 → 383 · `functions_outlined_pct` 95.9 → 96.0 · parse errors 0. Statements 5,272 → 5,574, unknown 281 → 294
+less the prose. **7 pairs would be undeclared** (`qto_cache`, `element_transforms`, `t_selection`, `t_selection_infowindow`, `ad_changelog`,
+`c_order` twice in the comm demos): they are declared in the SAME PR, by `--declare`, so the gate stays green.
+**Deletion budget:** `pieces()` and the page branch in `engine_literals.js` go; net under 60 lines.
+**Guide.** Developer Guide §4: *"The scripts written inside a page are read like files: the row names the page and the line in it."*
+Technical Guide §9: the sentence "inline scripts are not read" goes, if it is there.
+
+### Z3 — The writers contract judges the model layer   (after Z1 and Z2; three small PRs, days apart)
+1. **Reported (with Z1).** The CI log prints `model_not_judged=293`; nothing is red. `node scripts/tests/witness_table_contract.js
+   --app erp --model` lists the pairs. **One information-only message to each live local session** (ListAgents), as in B2: "after step 3 a
+   new `trx.insert` / `ML.save` of a table needs its line in `<app>/questions.json`; `node scripts/gen_code_dict.js --app <app> --declare` adds it".
+2. **Read by the lane that owns them, then frozen in ONE commit.** Each lane gets its own list and answers one question: is a file there
+   that should NOT write that table? Parity: model classes 146, processes 58, engine and page 21, and 4 more · Libero 31 · POS / branch 16 ·
+   Viewer `mission_processor.js` 8 · the CLI door `common/door/erp_cli.js` 4 · e-invoice 3 · migration plugins 2. A doubt is written down in that
+   lane's file, never fixed here. No answer does not hold it up: extract first, then freeze (G3) records what IS. The commit is `--declare`'s
+   output, unedited, taken after the lanes' own open branches are in.
+3. **Judged.** `judgeWriters` takes `Via = Model` (one condition goes), and CI refuses an undeclared one. Before the merge each open
+   branch is listed with the pairs it would add (`git log --all`), and its session is told once more.
+**Witness:** W-TABLE-CONTRACT itself, more cases. **Issue:** a second writer of a table slips in through the model layer. **Planted:** a
+copy tree with `trx.insert('<declared table>', {})` in a new file → UNDECLARED, named; `processIt` alone → not asked. **Independent side:**
+for step 2, `questions.json` parsed by hand against Z1's rows: 0 pairs in one and not the other. **Red:** step 3 without the
+condition removed misses the plant. **INCONCLUSIVE:** no model row in an app that has the layer.
+**Ratchet:** `table_contract_undeclared` stays 0 in every step. **Deletion budget:** the skip, its flag `--model` and its message go in step 3.
+**Guide.** Technical Guide §5: *"A save through the model layer needs its line too. A document action does not: the document's own class writes."*
+
+### Z4 — In the editor   (READY after Z1; small)
+`advise` (`unknown-column`) and `broken --tables` read the generator's rows, so they judge the model rows from Z1 on with the code they
+have: this slice proves it, and words the message for a save (`m_storageonhand has no column m_warehouse_id: the save drops it`).
+`undeclared-writer` follows after Z3 step 3, never before (it calls `judgeWriters`). New: a saved question `@saves-of <table>`: the writers from
+`CF_TableAccess` beside what `erp_index.json` says runs on that save (its `model`, `validator`, `docaction` rows; `sitesOf` in
+`erp_hover.js` is the reader). **Witness:** new cases in W-ADVISE and W-BROKEN, `§ADVISE_MODEL judged= planted= false_alarms= red= verdict=`.
+**Issue:** a wrong column in a save is dropped with no word. **Independent side:** `PRAGMA table_info` on a database started apart.
+**Planted:** a wrong column in `trx.insert`; an `ALTER` that drops a column a `trx.update` names. **Red:** `Via = Model` left out finds
+neither. **INCONCLUSIVE:** 0 calls with literal names. Quiet: over the tree today it must say ONE thing (`model_trade.js:262`). **Ratchet:**
+none moves. **Deletion budget:** no second rule for columns. **Guide.** Developer Guide §5.5: *"A save that names a column the table does not have is listed: the
+model layer would drop it without a word."*
+
+### Order
+Z1 → Z3 step 1 (inside Z1's PR) → Z2 (after X) → Z3 step 2 → Z4 → Z3 step 3. Z1 and Z2 do not wait for each other.
+
+### Not in this letter
+- `capex/` as a fifth app of the dictionary (its scripts and two pages are not read today).
+- The op-log (`commitOp`, `commitGroup`): it takes an op TYPE, not a table, and ends in SQL on `kernel_ops` the dictionary already reads.
+- A plugin's `ctx.dict.insert` (2 calls with a literal, both in `bim_document.mjs`) and `soda_core.js`'s own writer object: other APIs, listed in RESULT.
+- Which function a call through a member lands on in general (`CF_Call`): a rule for `CF_Call`, not for tables.
+- `questions.json` out of the ERP worker's version key: a change to what users fetch, the lead's decision.
+- Any edit of an app file. Any call moved to another API.
+- What a save changes in OTHER tables through its hooks (`afterSave`): Z4 shows the registrations, it does not follow them.
+
+### STATUS — Z (the builder appends here)
+- 2026-12-25: measured, spec written (twenty-seventh session); pasted here 2026-12-30. Nothing built. The parity lane was told the contract plan the same day.
+
+## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
+- **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new
   failures only, 10-minute budget (§F.33). With A3 it could also run the witnesses of files that READ what the change WRITES.
-  Cost: longer bumps for everybody. Proposal: <code>PROVES</code> witnesses only, inside the same budget, the rest listed as "not run".</li>
-<li><strong>G2 — ANSWERED FOR THE PILOT (owner 2026-12-22: "Yes"): section G2a above; widening is the open part.</strong> Original text: a declaration generates the code that runs. E1 writes a skeleton a person finishes. The next step is a declared table
-  access (<code>questions.json</code> line → the read / write function itself). It ships to users, so it is the owner's; it is also the day
-  "DSL" is the plain word for JASAD (<code>CODE_ARCHITECTURE_DESIGN.md</code> PART G DECISIONS, "Is this a DSL compiler?").</li>
-<li><strong>G3 a released add-on.</strong> <code>node devtools/vscode/pack.js</code> already makes <code>code-facts-0.1.0.vsix</code>. A GitHub release makes
-  the tutorial's first episode one download. Outward-facing: needs his go and a version rule.</li>
-<li><strong>G4 one loader for the browser seat.</strong> In place of the bookmarks; touches shipped plugin files (bump + ERP parity gate).</li>
-<li><strong>G5 tutorial languages.</strong> The film builder is English only; the narration pipeline has five languages (<code>prompts/FILM_NARRATION.md</code>).</li>
-<li><strong>K3 a personal token for the auto-merge step</strong> (the clean cure of P1; only the owner can create it): a fine-grained token, this repo, contents + pull requests write, saved as a repo secret, then one line in <code>ci.yml</code> uses it instead of <code>GITHUB_TOKEN</code> for <code>gh pr merge</code>, and the heal (K1) becomes a backstop.</li>
-</ul>
-<h2 id="status-the-builder-appends-here-item-witness-line-pr-or-the-one-question">STATUS (the builder appends here: item, ✅ + witness line + PR, or ⛔ + the one question)<a class="headerlink" href="#status-the-builder-appends-here-item-witness-line-pr-or-the-one-question" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>A1 ✅ <code>CF_Witness</code> / <code>CF_WitnessProof</code></strong> (bim-ootb #4200, PR #4201 → main <code>c46d63a97</code>). <code>§CODE_DICT_WITNESS_W witnesses=1895 proofs=3317 proves=51 names=3266 bad_path=0 same_as_proof_map=Y(83/83) planted=4/4 red=2/2 verdict=PASS</code> (re-run on main). The three dictionary witnesses still PASS (STATE, OUTLINE, CALLS), PANEL / DICT / PROOF_MAP / CF_QUERY / CLI PASS. <strong>Against the spec:</strong> one reader of <code>PROVES:</code> = <code>gen_proof_map.js</code> now exports <code>provesIndex()</code> (the loop it had inline) and the dictionary calls it; <code>gen_proof_map.build(root, app, { runs: false })</code> skips the last-run lookup (W2 compares rows only). <strong>Measured:</strong> 29 witness files carry a header <code>PROVES:</code> line (45 lines) before this PR; the spec's 89 counted <code>PROVES:</code> anywhere in the text (prose such as "THIS PROVES OR DISPROVES:" is not a PROVES line). <code>q @proofs-of viewer/grid_drag.js</code> answers 0 rows: no test names that file under the proof map's rule. <strong>Limit:</strong> NAMES rows are per app module (<code>CF_Module</code>); a PROVES row may name any existing file (<code>CF_Module_ID</code> null outside the three apps).</li>
-<li><strong>A2 ✅ <code>code-facts impact &lt;file&gt; &lt;function&gt;</code></strong> (#4201). <code>§CODE_IMPACT_W functions=9/767 rows=1506 backed=1506/1506 dropped=0 summarised=4 planted=3/3 red=4/4 verdict=PASS</code> (re-run on main). Lib <code>devtools/code-facts/impact.js</code>; add-on command <code>codeFacts.impactHere</code> posts the same rows as the terminal (I4, 218 rows). <strong>Against the spec:</strong> a ninth column <code>LastVerdict</code> (filled on <code>proved by</code> rows, read live) · the 40-reader summary applies to a TABLE as well as a field (the same reason: <code>element_transforms</code> has 203 reader functions) · the population adds the writer of the most-read table so a summary row is always judged · a table name built at run time stays a level-1 row and is not followed. <strong>Limits:</strong> as the help says (a function passed as a value, an event handler, a run-time table name have no row); two functions of one name in a file: <code>--line</code> picks one.</li>
-<li><strong>A3 ✅ <code>impact --changed [--base origin/main]</code></strong> (#4201, in W-CODE-IMPACT I5): a temp git repo, a line changed inside <code>f</code> lists <code>witness_b.js PROVES no run recorded</code>; a line in no function gives <code>§IMPACT_CHANGED functions=0 witnesses=0 … verdict=LISTED</code>; a change made after the dictionary was built is refused, <code>stale, run dict</code>. "Of this tree" = the dictionary's HEAD is HEAD AND it was built after the last change of every changed file. Runs nothing (G1 stays the owner's).</li>
-<li><strong>Found, not mine:</strong> <code>devtools/vscode/code-facts/tests/witness_codefacts_activate.js</code> throws on main <code>241a51d3c</code> (<code>extension.js:91 tiedHere</code>, a stub document without <code>uri</code>, G13 code); not a CI check. Handed to the lane.</li>
-<li><strong>B1 ✅ <code>code-facts dict</code> honours a private output path</strong> (bim-ootb #4202, PR #4205 → main <code>db78efdb3</code>). <code>gen_code_dict.js</code> writes <code>lib/code_dict.js</code> <code>dictFile()</code> (<code>$CODE_FACTS_DICT</code>, else the shared file) or <code>--out</code>; <code>code-facts q</code> reads the same file. W-CODEFACTS-CLI: <code>§CODEFACTS_CLI_DICT_OUT env=Y out_flag=Y q_reads_it=Y (226 rows) shared_unchanged=Y</code> · <code>§CODEFACTS_CLI_DICT_OUT_RED default_path_writer_detected=Y</code> · <code>§CODEFACTS_CLI verbs=10 same=10/10 help_rows=17 pure=Y isolated=Y dict_private=Y red=3/3 verdict=PASS</code> (re-run on main <code>db78efdb3</code>). <strong>Against the spec:</strong> the red runs a default-path writer under a FAKE home (the old behaviour cannot be run without replacing the real shared file). <strong>Also in #4205:</strong> A had added the live <code>LastVerdict</code> to <code>q --json</code> rows, which broke W-CF-QUERY Q12 on main <code>c46d63a97</code> (not a CI check); the column is now added to the printed table only: on main <code>db78efdb3</code> <code>§CF_QUERY … cockpit=4/4 … verdict=PASS</code>.</li>
-<li><strong>B2 ✅ modeller + ERP writers contracts in CI</strong> (#4205). On the runner: <code>§TABLE_CONTRACT app=viewer … declared=107/107 … verdict=PASS (seconds=20)</code> · <code>app=modeller … declared=67/67 … verdict=PASS (seconds=18)</code> · <code>app=erp … declared=201/201 … verdict=PASS (seconds=17)</code> · <code>§TABLE_CONTRACT_CI apps=3 verdict=PASS</code>. Red (local): a scratch <code>modeller/zz_scratch_writer.js</code> writing <code>_px_drop</code>, <code>git add</code>ed → <code>UNDECLARED writer: modeller/zz_scratch_writer.js writes _px_drop …</code>, <code>undeclared=1 … verdict=FAIL</code>, exit 1 (removed after). <strong>Decided:</strong> ERP stays in CI: the 10 s limit of <code>tests/ci_fast_tier.json</code> is the fast tier's per-witness rule; the contract has its own step since G-4 and the viewer alone already took 20 s there; the three cost 55 s. The live sessions (RVT, the resume-prompts / CW one) were sent the one notice through the lead before the merge.</li>
-<li><strong>D1 — the question was answered</strong> (owner 2026-12-20: <em>"Yes you may improve the Ninja that way. But I thought a read only is governed at AD Table level as a View?"</em>): read-only comes from <code>AD_Table.IsView</code> as in legacy (<code>GridTab.java:155</code>); built in the generic engine, its own PR (status follows).</li>
-<li><strong>C1 ✅ <code>code-facts ratchet</code> + ONE baseline file</strong> (bim-ootb #4206, PR #4207 → main <code>307bd8f6c</code>). Re-run on main: <code>§RATCHET ratchets=13 measured=11 not_measured=2 same=11 better=0 worse=0 failed=0 no_baseline=0 verdict=PASS</code> · <code>§RATCHET_W ratchets=13 measured=11 not_measured=2 same=11 better=0 worse=0 planted=2/2 red=4/4 verdict=PASS</code>. Baselines (measured on the PR tree over main <code>c46d63a97</code>): phantom 137, untied 0, parse_errors 0, undeclared 0, viewer boot eager 4,245,278 / boot fetch 6,771,145 (pointed at <code>scripts/boot_weight_baseline.json</code>: ONE baseline, the one CI's <code>boot_weight --check</code> reads), witnesses with a PROVES line 32, functions outlined 20,217, F-2 start-up bytes viewer 6,592,469 · modeller 2,136,747 · erp 6,304,373 (from <code>code-facts cost</code>, 1 %: boot_weight's own margin), F-2 heap per million vertices and §INIT time <code>manual:</code> → NOT MEASURED. <strong>Against the spec:</strong> a line also carries <code>read</code> (the regex that takes the number from the command's output) and <code>sum</code> (add every match: the three apps' <code>undeclared=</code>); a baseline with no value yet is <code>NO BASELINE</code> and the line says INCONCLUSIVE until <code>--write</code>. <strong>Limit:</strong> the F-2 cost ratchets need VS Code's TypeScript (<code>deploy_cost</code>): on a machine without it the command prints no number and the ratchet FAILS (never 0).</li>
-<li><strong>D2 ✅ <code>scripts/dev.js</code> builds the dictionary</strong> (bim-ootb #4210, PR #4211 → main <code>18fc1615c</code>). Step D2b: <code>dictFile()</code> built when missing or stale (another HEAD, or a tracked viewer / modeller / erp / common <code>.js</code> newer than it): <code>§DEV_DICT built why=missing|stale-head|stale-files ms=</code> · <code>§DEV_DICT skipped=fresh</code> · <code>--dry-run</code>: <code>would build</code>; a shared dictionary built from ANOTHER tree is never replaced (<code>skipped=another-tree</code> + the fix); <code>§DEV steps=6</code>. W-DEV-START with its own <code>$CODE_FACTS_DICT</code>: <code>DEV9-dict-built OK</code> · <code>DEV9-dict-fresh OK</code> · <code>DEV9-dict-touched OK</code> · <code>DEV9-dict-red-deleted OK</code>; DEV1 / DEV2-urls / DEV3 / DEV4 OK. <strong>Against the spec:</strong> states are <code>built</code> / <code>skipped=fresh</code> / <code>skipped=another-tree</code> (no "skipped=present": a present file is fresh or stale). <strong>Not mine, on main too:</strong> <code>DEV2-index-and-server</code> FAILS because <code>devtools/hover/gen_trace_index.js</code> refuses <code>dxf2bim_import:stair@modeller/dxf2bim_import.js:789,…:803</code> (a key at two lines): handed to the Modeller lane. Not re-run on main (owner: fewer runs at close).</li>
-<li><strong>CI note (#4201):</strong> <code>live-json-editor</code> red on the first branch run (<code>§LIVE_WAIT ready TIMEOUT ms=180008</code>, the G14 flake; no viewer file changed), green on <code>gh run rerun --failed</code>.</li>
+  Cost: longer bumps for everybody. Proposal: `PROVES` witnesses only, inside the same budget, the rest listed as "not run".
+- **G2 — ANSWERED FOR THE PILOT (owner 2026-12-22: "Yes"): section G2a above; widening is the open part.** Original text: a declaration generates the code that runs. E1 writes a skeleton a person finishes. The next step is a declared table
+  access (`questions.json` line → the read / write function itself). It ships to users, so it is the owner's; it is also the day
+  "DSL" is the plain word for JASAD (`CODE_ARCHITECTURE_DESIGN.md` PART G DECISIONS, "Is this a DSL compiler?").
+- **G3 a released add-on.** `node devtools/vscode/pack.js` already makes `code-facts-0.1.0.vsix`. A GitHub release makes
+  the tutorial's first episode one download. Outward-facing: needs his go and a version rule.
+- **G4 one loader for the browser seat.** In place of the bookmarks; touches shipped plugin files (bump + ERP parity gate).
+- **G5 tutorial languages.** The film builder is English only; the narration pipeline has five languages (`prompts/FILM_NARRATION.md`).
+- **K3 a personal token for the auto-merge step** (the clean cure of P1; only the owner can create it): a fine-grained token, this repo, contents + pull requests write, saved as a repo secret, then one line in `ci.yml` uses it instead of `GITHUB_TOKEN` for `gh pr merge`, and the heal (K1) becomes a backstop.
+
+## STATUS (the builder appends here: item, ✅ + witness line + PR, or ⛔ + the one question)
+- **A1 ✅ `CF_Witness` / `CF_WitnessProof`** (bim-ootb #4200, PR #4201 → main `c46d63a97`). `§CODE_DICT_WITNESS_W witnesses=1895 proofs=3317 proves=51 names=3266 bad_path=0 same_as_proof_map=Y(83/83) planted=4/4 red=2/2 verdict=PASS` (re-run on main). The three dictionary witnesses still PASS (STATE, OUTLINE, CALLS), PANEL / DICT / PROOF_MAP / CF_QUERY / CLI PASS. **Against the spec:** one reader of `PROVES:` = `gen_proof_map.js` now exports `provesIndex()` (the loop it had inline) and the dictionary calls it; `gen_proof_map.build(root, app, { runs: false })` skips the last-run lookup (W2 compares rows only). **Measured:** 29 witness files carry a header `PROVES:` line (45 lines) before this PR; the spec's 89 counted `PROVES:` anywhere in the text (prose such as "THIS PROVES OR DISPROVES:" is not a PROVES line). `q @proofs-of viewer/grid_drag.js` answers 0 rows: no test names that file under the proof map's rule. **Limit:** NAMES rows are per app module (`CF_Module`); a PROVES row may name any existing file (`CF_Module_ID` null outside the three apps).
+- **A2 ✅ `code-facts impact <file> <function>`** (#4201). `§CODE_IMPACT_W functions=9/767 rows=1506 backed=1506/1506 dropped=0 summarised=4 planted=3/3 red=4/4 verdict=PASS` (re-run on main). Lib `devtools/code-facts/impact.js`; add-on command `codeFacts.impactHere` posts the same rows as the terminal (I4, 218 rows). **Against the spec:** a ninth column `LastVerdict` (filled on `proved by` rows, read live) · the 40-reader summary applies to a TABLE as well as a field (the same reason: `element_transforms` has 203 reader functions) · the population adds the writer of the most-read table so a summary row is always judged · a table name built at run time stays a level-1 row and is not followed. **Limits:** as the help says (a function passed as a value, an event handler, a run-time table name have no row); two functions of one name in a file: `--line` picks one.
+- **A3 ✅ `impact --changed [--base origin/main]`** (#4201, in W-CODE-IMPACT I5): a temp git repo, a line changed inside `f` lists `witness_b.js PROVES no run recorded`; a line in no function gives `§IMPACT_CHANGED functions=0 witnesses=0 … verdict=LISTED`; a change made after the dictionary was built is refused, `stale, run dict`. "Of this tree" = the dictionary's HEAD is HEAD AND it was built after the last change of every changed file. Runs nothing (G1 stays the owner's).
+- **Found, not mine:** `devtools/vscode/code-facts/tests/witness_codefacts_activate.js` throws on main `241a51d3c` (`extension.js:91 tiedHere`, a stub document without `uri`, G13 code); not a CI check. Handed to the lane.
+- **B1 ✅ `code-facts dict` honours a private output path** (bim-ootb #4202, PR #4205 → main `db78efdb3`). `gen_code_dict.js` writes `lib/code_dict.js` `dictFile()` (`$CODE_FACTS_DICT`, else the shared file) or `--out`; `code-facts q` reads the same file. W-CODEFACTS-CLI: `§CODEFACTS_CLI_DICT_OUT env=Y out_flag=Y q_reads_it=Y (226 rows) shared_unchanged=Y` · `§CODEFACTS_CLI_DICT_OUT_RED default_path_writer_detected=Y` · `§CODEFACTS_CLI verbs=10 same=10/10 help_rows=17 pure=Y isolated=Y dict_private=Y red=3/3 verdict=PASS` (re-run on main `db78efdb3`). **Against the spec:** the red runs a default-path writer under a FAKE home (the old behaviour cannot be run without replacing the real shared file). **Also in #4205:** A had added the live `LastVerdict` to `q --json` rows, which broke W-CF-QUERY Q12 on main `c46d63a97` (not a CI check); the column is now added to the printed table only: on main `db78efdb3` `§CF_QUERY … cockpit=4/4 … verdict=PASS`.
+- **B2 ✅ modeller + ERP writers contracts in CI** (#4205). On the runner: `§TABLE_CONTRACT app=viewer … declared=107/107 … verdict=PASS (seconds=20)` · `app=modeller … declared=67/67 … verdict=PASS (seconds=18)` · `app=erp … declared=201/201 … verdict=PASS (seconds=17)` · `§TABLE_CONTRACT_CI apps=3 verdict=PASS`. Red (local): a scratch `modeller/zz_scratch_writer.js` writing `_px_drop`, `git add`ed → `UNDECLARED writer: modeller/zz_scratch_writer.js writes _px_drop …`, `undeclared=1 … verdict=FAIL`, exit 1 (removed after). **Decided:** ERP stays in CI: the 10 s limit of `tests/ci_fast_tier.json` is the fast tier's per-witness rule; the contract has its own step since G-4 and the viewer alone already took 20 s there; the three cost 55 s. The live sessions (RVT, the resume-prompts / CW one) were sent the one notice through the lead before the merge.
+- **D1 — the question was answered** (owner 2026-12-20: *"Yes you may improve the Ninja that way. But I thought a read only is governed at AD Table level as a View?"*): read-only comes from `AD_Table.IsView` as in legacy (`GridTab.java:155`); built in the generic engine, its own PR (status follows).
+- **C1 ✅ `code-facts ratchet` + ONE baseline file** (bim-ootb #4206, PR #4207 → main `307bd8f6c`). Re-run on main: `§RATCHET ratchets=13 measured=11 not_measured=2 same=11 better=0 worse=0 failed=0 no_baseline=0 verdict=PASS` · `§RATCHET_W ratchets=13 measured=11 not_measured=2 same=11 better=0 worse=0 planted=2/2 red=4/4 verdict=PASS`. Baselines (measured on the PR tree over main `c46d63a97`): phantom 137, untied 0, parse_errors 0, undeclared 0, viewer boot eager 4,245,278 / boot fetch 6,771,145 (pointed at `scripts/boot_weight_baseline.json`: ONE baseline, the one CI's `boot_weight --check` reads), witnesses with a PROVES line 32, functions outlined 20,217, F-2 start-up bytes viewer 6,592,469 · modeller 2,136,747 · erp 6,304,373 (from `code-facts cost`, 1 %: boot_weight's own margin), F-2 heap per million vertices and §INIT time `manual:` → NOT MEASURED. **Against the spec:** a line also carries `read` (the regex that takes the number from the command's output) and `sum` (add every match: the three apps' `undeclared=`); a baseline with no value yet is `NO BASELINE` and the line says INCONCLUSIVE until `--write`. **Limit:** the F-2 cost ratchets need VS Code's TypeScript (`deploy_cost`): on a machine without it the command prints no number and the ratchet FAILS (never 0).
+- **D2 ✅ `scripts/dev.js` builds the dictionary** (bim-ootb #4210, PR #4211 → main `18fc1615c`). Step D2b: `dictFile()` built when missing or stale (another HEAD, or a tracked viewer / modeller / erp / common `.js` newer than it): `§DEV_DICT built why=missing|stale-head|stale-files ms=` · `§DEV_DICT skipped=fresh` · `--dry-run`: `would build`; a shared dictionary built from ANOTHER tree is never replaced (`skipped=another-tree` + the fix); `§DEV steps=6`. W-DEV-START with its own `$CODE_FACTS_DICT`: `DEV9-dict-built OK` · `DEV9-dict-fresh OK` · `DEV9-dict-touched OK` · `DEV9-dict-red-deleted OK`; DEV1 / DEV2-urls / DEV3 / DEV4 OK. **Against the spec:** states are `built` / `skipped=fresh` / `skipped=another-tree` (no "skipped=present": a present file is fresh or stale). **Not mine, on main too:** `DEV2-index-and-server` FAILS because `devtools/hover/gen_trace_index.js` refuses `dxf2bim_import:stair@modeller/dxf2bim_import.js:789,…:803` (a key at two lines): handed to the Modeller lane. Not re-run on main (owner: fewer runs at close).
+- **CI note (#4201):** `live-json-editor` red on the first branch run (`§LIVE_WAIT ready TIMEOUT ms=180008`, the G14 flake; no viewer file changed), green on `gh run rerun --failed`.
+
+</li>
 </ul>
 
 

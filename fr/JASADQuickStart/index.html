@@ -92,7 +92,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#jasad-hands-on-the-developer-tools-in-43-steps" class="md-skip">
+        <a href="#jasad-hands-on-the-developer-tools-in-47-steps" class="md-skip">
           Aller au contenu
         </a>
       
@@ -3678,7 +3678,7 @@
   
 
 
-<h1 id="jasad-hands-on-the-developer-tools-in-43-steps">JASAD hands-on: the developer tools in 43 steps<a class="headerlink" href="#jasad-hands-on-the-developer-tools-in-43-steps" title="Permanent link">&para;</a></h1>
+<h1 id="jasad-hands-on-the-developer-tools-in-47-steps">JASAD hands-on: the developer tools in 47 steps<a class="headerlink" href="#jasad-hands-on-the-developer-tools-in-47-steps" title="Permanent link">&para;</a></h1>
 <p><em>JASAD = "JS in AD": our JavaScript described in an Application Dictionary. This page is the hands-on sheet of the
 <a href="../JASADDeveloperGuide/">JASAD Developer Guide</a> (set-up and the working habits: <a href="../DeveloperGuide/">Developer Guide</a> §3, §4.2): each step says what to </em><em>do</em><em>, what to </em><em>expect</em><em>, and the usual cause </em><em>if not</em><em>.
 About 45 minutes for Parts 0–4, 15 more for Part 9.</em></p>
@@ -3992,25 +3992,25 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 <tr>
 <td>30</td>
 <td><code>cf help</code></td>
-<td>four headings, <em>Ask the code / Ship safely / Look at data / This session</em>, about 25 verbs under them</td>
+<td>four headings, <em>Ask the code / Ship safely / Look at data / This session</em>, about 31 verbs under them</td>
 <td>an old checkout: <code>git pull</code>, then again</td>
 </tr>
 <tr>
 <td>31</td>
 <td><code>cf dict</code>, then read its end (<code>cf dict \| tail -8</code>)</td>
-<td>a line <code>§CODE_DICT app=viewer+modeller+erp files=…</code> with <code>same_as_sqlite=N/N</code> (the two numbers equal) and the last line <code>§CODE_DICT_OUT file=…</code> (where it was written; set <code>CODE_FACTS_DICT=&lt;file&gt;</code> to build a private one)</td>
+<td>a line <code>§CODE_DICT app=viewer+modeller+erp+common files=…</code> (four apps: the three, and the shared folder <code>common/</code>) with <code>same_as_sqlite=N/N</code> (the two numbers equal) and the last line <code>§CODE_DICT_OUT file=…</code> (where it was written: each checkout and each worktree has its own dictionary, so a build here never replaces another folder's; <code>CODE_FACTS_DICT=&lt;file&gt;</code> names another place)</td>
 <td>"Cannot find module": run <code>node scripts/setup.js</code> first</td>
 </tr>
 <tr>
 <td>32</td>
 <td><code>cf q @</code></td>
-<td>about 19 saved questions, each with an example, from <code>@writers</code> to <code>@proves</code></td>
+<td>about 38 saved questions, each with an example, from <code>@writers</code> to <code>@concepts-of</code> (the code's tables and functions first, then the business dictionary's <code>@column</code> … <code>@window-of</code>, then <code>@answers</code>, <code>@ports-of</code>, <code>@says</code> and <code>@concept</code>)</td>
 <td></td>
 </tr>
 <tr>
 <td>33</td>
 <td><code>cf q @writers element_transforms</code></td>
-<td>a table File / Line / FunctionName / Mode / Certainty and a last line "about 26 row(s)"; open one File at its Line</td>
+<td>a table File / Line / FunctionName / Mode / Certainty and a last line "about 29 row(s)"; open one File at its Line</td>
 <td>a line "stale": run step 31 again</td>
 </tr>
 <tr>
@@ -4034,13 +4034,13 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 <tr>
 <td>37</td>
 <td>(this WRITES a file in your home folder) make <code>~/.config/code-facts/queries.json</code> with <code>{"queries":[{"name":"apps","what":"the apps in the dictionary","query":"new Query(\"CF_App\").setOrderBy(\"Name\").list()"}]}</code>, then <code>cf q @apps</code></td>
-<td>three rows: erp, modeller, viewer; <code>cf q @</code> lists <code>@apps</code> as (yours)</td>
+<td>four rows: common, erp, modeller, viewer; <code>cf q @</code> lists <code>@apps</code> as (yours)</td>
 <td><code>cf new question --name apps --query '…' --write</code> writes the same line for you</td>
 </tr>
 <tr>
 <td>38</td>
 <td><code>cf contract \| grep '§TABLE_CONTRACT'</code></td>
-<td>three lines <code>§TABLE_CONTRACT app=… declared=N/N …</code> and <code>§TABLE_CONTRACT_ALL apps=3/3 viewer=PASS modeller=PASS erp=PASS verdict=PASS</code></td>
+<td>four lines <code>§TABLE_CONTRACT app=… declared=N/N …</code> and <code>§TABLE_CONTRACT_ALL apps=4/4 viewer=PASS modeller=PASS erp=PASS common=PASS verdict=PASS</code></td>
 <td>a pipe hides the exit code: <code>cf contract</code> alone exits 1 on a FAIL. "UNDECLARED writer: <file> writes <table>": that file started writing that table; if it should, add it to the table's line in <code>&lt;app&gt;/questions.json</code> (or <code>cf dict --declare</code>) and say why in the PR</td>
 </tr>
 <tr>
@@ -4073,23 +4073,51 @@ with a log line · select, then say "this" · rules live in CLAUDE.md · rewind,
 <td>a third picture, "On the app": one tile per FILE that sets a field this function uses (blue reads, orange sets, green calls), e.g. a tile <code>city.js</code> "reads: db"</td>
 <td>"(2 by name only)" on a tile: tied by the name <code>A</code> alone, not by its declaration; a field no file sets is under "Not on the picture"</td>
 </tr>
+<tr>
+<td>44</td>
+<td><code>cf about storey floor</code> (ask BEFORE you write a thing: what do we already have about these words)</td>
+<td>rows Kind / Name / File / Line / Why: first five rows <code>fact  storey floor level</code>, the five functions that answer it (one <code>owner</code>, one <code>asks</code>, one <code>states</code>, two <code>derives</code>); then the tables, every function that WRITES them whatever its own name, the § tags, then rows <code>says</code> (a file's header or the comment above a function holds the words: try <code>cf about floor hole</code>, which no name answers), the witnesses; last line <code>§ABOUT words=storey+floor rows=…</code></td>
+<td>"no row": the words are in no name; try one word, or <code>--all</code></td>
+</tr>
+<tr>
+<td>45</td>
+<td><code>cf ad C_Order.DocStatus</code> (the ERP's own Application Dictionary, asked now, never a copy)</td>
+<td>a first line <code>§AD_REF source=…</code>, then rows Step / Kind / Name / Owner / At: the dictionary's row (<code>List · mandatory · default DR</code>), its 12 list values (<code>CO  Completed</code> …), the windows that show it (<code>Sales Order &gt; Order</code>), and every layer of code that fires on it, each with file and line (<code>on save  model validator  MOrder.…  erp/ad_modelval.js:…</code>)</td>
+<td>it takes a few seconds: it starts the ERP's kernel without a browser</td>
+</tr>
+<tr>
+<td>46</td>
+<td>In VS Code, open <code>erp/model_order.js</code>; hover a column name inside a SQL string (any <code>docstatus</code>), then hover it a second time; type <code>docstatus = '</code> in a SQL string</td>
+<td>the first hover shows the code's rows at once and "asking the business dictionary"; the second adds the dictionary's row and the code on it, each line a link; after <code>= '</code> the list's values are offered (<code>CO — Completed</code>)</td>
+<td>nothing of the dictionary: pack and install the add-on again (step 0b)</td>
+</tr>
+<tr>
+<td>47</td>
+<td><code>cf run erp/tests/witness_core_pure.js</code>, then <code>cf impact --changed --gate</code></td>
+<td><code>PASS  erp/tests/witness_core_pure.js (… s) §CORE_PURE … verdict=PASS</code> and <code>§WITNESS_RUN_ONE ran=1 pass=1 …</code>: the run is recorded; then a line <code>§IMPACT_GATE …</code> (<code>verdict=PASS</code> when every witness that proves a function you changed has a recorded PASS on this state of the files, <code>BLOCKED</code> with the commands to run when one has not; nothing to judge on an unchanged worktree)</td>
+<td><code>NOT-STARTED</code>: a module the witness needs is missing, it is not a failure of the code</td>
+</tr>
 </tbody>
 </table>
-<!-- check step=30: cf help => lines(/^  [a-z]+ /)~25 has(/^Ask the code$/) has(/^Ship safely$/) has(/^Look at data$/) has(/^This session$/) -->
-<!-- check step=31: cf dict => has(/^§CODE_DICT app=viewer\+modeller\+erp .*same_as_sqlite=(\d+)\/\1 /) has(/^§CODE_DICT_OUT file=/) -->
-<!-- check step=32: cf q @ => lines(/^  @/)~19 -->
-<!-- check step=33: cf q @writers element_transforms => rows~26 -->
+<!-- check step=30: cf help => lines(/^  [a-z]+ /)~31 has(/^Ask the code$/) has(/^Ship safely$/) has(/^Look at data$/) has(/^This session$/) -->
+<!-- check step=31: cf dict => has(/^§CODE_DICT app=viewer\+modeller\+erp\+common .*same_as_sqlite=(\d+)\/\1 /) has(/^§CODE_DICT_OUT file=/) -->
+<!-- check step=32: cf q @ => lines(/^  @/)~38 -->
+<!-- check step=33: cf q @writers element_transforms => rows~29 -->
 <!-- check step=36: cf q 'new Query("elements_meta","ifc_class=?").setParameters("IfcDoor").count()' --db starter => out=14 -->
-<!-- check step=38: cf contract => has(/^§TABLE_CONTRACT_ALL apps=3\/3 viewer=PASS modeller=PASS erp=PASS verdict=PASS/) -->
+<!-- check step=38: cf contract => has(/^§TABLE_CONTRACT_ALL apps=4\/4 viewer=PASS modeller=PASS erp=PASS common=PASS verdict=PASS/) -->
 <!-- check step=39: browser -->
 <!-- check step=40: cf q @outline viewer/grid_overlay.js A.replayGridMove => rows~22 -->
 <!-- check step=41: cf q @callers buildPanel => rows~9 has(/A\.toggleGridOverlay/) has(/A\.replayGridMove/) -->
 <!-- check step=41: cf q @calls-of viewer/grid_overlay.js A.replayGridMove => rows~12 -->
 <!-- check step=42: vscode -->
 <!-- check step=43: vscode -->
+<!-- check step=44: cf about storey floor => lines(/^fact +storey floor level/)=5 has(/^writes +writeRooms +viewer\/lib\/room_walker\.js/) has(/^§ABOUT words=storey\+floor rows=\d+/) -->
+<!-- check step=45: cf ad C_Order.DocStatus => has(/^§AD_REF source=/) lines(/^field +value /)=12 has(/^field +shown on +Sales Order > Order/) has(/^on save +model validator +MOrder\..* erp\/ad_modelval\.js:\d+/) -->
+<!-- check step=46: vscode -->
+<!-- check step=47: cf run erp/tests/witness_core_pure.js => has(/^PASS +erp\/tests\/witness_core_pure\.js .*verdict=PASS/) has(/^§WITNESS_RUN_ONE ran=1 pass=1 not_pass=0/) -->
 
 <p><strong>What these tools do not do yet:</strong> Run &amp; Ship does not commit, open a PR or merge. It deploys only when you press "Deploy main now"; that button and
-"Fetch back" are the only two that use the network. Newer verbs (<code>cf impact</code>, <code>cf ratchet</code>, <code>cf new</code>) are in the <a href="../JASADDeveloperGuide/">JASAD Developer Guide</a>, §2 and §5.</p>
+"Fetch back" are the only two that use the network. Newer verbs (<code>cf impact</code>, <code>cf ratchet</code>, <code>cf new</code>, <code>cf review</code>, <code>cf broken</code>) are in the <a href="../JASADDeveloperGuide/">JASAD Developer Guide</a>, §2 and §5.</p>
 
 
 
