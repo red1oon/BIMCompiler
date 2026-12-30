@@ -11,7 +11,9 @@
 
 ## ▶▶ RESUME HERE FIRST
 
-**▶ PENDING FROM THE 2026-12-31 CI SESSION: `JASAD_ROADMAP.md` §CI-NEXT** (witness / CI waste, in order; item 1 done 2026-12-31, **next is item 2**), then §J6-NEXT. First read the night's `heavy:*` results.
+**▶ PENDING FROM THE 2026-12-31 CI SESSION: `JASAD_ROADMAP.md` §CI-NEXT** (witness / CI waste). **State 2026-12-31:** ✅ item 1 (slow witnesses to the night) · item 2: the count and the gate are in (V1), the fixing is left ·
+✅ item 5 (ratchet job 4 min 54 s → 2 min 6 s). **Not started: 3, 4, 6, 7 (jobq counting), 8 = §J6-NEXT.** First read the night's `heavy:*` results in
+`~/bim-ootb/logs/nightly.txt` (20 of the 23 have not run through the night runner yet).
 
 ### KEYWORDS (rebuild the context from these before thinking; each names a rule written elsewhere, none is new)
 

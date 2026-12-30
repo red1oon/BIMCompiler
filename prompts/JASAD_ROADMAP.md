@@ -3428,9 +3428,24 @@ Start cold here. Done already and the measurements: `CODE_ARCHITECTURE_DESIGN.md
    **Not yet proven:** the other 20 of 23 have not run through the runner; the first night run is their proof (read `logs/nightly.txt`, ids `heavy:*`).
    Found on the way: the installed nightly had a broken spawn line and a due rule the repo never got (`WITNESS_INTERFACE_FRAMEWORK.md` §NIGHTLY).
 2. **Every witness a clear verdict:** of 665 recorded, 42 FAIL, 29 INCONCLUSIVE, 80 NO-VERDICT. Fix, list in `tests/known_red.json` with the reason, or retire. Known: `witness_sw_generated` G1/G2 red on main, in no CI list.
+   **Measured again, 2026-12-31 (the older counts took an exit code for a PASS):** 670 recorded: only **288 PRINTED a PASS**; 318 printed no verdict line the
+   runner reads (221 of them "PASS" by exit code alone), 22 printed FAIL, 29 INCONCLUSIVE. Static, all tracked: **at least 1,015 of 2,068 print none**.
+   **V1 (session decision; bim-ootb #4469):** `scripts/count_witness_verdicts.js` (parser; helpers followed) + gated ratchet `witnesses_without_a_verdict_line`
+   (down only; WORSE names the new file). It stops growth; it edits no other lane's witness. Cross-check: of 331 runs that printed a verdict it misses none.
+   ✅ V1 merged, bim-ootb #4471 → `b8b1f49e0` (all CI jobs green); Modeller and RVT sessions told.
+   **Left of 2:** (a) the silent ones are fixed by their lanes as they touch them (hundreds of files: not this lane's to edit in bulk) · (b) FAIL /
+   INCONCLUSIVE rows need one run on current main each before a reason can be written (records predate the merges) · (c) found: `results.js` reads ANY
+   `verdict=` line, an app's own log included (`witness_delete_po` was judged by `§CRUD-GATE … verdict=PASS`): a false PASS is possible; make the reader
+   take the witness's own line.
 3. **Lane selection** (owner: *"need not run every test not in its lane?"*): change inside one app folder (+ its tests) runs that app's witnesses; anything shared runs all. Covers ~1/3 of code commits today (§J6-NEXT raises it).
 4. **A pass lasts until the witness's own inputs change**; then **one header per witness** (proves, seconds, needs, processors) feeding CI, the fast list, bump.js and the gate.
-5. **Ratchet step is CI's longest** (~175-200 s of 233 s): time its parts, then speed it.
+5. ✅ **Ratchet step is CI's longest** (~175-200 s of 233 s): time its parts, then speed it.
+   **Timed 2026-12-31** (locally, loaded machine): `table_contract_undeclared` 342 s · dictionary build 138 s · `app_surface` 72 + 57 s · verdict count 18 s.
+   CI's ratchet step: 262 s (run 52806280127). **Cause:** that ratchet started the whole W-TABLE-CONTRACT witness (four apps, red controls), which CI's
+   `table-contract` job runs anyway. **Decision:** the ratchet reads `§CODE_DICT_CONTRACT` from the dictionary build it already makes (`gen_code_dict.js
+   contractLines`, the same `judgeWriters`; `code-facts review` uses it too). The job stays the gate with its red controls. Witness W-CONTRACT-LINE.
+   ✅ merged, bim-ootb #4474 → `9d1070237`: gate step **262 s → 87 s**, ratchet job **4 min 54 s → 2 min 6 s** (all jobs green; 31 witnesses that name a
+   changed file: 30 PASS, the 31st red on main already and fixed right after).
 6. Other waste: bump.js parity gate = ~15 min for any byte change and no preflight when legacy is down · "BIM tools" macOS jobs hit the 15 min limit (3 of 3) · bim-compiler CI's 501 s step has no timings, its ERP bundle passes 0/39 on a clean runner every run.
-7. Loose ends: `jobq` is advisory and counts jobs, not processors (a software-rendered browser test used ~9) · the session-start CI-reds hook passed its witness but has not yet been seen in a new real session · open reds left for their lanes: bim-compiler #238.
+7. Loose ends: `jobq` is advisory and counts jobs, not processors (a software-rendered browser test used ~9) · ✅ the session-start CI-reds hook was seen in a new real session (2026-12-31, the JASAD resume: it named bim-compiler #238) · open reds left for their lanes: bim-compiler #238.
 8. Then §J6-NEXT.
