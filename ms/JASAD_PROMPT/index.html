@@ -3538,6 +3538,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#ci-waste-witness-and-ci-time-2026-12-31-owner-make-our-code-witness-and-github-ci-more-efficient-and-organised-look-out-if-there-are-other-wasteful-ops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        §CI-WASTE — witness and CI time (2026-12-31, owner: "make our code WITNESS and Github CI more efficient and organised … look out if there are other wasteful ops")
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="§CI-WASTE — witness and CI time (2026-12-31, owner: &#34;make our code WITNESS and Github CI more efficient and organised … look out if there are other wasteful ops&#34;)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#work-in-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Work, in order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-waste-seen-not-yet-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other waste seen (not yet changed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3569,6 +3608,7 @@
 <code>prompts/</code>, <code>docs/</code>, <code>scripts/code_arch/</code>, <code>scripts/film_*</code> are <strong>bim-compiler</strong>.</p>
 <hr />
 <h2 id="resume-here-first">▶▶ RESUME HERE FIRST<a class="headerlink" href="#resume-here-first" title="Permanent link">&para;</a></h2>
+<p><strong>▶ PENDING FROM THE 2026-12-31 CI SESSION: <code>JASAD_ROADMAP.md</code> §CI-NEXT</strong> (witness / CI waste, in order; item 1 done 2026-12-31, <strong>next is item 2</strong>), then §J6-NEXT. First read the night's <code>heavy:*</code> results.</p>
 <h3 id="keywords-rebuild-the-context-from-these-before-thinking-each-names-a-rule-written-elsewhere-none-is-new">KEYWORDS (rebuild the context from these before thinking; each names a rule written elsewhere, none is new)<a class="headerlink" href="#keywords-rebuild-the-context-from-these-before-thinking-each-names-a-rule-written-elsewhere-none-is-new" title="Permanent link">&para;</a></h3>
 <p><strong>THE FRAME: RECOGNITION, NOT LEARNING.</strong> For an iDempiere person this codebase is a PORT of a system already known, the Java class cited at
 each port. An outside read said so unprompted (DeepSeek on the Developer Guide, owner's paste 2026-12-22; each row below checked against the
@@ -4014,6 +4054,27 @@ function needs; read up = what a change touches and which witnesses prove it.</p
   <code>witness_kit/contract.js</code> (own the witness contract) · <code>prompts/SCALE_SUSTAIN_RATCHETS.md</code> (the ratchets, roadmap C1) · <code>prompts/SQL_DOCTOR.md</code>
   (the SQL Doctor; its editor stubs: archive §DOCTOR-STUBS) · bim-ootb <code>prompts/DEV_TOOLKIT_NO_AI.md</code> (runtime-debugging add-ons, parked).</li>
 </ul>
+<hr />
+<h2 id="ci-waste-witness-and-ci-time-2026-12-31-owner-make-our-code-witness-and-github-ci-more-efficient-and-organised-look-out-if-there-are-other-wasteful-ops">§CI-WASTE — witness and CI time (2026-12-31, owner: "make our code WITNESS and Github CI more efficient and organised … look out if there are other wasteful ops")<a class="headerlink" href="#ci-waste-witness-and-ci-time-2026-12-31-owner-make-our-code-witness-and-github-ci-more-efficient-and-organised-look-out-if-there-are-other-wasteful-ops" title="Permanent link">&para;</a></h2>
+<p><strong>Done 2026-12-30/31:</strong> bim-ootb CI split into parallel jobs (#4461; 11 min -&gt; 3 min 53 s, run 52756618780) · shared CPU queue <code>jobq</code> (<code>~/.local/share/memtab/</code>) · session-start list of open CI reds (<code>~/.claude/hooks/open-ci-reds.py</code>).</p>
+<p><strong>Measured</strong> (last record per witness on this machine, some under load): 665 recorded · 404 under 10 s · 41 over 120 s = 59% of the time · 509 PASS, 42 FAIL, 29 INCONCLUSIVE, 80 NO-VERDICT · 704 of 2060 files carry <code>PROVES:</code>.</p>
+<h3 id="work-in-order">Work, in order<a class="headerlink" href="#work-in-order" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>W1 — gate diffs from the merge base.</strong> <code>impact.js changedLines</code> compared with the base's tip, so the base's own new files counted as the branch's (9 false STALE rows). Witness <code>devtools/code-facts/tests/witness_changed_base.js</code> (failed before, PASS after).</li>
+<li><strong>W2 — every witness gives a clear verdict</strong> (own lane): each FAIL / INCONCLUSIVE / NO-VERDICT is fixed, listed in <code>tests/known_red.json</code> with its reason, or retired. Known: <code>witness_sw_generated</code> is red on main and in no CI list.</li>
+<li><strong>W3 — run by cost:</strong> under 10 s on every PR (CI lists 86 of 404) · middle when its files change · over 120 s nightly or split (<code>witness_lf_toolbarfeat</code> 24 min).</li>
+<li><strong>W4 — a pass lasts until its own inputs change</strong> (today an unrelated edit makes a record stale).</li>
+<li><strong>W5 — one header per witness</strong> (proves, seconds, needs, processors) drives CI, the fast list, bump.js and the gate. <code>jobq</code> counts jobs, not processors: a software-rendered browser test used ~9 in one slot.</li>
+</ul>
+<h3 id="other-waste-seen-not-yet-changed">Other waste seen (not yet changed)<a class="headerlink" href="#other-waste-seen-not-yet-changed" title="Permanent link">&para;</a></h3>
+<ol>
+<li><code>live-json-editor</code> runs on EVERY push of every branch, and tests the DEPLOYED site, not the branch.</li>
+<li>"BIM tools" macOS jobs hang to the 15-minute limit (3 of 3 recent runs failed).</li>
+<li>bim-compiler CI: one 501 s step with no timings inside; its ERP bundle passes 0 of 39 on a clean runner, every run.</li>
+<li>bump.js parity gate: ~15 min of legacy witnesses for any byte change (a pure refactor too); with legacy down it runs all six before saying BLOCKED (no preflight).</li>
+<li>The same witnesses run in bump.js's touch gate, the merge gate and CI.</li>
+<li>A run cut off by an outer time limit leaves no verdict; three such reruns on 2026-12-30.</li>
+</ol>
 
 
 

@@ -1300,6 +1300,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#with-the-ribbon-on-the-project-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With the ribbon on: the Project Browser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#building-parts-stairway-lift-shaft-plant-room" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4585,6 +4596,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#with-the-ribbon-on-the-project-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        With the ribbon on: the Project Browser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#building-parts-stairway-lift-shaft-plant-room" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5627,13 +5649,14 @@ the enterprise folds from.</p>
 <p><strong>New: 2D drawings → BIM.</strong> Open a set of <code>.dxf</code> plans, elevations, roof and section and convert them into a model — see <a href="../DXF2BIMGuide/">2D Drawings → BIM (DXF2BIM)</a>; for what a plain drawing set asks of you (the yellow rows, the datums, doors and windows) and how long it took, see <a href="../DXF2BIMGuide/#3-raw-drawings-fill-in-what-is-missing">Raw drawings: fill in what is missing</a>.</p>
 </blockquote>
 <h2 id="the-workspace">The workspace<a class="headerlink" href="#the-workspace" title="Permanent link">&para;</a></h2>
-<p><img alt="The modeller workspace: the Outliner (left) over the BOM tree, the ARC building on the grid, the ⋯ pill toolbar down the right edge, and the history scrubber along the bottom" src="../../img/modeller/workspace-open.png" /></p>
+<p><img alt="The modeller workspace: the Outliner (left) over the BOM tree, the ARC building on the grid, the toolbar down the right edge, and the history scrubber along the bottom" src="../../img/modeller/workspace-open.png" /></p>
 <ul>
 <li><strong>Outliner</strong> (left) — the BOM tree of the opened building (<code>Building → Level → Room → ARC → element</code>), plus the <strong>Walk</strong> rows and a live <strong>find</strong> filter. Collapse it with its chevron to free the canvas.</li>
 <li><strong>Properties panel</strong> — select a part of an opened building and the panel shows what its IFC carries: class, name, type, material and its property sets (for a converted 2D set, also where it came from and its size basis). A raw <code>.ifc</code> is read once to fill it.</li>
 <li><strong>Canvas</strong> (centre) — the 3D building on the construction grid. Click an element to select it; <strong>Shift-drag</strong> marquee-selects many. Elements cast real shadows onto each other and the ground, so massing and floor-to-floor relationships read correctly at a glance — not a flat, shadowless render.
   A large building opens whole: Hospital, with its own structure, is 14,400 pieces, and each one can still be picked, hidden and edited.</li>
-<li><strong>Pill toolbar</strong> (right edge) — an icon rail. The rail is open by default and stays open; tap <strong>⋯</strong> (bottom-right) to fold or unfold it; hover a pill for its name; <strong>? Help</strong> lists every tool + shortcut. <code>Esc</code> cancels any active mode.</li>
+<li><strong>Tools</strong> (right edge) — six round buttons: <strong>File, Build, Change, View, Fill, Share</strong>. Click one and its tools open below it; click another and the first folds. Hover a button for its name. <strong>? Help</strong> lists every tool + shortcut, whatever group it is in. <code>Esc</code> cancels any active mode.</li>
+<li><strong>The red and blue pill</strong> (bottom right) — switches the layout: our tools at the right edge, or a <strong>ribbon</strong> across the top for hands that know Revit's places. The same tools either way; what the ribbon's tabs do not hold yet stands on its <strong>DAGeVu</strong> tab. Click the pill again to come back.</li>
 <li><strong>History scrubber</strong> (bottom) — the signed op-log <em>is</em> the timeline. Drag it to travel through every edit. The status line beneath it echoes what each op did (e.g. <code>scaled #183 X ×1.50  verify=true</code>).</li>
 </ul>
 <p><img alt="Hospital in the Modeller with its own structure: 14,400 pieces" src="../../img/modeller/hospital-structure.png" /></p>
@@ -5646,14 +5669,14 @@ retreat across every tool below.</p>
 </blockquote>
 <ol>
 <li><strong>Open the app</strong> — <a href="https://red1oon.github.io/bim-ootb/modeller/modeller.html">red1oon.github.io/bim-ootb/modeller/modeller.html</a>
-   (desktop; the B-rep kernel is heavy). The pill toolbar is open on the right edge; <strong>⋯</strong> at the bottom-right folds and unfolds it.</li>
-<li><strong>Open a building</strong> — tap <strong>📂 Open</strong> and pick a resident building (e.g. <em>Duplex</em>). Its <strong>ARC</strong> model loads
+   (desktop; the B-rep kernel is heavy). The tools stand in six groups at the right edge; <strong>File</strong> is open the first time.</li>
+<li><strong>Open a building</strong> — tap <strong>📂 Open</strong> (in <strong>File</strong>) and pick a resident building (e.g. <em>Duplex</em>). Its <strong>ARC</strong> model loads
    onto the grid and its BOM tree fills the Outliner on the left. You're now editing a real building, not a
    blank canvas.</li>
-<li><strong>Frame it</strong> — press <strong><code>F</code></strong> (or tap <strong>Fit</strong>) to zoom the whole building into view.</li>
+<li><strong>Frame it</strong> — press <strong><code>F</code></strong> (or tap <strong>View ▸ Fit</strong>) to zoom the whole building into view.</li>
 <li><strong>Select something</strong> — click an element (a wall, a door). It highlights; the status line names it.
    <strong>Shift-drag</strong> to marquee-select many.</li>
-<li><strong>Do one edit</strong> — tap <strong>Move</strong>, drag an axis arrow, and release. Watch the status line print the signed op
+<li><strong>Do one edit</strong> — tap <strong>Change ▸ Move</strong>, drag an axis arrow, and release. Watch the status line print the signed op
    (e.g. <code>moved #142 Δ(0.50,0.00,0.00)  verify=true</code>). That edit is now one fact in the op-log.</li>
 <li><strong>Undo it</strong> — drag the <strong>history scrubber</strong> (bottom) one notch left. The edit reverses exactly, because the
    3D is a pure fold of the log. Drag right to redo.</li>
@@ -5681,19 +5704,62 @@ a discrepancy.</p>
 <p>The Outliner is more than a tree of rows — it's the fastest way to find an element and control what the
 canvas shows, especially on a large building.</p>
 <ul>
+<li><strong>Every part is listed by its name</strong>, as the file states it: <code>Basic Wall: Interior - Partition (92mm Stud)</code>,
+  then its number (<code>#138584</code>). Rest the pointer on a row for the whole GlobalId.</li>
+<li><strong>The arrow in front of a row folds or opens it</strong>; the row's name selects. The <strong>⤒</strong> button folds everything.</li>
 <li><strong>Click a row</strong> to select that element and fly the camera to it — this works even for a row with no
   direct canvas widget of its own; it flies to the element's real position, not a fallback toast.</li>
 <li><strong>Selecting anything expands its ancestors automatically</strong> — you never have to manually drill down
   through Building → Level → Room to see where a selected element sits in the tree.</li>
 <li><strong>The selected element gets a highlighted outline</strong> on the canvas, in addition to the existing status-line
   name — easier to spot on a busy, similarly-coloured floor.</li>
-<li><strong>Type in the find filter</strong> and the tree narrows to matches — everything that doesn't match <strong>dims</strong> on
+<li><strong>Type in the find filter</strong>: a name, a number or a GlobalId. The tree narrows to matches — everything that doesn't match <strong>dims</strong> on
   the canvas too, so filtering the list and seeing where those elements actually are happen together.</li>
 <li><strong>Toggle the eye icon</strong> on any row to hide or show that element (and its children) on the canvas without
   deleting it — useful for looking inside a wall or floor you'd otherwise have to work around.</li>
 <li>The tree stays responsive on large buildings — rows render only as you scroll near them, so opening a
   building with thousands of elements doesn't stall the panel.</li>
 </ul>
+<h3 id="with-the-ribbon-on-the-project-browser">With the ribbon on: the Project Browser<a class="headerlink" href="#with-the-ribbon-on-the-project-browser" title="Permanent link">&para;</a></h3>
+<p>Press the red and blue pill and the same panel becomes the <strong>Project Browser</strong>, in the order a Revit user looks for things:</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>What is in it</th>
+<th>A click</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Views</strong></td>
+<td>a floor plan for each level that has a height, the 3D and Top views, two sections</td>
+<td>shows that view; the open one is marked. Nothing in the model changes</td>
+</tr>
+<tr>
+<td><strong>Levels</strong></td>
+<td>the building itself: level, room, discipline, class, part</td>
+<td>selects, as in the Outliner</td>
+</tr>
+<tr>
+<td><strong>Schedules</strong></td>
+<td>doors, windows and walls</td>
+<td>opens the schedule</td>
+</tr>
+<tr>
+<td><strong>Sheets</strong></td>
+<td>the drawings you opened with this project, when there are any</td>
+<td>opens the 2D Drawings panel</td>
+</tr>
+<tr>
+<td><strong>Families</strong></td>
+<td>every type in the building with how many parts it has</td>
+<td>selects all parts of that type</td>
+</tr>
+</tbody>
+</table>
+<p>A floor plan is a cut 1 m above its level, seen from the top; click <strong>3D</strong> to come back to the whole building.
+Press the pill again for the Outliner.</p>
 <h3 id="building-parts-stairway-lift-shaft-plant-room">Building Parts — Stairway / Lift Shaft / Plant Room<a class="headerlink" href="#building-parts-stairway-lift-shaft-plant-room" title="Permanent link">&para;</a></h3>
 <p>Below the BOM tree, a <strong>Building Parts</strong> row appears in the Outliner whenever the open building actually
 contains one of three part types — it's the Modeller-side twin of the Viewer's Find-panel <strong>Parts</strong> axis
@@ -6801,7 +6867,7 @@ above.</p>
 already state, applies a published rule where they say nothing, and adds the parts (rebar, welds, material
 layers, steel joints, gussets). It never changes or removes a part that is already there.</p>
 <h3 id="1-open-the-upgrade-panel">1. Open the Upgrade panel<a class="headerlink" href="#1-open-the-upgrade-panel" title="Permanent link">&para;</a></h3>
-<p>Open your building (<strong>📂 Open</strong>), then tap the <strong>↑ arrow</strong> at the top right of the toolbar.</p>
+<p>Open your building (<strong>📂 Open</strong>), then tap <strong>Fill</strong> at the right edge and its <strong>↑ arrow</strong>.</p>
 <p><img alt="The Upgrade arrow, top right of the Modeller toolbar" src="../../img/modeller/upgrade-1-arrow.png" /></p>
 <h3 id="2-see-what-each-pack-can-do-on-this-building">2. See what each pack can do on this building<a class="headerlink" href="#2-see-what-each-pack-can-do-on-this-building" title="Permanent link">&para;</a></h3>
 <p>The panel lists the rule packs, one row each. Every row says what it <strong>applies to</strong> on the open building (or
@@ -7255,7 +7321,7 @@ containment). Other part-of relations are listed as <em>not checked</em>.</p>
 <hr />
 <h2 id="collaborate-on-the-design-team-mode">Collaborate on the design — Team mode<a class="headerlink" href="#collaborate-on-the-design-team-mode" title="Permanent link">&para;</a></h2>
 <p>The Modeller shares <strong>one signed op-log</strong> with the Viewer and the Kernel-ERP, so a team can work on <strong>one model
-from two browsers</strong> over the same comm layer the ERP uses. Tap the <strong>Team</strong> icon on the right rail: the Team
+from two browsers</strong> over the same comm layer the ERP uses. Tap <strong>Share ▸ Team</strong> at the right edge: the Team
 panel lets you <strong>Start a team</strong> or <strong>Join</strong> one and pick an avatar; once you are in a team the same icon opens
 the <strong>people strip</strong> (who is on what). See the <strong><a href="https://red1oon.github.io/bim-ootb/erp/team_guide.html">Team guide</a></strong>.</p>
 <p>The older <strong>Teams overlay</strong> — who-dots on the Outliner rows, git-style design branches, a spatial merge gate,
@@ -7263,8 +7329,9 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 → <strong><a href="../TeamsOverlayGuide/">Teams Overlay guide (with screenshots)</a>.</strong></p>
 <hr />
 <h2 id="toolbar-icon-index">Toolbar — icon index<a class="headerlink" href="#toolbar-icon-index" title="Permanent link">&para;</a></h2>
-<p>The toolbar is a <strong>⋯ pill rail</strong> at the right edge: the rail starts open (<strong>⋯</strong> folds / unfolds it), hover for a name, and open
-<strong>? Help</strong> for the live registry (icon · name · shortcut). <code>Esc</code> always cancels the current mode.</p>
+<p>The tools stand in <strong>six groups</strong> at the right edge. Click a group and its tools open below it; click another and the first folds. Hover for a name, and open
+<strong>? Help</strong> for the live registry (icon · name · shortcut). A button in <em>italics</em> below shows only while its tool runs. <code>Esc</code> always cancels the current mode.</p>
+<p><strong>File</strong></p>
 <table>
 <thead>
 <tr>
@@ -7274,10 +7341,6 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 </thead>
 <tbody>
 <tr>
-<td><strong>⋯ Toolbar</strong></td>
-<td>Fold / unfold the pill rail (open by default)</td>
-</tr>
-<tr>
 <td><strong>Home</strong></td>
 <td>Back to the Matrix landing</td>
 </tr>
@@ -7286,32 +7349,47 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 <td>Load a resident building, a local <code>.db</code>, your own <code>.ifc</code> (filtered to ARC, walked + BOM-graphed), or a set of 2D drawings (<code>.dxf</code>, see <a href="../DXF2BIMGuide/">DXF2BIM</a>)</td>
 </tr>
 <tr>
-<td><strong>Fit</strong></td>
-<td>Zoom to fit — the selection, or the whole scene (<code>F</code>)</td>
+<td><strong>Save</strong></td>
+<td>Clash-check + auto-heal, then write a physical-DB snapshot — blocks on residual RED (see <a href="#save">Save</a>)</td>
 </tr>
 <tr>
-<td><strong>Iso</strong></td>
-<td>Cycle the view: Iso ⇄ Top</td>
+<td><strong>Export</strong></td>
+<td>Export menu — Native <code>.db</code>, Viewer <code>.db</code>, IFC4, Load Summary, Regulatory Report, Analytical model (STAAD), Check against IDS, BCF 2.1 issue, 2D drawings (DXF) (see <a href="#export-db-ifc-reports-bcf-issue-2d-drawings">Export</a>)</td>
 </tr>
 <tr>
-<td><strong>Grid</strong></td>
-<td>Show / add a construction grid</td>
+<td><strong>Language</strong></td>
+<td>Flag button — the Modeller speaks the 13 film languages</td>
 </tr>
 <tr>
-<td><strong>↑ Upgrade</strong></td>
-<td>Add rule-based detail: rebar, welds, layers, steel joints, gussets, beam bars; change list and <strong>Export (IFC)</strong> of what was added (see <a href="#upgrade-add-rule-based-detail-lod-400">Upgrade</a>)</td>
+<td><strong>Guide</strong></td>
+<td>A short in-app user guide — how to Open, walk, edit &amp; export</td>
 </tr>
 <tr>
-<td><strong>Move Grid</strong></td>
-<td>Drag a gridline — everything that stands on it follows, columns and beams included (<code>GEOM_GRID_MOVE</code>); hosted openings hold or ride (see <a href="#grid-stretch">Grid-Stretch</a>)</td>
+<td><strong>Sound</strong></td>
+<td>Toggle authoring sound feedback</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build</strong></p>
+<table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sketch</strong></td>
+<td>Start a 2D sketch (a free-form placeholder solid)</td>
 </tr>
 <tr>
-<td><strong>Move</strong></td>
-<td>Transform gizmo — move / scale / rotate the selection (<code>M</code>)</td>
+<td><strong><em>Extrude</em></strong></td>
+<td>Push a sketch profile into a solid (<code>GEOM_EXTRUDE_POLY</code>)</td>
 </tr>
 <tr>
-<td><strong>Drag Item</strong></td>
-<td>Free single-item drag for a fixture/fitting, gated by real product data and a real drop surface (see <a href="#item-drag">Item Drag</a>)</td>
+<td><strong><em>Axis</em></strong></td>
+<td>Set the constraint intent the solver enforces on the sketch (Rect / Square / Circle)</td>
 </tr>
 <tr>
 <td><strong>Wall</strong></td>
@@ -7320,6 +7398,10 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 <tr>
 <td><strong>Slab</strong></td>
 <td>Draw a floor, ceiling or flat roof by outline, rectangle or picked walls (<code>GEOM_SLAB</code>); <code>o=0.5</code> moves its edge out</td>
+</tr>
+<tr>
+<td><strong>Roof</strong></td>
+<td>A pitched roof from any outline, an L, U or T too, with one pitch; click an edge for a gable (<code>GEOM_ROOF</code>)</td>
 </tr>
 <tr>
 <td><strong>Column</strong></td>
@@ -7334,76 +7416,51 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 <td>One straight flight between two levels: click its foot, then its direction; the steps are counted from the type's highest riser, and the floor above is opened (<code>GEOM_STAIR</code>, see <a href="#stair-a-straight-flight-between-two-levels">Stair</a>)</td>
 </tr>
 <tr>
-<td><strong>Roof</strong></td>
-<td>A pitched roof from any outline, an L, U or T too, with one pitch; click an edge for a gable (<code>GEOM_ROOF</code>)</td>
-</tr>
-<tr>
-<td><strong>Copy into wall</strong></td>
-<td>Place a copy of the selected door/window into a wall you click, cutting its opening (see <a href="#copy-into-wall-a-door-or-window-with-its-own-opening">Copy into wall</a>)</td>
-</tr>
-<tr>
 <td><strong>Palette</strong></td>
 <td>A library of doors, windows, furniture and build-ups, and your own models' types (<strong>Add this model's types</strong>): draw with a wall, floor or roof type, place doors, windows and furniture, or pick a column or beam section, offline too (see <a href="#palette-draw-and-place-with-your-own-models-types">Palette</a>)</td>
 </tr>
 <tr>
-<td><strong>Sketch</strong></td>
-<td>Start a 2D sketch (a free-form placeholder solid)</td>
+<td><strong>Insert</strong></td>
+<td>Insert a library component — assemble, don't draw (<code>GEOM_INSERT</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Change</strong></p>
+<table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Move Grid</strong></td>
+<td>Drag a gridline — everything that stands on it follows, columns and beams included (<code>GEOM_GRID_MOVE</code>); hosted openings hold or ride (see <a href="#grid-stretch">Grid-Stretch</a>)</td>
 </tr>
 <tr>
-<td><strong>Extrude</strong></td>
-<td>Push a sketch profile into a solid (<code>GEOM_EXTRUDE_POLY</code>)</td>
+<td><strong>Move</strong></td>
+<td>Transform gizmo — move / scale / rotate the selection (<code>M</code>)</td>
 </tr>
 <tr>
-<td><strong>Axis</strong></td>
-<td>Set the constraint intent the solver enforces on the sketch (Rect / Square / Circle)</td>
+<td><strong>Drag Item</strong></td>
+<td>Free single-item drag for a fixture/fitting, gated by real product data and a real drop surface (see <a href="#item-drag">Item Drag</a>)</td>
 </tr>
 <tr>
 <td><strong>Cut</strong></td>
 <td>Cut an opening in the selected wall (<code>GEOM_CUT</code>)</td>
 </tr>
 <tr>
-<td><strong>Route</strong></td>
-<td>Lay a spine to sweep a profile along (e.g. an MEP run)</td>
-</tr>
-<tr>
-<td><strong>Sweep Run</strong></td>
-<td>Sweep the profile along the route (<code>GEOM_SWEEP</code>)</td>
+<td><strong>Copy into wall</strong></td>
+<td>Place a copy of the selected door/window into a wall you click, cutting its opening (see <a href="#copy-into-wall-a-door-or-window-with-its-own-opening">Copy into wall</a>)</td>
 </tr>
 <tr>
 <td><strong>Fillet</strong></td>
 <td>Round a selected solid's picked edges (<code>GEOM_FILLET</code>)</td>
 </tr>
 <tr>
-<td><strong>Apply</strong></td>
+<td><strong><em>Apply</em></strong></td>
 <td>Commit the pending fillet / chamfer</td>
-</tr>
-<tr>
-<td><strong>Insert</strong></td>
-<td>Insert a library component — assemble, don't draw (<code>GEOM_INSERT</code>)</td>
-</tr>
-<tr>
-<td><strong>Export</strong></td>
-<td>Export menu — Native <code>.db</code>, Viewer <code>.db</code>, IFC4, Load Summary, Regulatory Report, Analytical model (STAAD), Check against IDS, BCF 2.1 issue, 2D drawings (DXF) (see <a href="#export-db-ifc-reports-bcf-issue-2d-drawings">Export</a>)</td>
-</tr>
-<tr>
-<td><strong>Save</strong></td>
-<td>Clash-check + auto-heal, then write a physical-DB snapshot — blocks on residual RED (see <a href="#save">Save</a>)</td>
-</tr>
-<tr>
-<td><strong>History</strong></td>
-<td>World History — the cross-page timeline shared with the Viewer, iDempiere, and Gravity</td>
-</tr>
-<tr>
-<td><strong>Language</strong></td>
-<td>Flag button — the Modeller speaks the 13 film languages</td>
-</tr>
-<tr>
-<td><strong>Guide</strong></td>
-<td>A short in-app user guide — how to Open, walk, edit &amp; export</td>
-</tr>
-<tr>
-<td><strong>? Help</strong></td>
-<td>Toolbar &amp; shortcuts — the live pill registry</td>
 </tr>
 <tr>
 <td><strong>Delete</strong></td>
@@ -7413,9 +7470,86 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 <td><strong>Clear</strong></td>
 <td>Start a new, empty model (the history starts empty; the Palette is kept)</td>
 </tr>
+</tbody>
+</table>
+<p><strong>View</strong></p>
+<table>
+<thead>
 <tr>
-<td><strong>Sound</strong></td>
-<td>Toggle authoring sound feedback</td>
+<th>Icon</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2D</strong></td>
+<td>Show or hide the 2D Drawings panel, once drawings are open (<code>D</code>)</td>
+</tr>
+<tr>
+<td><strong>Fit</strong></td>
+<td>Zoom to fit — the selection, or the whole scene (<code>F</code>)</td>
+</tr>
+<tr>
+<td><strong>Iso</strong></td>
+<td>Cycle the view: Iso ⇄ Top</td>
+</tr>
+<tr>
+<td><strong>Grid</strong></td>
+<td>Show / add a construction grid</td>
+</tr>
+<tr>
+<td><strong>Schedule</strong></td>
+<td>A table of the model's doors, windows and drawn walls; an edited cell is the same change as typing it on the element</td>
+</tr>
+<tr>
+<td><strong>Section</strong></td>
+<td>Cut the view: Plan, Section X, Section Y, Off. A view, nothing is written</td>
+</tr>
+<tr>
+<td><strong>X-ray</strong></td>
+<td>Reveal — structure goes glass so routed MEP glows through in its discipline colours (<code>X</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fill</strong></p>
+<table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Route</strong></td>
+<td>Lay a spine to sweep a profile along (e.g. an MEP run)</td>
+</tr>
+<tr>
+<td><strong><em>Sweep Run</em></strong></td>
+<td>Sweep the profile along the route (<code>GEOM_SWEEP</code>)</td>
+</tr>
+<tr>
+<td><strong>↑ Upgrade</strong></td>
+<td>Add rule-based detail: rebar, welds, layers, steel joints, gussets, beam bars; change list and <strong>Export (IFC)</strong> of what was added (see <a href="#upgrade-add-rule-based-detail-lod-400">Upgrade</a>)</td>
+</tr>
+<tr>
+<td><strong>Rules</strong></td>
+<td>Read and edit the rules the walker uses for this building type</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Share</strong></p>
+<table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>History</strong></td>
+<td>World History — the cross-page timeline shared with the Viewer, iDempiere, and Gravity</td>
 </tr>
 <tr>
 <td><strong>Connect</strong></td>
@@ -7425,9 +7559,24 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 <td><strong>Team</strong></td>
 <td>Start or join a team (the Team panel); once you are in one, it opens the people strip (see <a href="#collaborate-on-the-design-team-mode">Collaborate</a>)</td>
 </tr>
+</tbody>
+</table>
+<p><strong>Always in sight</strong></p>
+<table>
+<thead>
 <tr>
-<td><strong>X-ray</strong></td>
-<td>Reveal — structure goes glass so routed MEP glows through in its discipline colours (<code>X</code>)</td>
+<th>Icon</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>? Help</strong></td>
+<td>Toolbar &amp; shortcuts — the live list</td>
+</tr>
+<tr>
+<td><strong>The red and blue pill</strong></td>
+<td>Switch layout: the six groups, or the ribbon</td>
 </tr>
 <tr>
 <td><strong>Undo / Redo</strong></td>
@@ -7450,9 +7599,9 @@ always a safe retreat.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>A pill looks stuck in the top-left corner</strong> and won't click</td>
-<td>A mode-revealed pill (Extrude, Sweep-Run, Apply) is shown only after you start its mode; the rail lays them out on reveal.</td>
-<td>Start the mode first (e.g. finish the Sketch before reaching for <strong>Extrude</strong>). The rail re-positions the pill as it appears — if one still looks stranded, toggle the <strong>⋯</strong> rail folded and unfolded.</td>
+<td><strong>I cannot find Extrude, Sweep Run or Apply</strong></td>
+<td>They show only while their tool runs.</td>
+<td>Start the tool first (e.g. <strong>Build ▸ Sketch</strong>); its own buttons then open in the same group.</td>
 </tr>
 <tr>
 <td><strong>Cut / Scale seems to do nothing on a wall from an opened building</strong></td>
