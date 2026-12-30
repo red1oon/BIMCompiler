@@ -29,9 +29,37 @@ Written 2026-12-30. Line numbers are of origin/master that day. "G" = docs/Model
 Differences here: our "answer" is what the screen shows (status line, outline list, count), read by a page script. The book's
 command list (JC 991) becomes a list of tools and keys.
 
-> ⛔ **Before writing any unit: the owner's word on MODELLER_MASTER §STRATEGY-START.** If yes, units 1 to 5 change the Duplex and 6 to 10 build from the empty page; the table below (all from the empty page) is then re-ordered, its exercises kept.
+## 1a. The flow (owner 2026-12-30, evening)
+> *"Yes, open on the Duplex, units 1–5 change it, and in our factory approach, we can do in tandem the online HELP quite similar to how Revit as its online link above does, where it is linked from the on canvas help panel which only gives shortcuts and quick tips, and links to the films after i collect and post them to Youtube. Am i getting the flow right? I also like it to be extra friendly during the very first step which most newbies are stuck ie what link to use it, then jump to a technical page to install download run offline."*
 
-## 2. The units: one ordinary two-storey building, from an empty page
+**The course:** units 1 to 5 change the Duplex, units 6 to 10 build from the empty page. The exercises of §2 are kept and re-ordered so.
+**One lesson, four outputs (FILM_FACTORY):** the test · the online help page · the panel's quick tip · the film.
+| place | holds | links to |
+|---|---|---|
+| Help panel on the canvas | the tool's name, its key, ONE quick tip | its help page; its film once posted |
+| Online help, one small page a tool or task (as Autodesk's help is: a short title, what it does, numbered steps, pictures, related pages) | the whole of it, from the lesson's rows | the film, the next page, "open it in the Modeller" |
+| YouTube | the film; its description links back to the page | the help page |
+- **The film's link comes last, so nothing waits for it.** The factory hands the owner a folder per film: the file, a title, a description with the page's link. He posts it and gives the link; it goes into ONE table, `films.json` (lesson, link), read by the pages and the panel. No link yet = no film shown, never "coming".
+- **The panel holds the whole guide today** (built the same day, item 3c). It becomes tip + link; the full text stays behind the search and as the copy used with the network off, when a link cannot open.
+- **Where the pages live:** the docs site (BIMCompiler). The long ModellerGuide stays as the reference until its sections have pages; the table of §4 is still the owner's, page by page.
+
+## 1b. The very first step — measured on the live site as a new visitor, 2026-12-30
+| what a newcomer does | what happens today |
+|---|---|
+| types the short address `…/bim-ootb/modeller/` | **404** |
+| opens the front page | a film quotation and two pills ("choose your door"); nothing says which one draws a building |
+| opens `…/modeller/modeller.html` | an empty dark grid; the status line says "ready — supported=true" |
+| looks for a link that opens the house | there is none: `?open=Duplex` answers "Could not open the attachment: not-store" |
+| wants to keep it | the Viewer and the ERP have "Make available offline"; the Modeller has neither that nor an install. Its page does open again with the network off after one visit; whether the Duplex does was not tested |
+
+**To build, before the first film (it IS the first film's first ten seconds):**
+1. **One address to give anyone:** `…/bim-ootb/modeller/` opens the Modeller with the Duplex on the screen (`?start=duplex`, the same open the list makes; `?open=` stays the ERP's).
+2. **One welcome card over it, three plain choices:** *Change this house* · *Open my own file* · *Start from an empty page*. Gone after the first choice, back from Help. No sign-up, no words of ours that a newcomer cannot know.
+3. **After the first change, one quiet line: "Keep it on this computer".** It leads to ONE help page, simplest first: (a) keep it for offline use, one button, checked file by file as the Viewer's is · (b) install it as an app · (c) download everything and run it yourself, the technical part (`docs/OFFLINE_INSTALL_GUIDE.md` and `SYSTEMS_INSTALLER_GUIDE.md` hold it already: re-used, not written again).
+4. For (a) and (b) the Modeller gets the Viewer's own mechanism, not a second one.
+**Witness W-FIRST-STEP** (red on main): a new browser, the short address, the house on screen with no click; each of the three choices works; after "keep", the network cut and the browser restarted, the house opens. Seconds and MB logged.
+
+## 2. The units (as first planned, all from an empty page; to be re-ordered by §1a)
 Typed sizes are the lesson's own choice. Results are written only after a script has run the step.
 Tool places are named as on today's screen (the Modeller's own toolbar).
 ### Unit 1. The empty page — after it you can find your way, undo and save
@@ -196,4 +224,5 @@ FILM_FACTORY §7: the door library, the engine with unit 2 as the pilot, the own
    doors when we go so many embedded models to draw from??"* So unit 4 uses the library (MODELLER_MASTER item 0a), and 4.1 "Borrow types" becomes
    "Pick a door from the library".
 2. Our own buttons, not the ribbon: decided in FILM_FACTORY §4 (the ribbon's grey commands are the gaps he does not want shown).
-3. ⛔ Still open, one word: should the Help panel read the course instead of the guide? Advised: no (look-up is the guide's job).
+3. Help panel: answered by §1a: shortcuts and quick tips, linked to the online help.
+4. Open on the Duplex, units 1 to 5 change it, 6 to 10 build from the empty page: **"Yes"** (2026-12-30).
