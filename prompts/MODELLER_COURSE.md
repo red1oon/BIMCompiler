@@ -52,7 +52,8 @@ command list (JC 991) becomes a list of tools and keys.
 | looks for a link that opens the house | there is none: `?open=Duplex` answers "Could not open the attachment: not-store" |
 | wants to keep it | the Viewer and the ERP have "Make available offline"; the Modeller has neither that nor an install. Its page does open again with the network off after one visit; whether the Duplex does was not tested |
 
-**To build, before the first film (it IS the first film's first ten seconds):**
+**BUILT 2026-12-30** (bim-ootb #4458; spec, table of what opens for whom, and results = `prompts/SPEC_FIRST_STEP.md`; W-FIRST-STEP 14 / 0, main fails at the 404). Found while building it: the house was on the page but the camera stood inside its roof until the last opening was cut; every Open is framed at its first paint now.
+**What was asked for, before the first film (it IS the first film's first ten seconds):**
 1. **One address to give anyone:** `…/bim-ootb/modeller/` opens the Modeller with the Duplex on the screen (`?start=duplex`, the same open the list makes; `?open=` stays the ERP's).
 2. **One welcome card over it, three plain choices:** *Change this house* · *Open my own file* · *Start from an empty page*. Gone after the first choice, back from Help. No sign-up, no words of ours that a newcomer cannot know.
 3. **After the first change, one quiet line: "Keep it on this computer".** It leads to ONE help page, simplest first: (a) keep it for offline use, one button, checked file by file as the Viewer's is · (b) install it as an app · (c) download everything and run it yourself, the technical part (`docs/OFFLINE_INSTALL_GUIDE.md` and `SYSTEMS_INSTALLER_GUIDE.md` hold it already: re-used, not written again).
@@ -201,7 +202,7 @@ Answer key: 1. One (one drawing action, G 232-236). 2. A click on the first poin
 | Part 5, history of one thing (318) | keep | The walk-through G 1315 links to |
 
 Count: keep 19, fold 3, retire 2 (24 rows). Before any section goes: fix links to it, and the Help panel branch that lists
-the guide's sections (MODELLER_MASTER item 3c).
+the guide's sections (VOCAB_MESSAGE_CATALOG §14.5.4).
 
 ## 5. Films: made by `prompts/FILM_FACTORY.md` (one lesson file = the test, the page and the film; all ten units get a short one)
 | unit | highlight |
@@ -221,7 +222,7 @@ FILM_FACTORY §7: the door library, the engine with unit 2 as the pilot, the own
 
 ## 7. The owner's answers
 1. Doors and windows from a sample, still "from an empty page"? **"OK"** (2026-12-30), and then: *"But why isn't our library organised to give
-   doors when we go so many embedded models to draw from??"* So unit 4 uses the library (MODELLER_MASTER item 0a), and 4.1 "Borrow types" becomes
+   doors when we go so many embedded models to draw from??"* So unit 4 uses the library (bim-ootb SPEC_PALETTE_LIBRARY §2a, built), and 4.1 "Borrow types" becomes
    "Pick a door from the library".
 2. Our own buttons, not the ribbon: decided in FILM_FACTORY §4 (the ribbon's grey commands are the gaps he does not want shown).
 3. Help panel: answered by §1a: shortcuts and quick tips, linked to the online help.
