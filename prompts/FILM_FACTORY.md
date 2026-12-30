@@ -55,6 +55,8 @@ So the time goes into writing a script and a cutter for each film, and into recu
 ## §4 What a lesson never shows (owner: "without showing those gaps")
 - Only tools that pass stage 1. No "not yet", no list of what is missing, on screen, in the voice or in the book. The engine refuses a lesson whose words hold: not yet, cannot, missing, coming, later version.
 - **The Modeller's own toolbar, not the Ribbon layout:** the ribbon is the parity instrument, its grey commands ARE the gaps. This replaces "taught in the lens" (MODELLER_MASTER, order of 2026-12-30) and nothing waits for it any more.
+  Owner, 2026-12-30, night: *"Tell the rvt session to show more of the Ribbon Revit parity and your session just treat the series as a normal course guide"*. So the series is a plain how-to: no comparison with Revit, no parity count, in a film or a page of it. The ribbon beside Revit is shown by the rvt lane (told the same night).
+  One exception (owner, same night: *"OK"*): the first film shows the pill once, for a few seconds, on and off; the pages carry a small ribbon icon beside a step whose command works. Details: `MODELLER_COURSE.md`, "The ribbon as a small aid".
 - **Nothing false in place of a gap:** no claim of being complete, or equal to another product. A learner who asks finds the limits in the guide, which keeps them.
 
 ## §5 Checks, one set, each shown failing once
@@ -66,7 +68,7 @@ The three bands with the exact hand on top, F the user and M the colleague, one 
 ## §7 Order of work
 1. **The door library first** (MODELLER_MASTER, item 0a): unit 4 is written on it.
 1b. **The first step** (MODELLER_COURSE §1b): one address, the house on screen, three choices, "keep it on this computer".
-1c. **The tools in six groups** (bim-ootb `prompts/SPEC_REVIT_LENS.md` §4c, owner 2026-12-30): before any film, because the films show our own tray. `names.json` then names a group and its tool.
+1c. ✅ **The tools in six groups**, built 2026-12-30 (bim-ootb `prompts/SPEC_REVIT_LENS.md` §4c, owner 2026-12-30): before any film, because the films show our own tray. `names.json` then names a group and its tool.
 2. The engine, `scripts/film_factory/engine/`, with ONE pilot, end to end (the first unit: open the Duplex, change one thing, undo it, keep it).
 3. The owner watches the pilot ONCE. His notes go into the engine, so every lesson gets them.
 4. The other units, as rows. All ten get a short film (the plan's six was a limit of cost that no longer holds).

@@ -224,6 +224,8 @@ FILM_FACTORY §7: the door library, the engine with unit 2 as the pilot, the own
 1. Doors and windows from a sample, still "from an empty page"? **"OK"** (2026-12-30), and then: *"But why isn't our library organised to give
    doors when we go so many embedded models to draw from??"* So unit 4 uses the library (bim-ootb SPEC_PALETTE_LIBRARY §2a, built), and 4.1 "Borrow types" becomes
    "Pick a door from the library".
-2. Our own buttons, not the ribbon: decided in FILM_FACTORY §4 (the ribbon's grey commands are the gaps he does not want shown).
+2. Our own buttons, not the ribbon, and a normal course guide, not a parity case (owner 2026-12-30: *"Tell the rvt session to show more of the Ribbon Revit parity and your session just treat the series as a normal course guide"*): decided in FILM_FACTORY §4 (the ribbon's grey commands are the gaps he does not want shown).
+   **The ribbon as a small aid, no more (session's advice 2026-12-30, owner: *"OK"*):** (a) in a guide page, beside a step's own button, the matching ribbon icon and its place ("Build ▸ Wall, or on the ribbon: Architecture ▸ Build ▸ Wall"), filled by the generator from bim-ootb `modeller/revit_lens.json`
+   (`icon`, `tab`, `panel`, `drop`, `name`, joined on `ours.button` and `ours.tool`), only for rows whose `state` is `have` or `partly`; no such row, no line. (b) in the FIRST film only, a few seconds: click the pill, the ribbon stands there with the same tools, click again. No count, no comparison, in either. Built with the units, not before.
 3. Help panel: answered by §1a: shortcuts and quick tips, linked to the online help.
 4. Open on the Duplex, units 1 to 5 change it, 6 to 10 build from the empty page: **"Yes"** (2026-12-30).

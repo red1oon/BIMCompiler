@@ -71,13 +71,14 @@ the enterprise folds from.
 
 ## The workspace
 
-![The modeller workspace: the Outliner (left) over the BOM tree, the ARC building on the grid, the ⋯ pill toolbar down the right edge, and the history scrubber along the bottom](img/modeller/workspace-open.png)
+![The modeller workspace: the Outliner (left) over the BOM tree, the ARC building on the grid, the toolbar down the right edge, and the history scrubber along the bottom](img/modeller/workspace-open.png)
 
 - **Outliner** (left) — the BOM tree of the opened building (`Building → Level → Room → ARC → element`), plus the **Walk** rows and a live **find** filter. Collapse it with its chevron to free the canvas.
 - **Properties panel** — select a part of an opened building and the panel shows what its IFC carries: class, name, type, material and its property sets (for a converted 2D set, also where it came from and its size basis). A raw `.ifc` is read once to fill it.
 - **Canvas** (centre) — the 3D building on the construction grid. Click an element to select it; **Shift-drag** marquee-selects many. Elements cast real shadows onto each other and the ground, so massing and floor-to-floor relationships read correctly at a glance — not a flat, shadowless render.
   A large building opens whole: Hospital, with its own structure, is 14,400 pieces, and each one can still be picked, hidden and edited.
-- **Pill toolbar** (right edge) — an icon rail. The rail is open by default and stays open; tap **⋯** (bottom-right) to fold or unfold it; hover a pill for its name; **? Help** lists every tool + shortcut. `Esc` cancels any active mode.
+- **Tools** (right edge) — six round buttons: **File, Build, Change, View, Fill, Share**. Click one and its tools open below it; click another and the first folds. Hover a button for its name. **? Help** lists every tool + shortcut, whatever group it is in. `Esc` cancels any active mode.
+- **The red and blue pill** (bottom right) — switches the layout: our tools at the right edge, or a **ribbon** across the top for hands that know Revit's places. The same tools either way; what the ribbon's tabs do not hold yet stands on its **DAGeVu** tab. Click the pill again to come back.
 - **History scrubber** (bottom) — the signed op-log *is* the timeline. Drag it to travel through every edit. The status line beneath it echoes what each op did (e.g. `scaled #183 X ×1.50  verify=true`).
 
 ![Hospital in the Modeller with its own structure: 14,400 pieces](img/modeller/hospital-structure.png)
@@ -92,14 +93,14 @@ retreat across every tool below.
 > **Brand new?** Start with the **[First Steps](ModellerFirstSteps.md)** page — a nine-step first edit, then [what your edit costs and sending it to ERP](ModellerFirstSteps.md#part-2-see-what-your-edit-costs-and-send-it-to-erp), then [filling the building with services](ModellerFirstSteps.md#part-3-fill-the-building-with-services-mep-walk).
 
 1. **Open the app** — [red1oon.github.io/bim-ootb/modeller/modeller.html](https://red1oon.github.io/bim-ootb/modeller/modeller.html)
-   (desktop; the B-rep kernel is heavy). The pill toolbar is open on the right edge; **⋯** at the bottom-right folds and unfolds it.
-2. **Open a building** — tap **📂 Open** and pick a resident building (e.g. *Duplex*). Its **ARC** model loads
+   (desktop; the B-rep kernel is heavy). The tools stand in six groups at the right edge; **File** is open the first time.
+2. **Open a building** — tap **📂 Open** (in **File**) and pick a resident building (e.g. *Duplex*). Its **ARC** model loads
    onto the grid and its BOM tree fills the Outliner on the left. You're now editing a real building, not a
    blank canvas.
-3. **Frame it** — press **`F`** (or tap **Fit**) to zoom the whole building into view.
+3. **Frame it** — press **`F`** (or tap **View ▸ Fit**) to zoom the whole building into view.
 4. **Select something** — click an element (a wall, a door). It highlights; the status line names it.
    **Shift-drag** to marquee-select many.
-5. **Do one edit** — tap **Move**, drag an axis arrow, and release. Watch the status line print the signed op
+5. **Do one edit** — tap **Change ▸ Move**, drag an axis arrow, and release. Watch the status line print the signed op
    (e.g. `moved #142 Δ(0.50,0.00,0.00)  verify=true`). That edit is now one fact in the op-log.
 6. **Undo it** — drag the **history scrubber** (bottom) one notch left. The edit reverses exactly, because the
    3D is a pure fold of the log. Drag right to redo.
@@ -1251,7 +1252,7 @@ layers, steel joints, gussets). It never changes or removes a part that is alrea
 
 ### 1. Open the Upgrade panel
 
-Open your building (**📂 Open**), then tap the **↑ arrow** at the top right of the toolbar.
+Open your building (**📂 Open**), then tap **Fill** at the right edge and its **↑ arrow**.
 
 ![The Upgrade arrow, top right of the Modeller toolbar](img/modeller/upgrade-1-arrow.png)
 
@@ -1676,7 +1677,7 @@ containment). Other part-of relations are listed as *not checked*.
 ## Collaborate on the design — Team mode
 
 The Modeller shares **one signed op-log** with the Viewer and the Kernel-ERP, so a team can work on **one model
-from two browsers** over the same comm layer the ERP uses. Tap the **Team** icon on the right rail: the Team
+from two browsers** over the same comm layer the ERP uses. Tap **Share ▸ Team** at the right edge: the Team
 panel lets you **Start a team** or **Join** one and pick an avatar; once you are in a team the same icon opens
 the **people strip** (who is on what). See the **[Team guide](https://red1oon.github.io/bim-ootb/erp/team_guide.html)**.
 
@@ -1688,50 +1689,86 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 
 ## Toolbar — icon index
 
-The toolbar is a **⋯ pill rail** at the right edge: the rail starts open (**⋯** folds / unfolds it), hover for a name, and open
-**? Help** for the live registry (icon · name · shortcut). `Esc` always cancels the current mode.
+The tools stand in **six groups** at the right edge. Click a group and its tools open below it; click another and the first folds. Hover for a name, and open
+**? Help** for the live registry (icon · name · shortcut). A button in *italics* below shows only while its tool runs. `Esc` always cancels the current mode.
+
+**File**
 
 | Icon | Does |
 |------|------|
-| **⋯ Toolbar** | Fold / unfold the pill rail (open by default) |
 | **Home** | Back to the Matrix landing |
 | **📂 Open** | Load a resident building, a local `.db`, your own `.ifc` (filtered to ARC, walked + BOM-graphed), or a set of 2D drawings (`.dxf`, see [DXF2BIM](DXF2BIMGuide.md)) |
-| **Fit** | Zoom to fit — the selection, or the whole scene (`F`) |
-| **Iso** | Cycle the view: Iso ⇄ Top |
-| **Grid** | Show / add a construction grid |
-| **↑ Upgrade** | Add rule-based detail: rebar, welds, layers, steel joints, gussets, beam bars; change list and **Export (IFC)** of what was added (see [Upgrade](#upgrade-add-rule-based-detail-lod-400)) |
-| **Move Grid** | Drag a gridline — everything that stands on it follows, columns and beams included (`GEOM_GRID_MOVE`); hosted openings hold or ride (see [Grid-Stretch](#grid-stretch)) |
-| **Move** | Transform gizmo — move / scale / rotate the selection (`M`) |
-| **Drag Item** | Free single-item drag for a fixture/fitting, gated by real product data and a real drop surface (see [Item Drag](#item-drag)) |
+| **Save** | Clash-check + auto-heal, then write a physical-DB snapshot — blocks on residual RED (see [Save](#save)) |
+| **Export** | Export menu — Native `.db`, Viewer `.db`, IFC4, Load Summary, Regulatory Report, Analytical model (STAAD), Check against IDS, BCF 2.1 issue, 2D drawings (DXF) (see [Export](#export-db-ifc-reports-bcf-issue-2d-drawings)) |
+| **Language** | Flag button — the Modeller speaks the 13 film languages |
+| **Guide** | A short in-app user guide — how to Open, walk, edit & export |
+| **Sound** | Toggle authoring sound feedback |
+
+**Build**
+
+| Icon | Does |
+|------|------|
+| **Sketch** | Start a 2D sketch (a free-form placeholder solid) |
+| ***Extrude*** | Push a sketch profile into a solid (`GEOM_EXTRUDE_POLY`) |
+| ***Axis*** | Set the constraint intent the solver enforces on the sketch (Rect / Square / Circle) |
 | **Wall** | Draw walls by line, polyline, rectangle or arc, with a typed thickness and height or a wall type (`GEOM_WALL`, see [Wall](#wall-draw-walls-by-line-polyline-rectangle-or-arc)) |
 | **Slab** | Draw a floor, ceiling or flat roof by outline, rectangle or picked walls (`GEOM_SLAB`); `o=0.5` moves its edge out |
+| **Roof** | A pitched roof from any outline, an L, U or T too, with one pitch; click an edge for a gable (`GEOM_ROOF`) |
 | **Column** | Stand a column in one of the building's own sections or a typed one (`GEOM_COLUMN`, see [Column and Beam](#column-and-beam-by-section)) |
 | **Beam** | Two clicks; near a column it takes the column's centre (`GEOM_BEAM`) |
 | **Stair** | One straight flight between two levels: click its foot, then its direction; the steps are counted from the type's highest riser, and the floor above is opened (`GEOM_STAIR`, see [Stair](#stair-a-straight-flight-between-two-levels)) |
-| **Roof** | A pitched roof from any outline, an L, U or T too, with one pitch; click an edge for a gable (`GEOM_ROOF`) |
-| **Copy into wall** | Place a copy of the selected door/window into a wall you click, cutting its opening (see [Copy into wall](#copy-into-wall-a-door-or-window-with-its-own-opening)) |
 | **Palette** | A library of doors, windows, furniture and build-ups, and your own models' types (**Add this model's types**): draw with a wall, floor or roof type, place doors, windows and furniture, or pick a column or beam section, offline too (see [Palette](#palette-draw-and-place-with-your-own-models-types)) |
-| **Sketch** | Start a 2D sketch (a free-form placeholder solid) |
-| **Extrude** | Push a sketch profile into a solid (`GEOM_EXTRUDE_POLY`) |
-| **Axis** | Set the constraint intent the solver enforces on the sketch (Rect / Square / Circle) |
-| **Cut** | Cut an opening in the selected wall (`GEOM_CUT`) |
-| **Route** | Lay a spine to sweep a profile along (e.g. an MEP run) |
-| **Sweep Run** | Sweep the profile along the route (`GEOM_SWEEP`) |
-| **Fillet** | Round a selected solid's picked edges (`GEOM_FILLET`) |
-| **Apply** | Commit the pending fillet / chamfer |
 | **Insert** | Insert a library component — assemble, don't draw (`GEOM_INSERT`) |
-| **Export** | Export menu — Native `.db`, Viewer `.db`, IFC4, Load Summary, Regulatory Report, Analytical model (STAAD), Check against IDS, BCF 2.1 issue, 2D drawings (DXF) (see [Export](#export-db-ifc-reports-bcf-issue-2d-drawings)) |
-| **Save** | Clash-check + auto-heal, then write a physical-DB snapshot — blocks on residual RED (see [Save](#save)) |
-| **History** | World History — the cross-page timeline shared with the Viewer, iDempiere, and Gravity |
-| **Language** | Flag button — the Modeller speaks the 13 film languages |
-| **Guide** | A short in-app user guide — how to Open, walk, edit & export |
-| **? Help** | Toolbar & shortcuts — the live pill registry |
+
+**Change**
+
+| Icon | Does |
+|------|------|
+| **Move Grid** | Drag a gridline — everything that stands on it follows, columns and beams included (`GEOM_GRID_MOVE`); hosted openings hold or ride (see [Grid-Stretch](#grid-stretch)) |
+| **Move** | Transform gizmo — move / scale / rotate the selection (`M`) |
+| **Drag Item** | Free single-item drag for a fixture/fitting, gated by real product data and a real drop surface (see [Item Drag](#item-drag)) |
+| **Cut** | Cut an opening in the selected wall (`GEOM_CUT`) |
+| **Copy into wall** | Place a copy of the selected door/window into a wall you click, cutting its opening (see [Copy into wall](#copy-into-wall-a-door-or-window-with-its-own-opening)) |
+| **Fillet** | Round a selected solid's picked edges (`GEOM_FILLET`) |
+| ***Apply*** | Commit the pending fillet / chamfer |
 | **Delete** | Delete the selection (`Del`) |
 | **Clear** | Start a new, empty model (the history starts empty; the Palette is kept) |
-| **Sound** | Toggle authoring sound feedback |
+
+**View**
+
+| Icon | Does |
+|------|------|
+| **2D** | Show or hide the 2D Drawings panel, once drawings are open (`D`) |
+| **Fit** | Zoom to fit — the selection, or the whole scene (`F`) |
+| **Iso** | Cycle the view: Iso ⇄ Top |
+| **Grid** | Show / add a construction grid |
+| **Schedule** | A table of the model's doors, windows and drawn walls; an edited cell is the same change as typing it on the element |
+| **Section** | Cut the view: Plan, Section X, Section Y, Off. A view, nothing is written |
+| **X-ray** | Reveal — structure goes glass so routed MEP glows through in its discipline colours (`X`) |
+
+**Fill**
+
+| Icon | Does |
+|------|------|
+| **Route** | Lay a spine to sweep a profile along (e.g. an MEP run) |
+| ***Sweep Run*** | Sweep the profile along the route (`GEOM_SWEEP`) |
+| **↑ Upgrade** | Add rule-based detail: rebar, welds, layers, steel joints, gussets, beam bars; change list and **Export (IFC)** of what was added (see [Upgrade](#upgrade-add-rule-based-detail-lod-400)) |
+| **Rules** | Read and edit the rules the walker uses for this building type |
+
+**Share**
+
+| Icon | Does |
+|------|------|
+| **History** | World History — the cross-page timeline shared with the Viewer, iDempiere, and Gravity |
 | **Connect** | Connect Scene — share selection / timeline with the Viewer & ERP (opt-in) |
 | **Team** | Start or join a team (the Team panel); once you are in one, it opens the people strip (see [Collaborate](#collaborate-on-the-design-team-mode)) |
-| **X-ray** | Reveal — structure goes glass so routed MEP glows through in its discipline colours (`X`) |
+
+**Always in sight**
+
+| Icon | Does |
+|------|------|
+| **? Help** | Toolbar & shortcuts — the live list |
+| **The red and blue pill** | Switch layout: the six groups, or the ribbon |
 | **Undo / Redo** | Undo (`Ctrl+Z`) · Redo (`Ctrl+Y`) |
 
 ---
@@ -1744,7 +1781,7 @@ always a safe retreat.
 
 | Symptom | Why | What to do |
 |---|---|---|
-| **A pill looks stuck in the top-left corner** and won't click | A mode-revealed pill (Extrude, Sweep-Run, Apply) is shown only after you start its mode; the rail lays them out on reveal. | Start the mode first (e.g. finish the Sketch before reaching for **Extrude**). The rail re-positions the pill as it appears — if one still looks stranded, toggle the **⋯** rail folded and unfolded. |
+| **I cannot find Extrude, Sweep Run or Apply** | They show only while their tool runs. | Start the tool first (e.g. **Build ▸ Sketch**); its own buttons then open in the same group. |
 | **Cut / Scale seems to do nothing on a wall from an opened building** | A seeded ARC wall is a *baked* mesh, not a B-rep. Cut promotes it to a B-rep just-in-time — from its box, or on a layered wall from its real layer slabs; an insert that is neither a plain box nor layered is refused up-front (logged) rather than approximated. | Nothing to do for a normal axis-aligned wall — the op commits and renders. If a specific insert is *refused*, it can't be cut exactly, so it is left as it is: nothing is approximated. |
 | **A Walk seems to hang on a big building** | A discipline walk places hundreds of fixtures; they commit as **one batched signed group**, so a large walk takes a couple of seconds, not a frozen minute. | Wait for the batch — the status line reports the result when it lands (e.g. `ELEC — 267 placed across 5 storeys · 0 routed`). Scrub the slider back to clear them. |
 | **I want to "make an opening" but there's no Opening tool** | Opening is not a separate authoring tool — the real "cut a window/door" is the **Cut** tool (`GEOM_CUT`). | Select the wall, tap **Cut**. `GEOM_OPENING` is only a legacy sample primitive, never a user action. |
