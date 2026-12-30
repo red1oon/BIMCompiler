@@ -1,0 +1,73 @@
+<!-- Copyright (c) 2025-2026 Redhuan D. Oon <red1org@gmail.com> · SPDX-License-Identifier: MIT -->
+# ⚠ DO NOT REMOVE — FILM FACTORY: one lesson file in; the test, the online help page, the panel's tip and the film out
+
+```
+SCOPE: how the Modeller course's films are made fast (lane of prompts/MODELLER_MASTER.md; the lessons = prompts/MODELLER_COURSE.md).
+SPEC, 2026-12-30: decided and measured, NOT BUILT. House style stays prompts/FILM_NARRATION.md; where this file is silent, that one rules.
+Read the log after every run. Films are never pushed, only scripts, lessons and logs. No graphics card, no bake, no window on the owner's screen.
+```
+Owner, 2026-12-30 (verbatim): *"OK, thus craft the course on what we have without showing those gaps.. We do that on new session. Decide if you can devise a factory format to produce the films more rapidly"*
+
+## §0 Decision: YES. What was measured first
+| fact | source |
+|---|---|
+| The machine's part of a film is already short: "Author On The Fly", five takes in 16 min, then voice, cards, cut and checks in about 6 | its logs of 2026-12-26, 11:35 to 11:51 and 11:58 to 12:04 |
+| Its builder was mostly written anew: of `compose.py`, 19 to 37 % came from the film before; `cards.py` 31 to 56 %. Only voice, key sounds and one check are really shared (86 to 97 %), as copies in each folder | line comparison of four builders, 2026-12-30 |
+| Eight JASAD lessons were built in ONE day (2026-12-20) from one kit plus one data file each (4 to 8 KB) | `scripts/film_jasad_tutorial/episodes/` |
+| A Modeller lesson written as ROWS runs with no script of its own: 14 of 14 steps right (four walls to size, a floor from the walls, undo, redo), 3 to 5 s to open and 6 to 7 s for the steps | a trial on the live code, 2026-12-30 |
+| One moving picture in software drawing at 1920 x 840: median 3.2 to 3.5 s, two runs side by side | the same trial |
+
+So the time goes into writing a script and a cutter for each film, and into recuts. The factory removes the first and makes the second cheap.
+
+## §1 The principle
+**A lesson is a list of steps. The same rows are the test, the online help page, the Help panel's quick tip and the film** (the last two added by the owner's flow, MODELLER_COURSE §1a)**.** What the book says "you should see" is what the test asserts and what the film shows. No lesson holds code; a need the rows cannot say is added once to the engine, for all lessons.
+
+## §2 The lesson file — `scripts/film_factory/lessons/NN_name.json`
+```
+{ "unit": 2, "title": "Four walls to size", "from": "u1_end", "book": "why this matters …",
+  "steps": [
+   { "do": "click",  "on": "Wall",                          "expect": "§WALL tool on",         "book": "Start the wall tool.", "see": "A shape button beside it" },
+   { "do": "type",   "in": "thickness", "text": "0.2" },
+   { "do": "ground", "at": [-5,-4],                          "say": ["F: How do I get eight metres exactly?", "M: Type it."] },
+   { "do": "ground", "at": [5,4],  "move": 1.2,              "expect": "§WALL commit rows=4",   "see": "Four walls, every corner closed" },
+   { "do": "look",   "to": "corner", "move": 1.5 },
+   { "do": "hold",   "s": 1.5 } ],
+  "save": "u2_end" }
+```
+- **Verbs, the whole list:** `click` · `type` · `choose` · `ground` (a click on the model) · `key` · `pick` (an element) · `look` (a named view) · `hold` · `count` (a number read from the model) · `card`.
+- **Names, not selectors:** "Wall", "thickness" are looked up in ONE table (`names.json`), so a renamed button is mended once.
+- `expect` = the page's own `§` line, or a number from the model. A step that changes the model must have one. `move` = seconds of real motion; without it the step costs one held picture.
+
+## §3 The line, each stage alone and repeatable
+| stage | what it does | cost |
+|---|---|---|
+| 1 rehearse | all lessons run, no pictures; every `expect` judged | about 10 s a lesson (measured above) |
+| 2 voice | the words spoken on this machine, kept by their own text: an unchanged line is never spoken again | only changed lines |
+| 3 take | the page shot picture by picture; the voice's length sets the holds | 3.3 s a MOVING picture; a held one is one shot |
+| 4 cut | ONE cutter: hand strip, page, words; the pointer, clicks and key sounds are drawn from the take's record | one route for all |
+| 5 check | ONE set of checks (§5) | |
+| 6 page | the help page (and the book's exercise) with its pictures, and the panel's one-line `tip`, from the same rows | |
+| 7 hand over | a folder per film: the file, a title, a description with the page's link. The owner posts it; his link goes into `films.json`, which the pages and the panel read. No link = no film shown | |
+- **The picture budget:** at most 150 moving pictures a lesson (about 8 min), 12 a second doubled to 24. Motion is spent where it teaches: the outline under the hand, one turn of the camera at the end. The pointer moves in the cut, not in the page, so it costs nothing. The log says how many were used; over the budget the take is refused.
+- **One house, kept at each unit's end** (`from` / `save`): any unit can be taken alone, in any order, two at a time (each in its own capped scope). A changed step makes later units stale by the content of the saved house, not by a guess.
+- **Stale = rebuilt, nothing else:** each output remembers the lesson, the engine and the app's build it came from. After an app change stage 1 runs over all lessons: it is also a daily test of the course.
+
+## §4 What a lesson never shows (owner: "without showing those gaps")
+- Only tools that pass stage 1. No "not yet", no list of what is missing, on screen, in the voice or in the book. The engine refuses a lesson whose words hold: not yet, cannot, missing, coming, later version.
+- **The Modeller's own toolbar, not the Ribbon layout:** the ribbon is the parity instrument, its grey commands ARE the gaps. This replaces "taught in the lens" (MODELLER_MASTER, order of 2026-12-30) and nothing waits for it any more.
+- **Nothing false in place of a gap:** no claim of being complete, or equal to another product. A learner who asks finds the limits in the guide, which keeps them.
+
+## §5 Checks, one set, each shown failing once
+every step's `expect` in the take's own log · the hand strip holds only keys and clicks of the record · no word over a key press · voice heard back equals the words · no blank or repeated opening frame · every spoken number read from the model · the refused words of §4 · length 60 to 120 s before the closer · the last card thanks the two BIM engineers.
+
+## §6 Kept from the films the owner liked
+The three bands with the exact hand on top, F the user and M the colleague, one number a beat, real key sounds, `scripts/film_closer/`. Taken as they are: `film_two_clicks_up/kit.js` (branch `film/two-clicks-up-s8168`: picture-by-picture take, holds set by the voice), `voice.py`, `keys.py`, `k2.py`. The cutter and the cards are written ONCE, from `film_author_on_the_fly/`.
+
+## §7 Order of work
+1. **The door library first** (MODELLER_MASTER, item 0a): unit 4 is written on it.
+1b. **The first step** (MODELLER_COURSE §1b): one address, the house on screen, three choices, "keep it on this computer".
+2. The engine, `scripts/film_factory/engine/`, with ONE pilot, end to end (the first unit: open the Duplex, change one thing, undo it, keep it).
+3. The owner watches the pilot ONCE. His notes go into the engine, so every lesson gets them.
+4. The other units, as rows. All ten get a short film (the plan's six was a limit of cost that no longer holds).
+5. The book page and its PDF from the same rows; published on the owner's word about the guides.
+Not measured yet: the time of stage 4 with the new cutter, and of a whole lesson end to end. The pilot measures both; no promise before it.
