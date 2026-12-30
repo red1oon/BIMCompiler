@@ -29,6 +29,8 @@ Written 2026-12-30. Line numbers are of origin/master that day. "G" = docs/Model
 Differences here: our "answer" is what the screen shows (status line, outline list, count), read by a page script. The book's
 command list (JC 991) becomes a list of tools and keys.
 
+> ⛔ **Before writing any unit: the owner's word on MODELLER_MASTER §STRATEGY-START.** If yes, units 1 to 5 change the Duplex and 6 to 10 build from the empty page; the table below (all from the empty page) is then re-ordered, its exercises kept.
+
 ## 2. The units: one ordinary two-storey building, from an empty page
 Typed sizes are the lesson's own choice. Results are written only after a script has run the step.
 Tool places are named as on today's screen (the Modeller's own toolbar).
