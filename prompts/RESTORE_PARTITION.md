@@ -139,3 +139,8 @@ Logs (outside the repo): `C:\Users\Uzeir\restore_partition_logs\` (`verify_dups.
 - Log: `C:\Users\Uzeir\restore_partition_logs\shrink.log`: `STOP: Windows can only shrink 2591367168 bytes`, `verdict=FAIL`. Script: `shrink.ps1` beside it (elevated, guarded against shrinking twice).
 - Blocker (Application event 259): `\pagefile.sys::$DATA`.
 - Fix, awaiting the owner's go for a restart: (1) as admin, turn off automatic page file, remove it, `powercfg /h off`; (2) restart; (3) run `shrink.ps1`; (4) restore automatic page file and `powercfg /h on`; restart again.
+
+### 2026-12-30 — owner approved the restart; resume with "continue shrink"
+Scripts in `C:\Users\Uzeir\restore_partition_logs\`: `phase1.ps1` (page file + hibernation off, saves `settings_before.json`), then restart, then **`phase2.ps1`** elevated:
+`Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','C:\Users\Uzeir\restore_partition_logs\phase2.ps1'`
+It runs `shrink.ps1` and restores the settings. Read `shrink.log` and `phase2.log`, then restart once more. Until `phase2.log` shows `restore_verdict=PASS`, the page file is off: keep heavy apps closed.
