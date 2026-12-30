@@ -5929,8 +5929,17 @@ anything that is not a wall. On export it adds its own <code>IfcOpeningElement</
 <code>IfcRelFillsElement</code>.</p>
 <h3 id="palette-draw-and-place-with-your-own-models-types">Palette — draw and place with your own models' types<a class="headerlink" href="#palette-draw-and-place-with-your-own-models-types" title="Permanent link">&para;</a></h3>
 <p><em>Adds nothing to the model by itself; drawing with a type writes the type (<code>GEOM_TYPE</code>) in the same gesture as its first element.</em></p>
-<p>The types already in your models (wall, floor, ceiling and roof build-ups, doors, windows, furniture, column and beam sections) become a palette you draw and place with,
-in any model, offline too.</p>
+<p><strong>A library is there at the first click</strong>, with no model opened: tap <strong>Palette</strong> and, under <strong>Library</strong>, pick a door, a window, a piece of furniture, or a wall, floor, ceiling or roof build-up.
+It holds 102 types taken from three sample buildings (Duplex, SampleHouse and Hospital): 21 doors, 8 windows, 32 pieces of furniture, 29 build-ups and 12 column and beam sections.</p>
+<ul>
+<li>Doors and windows are listed open; click another heading, such as <strong>Wall types (14)</strong>, to open it.</li>
+<li>Each row gives the size of its opening and the wall it was made for (<code>0.915 × 2.134 m · from a 0.123 m wall</code>): of two rows with one name, take the one nearest your wall's thickness.</li>
+<li><strong>(other hand)</strong> after a name is the mirror image of the row with the same name.</li>
+<li>The library needs the network once, the first time you open it; after that it works with no network.</li>
+</ul>
+<p><img alt="The Library on a new, empty model: the doors listed, and one of them placed in a wall with its opening cut" src="../../img/modeller/palette-library.png" /></p>
+<p><strong>Your own models add to it.</strong> The types already in them (wall, floor, ceiling and roof build-ups, doors, windows, furniture, column and beam sections) become a palette you draw and place with,
+in any model, offline too. They are listed first, under <strong>Your types</strong>.</p>
 <ol>
 <li>Open a model you have (<strong>📂 Open</strong>, a resident or your own <code>.ifc</code>).</li>
 <li>Tap <strong>Palette</strong> and then <strong>Add this model's types</strong>. The panel lists the model's types by kind (walls, slabs,
@@ -5941,7 +5950,7 @@ in any model, offline too.</p>
 <li><strong>Draw with a wall, floor, ceiling or roof type:</strong> click its row. The matching tool turns on with that type and takes its thickness from it. For a wall type: The Wall tool turns on with that type; draw as usual. Each wall is
    as thick as its layers add up to, and the type remembers which model it came from.</li>
 <li><strong>Place a door or window:</strong> click a door or window type row, then click a wall. The door goes in at that point with
-   its own real shape, and its opening is cut, in <strong>one</strong> step (one Ctrl+Z). <strong>Esc</strong> cancels.</li>
+   its own real shape, at the height above the floor it had in the building it came from, and its opening is cut, in <strong>one</strong> step (one Ctrl+Z). <strong>Esc</strong> cancels.</li>
 </ol>
 <p><img alt="A palette door placed into a wall drawn with a palette wall type, on an empty model; the opening is cut" src="../../img/modeller/palette-door.png" /></p>
 <ol>
@@ -5973,8 +5982,9 @@ layers and a door type as an <code>IfcDoorType</code> with its doors; the door t
 <p>Measured on Duplex (2026-12-13, the film's recording run): <strong>Add</strong> took 27 types in 68 ms (8 wall, 5 slab, 1 covering,
 1 roof, 6 door, 6 window); four walls of <em>Basic Wall:Interior - Plumbing (152mm Stud)</em> came out 0.184 m, the sum of its
 three layers; the door <em>0762 x 2032mm</em> went into one of them in 22 ms.</p>
-<p><strong>Not yet:</strong> <strong>Add types from a file…</strong> (bringing the types of a file you downloaded from <strong>Find on…</strong> into the palette) is specified, not built, so a downloaded file does not come back through the palette yet; a door or window cannot stand free of a wall; a type whose openings were never authored in the
-source model is greyed with the reason (on Duplex, one window type: <code>entry-no-opening</code>).</p>
+<p><strong>Not yet:</strong> <strong>Add types from a file…</strong> (bringing the types of a file you downloaded from <strong>Find on…</strong> into the palette) is specified, not built, so a downloaded file does not come back through the palette yet; a door or window cannot stand free of a wall; a type with no opening to copy is
+greyed with the reason (<code>entry-no-opening</code>). Where a model names the wall but states no opening, the opening is measured from the hole in that wall; greyed are those with no such hole, or one that is not a clean rectangle
+(on Duplex, one roof window; on Hospital, its glass walls and window bands).</p>
 <h3 id="sketch-extrude-a-free-form-solid-placeholder">Sketch → Extrude — a free-form solid (placeholder)<a class="headerlink" href="#sketch-extrude-a-free-form-solid-placeholder" title="Permanent link">&para;</a></h3>
 <p><em>Commits <code>GEOM_EXTRUDE_POLY</code> (a real occt B-rep solid).</em></p>
 <p>For walls, floors and roofs use the tools above: they write the element as what it is. Sketch → Extrude stays for a
@@ -7332,7 +7342,7 @@ the tabbed Outliner (Tree / Chat / Dashboard) — is reached from the Team panel
 </tr>
 <tr>
 <td><strong>Palette</strong></td>
-<td>Your own models' types: <strong>Add this model's types</strong>, then draw with a wall, floor or roof type, place doors, windows and furniture, or pick a column or beam section, offline too (see <a href="#palette-draw-and-place-with-your-own-models-types">Palette</a>)</td>
+<td>A library of doors, windows, furniture and build-ups, and your own models' types (<strong>Add this model's types</strong>): draw with a wall, floor or roof type, place doors, windows and furniture, or pick a column or beam section, offline too (see <a href="#palette-draw-and-place-with-your-own-models-types">Palette</a>)</td>
 </tr>
 <tr>
 <td><strong>Sketch</strong></td>
@@ -7470,7 +7480,7 @@ always a safe retreat.</p>
 </tr>
 <tr>
 <td><strong>A palette row is greyed</strong></td>
-<td>The source model never authored that type's opening or real shape (the reason is on the row, e.g. <code>entry-no-opening</code>).</td>
+<td>The source model has no opening to copy for that type, or no real shape (the reason is on the row, e.g. <code>entry-no-opening</code>).</td>
 <td>Pick another type of the same kind; nothing is guessed for a greyed one.</td>
 </tr>
 <tr>
