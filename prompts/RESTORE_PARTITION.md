@@ -132,3 +132,5 @@ Logs (outside the repo): `C:\Users\Uzeir\restore_partition_logs\` (`verify_dups.
 - Owner wants 50 GB for Ubuntu: `SHRINK_MB = 51200`. The Revit session reported it is finished, so the shrink may proceed (the owner performs it).
 - Measured today: C: free 81.51 GiB (was 102.72 on 2026-12-29), so 51200 MB leaves about 31 GiB. WSL was still running. `hiberfil.sys` 12.68 GiB, `pagefile.sys` 24 GiB, WSL disk 41.22 GiB.
 - Keep `C:\RvtTwin`, the WSL distro `Ubuntu-24.04` and `C:\Users\Uzeir\.cache\rvt_windows`.
+
+**Owner's decision 2026-12-30 (supersedes the 50 GB line above):** "Give Ubuntu less. Play safe." `SHRINK_MB = 30720` (30 GB). Leaves about 51 GiB free on C: at 81.51 GiB measured. Hibernation stays on. Phase B gate A: free block of at least 30720 MB.
