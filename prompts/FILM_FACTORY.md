@@ -82,12 +82,15 @@ a check that prints nothing has not passed (the key check read a file that was n
 ## §6b The next lessons (the session's plan; rows to be written and rehearsed, none run yet)
 | | lesson | what it shows | needs first |
 |---|---|---|---|
-| 3 | A room to live in | Project Browser ▸ Floor Plans ▸ Level 1, then Component ▸ Place a Component: a sofa and a table, R turns one | a check `placed` for a part that stands on a floor (no wall behind it) |
-| 4 | A new wall inside | Wall by typed length, meeting two walls; its room and area | the plan view of lesson 3 |
-| 5 | Look inside, change from a list | Section X, then the Schedule: type a door's width in the table | nothing new |
+| 3 | A room to live in | Floor Plans ▸ Level 1, Component ▸ Place a Component: a table, four chairs, a piano turned to the wall | written; its first cut (v1) was WRONG and is not to be used: the "table with 6 seats" has no chairs, the piano stood back to front |
+| 4 | A new wall inside | Upstairs: a wall by two clicks that takes hold of both faces, and a door in it | written, test 11 / 11 on the old ribbon |
+| 5 | Look inside, change from a list | The new room's area; Section X; the Schedule: type a door's width in the table | nothing new |
 | 6 to 10 | their own building from the empty page | `MODELLER_COURSE.md` §2, units 2, 5, 6, 7 and 10 | the Modify tab for 6 and later |
 
-**A lesson's route:** write the rows · `OO=<bim-ootb tree> bash scripts/film_factory/engine/build.sh NN test`, mended and repeated till all steps pass · `all v1` · look at a sheet of its pictures · send the phone copy. On a busy machine the test takes 1 to 3 min, the whole 20 to 40; run it in the background, one lesson at a time.
+**What lesson 3 taught:** a check that a part was placed says nothing of what the part IS or which way it faces: `stands` now judges its size, the floor's height read from the file, its neighbours' boxes, and `back` (which way its highest side looks) · look at a sheet of the film's pictures AND one full picture of the result before calling it done · names on the screen that hold a digit (Level 1, 3D) are in `names.json`, not numbers ·
+a row's exact name wins over a longer one ("3D" before "3D Views") · what a section cut hides is not under the hand.
+
+**A lesson's route:** write the rows · `OO=<bim-ootb tree> bash scripts/film_factory/engine/build.sh NN test`, mended and repeated till all steps pass · `all v1` · look at a sheet of its pictures and one full picture · copy its page to `docs/course/<slug>/`, `python3 scripts/film_factory/engine/index.py` · send the phone copy. On a busy machine the test takes 1 to 3 min, the whole 20 to 40; run it in the background, one lesson at a time.
 
 ## §7 Order of work
 1. **The door library first** (MODELLER_MASTER, item 0a): unit 4 is written on it.
