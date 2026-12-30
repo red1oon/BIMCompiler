@@ -215,7 +215,7 @@ Rule text: bim-ootb `devtools/code-facts/README.md` §"The JASAD rule" (read it 
 | no SQL built at run time where a literal works; no new name for `A` / `APP` or for a database handle | the code | gated ratchets `code_dict_dynamic`, `code_dict_handles` |
 
 Before a push: `node devtools/code-facts/code-facts.js check --ci`, `broken`, `contract`, `ratchet --gate`, and NEXT 0 above.
-Check on main before using (they waited on `feat/jasad-s27-integration` on 2026-12-25): `// @answers "<fact>"`, `code-facts about <word>`, `code-facts review`, a dictionary per checkout.
+**On main since 2026-12-30 (bim-ootb #4445; line written by the JASAD lane):** `code-facts about <words>` before writing a new function: it reads names AND what the code says, a file's header and the comment directly above a function (`about floor hole` → `stair_geom.js hole`, `bonsai_kernel.js stairHoles`). So **write the comment above a function as the sentence a person would type to find it** (30 % of the Modeller's functions have one) · `// @answers {role} <fact>` on the producer of a shared fact · `code-facts review --md` before asking for a review (paste its rows) · a dictionary per checkout: no `CODE_FACTS_DICT` needed in a work folder · CI's syntax check reads every file of `modeller/` now.
 
 
 ## 🗺 §MAP — where the detail lives
