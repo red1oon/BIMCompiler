@@ -213,6 +213,14 @@ prompts file, not chat-only). Brief — a reviewable strategy, not a design doc.
 6. **Open questions for red1** — one line each.
 
 
+## ▶ THE BAR TO MIMIC — "Outside Revit: the gap map and our advantage" (owner, 2026-12-30: *"Film is so well done and gives right picture of roadmap. Note this as the bar par excellence to mimic."*)
+Copy its builder (`scripts/film_revit_gap_map/`) and its spec (`prompts/FILM_REVIT_GAP_MAP.md`) for the next film. What it did (the lane lead's reading of why it landed, not the owner's words):
+- every number on screen is measured, read from the page or from a named log section, and listed with its source in the spec; nothing estimated;
+- the product's own Find panel isolates each part, one witness line a beat; a beat over an empty scene fails;
+- the reference tool's own picture stands beside ours, captioned as its own;
+- what is NOT done is shown as plainly as what is: the last card before the closer is the roadmap on one screen (HAVE / PART / NOT YET rows from one data file; the card refuses to draw without it);
+- a cover card with the owner's own title, the credits, a law card, then the reusable closer.
+
 ## ▶ HOUSE STYLE FOR ALL FUTURE FILMS (owner, 2026-11-14: "make a note that all future films be made with such split screen and key effects")
 Every new film is made in the style of **CLI in Action** (`scripts/film_cli_in_action/`, prompts/FILM_COMMAND_LINE_ERP.md CH 0):
 1. **Split screen, top and bottom:** the terminal strip above, each line TYPED character by character; the real application window below, captured on the data that line produced (never a drawing; never claimed to be live-linked). No long opening explanation: cover card, then the first line is typed.

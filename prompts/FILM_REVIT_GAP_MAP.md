@@ -90,3 +90,20 @@ Faults the rehearsals found, and what was done:
 - The Revit caption was read back in 6 of 22 seconds by whole-frame OCR; OCR of its own place still misread it in 3 of 21 where site lines show through the plate. The check now holds the caption's letters and plate against the caption as drawn, second by second, with a control (white paper, no caption) that must be refused.
 Dropped: the close-up of one fitting inside the full Plumbing scene (24 mm, too small to see there; the side-by-side shows it), HVAC's and Structure's own opening shots (time), a scale in square metres for the missing roof (not measured).
 Not lived up to: the ours side of the turn is the live reader's kept output, not an opening on screen (memory cap; stated on the last card).
+
+## COVER (owner, 2026-12-30) and draft 2
+Owner, on draft 1: "Film is so well done and gives right picture of roadmap. Note this as the bar par excellence to
+mimic." Then: "Oh you need to put a cover CH card.. suggestions?" and, choosing his own words over the four offered:
+"Outside Revit - the gap map and our advantage. (Use the swap of terms I put)". So the title is **Outside Revit**
+(not "Revit Outside", the film of 2026-12-26), the line under it **the gap map and our advantage**.
+Card: the title and the line, centred, over the film's own map card dimmed; a small foot line "19 Revit files ·
+56,088 elements · measured, 30 December 2026". 4 s, faded in and out, silent, put in front of the finished cut:
+no take and no voice made again (`scripts/film_revit_gap_map/cover.py`, `cover.sh draft1 draft2`).
+Check that can fail (`§COVER_CHECK`, `logs/cover.log`): the frame at 2 s is the card; the frames at three marks of
+the body equal the first cut's, shifted by 4 s; unshifted they must NOT agree; the duration grows by 4 s.
+RESULT: `§COVER ... PASS`; `§COVER_CHECK cover_frame_off_card=1.85 body_frames_off_first_cut=[0.47, 0.16, 0.07]
+red_unshifted=4.2 duration 149.08 -> 153.08 (+4.00, wanted +4) verdict=PASS`. Files: `~/Videos/_drafts/
+Revit_Gap_Map_EN_draft2_2026-12-30.mp4` and `_phone`. The file names keep "Revit_Gap_Map"; the title on screen is his.
+Open, for the owner (he praised the cut as it stands; nothing was changed): two wordings of the law card the builder
+and the lane lead would tighten ("Our reader uses no Autodesk program and no Autodesk SDK; none is disassembled or
+copied." and "Courts have held that studying a product to make an independent program work with it can be fair use.").
