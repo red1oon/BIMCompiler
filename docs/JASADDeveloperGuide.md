@@ -80,6 +80,14 @@ loaded by a deployed page.
 | which shared fields are set and read by nobody (*arrives with bim-ootb #4268*) | terminal | `code-facts unread` ([§5.6](#56-clean-a-field-nobody-reads)) |
 | what would CI say about this file | VS Code / terminal | save the file · `code-facts advise <file>` ([§5.1](#51-what-ci-will-say-on-save)) |
 | start a writer, a shared field, a witness or a saved question | terminal / VS Code | `code-facts new …` · *Code Facts: New …* ([§5.3](#53-start-something-new-from-a-row)) |
+| what do we already have about a word, before I write it | terminal / VS Code | `code-facts about <word> [<word>]` · *Code Facts: What do we already have about…* ([§4.6](#46-ask-first-and-who-else-answers-this)) |
+| who else computes this fact | terminal / VS Code | `code-facts q @answers "<fact>"` · the line above a tagged function ([§4.6](#46-ask-first-and-who-else-answers-this)) |
+| which concept (a room, a storey, a grid) is this file part of | terminal | `code-facts q @concepts-of <file>` · `q @concept room` ([§4.7](#47-concepts-and-the-java-a-function-ports)) |
+| where is this Java method ported, and what does this function port | terminal / VS Code | `code-facts q @ports-of <Class>[.<method>]` · `q @port <file> <function>` ([§4.7](#47-concepts-and-the-java-a-function-ports)) |
+| the review of my branch, as rows | terminal / VS Code | `code-facts review` ([§5.7](#57-before-you-ask-for-a-review)) |
+| may I merge: did the witnesses of my change run | terminal | `code-facts run <witness>` · `code-facts impact --changed --gate` ([§5.7](#57-before-you-ask-for-a-review)) |
+| which table names are written into the ERP's window engine | terminal | `code-facts q @engine-literals [<file>]` |
+| which names in the headers prove nothing, and which tests stop at a missing file | terminal | `code-facts q @unproven --limit 0` |
 
 **How the names relate.** *Code Facts* is the tool (the add-on and the terminal command). The *Code Dictionary* is one of its data sets, the SQL
 of the three apps as tables. *Developer Tools (VS Code)* is the ERP process that brings Code Facts into a running page. The *SQL Doctor* looks at
@@ -117,6 +125,12 @@ After you pull changes to the add-on, run steps 1–3 again (the installed copy 
 `code --uninstall-extension bim-devtools.code-facts`. **Do not symlink the folder into `~/.vscode/extensions/`:** VS Code ignores a
 folder its `extensions.json` does not list, so nothing loads and nothing warns you (this guide said to symlink until 2026-11-13).
 
+**One dictionary for each checkout.** The Code Dictionary is one file for each checkout and each worktree: `~/.cache/bim_code_facts/<key>/code_facts.db`,
+where `<key>` is a short hash of the checkout's own top folder. A build in one worktree never changes what another folder's editor or terminal
+answers. `CODE_FACTS_DICT=<file>` still names a file of your own. The older single file `~/.cache/bim_code_facts/code_facts.db` is moved once, to
+the checkout it was built from, and a build removes the folders of this repository's worktrees that are gone. After you update, pack and
+install the add-on again, so that it reads the new place.
+
 For bim-compiler specs to show in a `§TAG` hover, keep the two clones side by side (`bim-ootb/` next to `bim-compiler/`), or set
 `bimDevtools.compilerRoot`. Its witnesses (node only, no VS Code needed) are listed in its `README.md`.
 
@@ -148,6 +162,15 @@ For bim-compiler specs to show in a `§TAG` hover, keep the two clones side by s
 | nothing at all on an `APP.x` | the field is not in the index (new and unsaved, or `A` is an unrelated local in this file) | save the file and hover again |
 | `index stale`, and F12 does nothing | the line the index points at no longer mentions the field | hover again in a few seconds, or run **Code Facts: Rebuild indexes** |
 | `no spec found` on a `§TAG` | no file in `prompts/` or `docs/` names the tag | the code that prints it is all there is: read that |
+
+**The business dictionary, inside a SQL string.** Hover a column in a SQL string: the Application Dictionary's row (name, reference, mandatory,
+default, help) and every layer of code that fires on it, each with its line as a link. A column completion shows the dictionary's name and
+reference; after a list column and `= '` the list's values are offered (`CO — Completed`). F12 on a column that points at a table lists that
+table's columns. A table's hover also names the windows that show it. A column the statement does not tie to one table offers nothing and says
+*which table?*; a BIM or tool table says *not in the AD*. A hover never waits: the dictionary's part of a table or column appears from the
+second hover, because the first one starts the ERP's kernel in the background (a few seconds, once for each table and column, until the window
+is reloaded). The setting `codeFacts.adDatabase` asks a saved tenant file in place of the app's own dictionary. It is the same answer as
+`code-facts ad <Table>.<Column>` ([§4.5](#45-ask-the-business-dictionary)).
 
 **What Run & Ship, the cost figures and the grey value line do not do yet** (first versions, 2026-11-13):
 
@@ -565,6 +588,84 @@ hover on a column and the list's values offered while you type are the next step
 
 ---
 
+### 4.6 Ask first, and who else answers this
+
+**Ask first.** Before you compute a thing, or write what to do when it is missing, ask what the code already has about the noun:
+
+```
+node devtools/code-facts/code-facts.js about storey floor      # in VS Code: Code Facts: What do we already have about…
+node devtools/code-facts/code-facts.js about floor hole
+```
+
+It searches the Code Dictionary, not the text. The rows come in this order: `fact` (a declared fact and its producers) · `table` and `column` ·
+`writes` (EVERY function that writes a found table, whatever its own name) · `tag` · `function` · `says` · `witness`. A word matches a piece of a
+name: `storey_elevation`, `detectStoreys` and `§STOREY_DATUM_FLOOR` all hold "storey".
+
+The rows `says` answer for the code whose NAME does not hold your words: a file whose header line holds every word, or a function whose comment
+directly above it does. `about floor hole` finds no name at all, and two `says` rows: `modeller/stair_geom.js hole` ("the opening the flight needs
+in the floor above") and `modeller/bonsai_kernel.js stairHoles`. That is the code that cuts a stair's opening in the floor above. Geometry code
+touches no table, so its name and its comment are most of what there is to ask: write the comment above a function as the sentence you would
+type to find it. `q @says <word>` lists the plain rows. A comment in the middle of a function is not read.
+
+`code-facts context <file>` ends with *Related by name*, five names from other files. `advise --rules ask-first` hints when a new function's name
+shares a pair of words with three or more other files; it is off by default (it fired on about one changed file in twenty).
+
+**Who else answers this.** The dictionary says who writes a table. It also says who computes a FACT: "a storey's floor level", "how long an
+element takes to install". Before you write a function that works such a thing out, ask who already does:
+
+```
+node devtools/code-facts/code-facts.js q @facts                          # every declared fact and its owner
+node devtools/code-facts/code-facts.js q @facts-of storey_elevation      # the facts a table carries, what each column means, what it meant before
+node devtools/code-facts/code-facts.js q @answers "storey floor level"   # everyone who produces it, the owner first
+```
+
+You also meet the answer without asking. `code-facts context <file>` has an ANSWERS block: what the file's functions answer, and who else does.
+In VS Code the hover on a table name says which fact the table carries, and a line above a tagged function reads *answers: storey floor level ·
+4 other producers · owner …*; press Enter on it to jump to any of them.
+
+To declare your own function, write one line in the comment directly above it. It says only what this function does; it lists nobody, the tool
+joins the rest:
+
+```js
+/** The storeys of the model, lowest first, each with its floor level.
+ *  @answers {asks} storey floor level — the file's stated levels first, else the lowest element */
+```
+
+The file must stand on the fact's line in `<app>/questions.json`. If it does not, the contract fails and names the owner: call that function, or
+add your file.
+
+### 4.7 Concepts, and the Java a function ports
+
+**A concept's chain.** A room is not one place in the code. It is a category in the source file, a rule of the reader, an IFC class, tables of
+the Viewer, a derived layer, and the witnesses that judge it. A lane keeps that chain as rows of a tracked file named `concepts.json`
+(`{stages, rows: [{concept, stage, kind, name, where, note}]}`; the first one is the Revit route's, `tools/rvt-readers/concepts.json`: room,
+storey, grid). The dictionary reads every such file:
+
+```
+node devtools/code-facts/code-facts.js q @concept room                         # the whole chain, stage by stage
+node devtools/code-facts/code-facts.js q @concepts-of viewer/nf_tree_lens.js   # the concepts this file is part of
+```
+
+A file is part of a concept when a row names it, or when it writes one of the concept's tables (asked of the dictionary at that moment, never
+copied into the file). `code-facts context <file>` says it in a CONCEPTS block, and `code-facts impact --changed` prints one line
+`§IMPACT_CONCEPTS concepts=…` when your change touches a concept: a change at one stage is a change to the concept, so look at the other stages.
+For a table row of the chain, `q @writers <table>` lists who writes it.
+
+**The Java a function ports.** The ERP code cites its iDempiere source at each port (`MInvoice.java:1234`). Those citations are rows:
+
+```
+node devtools/code-facts/code-facts.js q @ports-of MTax                         # every place here that cites the class
+node devtools/code-facts/code-facts.js q @ports-of MTax.calculateTax --legacy <an iDempiere checkout>
+node devtools/code-facts/code-facts.js q @port erp/doc_poster.js postInvoice    # what one function says it ports
+node devtools/code-facts/code-facts.js q @ported-twice                          # one Java place cited by functions of more than one file
+```
+
+The method form needs the Java source (`--legacy <dir>`, or `$CODE_FACTS_LEGACY` once); without it the answer is the whole class, and says so.
+In VS Code, with the setting `bimDevtools.legacyRoot` filled, a citation in a comment is a link to the Java line, and *Code Facts: Find the port
+of a Java class…* lists the places.
+
+---
+
 ## 5. Check a change, write a change
 
 The dictionary can only describe code written in shapes it reads. So look before you change, copy the shape the app already uses, and let
@@ -667,6 +768,12 @@ line: an error for app code, a warning for a test. Put the change back, run it a
 compares with (`HEAD`, your last commit, unless you change it; for example `origin/main`). *Code Facts: Fields this file sets that no app code reads* marks
 those fields in the open file as hints. New commands reach the editor only when the add-on is installed again ([§3.1](#31-set-up)).
 
+**After you change a CREATE or an ALTER.** `code-facts broken --tables` adds what your table change broke: each SQL statement and each
+`DictSave` call that SQLite accepted at the base commit and refuses now, with SQLite's own message and the CREATE that changed. A changed table
+is judged against the code's own CREATE, also when a reference database holds a table of that name; what still cannot be judged is listed as
+`not judged`, with the reason. It judges what the Code Dictionary reads: app `.js` and `.mjs` files, not pages, tests or a table name built at
+run time. The VS Code button shows these rows too.
+
 What it cannot see is at the end of [§5.6](#56-clean-a-field-nobody-reads). How it works:
 [Technical Guide §7.1](JASADTechnicalGuide.md#71-what-a-change-broke-and-what-may-be-cut).
 
@@ -714,6 +821,30 @@ A.lastBakeStats = stats;   // KEEP: read from the console when a bake stalls
 `unread --reasons` then lists it as `kept` with your reason, and `--cut` never touches it. `KEEP:` with no reason keeps nothing: the field stays on the
 list as `KEEP with no reason` until you write one (it is not cut either). `code-facts unread --twice` also lists the functions that two files of one app
 both define, where the last file loaded wins.
+
+### 5.7 Before you ask for a review
+
+**The review of your branch, as rows.** `code-facts review` reads your branch against the commit it left `origin/main` at and answers in rows
+Kind / File / Line / What / Verdict / Do: new tables and writers and whether they are declared, new row saves, statements SQLite cannot read,
+fields, module globals, § tags, witnesses, the gated ratchets that moved, and each changed file the dictionary did not read. It holds what
+`broken`, `contract` and `advise` say of each changed file, in one list. `--md` prints the same rows as a table to paste into the pull request;
+`--all` adds every ratchet (minutes more). It edits nothing and gates nothing. In VS Code: *Code Facts: Review my branch*.
+
+**Did the witnesses of my change run?** A change can pass every check and still break another layer: the checks ask about names (a table, a
+writer, a field), and what changed may be a VALUE a function hands out. So before a merge:
+
+```
+node devtools/code-facts/code-facts.js impact --changed            # the witnesses your change should run, those that PROVE a changed file first
+node devtools/code-facts/code-facts.js run <witness> [<witness>…]   # start a witness the one way; its own § line is the verdict; the run is recorded
+node devtools/code-facts/code-facts.js impact --changed --gate     # every such witness has a recorded PASS on this state of the files, else BLOCKED
+```
+
+The gate runs nothing: it reads the records `code-facts run` writes and prints the command for what is missing. A run made before a later edit
+of a changed file is stale. A witness known to be red on main is a row of `tests/known_red.json` with its reason: listed every time, never a
+block. A missing module is `NOT-STARTED`, not a failure of the code. Paste the `§IMPACT_GATE` line in the pull request.
+
+**A dictionary one commit old answers less.** Completion, `impact --changed` and the witnesses that use them refuse a dictionary built before
+your last commit and say so (*stale: run dict*). Build it again after you commit: `code-facts dict`.
 
 ---
 
