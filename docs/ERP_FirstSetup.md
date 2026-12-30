@@ -296,7 +296,7 @@ not posted yet. *(Verified on invoice 109: the journal is complete and it balanc
 2. **Accounting Schema** is required. Pick it from the list, which shows your company's schemas only:
    choose **GardenWorld US/A/US Dollar** (id 101, GardenWorld's
    US-dollar schema). Leave the other fields empty.
-3. Click **Run**.
+3. Click **OK**.
 
 ![Trial Balance for GardenWorld, schema 101: 20 accounts, debits equal credits](figs/erp_fs_trial_balance.png)
 
@@ -309,7 +309,7 @@ equal to an independent sum over the same postings.)*
 
 1. Open **Aging** from the menu (or `idempiere.html?login=GardenAdmin&process=238`).
 2. Leave **Sales Transaction** = Y for customers (N for vendors). **Statement Date** empty means today.
-3. Click **Run**. The report lists, per customer and currency, the open amount split into *not yet due*
+3. Click **OK**. The report lists, per customer and currency, the open amount split into *not yet due*
    and *past due 1-7 / 8-30 / 31-60 / 61-90 / 91+ days*, with a total per currency.
 
 *(Verified on the live build, 3 October 2026, GardenWorld: today, 389.97 open, all past due 91+ days;
