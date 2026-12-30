@@ -1,0 +1,111 @@
+// ⚠ DO NOT REMOVE — FILM FACTORY (prompts/FILM_FACTORY.md §2, §3): plays ONE lesson file on the real Modeller. Read the log after every run; the exit code is not evidence.
+//   node run.js <lesson.json> rehearse <work>   every step done and judged, no pictures (the course's test)
+//   node run.js <lesson.json> take <work>       the same steps, shot picture by picture; the voice made before it sets the holds
+// Real page (OO = a bim-ootb tree, only served), real mouse and keys, software drawing: no graphics card, no window. The film's clock is the picture count (24 a second): every key, click, spoken line and
+// close-up is stamped on it in take.json, and the cut is drawn from that file alone. A step: its words are said first (or while the view turns), then the hand moves; so no word falls on a key.
+'use strict';
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), puppeteer = require(path.join(process.env.HOME, 'bim-compiler/node_modules/puppeteer'));
+const [, , LF, MODE, WORK] = process.argv, L = JSON.parse(fs.readFileSync(LF)), NM = JSON.parse(fs.readFileSync(path.join(__dirname, 'names.json'))), OO = process.env.OO, TAKE = MODE === 'take', OUT = path.join(WORK, MODE);
+const VW = 1280, VH = 560, DSF = 1.5, FPS = 24, BUDGET = 150, sleep = ms => new Promise(r => setTimeout(r, ms)), ease = u => u * u * (3 - 2 * u), J = JSON.stringify;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const VOICE = TAKE ? JSON.parse(fs.readFileSync(path.join(WORK, 'voice', 'index.json'))) : {}, durOf = s => TAKE ? VOICE[s].dur : s.split(' ').length / 2.6;
+fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, 'frames'), { recursive: true });
+const R = { lesson: path.basename(LF), frames: [], events: [], mouse: [], say: [], near: [], steps: [], facts: {}, fps: FPS, view: [VW, VH], dsf: DSF }, log = []; let n = 0, moving = 0, at = [VW * .55, VH * .62], busy = 0, pass = 0, fail = 0, pg;
+const vt = () => n / FPS, tell = s => console.log(s), judge = (i, ok, x) => { ok ? pass++ : fail++; tell('§LESSON_STEP ' + i + '=' + (ok ? 'PASS' : 'FAIL') + ' ' + String(x).slice(0, 500)); return ok; };
+
+// ── pictures and time ──
+const drawn = () => pg.evaluate(() => { if (window.A && A.requestRender) A.requestRender(); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
+async function shot(live) { if (!TAKE) { if (live) n++; return; } await drawn(); const file = String(R.frames.length).padStart(4, '0') + '.jpg'; await pg.screenshot({ path: path.join(OUT, 'frames', file), type: 'jpeg', quality: 93 }); R.frames.push({ file, t: vt() }); if (live) { moving++; if (moving > BUDGET) throw new Error('over the picture budget: ' + moving); } }
+const hold = async s => { await shot(); n += Math.max(0, Math.round(s * FPS)); };
+const live = 2;   // a moving picture stands for two of the film's: 12 a second, doubled
+const until = async (f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < (ms || 20000)) { const v = await f(); if (v) return v; await sleep(80); } return null; };
+const quiet = async () => { await pg.evaluate(() => window.Bonsai && Bonsai._pending).catch(() => {}); await until(() => pg.evaluate(() => !window.__flyLive), 8000); await sleep(TAKE ? 350 : 150); };
+
+// ── the hand ──
+async function glide(x, y, s) { const [x0, y0] = at, N = Math.max(3, Math.round((s || .6) * FPS)); for (let i = 1; i <= N; i++) { const e = ease(i / N); at = [x0 + (x - x0) * e, y0 + (y - y0) * e]; R.mouse.push([vt(), at[0], at[1]]); n++; if (i === N || i % 6 === 0) await pg.mouse.move(at[0], at[1]); } await sleep(60); await shot(); }
+const down = async () => { R.events.push({ t: vt(), k: 'down', at: at.slice() }); await pg.mouse.down(); await sleep(60); }, up = async k => { await pg.mouse.up(); R.events.push({ t: vt(), k: k || 'up', at: at.slice() }); };
+async function press(sel, name) {
+  const o = await pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const h = e.closest('#bar') && e.classList.contains('folded') ? e.dataset.group : null; const r = e.getBoundingClientRect(), p = [r.x + r.width / 2, r.y + r.height / 2], q = document.elementFromPoint(p[0], p[1]); return { h, p, hit: q === e || e.contains(q), off: e.disabled }; }, sel);
+  if (!o) throw new Error(name + ' is not on the page'); if (o.h) { await press('#bar [data-head="' + o.h + '"]', o.h); await sleep(450); await shot(); return press(sel, name); }
+  if (!o.hit || o.off) throw new Error('a click on ' + name + ' would ' + (o.off ? 'do nothing: it is off' : 'miss it'));
+  await glide(o.p[0], o.p[1], .7); await down(); await shot(); n += 3; await up(); await sleep(120);
+}
+const CAP = { Control: 'Ctrl', Enter: '↵', Escape: 'Esc' };
+async function key(combo) { const K = combo.split('+'); for (const k of K.slice(0, -1)) { R.events.push({ t: vt(), k: 'key', cap: CAP[k] || k }); await pg.keyboard.down(k); n += 5; } const z = K[K.length - 1]; R.events.push({ t: vt(), k: 'key', cap: CAP[z] || z.toUpperCase(), last: K.length > 1 || z === 'Enter' }); await pg.keyboard.press(z); for (const k of K.slice(0, -1).reverse()) await pg.keyboard.up(k); n += 6; }
+async function type(text) { for (const c of text) { R.events.push({ t: vt(), k: 'key', cap: c, typed: true }); await pg.keyboard.type(c); await shot(); n += 3; } }
+
+// ── the voice: a line starts here; the next thing waits for it ──
+const line = s => { const [who, text] = [s[0], s.slice(2).trim()]; if (vt() < busy) n += Math.round((busy - vt()) * FPS); R.say.push({ t: vt(), who, text, dur: durOf(s) }); busy = vt() + durOf(s) + .28; };
+const said = async extra => { await shot(); if (vt() < busy) n += Math.round((busy + (extra || 0) - vt()) * FPS); };
+
+// ── the model: a part by the number its row shows ──
+const part = name => pg.evaluate(id => { const T = window.BOMTree, e = window.BOMTreeOutliner.parts().find(p => T.partName(p.name).id === id); if (!e) return null; const f = window.__arcFidByGuid[e.guid], g = Bonsai.group(), m = g.children.filter(o => o.isMesh && o.userData.featureId === f); if (!m.length) return null; const b = new THREE.Box3(); m.forEach(o => { o.updateMatrixWorld(true); b.expandByObject(o); }); return { fid: f, name: e.name, min: b.min.toArray(), max: b.max.toArray(), c: b.getCenter(new THREE.Vector3()).toArray() }; }, (L.parts || {})[name]);
+const px = p => pg.evaluate(p => { const v = new THREE.Vector3(...p).project(A.camera), r = A.renderer.domElement.getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, p);
+const under = q => pg.evaluate(q => { const c = A.renderer.domElement, e = document.elementFromPoint(q[0], q[1]); if (e !== c) return 'page:' + (e && (e.id || e.tagName)); const r = c.getBoundingClientRect(), k = new THREE.Raycaster(); k.setFromCamera(new THREE.Vector2((q[0] - r.left) / r.width * 2 - 1, 1 - (q[1] - r.top) / r.height * 2), A.camera); const h = k.intersectObjects(Bonsai.group().children.filter(o => o.isMesh && o.visible && !o.userData.anchor), false)[0]; return h ? h.object.userData.featureId : null; }, q);
+/** How many wall faces a level line across the wall meets at p, across axis k (0 = x, 1 = y): 0 = the hole is there. */
+const wallAt = (p, k) => pg.evaluate((p, k) => { const by = {}; window.BOMTreeOutliner.parts().forEach(e => { if (/^IfcWall/.test(e.cls)) by[window.__arcFidByGuid[e.guid]] = 1; }); const o = p.slice(), d = [0, 0, 0]; o[k] += .7; d[k] = -1; const r = new THREE.Raycaster(new THREE.Vector3(...o), new THREE.Vector3(...d), 0, 1.4), M = Bonsai.group().children.filter(m => m.isMesh && by[m.userData.featureId]), side = M.map(m => m.material); M.forEach(m => { m.material = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }); }); const n = r.intersectObjects(M, false).length; M.forEach((m, i) => { m.material = side[i]; }); return n; }, p, k);
+async function look(p1, t1, s) {
+  const c = await pg.evaluate(() => ({ p: A.camera.position.toArray(), t: A.controls.target.toArray() })), sph = (p, t) => { const d = p.map((v, i) => v - t[i]), r = Math.hypot(...d); return [r, Math.atan2(d[1], d[0]), Math.asin(d[2] / r)]; }, a = sph(c.p, c.t), b = sph(p1, t1); let da = b[1] - a[1]; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+  const N = TAKE && s ? Math.round(s * FPS / live) : 1; for (let i = 1; i <= N; i++) { const e = ease(i / N), t = c.t.map((v, k) => v + (t1[k] - v) * e), r = a[0] * Math.pow(b[0] / a[0], e), az = a[1] + da * e, el = a[2] + (b[2] - a[2]) * e; await pg.evaluate((p, t) => { A.camera.up.set(0, 0, 1); A.camera.position.set(...p); A.controls.target.set(...t); A.controls.update(); }, [t[0] + r * Math.cos(el) * Math.cos(az), t[1] + r * Math.cos(el) * Math.sin(az), t[2] + r * Math.sin(el)], t); await shot(N > 1); n += N > 1 ? live : 0; }
+}
+
+// ── the verbs ──
+const V = {
+  async click(s) { await press(NM.buttons[s.on] || (() => { throw new Error('no such name: ' + s.on); })(), s.on); },
+  async type(s) { await type(s.text); },
+  async key(s) { await pg.evaluate(() => { if (document.activeElement) document.activeElement.blur(); }); await key(s.press); },
+  async look(s) { const p = s.at === 'the house' ? null : await part(s.at), t = p ? p.c : await pg.evaluate(() => new THREE.Box3().setFromObject(Bonsai.group()).getCenter(new THREE.Vector3()).toArray()), tt = s.aim ? t.map((v, i) => v + s.aim[i]) : t; await look(t.map((v, i) => v + s.from[i]), tt, s.move); },
+  /** Take a part by its middle and pull it by so many metres, as the hand does. */
+  async pull(s) {
+    const p = await part(s.part); if (!p) throw new Error('no part ' + s.part); const a = await px(p.c), hit = await under(a); if (hit !== p.fid) throw new Error('the hand would take hold of ' + hit + ' and not of ' + s.part + ' #' + p.fid);
+    R.was = Object.assign(R.was || {}, { [s.part]: p }); await glide(a[0], a[1], .8); await down(); await shot(); n += 4; const N = TAKE ? Math.round((s.move || 1.6) * FPS / live) : 8;
+    for (let i = 1; i <= N; i++) { const e = ease(i / N), q = await px(p.c.map((v, k) => v + s.by[k] * e)); at = q; await pg.mouse.move(q[0], q[1]); R.mouse.push([vt(), q[0], q[1]]); await shot(true); if (TAKE) n += live; }
+    await hold(.5); await up('let go');
+  },
+  async hold(s) { await hold(s.s || 1); }
+};
+// ── what must be true after a step, read from the model ──
+const CHECK = {
+  async moved(c) { const a = R.was[c.part], p = await until(async () => { const q = await part(c.part); return q && Math.hypot(...q.c.map((v, i) => v - a.c[i] - c.by[i])) < (c.within || .06) ? q : null; }, 15000) || await part(c.part), d = p.c.map((v, i) => +(v - a.c[i]).toFixed(3)); return [Math.hypot(...d.map((v, i) => v - c.by[i])) < (c.within || .06), c.part + ' moved by ' + J(d) + ' asked ' + J(c.by)]; },
+  async back(c) { const a = R.was[c.part], p = await until(async () => { const q = await part(c.part); return q && Math.hypot(...q.c.map((v, i) => v - a.c[i])) < 1e-3 ? q : null; }, 15000); return [!!p, c.part + (p ? ' stands where it stood' : ' is not back')]; },
+  /** The wall is open where the part is and closed where it was (or the other way round after an undo). */
+  async hole(c) { const a = R.was[c.part].c, z = a.map((v, i) => v + c.by[i]), f = async p => wallAt(p, c.across), ok = await until(async () => { const o = await f(c.at === 'new' ? z : a), s = await f(c.at === 'new' ? a : z); return o === 0 && s > 0 ? [o, s] : null; }, 15000) || [await f(c.at === 'new' ? z : a), await f(c.at === 'new' ? a : z)]; return [ok[0] === 0 && ok[1] > 0, 'wall faces met where the hole must be=' + ok[0] + ', where it must be closed=' + ok[1]]; },
+  async shows(c) { const s = NM.places[c.place] || NM.buttons[c.place], v = await until(() => pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).display !== 'none' ? e.textContent.trim().slice(0, 60) || 'shown' : null; }, s), 12000); return [!!v, c.place + ': ' + v]; },
+  /** The page's own status line says it. */
+  async says(c) { const v = await until(() => pg.evaluate(t => { const x = document.getElementById('stat').textContent; return x.includes(t) ? x : null; }, c.text), 8000) || await pg.evaluate(() => document.getElementById('stat').textContent); return [v.includes(c.text), 'status line: ' + v]; },
+  async gone(c) { const s = NM.places[c.place] || NM.buttons[c.place]; return [!!await until(() => pg.evaluate(s => { const e = document.querySelector(s); return !e || !e.getBoundingClientRect().height; }, s), 8000), c.place + ' is gone']; }
+};
+/** The part of the page a close-up shows: a place by name, or a part of the model, with room around it; kept in the page's shape. */
+async function near(w) {
+  let b = null; if (w !== 'the whole page') { if (NM.places[w] || NM.buttons[w]) b = await pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }, NM.places[w] || NM.buttons[w]); else { const p = await part(w); if (p) { const Q = []; for (const x of [p.min[0], p.max[0]]) for (const y of [p.min[1], p.max[1]]) for (const z of [p.min[2], p.max[2]]) Q.push(await px([x, y, z])); b = [Math.min(...Q.map(q => q[0])), Math.min(...Q.map(q => q[1])), Math.max(...Q.map(q => q[0])), Math.max(...Q.map(q => q[1]))]; } } if (!b) throw new Error('nothing to go near: ' + w); }
+  let win = [0, 0, VW]; if (b) { const wd = Math.min(VW, Math.max(720, (b[2] - b[0]) * 1.5, (b[3] - b[1]) * 1.35 * VW / VH)), h = wd * VH / VW; win = [Math.max(0, Math.min(VW - wd, (b[0] + b[2] - wd) / 2)), Math.max(0, Math.min(VH - h, (b[1] + b[3] - h) / 2)), wd]; } R.near.push({ t: vt(), win: win.map(v => +v.toFixed(1)), what: w });
+}
+
+(async () => {
+  const words = J(L).toLowerCase(), bad = NM.refused_words.filter(w => words.includes(w)); if (bad.length) { tell('§LESSON_REFUSED words=' + J(bad)); process.exit(1); }
+  const srv = http.createServer((q, s) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; fs.readFile(path.join(OO, p), (e, b) => { if (e) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); s.end(b); }); }); await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const base = 'http://127.0.0.1:' + srv.address().port, br = await puppeteer.launch({ headless: 'new', protocolTimeout: 300000, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars'] }), errs = [], t0 = Date.now(); pg = await br.newPage(); await pg.setViewport({ width: VW, height: VH, deviceScaleFactor: DSF });
+  pg.on('console', m => log.push(m.text())); pg.on('pageerror', e => errs.push(String(e).slice(0, 200)));
+  const app = ['modeller.html', 'tool_rail.js', 'bonsai_itemdrag.js', 'first_step.js', 'project_browser.js', 'bonsai_outliner.js'].reduce((h, f) => h.update(fs.readFileSync(path.join(OO, 'modeller', f))), crypto.createHash('sha1')).digest('hex').slice(0, 12); R.app = app; R.lesson_sha = crypto.createHash('sha1').update(J(L)).digest('hex').slice(0, 12);
+  try {
+    await pg.goto(base + L.open, { waitUntil: 'load', timeout: 60000 }); const ready = await until(async () => log.some(x => /^§OPEN-FIT (building=|skipped)/.test(x)) && await pg.evaluate(() => Bonsai.group().children.length > 100), 60000); await sleep(2500); await pg.mouse.move(...at); judge(0, !!ready, 'opened ' + L.open + ' in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s, parts=' + (R.facts.parts = await pg.evaluate(() => window.BOMTreeOutliner.parts().length)));
+    R.mouse.push([0, at[0], at[1]]); await hold(.6);
+    for (let i = 0; i < L.steps.length; i++) {
+      const s = L.steps[i], m = log.length, t = vt(); let ok = true, why = [];
+      if (s.near) await near(s.near);
+      for (const w of s.say || []) line(w); if (s.do !== 'look') await said();
+      if (s.do) { await V[s.do](s); await quiet(); if (s.do !== 'hold') await hold(s.rest == null ? .35 : s.rest); }
+      if (s.do === 'look') await said();
+      if (s.expect) { const l = await until(() => log.slice(m).find(x => new RegExp(s.expect).test(x)), 20000); ok = !!l; why.push(l || 'the page never said ' + s.expect); }
+      for (const c of [].concat(s.check || [])) { const [o, x] = await CHECK[c.is](c); ok = ok && o; why.push(x); }
+      if (s.check || s.expect) await hold(s.rest == null ? .3 : s.rest);
+      if (TAKE) R.steps.push({ i: i + 1, t0: t, t1: vt(), picture: R.frames[R.frames.length - 1].file });
+      if (s.expect || s.check) { if (!judge(i + 1, ok, (s.do || 'say') + ' ' + (s.on || s.part || s.press || s.at || '') + ' | ' + why.join(' | '))) break; }
+    }
+    if (vt() < busy) n += Math.round((busy + .3 - vt()) * FPS); await hold(.8);
+  } catch (e) { judge('error', false, e.stack); await pg.screenshot({ path: path.join(OUT, 'error.jpg'), type: 'jpeg' }).catch(() => {}); }
+  R.length = vt(); R.moving = moving; fs.writeFileSync(path.join(OUT, 'take.json'), J(R)); fs.writeFileSync(path.join(OUT, 'page.log'), log.join('\n'));
+  if (fail) log.filter(x => /REFUSE|FAIL|ITEMDRAG|SLIDE/i.test(x)).slice(-12).forEach(x => tell('  page: ' + x.slice(0, 260)));
+  tell('§LESSON ' + path.basename(LF) + ' mode=' + MODE + ' judged=' + (pass + fail) + ' pass=' + pass + ' fail=' + fail + ' film_s=' + vt().toFixed(1) + ' pictures=' + R.frames.length + ' moving=' + moving + '/' + BUDGET + ' page_errors=' + J(errs) + ' app=' + app + ' lesson=' + R.lesson_sha + ' took_s=' + ((Date.now() - t0) / 1000).toFixed(0) + ' verdict=' + (fail || errs.length ? 'FAIL' : pass > 1 ? 'PASS' : 'INCONCLUSIVE'));
+  await Promise.race([br.close(), sleep(5000)]); process.exit(fail || errs.length ? 1 : 0);
+})();
