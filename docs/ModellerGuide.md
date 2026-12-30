@@ -134,18 +134,36 @@ a discrepancy.
 The Outliner is more than a tree of rows — it's the fastest way to find an element and control what the
 canvas shows, especially on a large building.
 
+- **Every part is listed by its name**, as the file states it: `Basic Wall: Interior - Partition (92mm Stud)`,
+  then its number (`#138584`). Rest the pointer on a row for the whole GlobalId.
+- **The arrow in front of a row folds or opens it**; the row's name selects. The **⤒** button folds everything.
 - **Click a row** to select that element and fly the camera to it — this works even for a row with no
   direct canvas widget of its own; it flies to the element's real position, not a fallback toast.
 - **Selecting anything expands its ancestors automatically** — you never have to manually drill down
   through Building → Level → Room to see where a selected element sits in the tree.
 - **The selected element gets a highlighted outline** on the canvas, in addition to the existing status-line
   name — easier to spot on a busy, similarly-coloured floor.
-- **Type in the find filter** and the tree narrows to matches — everything that doesn't match **dims** on
+- **Type in the find filter**: a name, a number or a GlobalId. The tree narrows to matches — everything that doesn't match **dims** on
   the canvas too, so filtering the list and seeing where those elements actually are happen together.
 - **Toggle the eye icon** on any row to hide or show that element (and its children) on the canvas without
   deleting it — useful for looking inside a wall or floor you'd otherwise have to work around.
 - The tree stays responsive on large buildings — rows render only as you scroll near them, so opening a
   building with thousands of elements doesn't stall the panel.
+
+### With the ribbon on: the Project Browser
+
+Press the red and blue pill and the same panel becomes the **Project Browser**, in the order a Revit user looks for things:
+
+| Branch | What is in it | A click |
+|---|---|---|
+| **Views** | a floor plan for each level that has a height, the 3D and Top views, two sections | shows that view; the open one is marked. Nothing in the model changes |
+| **Levels** | the building itself: level, room, discipline, class, part | selects, as in the Outliner |
+| **Schedules** | doors, windows and walls | opens the schedule |
+| **Sheets** | the drawings you opened with this project, when there are any | opens the 2D Drawings panel |
+| **Families** | every type in the building with how many parts it has | selects all parts of that type |
+
+A floor plan is a cut 1 m above its level, seen from the top; click **3D** to come back to the whole building.
+Press the pill again for the Outliner.
 
 ### Building Parts — Stairway / Lift Shaft / Plant Room
 
