@@ -1289,6 +1289,47 @@ This REPLACES the §14 design's "right dock".
 - **Observed, environment:** two long SwiftShader runs ended with the renderer closing late in the session ("Target closed"). The witness logs `§DRAG_RUN_STOPPED`, keeps the sites already judged, and runs the tail openers on a fresh page. The red run hit its timeout after writing its verdict.
 - **Run:** `NODE_PATH=~/bim-compiler/node_modules node viewer/tests/witness_drag_sweep.js` (puppeteer comes from bim-compiler), ~10 min.
 
+### 14.5.4 SPEC: the Modeller User Guide inside the Help panel (2026-12-30)
+**Owner, verbatim (while testing the Modeller):** *"Have an Opus agent to update the Help panel on the left to include the modelling guide too."*
+
+**Issue it removes:** a person in the Modeller asks the Help panel about a tool the guide describes and gets nothing from the guide. The panel holds the toolbar, the keys and 12 short notes typed into `modeller.html`; the guide itself (`docs/ModellerGuide.md`, 84 sections under its title) is only on the web.
+
+**What was already there (used, not copied):**
+
+| Need | The existing way |
+|---|---|
+| a data file made from a guide by a build step, fetched when the panel is first opened | the Viewer's `help/howto.json` (`viewer/tools/build_howto.js`, §14.3) |
+| the guide read from git, not the network | the ERP's `build_help_pack.js`: `git show origin/master:docs/<file>` in `~/bim-compiler`, or `--guide <file>` |
+| text and a "Guide" link under a row | `howto.text` / `howto.guide` of `common/help/help_panel.js` (§14.3, §14.5) |
+| search over rows the index file does not hold | the live records (`extra`) of `help_panel.js` (§19.4) |
+| "folded, a section is its title alone" | §14.5 (M6d) |
+
+**Why the words are not in `modeller/help/index/<locale>.json`:** the guide is English only and about 100 KB; in 18 locale files it would be stored 18 times and pass the 100 KB budget of each (design D8). One file, indexed live, is one copy.
+
+**Build:**
+1. **`modeller/tools/build_guide.js` → `modeller/help/guide.json`** (generated, never edited by hand): `{spec, guide:<page url>, src:{file, blob}, sections:[{a:<anchor>, n:<heading>, l:<level 1-4>, h:<html>}]}`.
+   - The markdown is turned to HTML by `python3 -m markdown` with the docs site's own extensions, so the anchors are the published ones.
+   - Only presentation changes: pictures and drawings are left out (the full section has them), a table row becomes a paragraph (first cell, then each further cell after its column's own heading; the panel is 238 px wide), links become absolute.
+   - **Regenerate after a guide edit:** `node modeller/tools/build_guide.js`, then `node scripts/bump.js modeller/help/guide.json --write` and `node scripts/gen_manifest.js --sw`. `--check` writes nothing and exits 1 when the shipped file differs from the guide.
+2. **`common/help/help_panel.js` gains `cfg.book = {url, name(), icon}`** (optional; the Viewer does not pass it, so its panel does not change). The first row is the guide's own row; opened, it lists the chapters; a chapter opened shows its words and its sub-sections. A click opens / closes a row. While a search is typed every section is searched on ALL its words; a section found by its words only is shown with the ONE passage (paragraph, step or table row) that holds most of the typed words, and a click gives the whole section. Each opened section ends in the "Guide" link to its place on the page.
+3. **`modeller/modeller.html`**: the adapter passes `book`; its name is the Guide pill's own title (already in the dictionary in every locale). The Guide pill opens the panel with the guide's chapters listed, then the 12 notes open as before.
+4. **`modeller/modules.json`** lists `help/guide.json` for the service worker, so the guide is stored at install and works offline.
+
+**Weight:** nothing new is fetched at page start except the few KB `help_panel.js` grows by; `guide.json` is fetched at the first open of the panel. `§HELP_BOOK_LOAD url= sections= bytes=` states it.
+
+**Claims (W-HELP-BOOK, `common/help/tests/witness_help_book.js`; the real page, headless; what the person sees is read from the panel; the sections are counted from the markdown by the witness itself, not from the built file):**
+- B1 X of N sections are listed when the rows are opened from the top, in the guide's order;
+- B2 X of N sections are found by their own heading typed in the box, and the row, clicked, shows words of that section and a link to its anchor;
+- B3 X of N sections with words of their own are found by a sentence taken from their own text, and the row shows a passage that holds it;
+- B4 real questions a person types find the section that answers, in the first rows ("stair", "how do I draw a wall", "cut does nothing", …);
+- B5 weight: no request for `guide.json` before the panel opens, one after; bytes stated;
+- B6 offline: after one visit in which Help was never opened, with the network off, the panel still lists the N sections;
+- B7 the shipped file is what the build makes from `origin/master`'s guide now (stale = FAIL);
+- red controls: the same questions against `main` find 0 sections; a nonsense word finds 0; a section taken out of the file makes B1-B3 FAIL.
+- Regression: W-HELP-DOCK-M, W-HELP-DOCK, W-HOWTO, H-SUPERSET, W-HQ-SELF, W-MODELLER-I18N, W-UX-VERBS, W-GUIDE-TEXT-UPDATES as on `main` or better.
+
+**Not in this item:** translating the guide (English only, the link says so in other languages: "Guide (English)"); the 12 notes stay (they are the short version).
+
 ## 14.6 SPEC: guide sections for the 8 Viewer tools that have none (owner 2026-11-17: *"yes"* to writing them, derived and labelled)
 **Issue it removes:** W-HOWTO / `build_howto.js` report `gaps=lod400,hbaFM,sanity,egress,sched4d,gi-preview,dlodnav,issues` (bim-ootb `main`, 2026-11-17): 8 of 44 palette entries have no Guide link because the live BIM User Guide never names them as the palette does (35 of 44 linked). Some are in the guide under another wording (GI Preview, Nav LOD, "Issue log", the FM / Operate drawer); *Sanity*, *Egress* and *4D Window* are nowhere. A user who asks the help "what is Sanity" gets a row with no Guide link.
 **Method (no invention):** every sentence in a new section is one of: (a) the tool's own palette bullets (`viewer/panels.js` `children`), (b) its key / drawer as `panels.js` defines them, (c) a statement in the tool's own source header or panel markup, (d) a sentence the guide already says about it. Each section ends with an italic line *"Written from the tool's own help text and code header, 2026-11-17."* The witness below checks (a), (c) mechanically.
