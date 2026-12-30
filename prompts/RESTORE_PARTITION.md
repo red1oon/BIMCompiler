@@ -126,3 +126,9 @@ Logs (outside the repo): `C:\Users\Uzeir\restore_partition_logs\` (`verify_dups.
 **Open (owner)**
 - `SHRINK_MB`: recommended 25600.
 - `.rvt` candidates: `rvt_all.tsv` lists 174 non-backup files, 8.49 GB (scanned the user profile, `C:\RvtTwin`, `C:\Dev`; not compared with the USB). Route A does not touch them, so no copy is needed before a shrink; copying matters only before Route B or for the IFC export.
+
+### 2026-12-30 — Route B CLOSED; owner asked for 50 GB (Route A)
+- **Do not format the USB stick.** It now carries Revit files for Ubuntu (43.7 GB used, reported by the Revit session). Route B is withdrawn. Eject it properly before rebooting.
+- Owner wants 50 GB for Ubuntu: `SHRINK_MB = 51200`. The Revit session reported it is finished, so the shrink may proceed (the owner performs it).
+- Measured today: C: free 81.51 GiB (was 102.72 on 2026-12-29), so 51200 MB leaves about 31 GiB. WSL was still running. `hiberfil.sys` 12.68 GiB, `pagefile.sys` 24 GiB, WSL disk 41.22 GiB.
+- Keep `C:\RvtTwin`, the WSL distro `Ubuntu-24.04` and `C:\Users\Uzeir\.cache\rvt_windows`.
