@@ -677,3 +677,12 @@ transcript written now → active; the same file 40 min old → idle (falsifier:
 - **Built + installed:** `scripts/nightly/` (`nightly.js` due / run / notice / postpone / stop / status / selftest, `witnesses.json` 16 curated, `install.sh` + `--off`); cron every 15 min; SessionStart hook in the global Claude Code settings (`--off` restores them exactly, tested on a copy); private paths in `~/.config/bim-nightly/sets.json`. **Selftest 23 / 23** (N1-N6 + falsifiers).
 - **First full run (supervised):** 62 min; the UAT Shed set (source, B0, chain, break, Checker A, both cost witnesses), the scan house page and the cheap NL / comparer witnesses PASS; Checker K1a fails as in the 2026-11-25 UAT run; the Modeller runner `PASS=127 FAIL=17` = the standing reds, **17 of 17 traced to their owning prompts file** (`§N6_REAL`). Found on the way and fixed: the runner's `SKIP=n` count read as a SKIP verdict; the catalogue jobs' scratch folder; first-seen results labelled NEW FAIL (now "first seen"); one known failing check hiding new ones (now one result per check line). Compact 56 PASS on `--only`.
 - **'resume nightly'** = `prompts/NIGHTLY_RESUME.md` (the loop + ledger): each failure fixed in its own lane, proven on that witness, confirmed by the next nightly.
+
+---
+
+## §NIGHTLY — due rule changed (2026-12-31, owner: *"each time 20 mins idle, it can do so when there is code change"*)
+New code on origin (bim-ootb `main` or bim-compiler `master` past the heads the last completed run judged) makes a run due at the next 20 min idle, inside the 24 h too; no new code = at most once a day. Never beside an active session at start; witnesses run at `nice 19` because a session may start mid-run. `nightly.js selftest` 30/30 (N1h, N8).
+**Repaired the same day (JASAD lane).** That rule had reached only the installed copy (`~/.local/share/bim-nightly/`), never the repo, and its `nice` edit put a
+`//` comment inside the `spawnSync` options: folder, time limit and output room were commented out. No run happened in between (last: 2026-12-28). The repo now holds the
+rule, the spawn is one function (`runOne`) that selftest **N8** judges (folder, nice 19, 3 MB kept, limit). **Change `scripts/nightly/` and run `install.sh`; never edit the installed copy.**
+**New entry `heavy`** (`JASAD_ROADMAP.md` §CI-NEXT item 1): the witnesses over 120 s listed in bim-ootb `tests/nightly_heavy.json` (23, about 1 h 50 min), one sub-result each (**N7**).

@@ -1,5 +1,5 @@
 {
- "_doc": "WITNESS_INTERFACE_FRAMEWORK.md §NIGHTLY: the curated registry of the private regression run. ${NAME} = a path from ~/.config/bim-nightly/sets.json (private, never committed) or ${RUN} (this run's folder), ${OOTB} / ${BC} (this run's worktrees). core = runs whenever anything changed; weekly = only in the weekly full run; needs = witnesses whose outputs it reads (selected with it, run before it); inputs = private sets whose content change selects it; expect = the verdict a healthy tree gives (a BREAK run must FAIL); split = the runner's own per-witness PASS/FAIL lines become sub-results; dirs = app folders a browser witness serves (its map beside its Node coverage).",
+ "_doc": "WITNESS_INTERFACE_FRAMEWORK.md §NIGHTLY: the curated registry of the private regression run. ${NAME} = a path from ~/.config/bim-nightly/sets.json (private, never committed) or ${RUN} (this run's folder), ${OOTB} / ${BC} (this run's worktrees). core = runs whenever anything changed; weekly = only in the weekly full run; needs = witnesses whose outputs it reads (selected with it, run before it); inputs = private sets whose content change selects it; expect = the verdict a healthy tree gives (a BREAK run must FAIL); split = the runner's own per-witness PASS/FAIL lines become sub-results; list = the tracked file naming the witnesses a split entry runs (where a failing one lives); dirs = app folders a browser witness serves (its map beside its Node coverage).",
  "witnesses": [
   { "id": "uat_shed_source", "repo": "ootb", "core": true, "inputs": ["SHED_DIR"], "timeout": 900, "dirs": ["modeller/", "capex/"],
     "cmd": "SHED_DIR=${SHED_DIR} node capex/tests/witness_uat_shed_source.js" },
@@ -28,6 +28,7 @@
   { "id": "no_launder", "repo": "bc", "timeout": 120, "cmd": "python3 -P scripts/pdf2bim/witness_no_launder.py" },
   { "id": "nlp_theme", "repo": "ootb", "timeout": 120, "cmd": "node viewer/tests/witness_nlp_theme.js" },
   { "id": "nlp_scope", "repo": "ootb", "timeout": 600, "cmd": "node viewer/tests/witness_nlp_scope.js" },
-  { "id": "uat_compare_optional", "repo": "ootb", "timeout": 120, "cmd": "node capex/tests/witness_uat_compare_optional.js" }
+  { "id": "uat_compare_optional", "repo": "ootb", "timeout": 120, "cmd": "node capex/tests/witness_uat_compare_optional.js" },
+  { "id": "heavy", "repo": "ootb", "core": true, "split": true, "list": "tests/nightly_heavy.json", "timeout": 21600, "cmd": "node tests/run_nightly_heavy.js" }
  ]
 }
