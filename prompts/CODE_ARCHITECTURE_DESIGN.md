@@ -136,6 +136,13 @@ start-up bytes; T0b and `§JASAD` of `MODELLER_MASTER.md` · the rvt lane: U1 is
   file merges: the nine slices sat five days. Close with the prompt PR MERGED, or say in the memory pointer where the work is. A count in a
   message to another lane is measured the moment it is written (one was wrong by six rows and had to be corrected). An expectation in a new
   witness is a measurement too: `about slab hole` was written as the real case before the code was asked; the code says "floor".
+  **`[skip ci]` in ANY commit of a pull request reaches main:** a squash merge writes every commit message into the merge commit's body, and
+  GitHub then starts NO workflow for that push: no CI on main, no site deploy, no release note (bim-ootb #4445 → `a8f2dd5ef`, 20 hand-over
+  commits said it). Healed the same hour by the repo's own healer (`gh workflow run main-watch.yml`, once main's head is ten minutes old: it
+  dispatched CI and the deploy). From now: no `[skip ci]` on a branch that will be squash-merged, or give the merge its own text
+  (`gh pr merge --squash --subject … --body …`). A fetch of main in the middle of a witness run changes what "against origin/main" means
+  for the witnesses still to run (two read red for that): fetch before, or after. Two runners must never write one log (a duplicate run
+  truncated a finished witness's log: run it again alone).
 - *2026-12-24.* `devtools/code-facts/tests/witness_cf_query.js` run with `CODE_FACTS_DICT` set OVERWRITES that dictionary with a
   viewer-only one (its `dict --app viewer` case) and fails Q7 / Q12: run it without the variable. A lib that starts the headless
   kernel starts it ONCE per process (a second `load()` registers the validators twice). A witness's hand side that joins values on
