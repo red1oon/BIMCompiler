@@ -76,6 +76,9 @@ a check that prints nothing has not passed (the key check read a file that was n
 **Lesson 1 is final as v3** (13 of 13 checks; v1 is the one he saw; v2 moved the "Keep it" shot; v3 was taken again because the ribbon's own tools stood blank: bim-ootb #4470, pushed on his word, live). Hand-over folder: `~/Videos/_drafts/Modeller_01_Your_first_change_EN_v3/`.
 **What lesson 2 taught:** a list still filling or gliding puts the click on the next row: the hand waits for it to rest, follows the row, and the page must say which type was picked · a check that asks only "a window was placed" passes on the wrong window: ask for its width · picking a part makes the view fly close: step back before showing a result on the whole wall · look at a sheet of the film's own pictures before calling it done.
 
+**Posted by the owner, 2026-12-31:** lesson 1 (the v2 cut; v3 differs in five small icons for six seconds: *"It is not critical"*) https://youtu.be/Rm_Fqk_zUKY · lesson 2 https://youtu.be/1QY8Jm79NLU. Both stand in `films.json`. **Their descriptions link to `…/BIMCompiler/course/<slug>/`: 404 until the pages in `docs/course/` are published** (publishing is a push: his word first).
+**To finish with the cost-line fix before it goes up:** the box "Keep it on this computer" and the yellow line still touch (the box now covers the foot of the text): leave a gap.
+
 ## §6b The next lessons (the session's plan; rows to be written and rehearsed, none run yet)
 | | lesson | what it shows | needs first |
 |---|---|---|---|
