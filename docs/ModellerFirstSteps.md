@@ -11,24 +11,21 @@ and the numbers quoted are what the app itself reported.
 
 ### Step 1 — Open the Modeller
 
-Go to **[red1oon.github.io/bim-ootb/modeller/modeller.html](https://red1oon.github.io/bim-ootb/modeller/modeller.html)**.
-You should see an empty dark grid, a row of round buttons down the right edge, and the word *history*
-with a slider along the bottom.
+Go to **[red1oon.github.io/bim-ootb/modeller](https://red1oon.github.io/bim-ootb/modeller/)**. After a few seconds a real house, the Duplex, stands on the grid, with its parts
+listed in the **Outliner** on the left (196 building elements) and a small card beside it.
 
-![The Modeller just opened: empty grid, round buttons on the right, history slider at the bottom](img/modeller/first-steps-step1-app-open.png)
+![The Modeller at the first visit: the Duplex on the grid and the card with three choices](img/modeller/first-steps-start.png)
 
-### Step 2 — Click the folder button (Open)
+### Step 2 — Click **Change this house**
 
-On the right edge, click the **folder** button (**📂 Open**). A list called **OPEN A BUILDING** appears.
+The card goes and the house is yours to change. Nothing you do can harm it: every change can be undone, and your changes are kept in this browser.
+(The other two choices open a file of your own, or an empty page. **? Help → Start again: the three choices** brings the card back at any time.)
+
+### Step 3 — Only if the house is not there: open it by hand
+
+If you have worked here before, the page opens where you left off. Then click the **folder** button (**📂 Open**) on the right edge and choose **Duplex · wall-bearing**.
 
 ![The Open list, with the folder button highlighted on the right](img/modeller/first-steps-step2-open-panel.png)
-
-### Step 3 — Click **Duplex**
-
-Click **Duplex · wall-bearing**. Wait about 15–20 seconds. The house appears on the grid and its parts
-list fills the **Outliner** on the left. (The app reported 196 building elements.)
-
-![Duplex loaded: Outliner on the left, the house on the grid](img/modeller/first-steps-step3-duplex-loaded.png)
 
 ### Step 4 — Click Fit
 

@@ -66,6 +66,7 @@ The three bands with the exact hand on top, F the user and M the colleague, one 
 ## §7 Order of work
 1. **The door library first** (MODELLER_MASTER, item 0a): unit 4 is written on it.
 1b. **The first step** (MODELLER_COURSE §1b): one address, the house on screen, three choices, "keep it on this computer".
+1c. **The tools in six groups** (bim-ootb `prompts/SPEC_REVIT_LENS.md` §4c, owner 2026-12-30): before any film, because the films show our own tray. `names.json` then names a group and its tool.
 2. The engine, `scripts/film_factory/engine/`, with ONE pilot, end to end (the first unit: open the Duplex, change one thing, undo it, keep it).
 3. The owner watches the pilot ONCE. His notes go into the engine, so every lesson gets them.
 4. The other units, as rows. All ten get a short film (the plan's six was a limit of cost that no longer holds).

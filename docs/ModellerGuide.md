@@ -8,8 +8,9 @@ DAGeVu is a **BIM editor in the browser**, beside the read-only Viewer. Every ac
 door, move, cut, route a duct) is written as **one signed step** in a log. The 3D on screen is built from that
 log, so **every edit is exact, can be undone, and can be checked**. The same log engine drives the Kernel-ERP.
 
-**Open it:** [red1oon.github.io/bim-ootb/modeller/modeller.html](https://red1oon.github.io/bim-ootb/modeller/modeller.html)
-(desktop — the B-rep kernel is heavy). The **Home** pill returns to the Matrix landing.
+**Open it:** [red1oon.github.io/bim-ootb/modeller](https://red1oon.github.io/bim-ootb/modeller/)
+(desktop — the B-rep kernel is heavy). The first time, a real house is on the screen with three choices: **Change this house**, **Open my own file**, **Start from an empty page**. After that it opens
+where you chose to work; **? Help → Start again: the three choices** brings them back. To use it with no network: [Keep it on this computer](OFFLINE_INSTALL_GUIDE.md). The **Home** pill returns to the Matrix landing.
 
 > **Every tool on this page is checked by a test that uses it like a person does** (real mouse and keyboard),
 > and the result is checked by numbers, not by eye. **The screenshots are real frames from those test runs.**
