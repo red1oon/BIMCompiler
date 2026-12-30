@@ -150,3 +150,11 @@ It runs `shrink.ps1` and restores the settings. Read `shrink.log` and `phase2.lo
 - `phase2.log`: `restored: auto=True hiberboot=0`, `restore_verdict=PASS`. The page file returns at the next Windows restart; Fast Startup stays off.
 - The free 30 GB block sits **between C: and the Recovery partition**, not at the end of the disk as B1 says. Phase B: use that block (offset 478687526912, size 32212254720).
 - Next: restart Windows once, eject the USB stick properly, boot Ubuntu, run Phase B (`restore partition`, Route A).
+
+### 2026-12-30 08:37 (Ubuntu) — Phase B DONE (Route A); nothing left to do here
+- Log: `~/restore_partition_logs/`, the file named in `LATEST` there; beside it the partition table before and after, and the old `fstab`.
+- B1 `verdict=PASS`: Samsung model, Ubuntu root on the Micron disk, free block at offset 478687526912, size 32212254720, matched to the byte.
+- Device `/dev/nvme1n1p5`, 30 GB, ext4, label `DATA`, UUID `a24217ca-d86c-4000-af12-5367f160942d`, mounted at `/data` from `fstab` with `nofail`.
+- B4 `WRITE_OK`. The table before and after differs by the one new line (partition 5); `sgdisk -v`: no problems found.
+- Not tested: a reboot (the mount was made by `mount -a` from the same `fstab` line).
+- The USB stick was not formatted or changed. Its folder `rvt_luggage/windows_side_2026-12-29/` is copied to `/data/rvt_windows_side_2026-12-29/` (61 files, same bytes); everything else in the stick's `rvt_luggage/` was already in `~/rvt_luggage` (compared by path and size, not by hash).
