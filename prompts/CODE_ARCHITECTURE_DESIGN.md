@@ -95,6 +95,7 @@ language; it becomes a compiler the day a declaration generates the access code 
   5. **ONE SESSION** (owner, 2026-12-31: *"I won't maintain more sessions only yours"*; the same day: *"I wrapped them up. Their prompt roadmaps are good enough to let them be hands free under your oversight"*):
      the Modeller and RVT lanes run by agents from their own resume blocks, one bounded item at a time. He opens a lane himself only to shape something by talking.
   4. Money, shipped behaviour, the laws, "Beta": written down as one question for the owner, never decided by an agent.
+  7. **A CAP ON AGENTS near the end** (owner, 2026-12-31: *"put a cap to agents as we need to wrap up amicably after context expended"*): once much of the session's context is used, no new agent starts; the running ones get a time limit, commit what is proven, mark what is not, and report; the rest goes on the desk for the next session.
   6. **HANDS FREE** (owner, 2026-12-31: *"i want to go hands free, leaving you to direct, and just observing. I only step in when direction is not right."*): this session picks the next work, decides arising questions,
      says each decision in one line and goes on; it does not stop to ask. My reading, not his words: point 4 stands (money, shipped behaviour, the laws, declaring Beta), and so do the standing rules on vault releases,
      messages to other projects, bakes and the graphics card, and pushes at the close.
