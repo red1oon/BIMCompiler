@@ -57,7 +57,7 @@ marked as a pre-release. People outside the project try it **during** Beta; what
 |:--|:--|:--|:--|
 | E1 | Open and sign in | tenant, user, role and organisation | **pass** |
 | E2 | Create a company | it has a calendar, accounts and document types | **pass** |
-| E3 | Add a customer, a vendor and a product | each shows once in its list | **not yet**: customer and vendor pass. The product step found a fault: a record is lost when the page is left within about a second of Save. Mended 31 December, not live yet |
+| E3 | Add a customer, a vendor and a product | each shows once in its list | **not yet**: customer and vendor pass. The product step found a fault: a record is lost when the page is left within about a second of Save. Mended 31 December, not live yet. Open: a second product with the same Search Key is accepted, where iDempiere refuses it |
 | E4 | Complete a sales order | status `CO`, and it survives a reload | **pass** |
 | E5 | Complete a purchase order | status `CO` | **pass** |
 | E6 | Open an invoice's journal and the Trial Balance | debits equal credits | **pass**: the Trial Balance equals the ledger, row for row |
