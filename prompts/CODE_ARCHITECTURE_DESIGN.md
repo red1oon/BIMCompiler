@@ -16,6 +16,14 @@
 **What changed today: JASAD is the ONE session** (owner: *"I won't maintain more sessions only yours"*; rules: THE CONDUCTOR RULE below, points 1 to 5). Open with the desk, not with the 854 prompt files:
 `node ~/.local/share/bim-lanes/lanes.js page` (every lane, newer work on branches, pull requests, open notes) and `… notes`.
 
+**▶ THE CLOSING TRAIN of 2026-12-31** (owner: *"do the needy ie release instrument if it is needed but plan strategically to reduce time cycles"*). One pass through each slow gate, in this order:
+1. **Join:** bim-ootb branch `jasad/train-2026-12-31` (`/tmp/wt-ootb-train`) = `jasad/beta-live-checks` + `feat/ribbon-judge-tabs` + `rvt/door-number-read`, joined; `fix/walk-pipes-route-export` (two known conflicts: `internal/APP_SURFACE.md`, regenerate it; `witness_first_steps_mep.js`, keep both changes)
+   and `rvt/one-write-many-moves` when their agents report and are reviewed. The long checks ran early on the joined tree; after the last join only what the gate then lists.
+2. **One pull request, one CI run, one merge** for bim-ootb; one for BIMCompiler (`jasad/2026-12-31-third`).
+3. **One instrument release, from main, at the close.** It IS needed: the live site names 0.5.3 as the current instrument and only 0.5.2 can be downloaded. If the many-moves write is in, its version becomes 0.5.4 (`Cargo.toml` + `reader_build.json`) and 0.5.3 is never published; if it is not ready, publish 0.5.3 as tagged
+   (`gh run rerun 52881520501`). About 15 minutes on GitHub, beside step 4. No agent starts it.
+4. **One docs publish, on the owner's yes:** Beta sheet, Contribute, the write-back list (its line on 0.5.3 names the released version by then), one more page mark.
+
 **▶ ORDER for the new session**
 1. **Two pushes were left to finish by themselves** (owner: *"push can forget"*): bim-ootb **#4480** (the save move in the editor) and the BIMCompiler pull request of branch `film/jasad-11-12-v2`. Merged? If red, read the failed step.
    After #4480: `git -C ~/bim-ootb merge --ff-only origin/main`, `node devtools/vscode/pack.js --install` there; the owner reloads the window. Film 11 is PUBLIC and shows those commands: first thing.
