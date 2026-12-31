@@ -3,7 +3,7 @@
 
 ```
 SCOPE: how the Modeller course's films are made fast (lane of prompts/MODELLER_MASTER.md; the lessons = prompts/MODELLER_COURSE.md).
-SPEC, 2026-12-30: decided and measured, NOT BUILT. House style stays prompts/FILM_NARRATION.md; where this file is silent, that one rules.
+BUILT 2026-12-31: `scripts/film_factory/` (`engine/build.sh` holds the whole route). House style stays prompts/FILM_NARRATION.md; where this file is silent, that one rules.
 Read the log after every run. Films are never pushed, only scripts, lessons and logs. No graphics card, no bake, no window on the owner's screen.
 ```
 Owner, 2026-12-30 (verbatim): *"OK, thus craft the course on what we have without showing those gaps.. We do that on new session. Decide if you can devise a factory format to produce the films more rapidly"*
@@ -57,13 +57,40 @@ So the time goes into writing a script and a cutter for each film, and into recu
 - **The Modeller's own toolbar, not the Ribbon layout:** the ribbon is the parity instrument, its grey commands ARE the gaps. This replaces "taught in the lens" (MODELLER_MASTER, order of 2026-12-30) and nothing waits for it any more.
   Owner, 2026-12-30, night: *"Tell the rvt session to show more of the Ribbon Revit parity and your session just treat the series as a normal course guide"*. So the series is a plain how-to: no comparison with Revit, no parity count, in a film or a page of it. The ribbon beside Revit is shown by the rvt lane (told the same night).
   One exception (owner, same night: *"OK"*): the first film shows the pill once, for a few seconds, on and off; the pages carry a small ribbon icon beside a step whose command works. Details: `MODELLER_COURSE.md`, "The ribbon as a small aid".
+- **From lesson 2 on: the ribbon** (owner, 2026-12-31, after lesson 1: *"can we do it via the Ribbon menu instead for lesson 2?"*). Lesson 2 begins with the pill and works from the tabs; the page names the round tools' way in brackets. Still a plain how-to: no comparison, no count, no word about the grey commands.
+  **The later lessons too: the session's advice, 2026-12-31** (he asked *"what u think of staying on Ribbon? New session can go full swing"*). For: every command carries its word, so a voice can say "click Window" and a viewer finds it, where a round button has a picture only; one click less to the library; a hand from Revit is at home.
+  Against, and what is done about it: 32 of the Architecture tab's 50 commands are grey (never pointed at, never spoken of; close-ups keep to the lit ones) · Move, Rotate, Scale and Delete stand on our own tab, because Modify is not judged: **judge the Modify tab before a lesson that moves a wall.** Lesson 1 stays as it is: it teaches the pill. Each page keeps the round tools' way in brackets.
 - **Nothing false in place of a gap:** no claim of being complete, or equal to another product. A learner who asks finds the limits in the guide, which keeps them.
 
 ## §5 Checks, one set, each shown failing once
-every step's `expect` in the take's own log · the hand strip holds only keys and clicks of the record · no word over a key press · voice heard back equals the words · no blank or repeated opening frame · every spoken number read from the model · the refused words of §4 · length 60 to 120 s before the closer · the last card thanks the two BIM engineers.
+every step's `expect` in the take's own log · the hand strip holds only keys and clicks of the record · no word over a key press · voice heard back equals the words · no blank or repeated opening frame · every spoken number read from the model · the refused words of §4 · length 45 to 120 s before the closer (60 at first; the owner on lesson 2, 54 s: *"it good"*) · the last card thanks the two BIM engineers.
 
 ## §6 Kept from the films the owner liked
 The three bands with the exact hand on top, F the user and M the colleague, one number a beat, real key sounds, `scripts/film_closer/`. Taken as they are: `film_two_clicks_up/kit.js` (branch `film/two-clicks-up-s8168`: picture-by-picture take, holds set by the voice), `voice.py`, `keys.py`, `k2.py`. The cutter and the cards are written ONCE, from `film_author_on_the_fly/`.
+
+## §6a The pilot, lesson 1 "Your first change" (2026-12-31)
+Owner, after watching the first cut: *"i seen the first film, it looks good."* So the engine stands and the other lessons follow (§7, 3 is done).
+Measured on a busy machine: the test 32 s · the take 610 s (130 pictures, 75 moving of 150 allowed) · the cut about 90 s · 66 s of film before the closer. Written for this film alone: one lesson file of 23 lines.
+**What building it taught:** the verb `pull` (take a part by its middle, pull it so many metres) was added, for all lessons · a step's words are said first, then the hand moves, so no word can fall on a key · a check may be a fact of the model: the door moved by 1.8 m, the wall open where it stands and closed where it was, both turned round by Ctrl+Z ·
+a check that prints nothing has not passed (the key check read a file that was not there) · **a fault of the app, open:** the cost line ("Δ 1 edit …", `#s8-delta-pin`) lies over the card "Keep it on this computer" and covers its third choice; the film asks for the card after Ctrl+Z, when the line is gone. MENDED on local branch `fix/cost-line-place` (53bdaf5f3, W-LEDGER-CLEAR L4), not pushed: the owner stopped pushes on 2026-12-31.
+**Lesson 1 is final as v3** (13 of 13 checks; v1 is the one he saw; v2 moved the "Keep it" shot; v3 was taken again because the ribbon's own tools stood blank: bim-ootb #4470, pushed on his word, live). Hand-over folder: `~/Videos/_drafts/Modeller_01_Your_first_change_EN_v3/`.
+**What lesson 2 taught:** a list still filling or gliding puts the click on the next row: the hand waits for it to rest, follows the row, and the page must say which type was picked · a check that asks only "a window was placed" passes on the wrong window: ask for its width · picking a part makes the view fly close: step back before showing a result on the whole wall · look at a sheet of the film's own pictures before calling it done.
+
+**Posted by the owner, 2026-12-31:** lesson 1 (the v2 cut; v3 differs in five small icons for six seconds: *"It is not critical"*) https://youtu.be/Rm_Fqk_zUKY · lesson 2 https://youtu.be/1QY8Jm79NLU. Both stand in `films.json`. **Their descriptions link to `…/BIMCompiler/course/<slug>/`: 404 until the pages in `docs/course/` are published** (publishing is a push: his word first).
+**To finish with the cost-line fix before it goes up:** the box "Keep it on this computer" and the yellow line still touch (the box now covers the foot of the text): leave a gap.
+
+## §6b The next lessons (the session's plan; rows to be written and rehearsed, none run yet)
+| | lesson | what it shows | needs first |
+|---|---|---|---|
+| 3 | A room to live in | Floor Plans ▸ Level 1, Component ▸ Place a Component: a table, four chairs, a piano turned to the wall | **v2 done** on the new ribbon, take 18 / 18 (`~/Videos/_drafts/Modeller_03_A_room_to_live_in_EN_v2/`); v1 was WRONG, not to be used (no chairs, the piano back to front). To post only when the ribbon it shows is live |
+| 4 | A new wall inside | Upstairs: a wall by two clicks that takes hold of both faces, and a door in it | **v1 done** on the new ribbon, take 11 / 11, checks 13 / 13 (`~/Videos/_drafts/Modeller_04_A_new_wall_inside_EN_v1/`) |
+| 5 | Look inside, change from a list | The new room's area; Section X; the Schedule: type a door's width in the table | nothing new |
+| 6 to 10 | their own building from the empty page | `MODELLER_COURSE.md` §2, units 2, 5, 6, 7 and 10 | the Modify tab for 6 and later |
+
+**What lesson 3 taught:** a check that a part was placed says nothing of what the part IS or which way it faces: `stands` now judges its size, the floor's height read from the file, its neighbours' boxes, and `back` (which way its highest side looks) · look at a sheet of the film's pictures AND one full picture of the result before calling it done · names on the screen that hold a digit (Level 1, 3D) are in `names.json`, not numbers ·
+a row's exact name wins over a longer one ("3D" before "3D Views") · what a section cut hides is not under the hand.
+
+**A lesson's route:** write the rows · `OO=<bim-ootb tree> bash scripts/film_factory/engine/build.sh NN test`, mended and repeated till all steps pass · `all v1` · look at a sheet of its pictures and one full picture · copy its page to `docs/course/<slug>/`, `python3 scripts/film_factory/engine/index.py` · send the phone copy. On a busy machine the test takes 1 to 3 min, the whole 20 to 40; run it in the background, one lesson at a time.
 
 ## §7 Order of work
 1. **The door library first** (MODELLER_MASTER, item 0a): unit 4 is written on it.
