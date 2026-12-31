@@ -243,3 +243,13 @@ Code: bim-ootb branch `jasad/beta-live-checks` (`df31b58fc`, local); logs `~/.ca
 one set of books judged where the demo company keeps two (euro = dollar x 0.85, the one active rate), an address step that did not know legacy's next rule (no SALES price list until its box is ticked, MOrder.java:910-911). S20: a till order makes one completed shipment and one completed invoice, a standard order none, read from the records.
 **E3 saves no product**: write that step. **Left:** M5's tenth step (P4: the Viewer's own planned cost read `undefined`, so "Viewer equals Modeller" was not judged) · M6: judged by the owner's ruling of 2026-11-07 now (`DISC_WALK_DRAWN_MAINS.md` §9: a file with none of the service gets no runs, and the walker says why); the walker was right, the guide and this row were wrong; mended in bim-ootb `3cd825ebe`, live since bim-ootb #4481: PASS 6 of 6 there at `07135a8ff` (`m6b_live.log`) · M7, T1 (private sets) · V2, V4 on a small building that holds the data · red controls and `PROVES:` lines on the reused witnesses · `check --ci` and the gate, then the pull request ·
 register them in the nightly · `docs/BetaCheckSheet.md` is rewritten from §SHORT-SHEET (local; its publish waits for the owner's yes).
+
+## 2026-12-31 §SAVE-THEN-LEAVE — SPEC (found by E3's new product step; gate 11: no fault that loses work)
+**Issue.** Save accepts a record, `closeForm` clears the typed draft (`erp/crud_overlay.js`, `saveForm`), and the record is written a moment later, under the commit lock. A person who leaves the page in between loses it:
+no question, no draft. Seen on the live site at `07135a8ff`: the first save of a product was accepted (`§CRUD validate … ok`), the page was left 1.4 s later on a busy machine, no `§CRUD-PERSIST` followed and the product was not there.
+**Rule.** While a write the USER asked for is under way (a record saved or deleted, a document action), leaving the page asks the browser's own question, as an unsaved form does already (W-DIRTY-GATE).
+Rows the page writes by itself (session, recent items, preferences) never ask.
+**Where.** One counter in `crud_overlay.js`, raised and lowered around the commit lock's own promise; read by the `beforeunload` listener that is already there. No window, table or field is named.
+**Not covered, stated:** documents made by a process (Generate Invoices and the like) go through `applyOpGroup`, the same door as the page's own session rows; they need a mark on the call to tell them apart.
+**Witness.** W-SAVE-THEN-LEAVE (`erp/tests/witness_save_then_leave.js`): left inside the gap: asked, or kept = PASS; lost without a word = FAIL; the control (left after the write) must be there, else INCONCLUSIVE. It fails on the live site before the fix.
+
