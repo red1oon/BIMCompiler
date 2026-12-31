@@ -3750,7 +3750,7 @@
 <h1 id="beta-check-sheet-the-trilogy">Beta check sheet: the Trilogy<a class="headerlink" href="#beta-check-sheet-the-trilogy" title="Permanent link">&para;</a></h1>
 <p><strong>Viewer, Modeller and ERP</strong> are the main line, and the only apps being checked for <strong>Beta</strong>. Everything else in the suite
 (PDF, spreadsheet, CAPEX, e-Invois, readiness, HR, teams, standards, the Revit path and other tools) is <strong>Alpha</strong>.</p>
-<p><strong>Status today: none of the three is Beta yet.</strong> 17 of the 23 tasks below pass an automatic check on the live site. None has been run on a tagged version yet, and that is what counts.</p>
+<p><strong>Status today: none of the three is Beta yet.</strong> 18 of the 23 tasks below pass an automatic check on the live site. None has been run on a tagged version yet, and that is what counts.</p>
 <p><strong>What Beta means here,</strong> as in most open-source projects: the main tasks work on a <strong>tagged version</strong>, the known limits are written down, there is a place to report faults, and the release is
 marked as a pre-release. People outside the project try it <strong>during</strong> Beta; what they find decides when it leaves Beta. Only the owner declares it.</p>
 <h2 id="to-enter-beta">To enter Beta<a class="headerlink" href="#to-enter-beta" title="Permanent link">&para;</a></h2>
@@ -3766,7 +3766,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <tr>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">The 23 tasks pass, by their automatic check, on the tagged version</td>
-<td style="text-align: left;">17 pass on the live site; no tagged version has been checked</td>
+<td style="text-align: left;">18 pass on the live site; no tagged version has been checked</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
@@ -3786,7 +3786,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <tr>
 <td style="text-align: left;">5</td>
 <td style="text-align: left;">Independent checks, each with a kept log (below)</td>
-<td style="text-align: left;">one partly done, three not run</td>
+<td style="text-align: left;">two done on one public file each, one partly done, one not run</td>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
@@ -3833,7 +3833,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 </tbody>
 </table>
 <h2 id="the-23-tasks">The 23 tasks<a class="headerlink" href="#the-23-tasks" title="Permanent link">&para;</a></h2>
-<p><strong>Do</strong> the task, <strong>confirm</strong> you see what is stated. The last column is what the automatic check found on the <strong>live site on 31 December 2026</strong> (commit <code>b8f90f923</code>; M6 the same day at <code>07135a8ff</code>). <em>Partly</em> says what the check does not cover.</p>
+<p><strong>Do</strong> the task, <strong>confirm</strong> you see what is stated. The last column is what the automatic check found on the <strong>live site on 31 December 2026</strong> (commit <code>b8f90f923</code>; M1, M6, V2, V4 and the independent checks the same day at <code>07135a8ff</code>). <em>Partly</em> says what the check does not cover.</p>
 <h3 id="viewer-first-steps">Viewer (<a href="../AskFirstSteps/">first steps</a>)<a class="headerlink" href="#viewer-first-steps" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -3855,7 +3855,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <td style="text-align: left;">V2</td>
 <td style="text-align: left;">Press F, Ask, cost of materials for MEP</td>
 <td style="text-align: left;">an answer card with a total</td>
-<td style="text-align: left;">not judged: the small test buildings hold no such cost. Passed on Terminal, test copy, 30 December</td>
+<td style="text-align: left;"><strong>pass</strong>, on the HHS office building (6,996 elements)</td>
 </tr>
 <tr>
 <td style="text-align: left;">V3</td>
@@ -3867,7 +3867,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <td style="text-align: left;">V4</td>
 <td style="text-align: left;">Ask for the path to exit</td>
 <td style="text-align: left;">a route with length and doors</td>
-<td style="text-align: left;">not judged: no exit route can be built in the small test buildings</td>
+<td style="text-align: left;"><strong>pass</strong>, on the HHS office building</td>
 </tr>
 <tr>
 <td style="text-align: left;">V5</td>
@@ -3903,8 +3903,8 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <tr>
 <td style="text-align: left;">M1</td>
 <td style="text-align: left;">Open Duplex, Fit</td>
-<td style="text-align: left;">the whole house, 196 elements</td>
-<td style="text-align: left;"><strong>pass</strong>, partly: the count is not checked</td>
+<td style="text-align: left;">the whole house, 215 parts</td>
+<td style="text-align: left;"><strong>pass</strong>: every part of the file that has a shape is on the screen, 215 of 215</td>
 </tr>
 <tr>
 <td style="text-align: left;">M2</td>
@@ -3928,7 +3928,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <td style="text-align: left;">M5</td>
 <td style="text-align: left;">Generate a Project Order</td>
 <td style="text-align: left;">an order number and amount; it opens in the ERP</td>
-<td style="text-align: left;">not judged: nine of ten steps pass; the amount shown by the Viewer could not be compared</td>
+<td style="text-align: left;">not judged: nine of ten steps pass; in the tenth the Viewer asks whether to send the order again, and the check did not answer. It does now, and has not finished a run yet</td>
 </tr>
 <tr>
 <td style="text-align: left;">M6</td>
@@ -3971,7 +3971,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <td style="text-align: left;">E3</td>
 <td style="text-align: left;">Add a customer, a vendor and a product</td>
 <td style="text-align: left;">each shows once in its list</td>
-<td style="text-align: left;"><strong>pass</strong>, partly: customer and vendor; no product is saved</td>
+<td style="text-align: left;"><strong>not yet</strong>: customer and vendor pass. The product step found a fault: a record is lost when the page is left within about a second of Save. Mended 31 December, not live yet. Open: a second product with the same Search Key is accepted, where iDempiere refuses it</td>
 </tr>
 <tr>
 <td style="text-align: left;">E4</td>
@@ -3999,7 +3999,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 </tr>
 </tbody>
 </table>
-<p>The same run checks the whole <a href="../ERP_FirstSetup/">first setup</a>, 36 steps from an empty browser to a till order that makes its own shipment and invoice: 36 of 36 pass.</p>
+<p>The same run checks the whole <a href="../ERP_FirstSetup/">first setup</a>, 36 steps from an empty browser to a till order that makes its own shipment and invoice: 36 of 36 pass. The product step above is the 37th.</p>
 <h3 id="across-all-three">Across all three<a class="headerlink" href="#across-all-three" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4041,7 +4041,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <td style="text-align: left;">What we show matches the file</td>
 <td style="text-align: left;">a second IFC reader (IfcOpenShell)</td>
 <td style="text-align: left;">Viewer</td>
-<td style="text-align: left;">not run</td>
+<td style="text-align: left;"><strong>pass</strong> on one public house, 31 December: 215 of 215 parts the same in class, name, storey and size. No file with services checked yet</td>
 </tr>
 <tr>
 <td style="text-align: left;">The IFC we write is valid</td>
@@ -4053,7 +4053,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <td style="text-align: left;">Exported spreadsheets hold the same values</td>
 <td style="text-align: left;">LibreOffice, run without a window</td>
 <td style="text-align: left;">Viewer, ERP</td>
-<td style="text-align: left;">not run</td>
+<td style="text-align: left;">Viewer: <strong>pass</strong>, 31 December, 7,760 cells of one saved workbook the same. ERP: not run</td>
 </tr>
 <tr>
 <td style="text-align: left;">Books, stock and documents match</td>
