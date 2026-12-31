@@ -136,8 +136,8 @@ brings back and merges. **Owner of the lane: JASAD** (`CODE_ARCHITECTURE_DESIGN.
 **The agent does NOT:** fix app faults (they go to the owning lane) · tick a row (a tick is a person's) · publish (owner's word) · write to the iDempiere pilot · start a
 browser beside a bake or GPU work · run more than one heavy job at once (`jobq`, capped scope) · re-run what a lane's log already shows.
 
-**Waits for the owner:** what "the released version" is (advised: what is live on a named date, with that commit written on the sheet; the last numbered release, 1.99.5, is
-behind the live site) · who the outside person is · the blackout drill (C4c) is his own.
+**Waits for the owner:** his word on the shortened sheet (§SHORT-SHEET, end of this file) · the blackout drill (C4c) is his own. (Answered 2026-12-31: what "the released version" is, and the outside
+person: §OWNER-ANSWERS.)
 
 ## 2026-12-31 §LIVE-CHECKS: which witness covers each row, and whether it can judge the released site (Beta agent, step A)
 "Takes live" = file:line in bim-ootb. `LIVE_URL=1` is new (branch `jasad/beta-live-checks`, helper `witness_kit/live.js`: says `§LIVE_VERSION`).
@@ -194,3 +194,37 @@ Never run: the live mode of `witness_ask_cards.js`, `witness_backup_tenant.js`, 
 Not done: red controls and `PROVES:` lines on the reused Modeller and ERP witnesses; `code-facts check --ci` / `impact --changed --gate`; B4; nightly registration.
 Seen, not a row: `viewer/loader.js:251-253` gives up with "main.js failed to load" after 5 s (seen on v1.99.5 from a slow server); no lane owns the Viewer.
 **Questions for the owner:** may the Terminal checks (V1, V2) use the graphics card when no bake or GPU work runs? And (standing) what "the released version" is.
+
+## 2026-12-31 §OWNER-ANSWERS (they rank above every older line of this file)
+1. **The Terminal building.** Owner: *"Why do we need to check on Terminal bldg? Isn't that only when code change impacts it?"* So V1 and V2 run on Terminal ONLY when a change touches loading or drawing;
+   otherwise its last passing record stands. The everyday live check uses a small building that holds the data the row needs. No graphics card is needed.
+2. **What Beta is.** Owner: *"Follow standard convention for FOSS projects on achieving Beta. ATM i mostly self use, test, on friendly projects, with a signed CapexUAT in progress."* So:
+   - the released version = a TAGGED version, never the moving live site;
+   - Beta = the scope is complete, the main tasks pass, the known limits are listed, there is a place to report faults, and the release is marked as a pre-release;
+   - outside users test DURING Beta. So B2 (someone else completed the tasks) and the course (C1) are gates for LEAVING Beta, not for entering it;
+   - the signed CAPEX UAT, when it is signed, counts as the first outside evidence.
+3. Only the owner declares it. The shortened sheet goes to him BEFORE `docs/BetaCheckSheet.md` is edited.
+
+## 2026-12-31 §SHORT-SHEET — PROPOSAL, waits for the owner (`docs/BetaCheckSheet.md` is not touched yet)
+**To ENTER Beta** (one tagged version, marked pre-release):
+| # | Gate | From today's sheet |
+|---|---|---|
+| 1 | The 23 task rows pass on that tag, by the automatic check | V1-V7, M1-M7, E1-E7, T1, T2 |
+| 2 | Work saved on the release before opens on it | T2 (the row is the gate; B3) |
+| 3 | Supported / not supported and the known limits are written, one short list per app | "What is supported" (empty today) |
+| 4 | A place to report a fault is linked from each app | the issues page |
+| 5 | The independent checks have a kept log | C3a to C3d |
+| 6 | Code fitness by command | C4a, C4b |
+
+**To LEAVE Beta** (stable):
+| # | Gate | From today's sheet |
+|---|---|---|
+| 7 | Someone who did not build it did the rows with the guide alone; the signed CAPEX UAT is the first | outside sign-off, B2 |
+| 8 | A course for each app | C1 |
+| 9 | The films match the screens | C2 |
+| 10 | The blackout drill | C4c |
+| 11 | No fault open that loses work or gives a wrong figure | new; the usual rule of FOSS projects |
+
+**Changed against his earlier words, so his yes is needed:** on 2026-12-27 he made the course and the films *"part of the criteria of passing"*. His answer 2 moves the course; the films (9) and the drill (10) are moved here by the
+same reasoning, not by his word.
+**The tick:** a row is ticked by its check's log, with the tag written beside it. A person's tick belongs to gate 7.
