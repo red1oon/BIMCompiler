@@ -5,8 +5,8 @@
 **So the order below (A, B, C, D) is replaced by this one; the specs of A, B and D stand. C (laying new trays) waits.** One piece at a time, each with its proof, before the next begins:
 | # | piece | done when |
 |---|---|---|
-| 1 | **A0, the oracle first:** on the real iDempiere, a service line ordered, received in part, invoiced: `QtyDelivered`, `CommittedAmt`, `InvoicedAmt` | the answers stand here, by value |
-| 2 | **The walker made a tool of ours** (B): the private script's rule in code of the repository, on a PUBLIC tray model (the Revit 2025 electrical sample), the private one judged by counts only. Then the open end that runs into the SIDE of a tray | the figures of B again (97 % put back, 99 % right), and with side branches |
+| 1 ✅ | **A0, the oracle first:** DONE 2027-01-01, §A0 RESULT and §A0b below (five corrections to the spec) | the answers stand there, by value |
+| 2 ◀ NEXT | **The walker made a tool of ours** (B): the private script's rule in code of the repository, on a PUBLIC tray model (the Revit 2025 electrical sample), the private one judged by counts only. Then the open end that runs into the SIDE of a tray | the figures of B again (97 % put back, 99 % right), and with side branches |
 | 3 | **Runs followed:** the engineer's list against the joined trays, X of N (8 of 119 in July, before the joint walker) | X of N, each miss with its reason: an end not named, an end not in the model, a gap |
 | 4 | **Lengths** (D): route + slack, against the engineer's own, run by run | the spread, and every run off by more than a tenth named |
 | 5 | **Into the ERP** (A1, A2): project, phases, one line a run and step. Quantity in metres = the engineer's figure; the walker's stands beside it as a check, YELLOW where an inferred joint carries it, never put in its place unasked | sums = the list's sums; read twice adds 0; Generate PO as legacy does |
@@ -25,7 +25,7 @@
 | the job as a whole | `C_Project`, the Project Order | as every BIM project here |
 | a step (containment, cutting, pulling, termination, testing) | `C_ProjectPhase` | order, dates, planned and committed money add up by phase already |
 | one run in one step | `C_ProjectLine`: service product of the step, planned quantity (metres for pulling and cutting, pieces for termination and testing), description = the run's tag and ends | carries `C_OrderPO_ID`: a line once ordered is not ordered again (`ProjectGenPO.java`, "Line was ordered previously") |
-| **the worksheet** | **`C_Order`, `IsSOTrx='N'`, `C_Project_ID` set, `C_BPartner_ID` = the contractor**; one line a run | the owner's word; committed cost follows from it with no new code |
+| **the worksheet** | **`C_Order`, `IsSOTrx='N'`, `C_Project_ID` set, `C_BPartner_ID` = the contractor**; one line a run | the owner's word; committed cost = the sum of these order lines (corrected 2027-01-01, §A0 RESULT: legacy writes it nowhere) |
 | who and when within it | `R_Request` on the order (`C_Order_ID`, `C_Project_ID`; its line by `AD_Table_ID` + `Record_ID`): status, dates, the person, evidence | JOB = REQUEST: the order holds the business truth, the Request the work truth |
 | done | receipt (`M_InOut`, vendor) against the order line: `QtyDelivered` | percent complete = delivered / ordered, not a typed figure |
 | what it really cost | the contractor's invoice, matched | 5D: planned · committed · invoiced, as today |
@@ -43,6 +43,50 @@
 | A3 | the day sheet: every line of the day once, none of another day; sheet = order lines, by value |
 | A4 | a receipt of part of a line: percent complete, bar and money change, and go back when it is reversed |
 **Found while reading, to use:** `C_OrderLine.S_ResourceAssignment_ID` and the Resource window (a named person or crew with a calendar) exist in legacy. Not used in A: the contractor is the resource. It is the way if the owner wants OUR own people on a calendar.
+
+### A0 — THE ORACLE RUN (spec 2027-01-01, written before the run; result below it)
+**Already answered by the parity lane, not run again** (owner, 2027-01-01: *"check with parity about PO from Project"*; `prompts/ERP_IDEMPIERE_UX_PARITY.md` §PROJ-PROCS-LEGACY, scenario SP1, 2026-11-16): Generate PO on the real iDempiere and on our side make the same orders, lines, write-back (`C_OrderPO_ID`) and log; the completed PO posts nothing; **it leaves `C_Project.CommittedAmt` as it was.** The CAPEX lane found the same and takes the contract figure from the completed orders (`docs/CapexDashboardGuide.md`).
+**Issue left:** nobody has received a SERVICE line in part, invoiced the part, and taken both back, on a project's purchase order.
+**Script:** `scripts/bridge/cabling_a0_legacy.js` against the pilot (:8088), writes through its WebServices only, reads by SQL. One project, one phase, one line (100 at 10); one PO on that project and phase. Expected, read from the Java before the run:
+| Step | ordered / reserved / delivered / invoiced | from |
+|---|---|---|
+| S1 PO completed | 100 / 100 / 0 / 0 | `MOrder.reserveStock`: the line is reserved, stocked or not |
+| S2 receipt of 40 | 100 / 60 / 40 / 0 | `MInOut.completeIt`, `MMatchPO.afterSave` |
+| S3 invoice of the 40 | 100 / 60 / 40 / 40 | `MMatchPO` |
+| S4 receipt of 70 where 60 are left | refused, nothing changed | `MMatchPO.beforeSave`, `VALIDATE_MATCHING_TO_ORDERED_QTY` = Y |
+| S5 receipt of the 60 | 100 / 0 / 100 / 40 | as S2 |
+| S6 S5 reversed · S7 the invoice reversed · S8 S2 reversed | 100 / 60 / 40 / 40 · 100 / 60 / 40 / 0 · 100 / 100 / 0 / 0 | reversal |
+At every step `C_Project` and `C_ProjectPhase` `CommittedAmt`, `InvoicedAmt` are read: expected 0 throughout (`MInvoice.updateProjectInvoiceAmt` runs for sales invoices only). **Control, so that a 0 means something:** S9, a SALES invoice on the same project must move `InvoicedAmt`. Also read: stock, and `Fact_Acct` rows that carry the project.
+
+**RESULT 2027-01-01: every quantity and amount as expected, 27 of 27, control included** (`build/erp/logs_cabling/a0_run1.log`; pilot snapshot taken first).
+| Question | Answer of the real iDempiere |
+|---|---|
+| `QtyDelivered` of a service line received in part | yes: 40 of 100 received = 40, the rest stays reserved; back to 0 when the receipt is reversed. Percent complete = delivered / ordered **holds** |
+| `CommittedAmt` on project, phase, project line | **stays 0** at every step: order, receipts, invoice, reversals |
+| `InvoicedAmt` on project and line | **stays 0** for the contractor's invoice; a SALES invoice moved it 0 to 10 (the control) |
+| more received than ordered (70 where 60 are left) | **refused**, nothing kept: "Total matched delivered qty > ordered qty". More metres pulled than ordered = the order line is raised first |
+| stock | none moved |
+| the books | at RECEIPT already: Dr Product Expense, Cr Not invoiced receipts, 400, **with project and phase on the row**; reversal undoes it. So the cost of work done, by phase, stands in `Fact_Acct` before any invoice |
+
+### A0b — GENERATE PO, RUN AS THE MENU RUNS IT (owner, 2027-01-01: *"GeneratePO supposed to be run from Project Order menu. Check with legacy"*)
+**Legacy's dictionary:** `Project Management > Generate PO from Project` (AD_Menu 402, process 225) is a **menu item, not a button**: no column, field or toolbar button of any window runs it. It asks Project (must), Project Phase, Project Line, Consolidate (Y). **Ours: the same item, folder and four questions**, walked on the real page; the phase list follows the project (7 of 7).
+`scripts/bridge/cabling_genpo_menu_legacy.js` + `pilot/ws_cabling_genpo.sql`, 8 of 8:
+| Case | Legacy |
+|---|---|
+| project without a **Sales Representative** | refused: "Fill mandatory fields: Sales Representative - SalesRep_ID" |
+| project without a **Warehouse** | refused, although the login has one |
+| no price list on the project, the vendor has one | order made, at the vendor's list price (42.75), **not** the project line's planned price (10) |
+| no price list on either · no payment term on either | refused |
+| one phase chosen | that phase's lines only; a second run adds nothing |
+| the order line | carries **neither project nor phase** (the header has the project) |
+**A real fault found and fixed on our side (bim-ootb branch `cabling/set-error-cleared`):** with no price list on the project, ours refused where legacy orders. Legacy forgets a column's "mandatory" error when a value is set later (`PO.java:972`), ours kept it. Parity's SP1 had a price list on its project, so it could not see this. Refusal texts now equal legacy's. W-PROJ-PROCS 100 of 100, mutant M35.
+
+**WHAT THIS CHANGES IN THE SPEC (pieces 5 and 6; the table of A is read with these):**
+1. **"Committed cost follows from it with no new code" was wrong.** Committed = the sum of the project's completed purchase-order lines, invoiced = the sum of its vendor invoices, both read from the documents (the CAPEX lane's way), never from `C_Project`.
+2. **Money by phase cannot be read from the order lines Generate PO makes.** Two sources hold it: the project line (`C_OrderPO_ID` + phase), and `Fact_Acct` if the receipt line carries the phase. ⛔ none for the owner; the choice is made in piece 5, first with the project line.
+3. **There is no link from an order line back to its project line** beyond order + product + description. One service product for many runs = the description (run tag) is the only key: it must be unique within an order.
+4. **The project we create needs Sales Representative, Warehouse and payment term from birth,** else Generate PO makes nothing (the Hospital project in our seed has none of the first two).
+5. **The price is the contractor's list or purchasing price, never the planned price:** without one the line is priced by the vendor's list or is 0 (YELLOW).
 
 ### B — THE JOINT WALKER (measured the same day; the scripts and logs are private, `~/.cache/rvt_bridge/runs/tray_links/`)
 **Rule:** work from OPEN ENDS, not from boxes that touch (July's rule). Two ends join when they stand at one point, or face each other along one line, or their axes meet in front of both (a bend); each must be the other's best, and a tie is refused.
