@@ -1,0 +1,2 @@
+  STAYS viewer/schedule_author_ui.js:180 x1: moved in case study 1
+§DICT_SAVE_FREEZE commit=9d1070237 frozen=1 refused=0 sites_in_file=112 new_in_file=16 stays_in_file=23 wrote=common/tests/dict_save_sites.json verdict=OK

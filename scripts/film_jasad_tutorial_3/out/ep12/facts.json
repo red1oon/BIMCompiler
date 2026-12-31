@@ -1,0 +1,87 @@
+{
+ "last": [
+  [
+   "THE LESSONS IT BUILDS ON",
+   [
+    [
+     "Tutorial 05",
+     "Who calls it, and what it calls"
+    ]
+   ]
+  ],
+  [
+   "LEARNED FROM",
+   [
+    [
+     "IDE \"find symbol\"",
+     "here by what a comment says, not only by the name"
+    ],
+    [
+     "SQLite",
+     "the code kept as tables that a question reads (public domain)"
+    ]
+   ]
+  ],
+  [
+   "WHAT STANDS BEHIND IT",
+   [
+    [
+     "W-ABOUT",
+     "comments checked against the source: says_same=5/5, verdict PASS"
+    ],
+    [
+     "Filmed on",
+     "bim-ootb 9d1070237"
+    ]
+   ]
+  ],
+  [
+   "NOT CLAIMED",
+   [
+    [
+     "Code with no comment",
+     "it is found by its name only"
+    ],
+    [
+     "The first answer",
+     "may not be the one you meant: open it and read"
+    ]
+   ]
+  ],
+  [
+   "HOW IT WAS FILMED",
+   [
+    [
+     "The screen",
+     "the real VS Code and its terminal: each key and click shown is one it received; the waiting is cut; a line longer than the window is cut at its edge; the close-ups are the film's camera on the same picture"
+    ],
+    [
+     "The keys",
+     "real recorded presses by eklee, cut by qubodup, OpenGameArt, CC BY 3.0"
+    ],
+    [
+     "The voices",
+     "AI-generated (Kokoro, on this machine)"
+    ]
+   ]
+  ],
+  [
+   "WITH THANKS",
+   [
+    [
+     "BIM engineers",
+     "Adithya S (India) and Syafiee MR (Malaysia), BIM engineers, sharing valuable project work experience"
+    ]
+   ]
+  ],
+  [
+   "READ MORE",
+   [
+    [
+     "The guide",
+     "red1oon.github.io/BIMCompiler/JASADDeveloperGuide/#46-ask-first-and-who-else-answers-this"
+    ]
+   ]
+  ]
+ ]
+}
