@@ -1587,8 +1587,9 @@ Today: keep the old statement, record why one stays and run the save test are te
 **Witness W-SAVE-MOVE:** the call built from EVERY frozen row of `common/tests/dict_save_sites.json` gives back that row's statement and the call a person
 wrote for it (X of N; a row outside the three forms is counted as refused, never guessed) · red: a value written inside the SQL is refused, and no edit is made
 with no kept row. End to end = the commands run in the real VS Code by film 11's rehearsal (`§STEP` lines).
-**STATUS AA1, 2026-12-31:** built on the local branch `feat/jasad-aa1-save-move` (NOT pushed: the owner's push stop). `§SAVE_MOVE_W pass=6 fail=0` ·
-`rows=111 built=55 refused=56 same_as_the_hand_written_move=55/55`. Refused = prepared statements run in loops.
+**STATUS AA1, 2026-12-31:** ✅ built and proven, bim-ootb #4480 (issue #4479; check that it merged). `§SAVE_MOVE_W pass=6 fail=0` · `rows=111 built=55 refused=56 same_as_the_hand_written_move=55/55`
+(refused = prepared statements run in loops) · 29 of 29 witnesses that name a changed file PASS · film 11's take ran all of it in the real VS Code, 38 of 38 steps. Added on the way: a test that stops before
+its verdict says why; the message starts with the verdict. **Watch:** once in four editor runs the proof ended with no verdict line, cause not found.
 
 ## AB — THE CONDUCTOR'S DESK: every lane on one page, so that no session has to remember the project   (AB1 + AB2 ✅ built 2026-12-31 on the owner's *"yes"*; AB3, AB4 after some days of use)
 **Owner:** *"JASAD becomes a main orchestra conductor, as it has to eventually house all in a good working IDE framework … overcome the constraints of context, and disparate session promptings."*
