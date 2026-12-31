@@ -13,9 +13,19 @@
 
 ### ▶ 2026-12-31 CLOSE: START HERE
 
-**▶ ORDER (owner, at the close: *"new session can do documentation tasks after the present JASAD films are done"*):**
-1. **Finish the films** (the *Films* paragraph below): rebuild 12; make 11's quick-fix step pass, rewrite its words for the editor commands, shoot and build; then 13 to 17.
-2. **Then the documentation pass**, below.
+**▶ ORDER (owner agreed at the close, 2026-12-31). Agents are allowed on this resume** (*"You may use agents when resume JASAD after closing here"*): Sonnet, one or two at a time, the
+brief says what they may NOT run.
+1. **Films 11 and 12:** rebuild 12; make 11's quick-fix step pass, rewrite its words, shoot, build.
+2. **Beta sub-lane** (`BETA_LANE.md`, last block; "resume Beta"): one agent. The documentation pass runs inside it: both read the same logs.
+3. **Films 13 to 17.**
+
+**Also owned by this lane since that day, each a brief and an agent when needed, not work to hold in one session:**
+- **README lane** (`README_SUITE_LANE.md`).
+- **Git, CI and nightly oversight** (*"to ensure sessions are more efficient, no redundancy"*): §CI-NEXT 3, 4, 6, 7; the same witnesses run at three gates; `jobq` counts jobs, not processors.
+- **`prompts/` upkeep** (*"revise and remove redundancy, stale, while archiving long ones"*). Measured: bim-compiler 855 live files, 23 MB, 45 over 100 KB (top: `SQLiteIDEMPIERE.md` 900 KB,
+  `4D_MODEL_INTEGRITY.md` 700 KB, `SHEET_FRONT_DOOR.md`, `VOCAB_MESSAGE_CATALOG.md`); bim-ootb 131, 5 MB, 13 over 100 KB (top: `DXF2BIM_MODELLER_LANE.md` 660 KB). Move history
+  verbatim to `prompts/archive/<NAME>_<from>_to_<to>.md`, keep a short head (resume block, standing rules); cited headings stay findable; never edit a lane's file while its session
+  is live; delete nothing. `JASAD_ROADMAP.md` (450 KB) is ours: start there.
 
 **The documentation pass, from the `README`s onwards** (owner, verbatim: *"wrap up close session so that new JASAD will also check
 from README onwards that all documentation are well pruned, organised and readable. Such is done by reading each lane's logs rather than repeating what the lane has done in
