@@ -3717,7 +3717,7 @@
 <p><strong>Who this is for:</strong> the modeller exporting IFC from Revit (or ArchiCAD/Tekla) for delivery into
 this pipeline.</p>
 <p><strong>Why it exists:</strong> every number below is measured, on this fleet, from real delivered files. One
-project's export (KUL070-SWC-01, a datacentre) produced a 2.0 GB IFC that needed <strong>~19 GB of RAM</strong>
+project's export (a private data centre) produced a 2.0 GB IFC that needed <strong>~19 GB of RAM</strong>
 just to open, and failed extraction twice. Another project's model with <strong>1.85× more elements</strong>
 (LTU_AHouse, 122,667 elements) opened in <strong>1.8 GB</strong> and has been live for months. The difference was
 entirely in how they were exported. Nothing below is a preference — each rule has a measured cost.</p>
@@ -3745,21 +3745,21 @@ element. Cost on this fleet: <strong>~520 bytes per entity</strong>.</p>
 <td>1.8 GB ✅</td>
 </tr>
 <tr>
-<td>KUL CONTAINMENT</td>
+<td>data-centre containment</td>
 <td>21,009</td>
 <td>774,041</td>
 <td><strong>~37</strong></td>
 <td>0.4 GB ✅</td>
 </tr>
 <tr>
-<td>KUL EQUIPMENT</td>
+<td>data-centre equipment</td>
 <td>292</td>
 <td>26,103,308</td>
 <td><strong>~89,000</strong></td>
 <td>12.6 GB ⚠</td>
 </tr>
 <tr>
-<td>KUL OVERALL</td>
+<td>data-centre whole-model</td>
 <td>66,214</td>
 <td>37,716,099</td>
 <td><strong>~570</strong></td>
@@ -3774,7 +3774,7 @@ cannot open at all. The rest of this guide is how to stay under it.</p>
 <p>Browser-based viewers (ours, and every other IFC viewer built on WebAssembly) run in a <strong>32-bit
 address space</strong>. That is a hard ceiling of <strong>4,294,901,760 bytes</strong> — not a setting, not a licence
 tier, not something a bigger laptop fixes.</p>
-<p>Measured on KUL OVERALL.ifc (2,045 MB), 2026-07-29:</p>
+<p>Measured on the data centre's whole-model file (2,045 MB), 2026-07-29:</p>
 <table>
 <thead>
 <tr>
@@ -3812,11 +3812,11 @@ and nothing on screen says so. A reviewer can sign off on a model that is almost
    entity count ~20×; per-discipline export keeps each file's parse cost small enough that geometry
    still has room to build. They are the same fix, from two directions.</li>
 </ol>
-<p>For reference, the sibling file exported the right way — KUL CONTAINMENT.ifc, 57 MB — imports
+<p>For reference, the sibling file exported the right way — the data centre's containment file, 57 MB — imports
 <strong>21,009 of 21,009 elements, zero losses</strong>, from the identical pipeline on the identical machine.</p>
 <hr />
 <h2 id="step-1-export-solids-not-tessellation-biggest-single-win">Step 1 — Export SOLIDS, not tessellation ← biggest single win<a class="headerlink" href="#step-1-export-solids-not-tessellation-biggest-single-win" title="Permanent link">&para;</a></h2>
-<p>This is 95.6% of the problem in the KUL OVERALL file:</p>
+<p>This is 95.6% of the problem in the data-centre whole-model file:</p>
 <table>
 <thead>
 <tr>
@@ -3861,7 +3861,7 @@ parametric intent is gone forever and cannot be recovered downstream.</p>
 <ol>
 <li><strong>IFC Version:</strong> <code>IFC 2x3 Coordination View 2.0</code> <strong>or</strong> <code>IFC 4 Design Transfer View</code>.</li>
 <li>❌ <strong>Do NOT use <code>IFC 4 Reference View</code></strong> — that MVD <em>mandates</em> tessellated geometry. It is the
-     single most likely cause of a file like KUL OVERALL.</li>
+     single most likely cause of a file like the data centre's whole-model file.</li>
 <li>Tab <strong>Additional Content</strong> → leave <em>Export 2D plan view elements</em> <strong>unchecked</strong>.</li>
 <li>Tab <strong>Property Sets</strong> → see Step 2.</li>
 <li>Tab <strong>Level of Detail</strong> → <em>Level of detail for some element geometry</em> = <strong>Low</strong>.
@@ -3872,7 +3872,7 @@ parametric intent is gone forever and cannot be recovered downstream.</p>
 <li>✅ <em>Use family and type name for reference</em></li>
 <li>❌ <em>Use active view when creating geometry</em> (silently drops anything hidden in that view)</li>
 </ol>
-<p><strong>Special note on manufacturer/vendor families.</strong> KUL EQUIPMENT is 292 elements carrying 8.8 million
+<p><strong>Special note on manufacturer/vendor families.</strong> The data centre's equipment file is 292 elements carrying 8.8 million
 triangles — <strong>30,137 triangles per element</strong>, versus 18 for the containment model. That is scanned or
 CAD-imported vendor geometry (generators, chillers, switchgear) placed unmodified. It cost <strong>68
 minutes</strong> to extract 292 objects. Before placing a vendor family: check its face count, and replace
@@ -3881,7 +3881,7 @@ this model. A generator needs an accurate footprint and clearance envelope — i
 bolt threads.</p>
 <hr />
 <h2 id="step-2-turn-off-property-sets-you-are-not-contractually-delivering">Step 2 — Turn off property sets you are not contractually delivering<a class="headerlink" href="#step-2-turn-off-property-sets-you-are-not-contractually-delivering" title="Permanent link">&para;</a></h2>
-<p>Measured on KUL CONTAINMENT: <strong>19.4% of the entire file</strong> was property-set machinery —
+<p>Measured on data-centre containment: <strong>19.4% of the entire file</strong> was property-set machinery —
 <code>IFCPROPERTYSET</code> 64,974 + <code>IFCRELDEFINESBYPROPERTIES</code> 64,973 + <code>IFCPROPERTYSINGLEVALUE</code> 20,308.</p>
 <p><strong>Revit → Export IFC → Property Sets tab:</strong></p>
 <table>
@@ -3951,24 +3951,24 @@ do not ship all 400 internal Revit parameters to get the 6 that matter.</p>
 <td>53.2 MB ✅</td>
 </tr>
 <tr>
-<td>KUL070</td>
+<td>The data centre</td>
 <td>CONTAINMENT ✅, EQUIPMENT ✅, <strong>+ OVERALL ❌</strong></td>
 <td>2045 MB ❌</td>
 </tr>
 </tbody>
 </table>
-<p>KUL070 already delivered correct per-discipline files — CONTAINMENT and EQUIPMENT both extracted
+<p>The data centre already delivered correct per-discipline files — CONTAINMENT and EQUIPMENT both extracted
 clean. Then it <em>also</em> delivered OVERALL, a merged superset containing both plus everything else. That
 merged file is the only one in the entire fleet that has ever failed to open.</p>
 <p><strong>A federated model is assembled by the receiving tool, not by the sender.</strong> All parts share the
-project coordinate system, so they align automatically on import — verified on KUL: CONTAINMENT and
+project coordinate system, so they align automatically on import — verified on the data centre: CONTAINMENT and
 EQUIPMENT report site offsets of <code>(-2942.6, -14421.4)</code> and <code>(-2952.5, -14423.6)</code>, agreeing to within
 10 m, and overlay correctly with no manual registration.</p>
 <p><strong>Rule of thumb: no single IFC over ~250 MB.</strong> If a discipline exceeds that, split it again by
 level or by zone/scope box.</p>
 <hr />
 <h2 id="step-4-do-not-export-what-nobody-consumes">Step 4 — Do not export what nobody consumes<a class="headerlink" href="#step-4-do-not-export-what-nobody-consumes" title="Permanent link">&para;</a></h2>
-<p>Measured non-model payload in KUL CONTAINMENT beyond property sets: <strong>13.6%</strong> was port machinery —
+<p>Measured non-model payload in data-centre containment beyond property sets: <strong>13.6%</strong> was port machinery —
 <code>IFCDISTRIBUTIONPORT</code> 43,187 + <code>IFCRELCONNECTSPORTTOELEMENT</code> 43,187 + <code>IFCRELCONNECTSPORTS</code> 19,142.
 Ports describe logical MEP connectivity. They are legitimate data — but confirm somebody downstream
 actually reads them before shipping 105,516 entities of it.</p>
@@ -3978,7 +3978,7 @@ actually reads them before shipping 105,516 entities of it.</p>
 - <strong>Export rooms/spaces in 3D views</strong> — on only if room data is required
 - <strong>Export linked files as separate IFCs</strong> — ✅ <strong>on</strong> (this is Step 3, enforced automatically)
 - Purge unused families/types before exporting</p>
-<p>Combined effect on KUL CONTAINMENT of removing property sets + ports + classifications + groups:
+<p>Combined effect on data-centre containment of removing property sets + ports + classifications + groups:
 <strong>56.7 MB → 31.1 MB, a 45.2% reduction, with zero loss of geometry, materials or placement</strong>
 (verified: identical GUID set, identical geometry-hash set, identical transforms).</p>
 <hr />
@@ -4038,7 +4038,7 @@ healthy → Step 3, split it.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Neither recovery tool fixes tessellation.</strong> Stripping KUL OVERALL removed only 1.4% of its
+<p><strong>Neither recovery tool fixes tessellation.</strong> Stripping data-centre whole-model removed only 1.4% of its
 entities, because its bulk <em>is</em> the triangle soup. Once a model is exported tessellated, the
 parametric geometry is gone — the only fix is a re-export from Revit with <strong>Export solid models
 when possible</strong> enabled.</p>

@@ -3649,7 +3649,9 @@
 6. <strong>The documentation sweep</strong> (one agent, reads only, a row per finding; owner: <em>"Yes"</em>). Done: both <code>README</code>s checked link by link, BIMCompiler's corrected, bim-ootb's three false pointers in #4480. Left there: bim-ootb's <em>Roadmap</em>, <em>History</em>
    and <em>Links</em> sections are long and partly dated: propose a cut to him first. Then the site's menu, 90 pages, page by page. Evidence = the lanes' logs; a missing artifact = a note to its lane (<code>§DOC-ARTIFACTS</code>).
 7. <strong><code>prompts/</code> upkeep:</strong> ours is done (<code>JASAD_ROADMAP.md</code> 446 KB to 215 KB). Next the largest whose lane is quiet: <code>4D_MODEL_INTEGRITY.md</code>, <code>SHEET_FRONT_DOOR.md</code>, <code>VOCAB_MESSAGE_CATALOG.md</code>; then <code>SQLiteIDEMPIERE.md</code>.
-8. Then roadmap AB3 and AB4 (after some days with the desk) · §CI-NEXT 3, 4, 6, 7 · §J6-NEXT.</p>
+8. Then roadmap AB3 and AB4 (after some days with the desk) · §CI-NEXT 3, 4, 6, 7 · §J6-NEXT.
+9. Carried over from the list of 2026-12-30 (each a letter of <code>JASAD_ROADMAP.md</code>, its STATUS first): Y2 promises as rows, and ONE reader shape for "a named thing and its places" before a fourth table · Z1 then Z2, the ERP's writes that no SQL string
+   names (the largest hole left in "who writes table X") · a reported count of Modeller functions with a comment above · V2 rows 5, 6 and V4, then lesson 11 · small: W-MANIFEST-ROUNDTRIP C9, R4, R7b, O3, O7b, B5, N0, N1, N3, N4, M2, G2b.</p>
 <p><strong>Built today:</strong> the lane desk (AB1, AB2) · AA1 · films 11 v3 and 12 v2 · <code>youtube.py</code> (a film's YouTube text from its cut) · <code>~/Videos</code> cleaned: 6.7 GB to 6.0, everything in the Trash, nothing deleted for good.
 <strong>Waits for the owner:</strong> may <code>film_m2_work</code>, <code>p2p_work</code> and three older UAT films in <code>~/Videos</code> go to the Trash (2.2 GB)? · keep or drop <code>Bake_of_3_projects</code>, <code>HospitalNarrative</code>, <code>4D.mp4</code>?
 <strong>Not explained, watch for it:</strong> in one of four editor runs the save proof ended with no verdict line (terminal: never). Since #4480 the command prints why.
@@ -3735,72 +3737,9 @@ touched) · THE TOOLING NEVER GUESSES · MINIMALISM (nothing new reaches the bro
 without AI"</em> · <em>"JASAD = JS in AD"</em>. Its strengths, in his words: the tooling, the Developer documentation, a tutorial film series of real
 screencasts. Honest wording: it is our JavaScript described in an Application Dictionary (a dictionary + a checker + a query language), not a new
 language; it becomes a compiler the day a declaration generates the access code (roadmap ⛔ G2, his decision).</p>
-<p><strong>STATE, 2026-12-30 CLOSE (twenty-ninth session).</strong> The state block of sessions twenty to twenty-eight (every merged slice with its PR and witness line, the
-owner's answers, what was handed to other lanes) is moved verbatim to <code>prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2026-12-20_to_2026-12-30.md</code>.
-Parts A, B done; Part F (<strong>Code Facts</strong>: the VS Code add-on + the terminal command) and Part G (the <strong>Code Dictionary</strong>) built; the roadmap's letters A to L,
-O, P, R (but R4, R7b), T, V1 / V1b / V2 rows 1 to 4, X's J1 to J3, Y1 + Y3 are built. Guides: <code>docs/DeveloperGuide.md</code> (the codebase),
-<code>docs/JASADDeveloperGuide.md</code> (use the tools), <code>docs/JASADTechnicalGuide.md</code> (how they work), <code>docs/JASADQuickStart.md</code> (47 steps, each checked by W-QUICKSTART-DOC).</p>
-<p><strong>What this session did (owner: <em>"resume JASAD, as much has been done by other code work, realign while work on any pending"</em>).</strong>
-- <strong>The nine slices of 2026-12-25 are on main</strong> (bim-ootb #4445 → main <code>a8f2dd5ef</code>; issue #4444; 59 files, +3,985 / −443, two of them app files, both JSON lists): B1b a dictionary per checkout · V2 the AD in the editor · T0 <code>about</code> · T1 + T2 <code>@answers</code> ·
-  T4 names that prove nothing · R6 <code>CF_Port</code> · R5b a changed table against the code's own CREATE · R3 <code>code-facts review</code> · X's J1 to J3, the engine guard
-  (the <code>layer</code> column of <code>erp/modules.json</code>, two gating ratchets). They sat on <code>feat/jasad-s27-integration</code> since the twenty-eighth session; main had moved 93
-  commits (Y1 + Y3 among them). Two conflicts, both additive. Every line: roadmap STATUS of each letter.
-- <strong>Why two witnesses were red at the last close</strong> (and again here): W-AD-EDITOR ran on a dictionary one commit older than the tree. Completion refuses a
-  stale dictionary by design; the witness called that FAIL. It now prints INCONCLUSIVE with the cause. W-CODE-DICT-HOME was right: two readers named no tree
-  (the witness itself, and the <code>run</code> verb that came with main); both fixed.
-- <strong>Realign, measured (roadmap letter W3).</strong> The lane's gates over the 98 commits other lanes merged since 2026-12-25: contract 4 / 4 apps PASS, core purity
-  PASS, <code>broken</code> CLEAN on fields and tables, every changed app file read (111 of 111, 0 parse errors). What moved: the ERP's start-up bytes +94,570, the
-  Modeller's +55,266 (told to those lanes, not accepted here). The engine guard's first catch on its first day: <code>erp/ad_sorttab.js:30</code> (legacy's own
-  <code>ADSortTab.java:434</code>), told to the parity lane.
-- <strong>The gap for the owner's requirement of 2026-12-25</strong> (carry on the Modeller by hand): <code>about</code> found code by its NAME only, and geometry code touches no
-  table (of 1,328 functions in the Modeller lane's 39 changed files, 306 have a touch row). <strong>T0b built:</strong> a file's header and the comment above a function
-  are rows (<code>CF_Says</code>); <code>about floor hole</code> now names <code>stair_geom.js hole</code> and <code>bonsai_kernel.js stairHoles</code>, the code of bim-ootb #4441, which no name finds.
-- <strong>The rvt lane's request built (U1):</strong> every tracked <code>concepts.json</code> is read into <code>CF_Concept</code>; <code>q @concept room</code>, <code>q @concepts-of &lt;file&gt;</code>; <code>context</code> and
-  <code>impact --changed</code> name the concepts of a file.
-- <strong>Two faults found on the way, both fixed in the same merge (roadmap W3, F6):</strong> CI's "JS syntax check" read only the first file of each batch
-  (<code>node --check a.js b.js</code> reads <code>a.js</code>): it now checks each file of <code>viewer/</code> and <code>modeller/</code>, a script or an ES-module worker
-  (<code>scripts/ci/js_syntax.js</code>, W-JS-SYNTAX; 1,724 files pass) · <code>code-facts check</code> called a module worker a syntax error
-  (<code>modeller/bonsai_kernel_worker.js</code>, <code>viewer/rvt_worker.js</code>): fixed (<code>ship.js</code> <code>syntaxOf</code>). W-RATCHET is red on main for four reported numbers
-  of other lanes' app files: a row of <code>tests/known_red.json</code> now, with the values.
-- <strong>Guides realigned:</strong> the Quick Start's steps 30 to 38 were out of date (three apps, 19 saved questions, one shared dictionary); corrected, four steps
-  added (44 to 47: ask first, the business dictionary, the column hover, run + gate); the two JASAD guides carry every tool above.
-  <strong>The docs ARE published</strong> (owner 2026-12-30: <em>"yes"</em>): 2026-12-30 05:08 UTC, from master <code>919c99f56</code>, gh-pages <code>f9c6f39d8</code>; <code>§GUARD result=PASS</code>
-  live=1367 new=1367, canaries 200, both PDFs equal the checked ones. The guard first ABORTED on ONE page and its seven language copies,
-  <code>JASAD_PROMPT/index.html</code> 115,378 → 98,886 B: this file, cut short on purpose that day; published with <code>ALLOW_SHRINK=1 paths=…</code> naming the eight.
-  Fetched back: <code>/JASADQuickStart/</code> "in 47 steps" and step 44, <code>/JASADDeveloperGuide/</code> §4.6 and §5.7, <code>/JASADTechnicalGuide/</code> <code>CF_Says</code> and
-  <code>CF_Concept</code>, <code>/JASAD_ROADMAP/</code> letter W3, <code>/JASAD_PROMPT/</code> this block. <strong>One leftover:</strong> the Quick Start's menu and tab title said "43 steps"
-  (<code>mkdocs.yml</code>'s nav line; corrected on master with this line, it shows at the next publish).</p>
-<p><strong>▶ NEXT SESSION, in order</strong> (each a build spec in <code>prompts/JASAD_ROADMAP.md</code>; read that letter's STATUS first). Merges are bunched at the close.
-1. <strong>Check what the close left:</strong> bim-ootb #4445 MERGED (main <code>a8f2dd5ef</code>; all three CI jobs green on its head); BIMCompiler #2243 (the guides) MERGED, and the one that
-   carries this line. BIMCompiler #2170 (the twenty-eighth session's hand-over, never merged) is CLOSED: its text is in the archive. On the owner's machine:
-   <code>~/bim-ootb</code> fast-forwarded to <code>a8f2dd5ef</code>, its dictionary rebuilt (now in its own folder under <code>~/.cache/bim_code_facts/&lt;key&gt;/</code>), the add-on installed again
-   (he reloads the window: <em>Developer: Reload Window</em>). The session's worktrees are removed; branches <code>feat/jasad-s27-integration</code> and <code>feat/jasad-t0b-says</code> are
-   merged (the nine slice branches of 2026-12-25 too: all inside the squash). <strong>Proof of the merge:</strong> 65 witnesses of the lane each run once on the merged tree,
-   58 PASS, 3 INCONCLUSIVE by their own conditions, 4 red with a known cause each (two = the Check verb on a module worker, fixed and re-run PASS; one = the
-   walkthrough before the page was on master, PASS after; W-RATCHET = red on main, a known-red row); the logs are in the lane's session cache
-   (<code>~/.cache/jasad_s27/int/s29/</code>: <code>summary.all.txt</code>, <code>w/</code>, <code>last/</code>, <code>main/</code>).
-   <strong>Re-run on main itself, in the owner's checkout (<code>a8f2dd5ef</code>):</strong> <code>§CODE_DICT_HOME … readers_through_one_function=15/15 red=5/5 verdict=PASS</code> ·
-   <code>§ABOUT_W … says_same=5/5 says_real=1/1 … verdict=PASS</code> · <code>§CODE_DICT_CONCEPTS_W files=1 concepts=3 rows=31 … verdict=PASS</code> ·
-   <code>§JS_SYNTAX_W planted=5/5 real_files=1724 real_modules=2 real_failed=0 red=1/1 verdict=PASS</code>; and the two answers a person would ask for:
-   <code>code-facts about floor hole</code> → <code>says hole modeller/stair_geom.js</code>, <code>says stairHoles modeller/bonsai_kernel.js</code>; <code>code-facts q @concept room</code> → 14 rows.
-2. <strong>For the owner (ask once each, his words decide):</strong> (a) done: the docs are published (above) · (b) <strong>one prompt for typing</strong>
-   (the red1 shell forwards a word family to Code Facts, <code>code ad C_Order.DocStatus</code>; it changes the shell, shipped behaviour): asked 2026-12-24, not
-   answered · (c) the roadmap's ⛔ list (G1 for <code>bump.js</code>, G3 a released add-on, G4, G5, K3) · (d) the films of 2026-12-24 are PROTOTYPES, not for upload
-   until he says; <code>~/.cache/film_jasad_case</code> (306 MB) waits for his word to delete.
-3. <strong>Y2, promises as rows</strong> (<code>CF_Promise</code>), and what is left of Y1 (CI checks the <code>§IMPACT_GATE</code> line; the count of known reds as a ratchet). With T1's
-   facts, T0b's <code>says</code> and U1's concepts there are now three tables of "a named thing and its places": decide ONE reader shape before a fourth.
-4. <strong>Z, the model layer and the page</strong> (measured 2026-12-25: 977 write calls in 100 files that no SQL string names; 300 undeclared pairs): Z1, then Z2.
-   It is the largest hole left in "who writes table X" for the ERP.
-5. <strong>For the Modeller by hand:</strong> a comment above the functions that have none (30 % of the Modeller's functions have one): <code>q @says</code> shows what is said; a reported
-   ratchet on "functions with a comment above" per app is the small next step (not built: measure the noise first) · the typed-array / mesh writes are
-   still in no row (honest limit).
-6. <strong>V2 rows 5, 6 and V4</strong> (the Java link in a hover; a column named outside SQL: 262 places measured; <code>context</code> says which windows a file serves), then
-   <strong>lesson 11</strong> ("Keep the old statement, then prove old equals new": a film + its exercise, hand band = exact input only).
-7. <strong>Older, small, re-measure first:</strong> W-MANIFEST-ROUNDTRIP's claim C9 run whole reads INCONCLUSIVE (it should skip a file newer than the switch commit; as CI runs it: PASS) · R4, R7b · O3's next cuts (288) · O7b · B5, N3 · M2's findings, N1, N0, N4 · G2b's 15 saves that stay.</p>
-<p><strong>Open with other lanes (told 2026-12-30).</strong> The parity lane: the guard's ratchet names and baselines (<code>erp_engine_table_literals</code> 109,
-<code>erp_engine_table_literals_uncited</code> 109, both gating; <code>// LEGACY: &lt;Class&gt;.java:&lt;line&gt;</code> or <code>// OURS: &lt;why&gt;</code> on the line classifies it), the first catch
-above, <code>erp/create_from_statement.js</code> has no layer (a registered per-table form: the enum has no word for it), the start-up bytes · the Modeller lane: its
-start-up bytes; T0b and <code>§JASAD</code> of <code>MODELLER_MASTER.md</code> · the rvt lane: U1 is in.</p>
+<p><strong>STATE before 2026-12-31</strong> is in the archive, word for word: <code>…_state_2026-12-30_close.md</code> (session twenty-nine, what was open with other lanes included) and the two before it. Guides: <code>docs/DeveloperGuide.md</code> (the codebase),
+<code>docs/JASADDeveloperGuide.md</code> (use the tools), <code>docs/JASADTechnicalGuide.md</code> (how they work), <code>docs/JASADQuickStart.md</code> (47 steps, each checked by W-QUICKSTART-DOC).
+<strong>There is ONE list of what is next: ▶ ORDER, above.</strong> At each close START HERE is rewritten and the old one moves to the archive; nothing is stacked.</p>
 <p><strong>Standing rules.</strong>
 - <strong>THE CONDUCTOR RULE</strong> (owner, 2026-12-31: <em>"what it learns or noted is handled in further agents for each lane … they must not be present active in session lanes. If there are,
   merely update their prompts/# and notify them for advice"</em>, then <em>"Yes, and hopefully JASAD becomes a main orchestra conductor"</em>):
@@ -3812,6 +3751,11 @@ start-up bytes; T0b and <code>§JASAD</code> of <code>MODELLER_MASTER.md</code> 
   5. <strong>ONE SESSION</strong> (owner, 2026-12-31: <em>"I won't maintain more sessions only yours"</em>; the same day: <em>"I wrapped them up. Their prompt roadmaps are good enough to let them be hands free under your oversight"</em>):
      the Modeller and RVT lanes run by agents from their own resume blocks, one bounded item at a time. He opens a lane himself only to shape something by talking.
   4. Money, shipped behaviour, the laws, "Beta": written down as one question for the owner, never decided by an agent.
+  6. <strong>HANDS FREE</strong> (owner, 2026-12-31: <em>"i want to go hands free, leaving you to direct, and just observing. I only step in when direction is not right."</em>): this session picks the next work, decides arising questions,
+     says each decision in one line and goes on; it does not stop to ask. My reading, not his words: point 4 stands (money, shipped behaviour, the laws, declaring Beta), and so do the standing rules on vault releases,
+     messages to other projects, bakes and the graphics card, and pushes at the close.
+- <strong>Memory upkeep at every close</strong> (owner 2026-12-31, on the advice to stop memory rot: <em>"let's try that"</em>): <code>scripts/lanes/memory_check.py</code> must say PASS (its counts may only fall; roadmap AB5) · one note per subject, the newest word first · old notes and old hand-over blocks go to an archive unchanged ·
+  a rule broken twice becomes a tool (<code>scripts/lanes/tree.sh</code> makes a bim-compiler work folder, AB6). First pass that day: 50 notes on asking, proving, publishing and git became 4.
 - <strong>This lane oversees ALL online documentation</strong> (owner 2026-12-31: <em>"Your lane can be overseeing all online documentation as you are user and developer
   facing"</em>): review it against what is true today, correct it or name the owning prompt (the map for the Beta sheet is at the end of <code>BETA_LANE.md</code>). <strong>Done = committed locally</strong>
   (owner, same day: <em>"as long it is committed locally it is considered done"</em>); push and publish only on his word.
