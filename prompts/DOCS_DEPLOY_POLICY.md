@@ -5,7 +5,7 @@
 
 ## TL;DR for every session — code, commit, forget
 1. Do your work on your branch. **Commit normally.** You do NOT need to be a git admin.
-2. To publish docs: run **`mkdocs gh-deploy`** from **your working branch** (the full tree you're standing on).
+2. To publish docs: run **`scripts/safe_gh_deploy.sh`** from a full docs tree of `master`, `DRY_RUN=1` first. **Never bare `mkdocs gh-deploy`**: it has no guard and has wiped live pages twice. (Corrected 2026-12-31: this file still named the bare command.)
 3. That's it. Forget the rest — the guard below has your back.
 
 ## What changed and why (the landmine)
@@ -18,12 +18,12 @@ force-published a THIN site and **WIPED live pages** (migrate_status_panel.html,
 - **`master` is reconciled to the live superset** (2026-06-16, commit `21f7bbd2`) and is the truthful trunk.
 - **`docs.yml` is DISARMED**: `workflow_dispatch` only (no auto-fire on master push) + a **no-deletion guard**
   step that ABORTS the deploy if the build would remove any page currently live on `gh-pages`.
-- **Deploy docs ONLY from a full working branch** via `mkdocs gh-deploy`. Never from a partial/thin checkout.
+- **Deploy docs ONLY from a full docs tree** via `scripts/safe_gh_deploy.sh`. Never from a partial/thin checkout.
 - **Do NOT re-arm `docs.yml` auto-deploy on master push.** If you think you need it, you don't — the manual
   path + guard is the policy. (Re-arming is only safe if master is kept continuously equal to what's live.)
 - **If the guard ABORTS your deploy:** that is the safety net working. It means your branch is missing pages
   that are live. Fix: `git fetch origin master && git merge origin/master` (or rebase onto the trunk) so your
-  tree is the superset, then re-run `mkdocs gh-deploy`. **Never** work around it with `--force` from a thin tree.
+  tree is the superset, then re-run `scripts/safe_gh_deploy.sh`. **Never** work around it with `--force` from a thin tree.
 
 ## Why a worktree didn't contain the blast
 Worktrees isolate your working-dir + checked-out branch. They do NOT isolate the **deploy target**:

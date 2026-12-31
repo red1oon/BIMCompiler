@@ -1609,7 +1609,17 @@ its verdict says why; the message starts with the verdict. **Watch:** once in fo
 - **First finding:** `resume cw` reads a file that never reached master (branch only). First count of "newer on a branch" said 14; 6 were merges with main's own text; the rule now compares the file: 8.
 - **Left:** after a merge that changes `prompts/lanes.json` run `install` again · copy the public notes into the repo at a close (the trail stays open) · a live session is told by a message too.
 
-**Order:** AB1, AB2, AB3, AB4. **Does not do:** start sessions, decide for a lane, or replace `AGENT_QUEUE.md` / `INDEX.md` before their open rows have moved in.
+- **AB5 the memory check** (owner 2026-12-31: *"review your memory or context retention … Recommend changes to avoid rot"*, then *"let's try that"*). **Issue:** memory only grows; nothing says when a note is lost, contradicts or points nowhere. `scripts/lanes/memory_check.py` counts, over the session's
+  memory folder: notes · notes no index names (lost) · links to a missing file · `[[links]]` to no note · bytes loaded at every start (index + the two CLAUDE.md) · longest index line. Each number is compared with the last accepted one, kept beside the desk; it may fall, not rise. `--accept` writes lower
+  numbers only; `--accept-higher <count> "why"` is the one way up, and its reason is kept. It reads, never edits. Red control: a temporary copy with a planted lost note, dead link and longer line must FAIL. An empty folder = INCONCLUSIVE. Run at every close. Not judged by it: two notes that contradict each other (a reader's work).
+- **AB6 the work-folder maker.** **Issue:** the recipe for a sparse bim-compiler folder was a note; read, half followed, and a commit was refused (2026-12-31). `scripts/lanes/tree.sh <name> <new branch> [paths …]` makes `/tmp/wt-bc-<name>` from `origin/master` with the paths asked for, `pom.xml` and every module `pom.xml`
+  names. It refuses an existing folder or branch by name, never forces. Witness: a folder made, every module present, removed again.
+- **One note per subject:** notes on the same subject are merged into one, the newest word first, with what still holds of the older ones; the old notes move word for word to `memory/archive/`. Nothing is deleted.
+
+**STATUS AB5 + AB6, 2026-12-31:** built. `§MEMORY_W claims=7 failed=0 verdict=PASS` (five planted faults caught, an empty folder not judged) · `§TREE … modules=10 missing=0 … verdict=PASS`, a second folder of the same name REFUSED. First pass: notes 507 to 462, lost 88 to 0.
+- **Left:** run it by itself at a close (a line in the desk's page) · the CLAUDE.md split by lane (a shorter draft goes to the owner first) · AB3 for the lanes' own hand-over blocks.
+
+**Order:** AB1, AB2, AB5, AB6, AB3, AB4. **Does not do:** start sessions, decide for a lane, or replace `AGENT_QUEUE.md` / `INDEX.md` before their open rows have moved in.
 
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
 - **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new
