@@ -4932,6 +4932,7 @@ Dictionary:</p>
 hover on a column and the list's values offered while you type are the next step.</p>
 <hr />
 <h3 id="46-ask-first-and-who-else-answers-this">4.6 Ask first, and who else answers this<a class="headerlink" href="#46-ask-first-and-who-else-answers-this" title="Permanent link">&para;</a></h3>
+<p><strong>▶ Watch:</strong> <a href="https://youtu.be/taz7Ec2Jwas">JASAD tutorial 12: I don't know its name</a> (1:43)</p>
 <p><strong>Ask first.</strong> Before you compute a thing, or write what to do when it is missing, ask what the code already has about the noun:</p>
 <div class="highlight"><pre><span></span><code>node devtools/code-facts/code-facts.js about storey floor      # in VS Code: Code Facts: What do we already have about…
 node devtools/code-facts/code-facts.js about floor hole
@@ -5117,6 +5118,7 @@ and does not write it into the file.</p>
 database handle name, no SQL assembled at run time where a literal works, no classes or ES modules in app code (the plugins are the exception).
 What each number means: <a href="../JASADTechnicalGuide/#6-the-ratchets">Technical Guide §6</a>.</p>
 <h3 id="55-what-did-my-change-break">5.5 What did my change break<a class="headerlink" href="#55-what-did-my-change-break" title="Permanent link">&para;</a></h3>
+<p><strong>▶ Watch:</strong> <a href="https://youtu.be/eCv77iBdSxc">JASAD tutorial 10: what did my change break?</a> (2:18)</p>
 <blockquote>
 <p><em>Arrives with bim-ootb #4268. On an older checkout <code>code-facts help</code> does not list it.</em></p>
 </blockquote>
@@ -5234,6 +5236,7 @@ block. A missing module is <code>NOT-STARTED</code>, not a failure of the code. 
 your last commit and say so (<em>stale: run dict</em>). Build it again after you commit: <code>code-facts dict</code>.</p>
 <hr />
 <h2 id="6-saving-through-the-dictionary-a-pilot">6. Saving through the dictionary (a pilot)<a class="headerlink" href="#6-saving-through-the-dictionary-a-pilot" title="Permanent link">&para;</a></h2>
+<p><strong>▶ Watch:</strong> <a href="https://youtu.be/BY282TXJHMw">JASAD tutorial 11: keep the old, prove the new</a> (2:25)</p>
 <blockquote>
 <p><strong>State, 2026-12-22: merged.</strong> It began as a pilot on ONE table, <code>saved_sections</code> (the Viewer's saved section cards; bim-ootb pull request</p>
 <h1 id="4262-the-second-batch-4267-added-four-tables-issue_snags-cinema_path-scene_state-light_field_cache-all-five-are-the-viewers">4262). The second batch (#4267) added four tables: <code>issue_snags</code>, <code>cinema_path</code>, <code>scene_state</code>, <code>light_field_cache</code>. All five are the Viewer's.<a class="headerlink" href="#4262-the-second-batch-4267-added-four-tables-issue_snags-cinema_path-scene_state-light_field_cache-all-five-are-the-viewers" title="Permanent link">&para;</a></h1>
@@ -5331,6 +5334,31 @@ call with no row, and its FAIL line prints the command to run:</p>
 </tr>
 </tbody>
 </table>
+<p><strong>The move, inside VS Code</strong> (Command Palette, <code>Ctrl+Shift+P</code>, type "move a save"). The same scripts run underneath; each step says its own line:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Code Facts: Move a save 1: keep the old statement</em></td>
+<td>cursor on the save's line, before the edit: the statement and its values are kept (<code>FROZEN</code>)</td>
+</tr>
+<tr>
+<td><em>Code Facts: Move a save 2: write it as a dictionary save</em></td>
+<td>the <code>DictSave</code> call, written for you, as one edit you can undo. It is written only when the engine gives back the kept statement; a form it cannot prove equal (a save run in a loop, a value inside the SQL) is refused with the reason</td>
+</tr>
+<tr>
+<td><em>Code Facts: Move a save 3: prove the moved saves</em></td>
+<td>the check W-DICT-SAVE; each failure is a row in the Problems list, on its line</td>
+</tr>
+</tbody>
+</table>
+<p>On "left beside a moved one", <code>Ctrl+.</code> on that line offers <strong>Record why this save stays hand-written</strong>. After an update of the repo, install the add-on
+again (<code>node devtools/vscode/pack.js --install</code>) and reload the window.</p>
 <p><code>--new</code> is refused when the same function held a hand-written save of that table on main and no longer does: that is a move, and a move is
 proved against its old statement, never declared.</p>
 <p><strong>What the dictionary then shows.</strong> The writer is still the file that makes the call. This is the real answer on main after the first merge; the first two
