@@ -173,6 +173,7 @@ Short films show the same tools at work, one topic each. Where a film shows what
 | Tutorial 08 | [The writers contract: the safety net](https://www.youtube.com/watch?v=LFW6kDgjl44&list=PLBhFUndvc2q4) | How a second writer of a table is stopped | 1:23 | exercise [3.2](#ex-3-2); Case study 01, part 2: a check that refuses, and says why |
 | Tutorial 09 | Ask the business dictionary | From a window, a table or a column you know to the line of code behind it | 2:53 | exercise [1.10](#ex-1-10) |
 | Tutorial 10 | [What did my change break?](https://www.youtube.com/watch?v=eCv77iBdSxc&list=PLBhFUndvc2q4) | One column renamed, and every statement that still uses the old name | 2:18 | exercise [3.7](#ex-3-7); Case study 01, part 1: a wrong column name, caught |
+| Tutorial 11 | [Keep the old, prove the new](https://youtu.be/BY282TXJHMw) | One hand-written save moved, and shown to save the same, inside VS Code | 2:25 | Case study 01: the Keep and Write steps |
 | Tutorial 12 | [I don't know its name](https://youtu.be/taz7Ec2Jwas) | Finding a function by what the code says about it, inside VS Code | 1:43 |  |
 | Tutorials 01 to 08 | The complete series in one film | The eight tutorials above, joined | 7:13 |  |
 | Case study 01, part 1 | Change it | One save, moved from places to names | 3:13 | exercise [2.1](#ex-2-1) |

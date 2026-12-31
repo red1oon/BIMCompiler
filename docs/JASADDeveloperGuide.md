@@ -854,6 +854,8 @@ your last commit and say so (*stale: run dict*). Build it again after you commit
 
 ## 6. Saving through the dictionary (a pilot)
 
+**▶ Watch:** [JASAD tutorial 11: keep the old, prove the new](https://youtu.be/BY282TXJHMw) (2:25)
+
 > **State, 2026-12-22: merged.** It began as a pilot on ONE table, `saved_sections` (the Viewer's saved section cards; bim-ootb pull request
 > #4262). The second batch (#4267) added four tables: `issue_snags`, `cinema_path`, `scene_state`, `light_field_cache`. All five are the Viewer's.
 
@@ -888,6 +890,17 @@ call with no row, and its FAIL line prints the command to run:
 | You are moving an old hand-written save to `DictSave` | BEFORE the edit: `node scripts/dict_save_freeze.js <file>:<line>` | the old statement and your call save the same rows, value by value |
 | You changed a moved save on purpose (a new column, say) | `node scripts/dict_save_freeze.js --new <file>:<line> --changed` | as a new save; the old statement's row is dropped, and the reviewer sees that in the diff |
 | You deleted a save | `node scripts/dict_save_freeze.js --drop <file>` | nothing; the row is removed |
+
+**The move, inside VS Code** (Command Palette, `Ctrl+Shift+P`, type "move a save"). The same scripts run underneath; each step says its own line:
+
+| Command | What you get |
+|---|---|
+| *Code Facts: Move a save 1: keep the old statement* | cursor on the save's line, before the edit: the statement and its values are kept (`FROZEN`) |
+| *Code Facts: Move a save 2: write it as a dictionary save* | the `DictSave` call, written for you, as one edit you can undo. It is written only when the engine gives back the kept statement; a form it cannot prove equal (a save run in a loop, a value inside the SQL) is refused with the reason |
+| *Code Facts: Move a save 3: prove the moved saves* | the check W-DICT-SAVE; each failure is a row in the Problems list, on its line |
+
+On "left beside a moved one", `Ctrl+.` on that line offers **Record why this save stays hand-written**. After an update of the repo, install the add-on
+again (`node devtools/vscode/pack.js --install`) and reload the window.
 
 `--new` is refused when the same function held a hand-written save of that table on main and no longer does: that is a move, and a move is
 proved against its old statement, never declared.

@@ -1067,7 +1067,7 @@ then fails. (2) Moving one of two hand-written saves of a table in one file is r
 **STATE AT THE 2026-12-31 CLOSE** (films in `~/Videos/_drafts/`, never committed, none reviewed by the owner):
 - **12** ✅ `JASAD_Tutorial_12_I_Do_Not_Know_Its_Name_EN_2026-12-31_v2.mp4` (102.6 s, IDE first): `§FILM_CHECKS ep=12 PASS not_passed=0` (13 of 13; v1's wrong number word mended). Sent to the owner's phone view; not reviewed.
 - **12** is posted: https://youtu.be/taz7Ec2Jwas (in the course's film list and guide §4.6).
-- **11** ✅ `JASAD_Tutorial_11_Keep_The_Old_Prove_The_New_EN_2026-12-31_v3.mp4` (144.7 s, no terminal step): `§FILM_CHECKS ep=11 PASS not_passed=0`. The owner replaces his upload of v1 (youtu.be/daMIqMHYzTI, the
+- **11** ✅ `JASAD_Tutorial_11_Keep_The_Old_Prove_The_New_EN_2026-12-31_v3.mp4` (144.7 s, no terminal step): `§FILM_CHECKS ep=11 PASS not_passed=0`. Posted: https://youtu.be/BY282TXJHMw. It replaces his upload of v1 (youtu.be/daMIqMHYzTI, the
   old typed style: do not link it). It shows the three commands of roadmap AA1: public only once those are on main.
 - **What the makings taught:** one click on a Problems row leaves the keys in the panel, a double click gives them to the editor · "git open changes" picks *Open All Changes*: use the button · VS Code cuts a long
   message at its end, and the text read from the page is whole: SCREEN passed while the viewer saw "verdict=P…", so look once at each close-up of a message · `python3 youtube.py NN <film> <folder>` writes the
