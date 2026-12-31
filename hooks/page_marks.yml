@@ -5,6 +5,7 @@ SYSTEMS_INSTALLER_GUIDE.md: {since: 2026-11-03, instead: [USER_GUIDE.md, OFFLINE
 RED_PILL.md: {since: 2026-11-03, instead: [ModellerGuide.md], why: "An early design idea; its button is no longer in the Viewer."}
 BIM_Modeller_OOTB.md: {since: 2026-11-03, instead: [ModellerGuide.md, ModellerFirstSteps.md], why: "The argument for building a Modeller in the browser, written before it existed."}
 BIMERPPaper.md: {since: 2026-11-03, also: [TwoAppsOneKernel.md, MigrateComparisonPaper.md], why: "The first paper, about the Java compiler. Its idea still holds; its software has been replaced."}
+MANIFESTO.md: {since: 2026-07-03, also: [TwoAppsOneKernel.md, ArchitectureOverview.md], why: "The idea behind the project, and it still holds; its examples and tables are from the first, Java version."}
 LAST_MILE_PROBLEM.md: {since: 2026-11-03, also: [VibeProgramming.md, DeveloperGuide.md], why: "Working notes of the Java period."}
 PROJECT_CHRONOLOGY.md: {since: 2026-11-03, also: [WhatsNew.md], why: "Its counts were taken on 22 June 2026."}
 EnablingTechTimeline.md: {since: 2026-07-03, why: "A dated record of browser technology; nothing after that day is in it."}
