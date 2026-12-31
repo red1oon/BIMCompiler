@@ -138,3 +138,29 @@ browser beside a bake or GPU work · run more than one heavy job at once (`jobq`
 
 **Waits for the owner:** what "the released version" is (advised: what is live on a named date, with that commit written on the sheet; the last numbered release, 1.99.5, is
 behind the live site) · who the outside person is · the blackout drill (C4c) is his own.
+
+## 2026-12-31 §LIVE-CHECKS: which witness covers each row, and whether it can judge the released site (Beta agent, step A)
+"Takes live" = file:line in bim-ootb. `LIVE_URL=1` is new (branch `jasad/beta-live-checks`, helper `witness_kit/live.js`: says `§LIVE_VERSION`).
+Last record = `~/.cache/bim_witness/` or `logs/nightly.txt` as found before this work. Records from December; "local" = a test copy.
+
+| Row | Witness (bim-ootb) | Takes live | Last record before today | Missing |
+|---|---|---|---|---|
+| V1 | `viewer/tests/witness_beta_v1_terminal.js` (NEW) | `LIVE_URL` | none | first run |
+| V2 V3 V4 | `viewer/tests/witness_ask_cards.js` (Terminal) | `LIVE_URL` :14; adds row claims + red | PASS 30th, local | Terminal wants a GPU (its header); run in software not yet shown |
+| V5 V6 | `viewer/tests/witness_find_ask_answers.js` (Clinic) | `LIVE_URL` :172 | PASS 27th, local | V6: workbook built and parsed, the Save button is not pressed |
+| V7 | `viewer/tests/witness_beta_v7_own_ifc.js` (NEW; `witness_import_storey.js` = storeys only) | `LIVE_URL` | none for open-then-search | – |
+| M1 M2 M3 | `modeller/tests/witness_first_steps.js` steps 3-4, 7-8, 9 | already, :15 `E2E_URL` (default live) | **30th 9 PASS on the live URL**, version not recorded | M1: the count 196 is not asserted |
+| M4 | `modeller/tests/witness_s8_edit_delta.js` | already, :24 (default live) | none saved | wall with a door not in its subject (the open fault) |
+| M5 | `modeller/tests/witness_s9_modeller_project.js` | already, :225 (default live) | 27th 10 PASS, **local** (`S9_LOCAL`), no verdict line | live run |
+| M6 | `modeller/tests/witness_first_steps_mep.js` | already, :15 (default live) | none saved | lane notes: Duplex plumbing draws no runs |
+| M7 | `modeller/tests/run_all_witnesses.js` (nightly `modeller_runner`) | no: converter read from the tree, private sheet sets | 28th 138 PASS 5 FAIL | a public sheet set + a page check that takes an address |
+| E1-E7 | `erp/tests/poc_erp_first_setup_live.js` (S02; S03,05-07; S10,11,11b; S16,19,21; S22; S23,24; S26) | `LIVE_URL` :102; prints `§BETA_E<n>` | 27th INCONCLUSIVE on a branch: 24 verified, 7 gap, 5 inconclusive, 11 drift | E3: no product is created by it; E6: live run |
+| E7 also | `erp/tests/witness_backup_tenant.js` | `LIVE_URL` :36 | PASS 27th, local | documents inside the company not tried |
+| T1 | `capex/tests/witness_uat_chain.js` + `witness_uat_check.js` | chain `LIVE_URL` :74 (new); checker `UAT_CHECK_URL` :32 | nightly 28th PASS, local | private shed set; 25 min; live run |
+| T2 | none | – | none | step C |
+
+Corrections to the sheet's "Latest record" column, for the next edit of it:
+- **M1-M3:** a saved pass against the live URL exists (30 Dec). The sheet says no saved pass ran against the live site.
+- **M2:** "26th failed" is `witness_gesture_undo.js`, a node test of grouped undo, not this row's steps (those passed on the 30th).
+- **E6:** "27th a ledger check failed" is `witness_ledger_core.js`, the signed change log, not the journal or Trial Balance.
+- **E2 E3 E4:** their passing records (`witness_genesis_access`, `witness_master_save_rules`, `witness_orderpost`) read the tree's seed in node and cannot judge a live address.
