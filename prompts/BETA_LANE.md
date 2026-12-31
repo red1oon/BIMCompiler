@@ -92,3 +92,28 @@ Known faults of the draft, to mend here:
 The owner was advised, and did not object, that the gauge stays its own picture and is not laid over the check sheet: the sheet is a gate that reads
 zero until a person ticks it, the gauge shows how far each layer has come; they meet at the last step, Beta.
 Not decided: the rows of the high-level gauge, whether it shows steps or percentages, and where it is published. One detail at a time.
+
+## 2026-12-31 review of the check sheet (JASAD lane, which the owner gave the oversight of all online documentation that day)
+Owner: *"review update and advice which prompts looks into it or respectively own lane. Your lane can be overseeing all online documentation as you are user and developer facing"*.
+**Corrected in `docs/BetaCheckSheet.md`** (local branch, NOT published: push stop): nightly section and M7 / T1 to the 28 Dec run (`§ALLWITNESS PASS=138 ENV=10 FAIL=5 SKIP=4 of 157`;
+`uat_chain`, `uat_check` PASS) · C1 Modeller: lessons 1 and 2 exist · **C4c's bar**: `verdict=PASS` can be unreachable since bim-ootb #4468 (a change proved only by slow
+or known-red witnesses reads `NOT-JUDGED`), so it now says "not BLOCKED, and every NIGHTLY row run by hand". **This changes a bar: the owner may refuse it.**
+**Who looks into each part:**
+| Part | Owner prompt | Say |
+|---|---|---|
+| The sheet, the bar, supported / not supported, sign-off, T2 | this file | |
+| C1 course | Modeller: `MODELLER_COURSE.md` + `FILM_FACTORY.md` (resume Modeller). Viewer, ERP: **no owner yet** | |
+| C2 films | each app's film lane; suite guide films `README_SUITE_LANE.md` (resume readme) | |
+| C3a second IFC reader · C3b validation | `BUILDINGSMART_IFC_CERTIFICATION.md` | C3a: **no run owner** |
+| C3c spreadsheets | `XLS_LOCAL_EDITOR.md` (resume xls) | |
+| C3d against legacy, E1 to E7 | `SQLiteIDEMPIERE.md` (resume parity), `ERP_IDEMPIERE_UX_PARITY.md` | |
+| C4 code fitness | `CODE_ARCHITECTURE_DESIGN.md` (resume JASAD) | |
+| V1 to V7 | **no lane owns the Viewer's rows as a set**; `AskFirstSteps.md` is the guide | |
+| M1 to M6 | `MODELLER_MASTER.md` (resume Modeller) | |
+| M7 | bim-ootb `DXF2BIM_FOUNDATION_LANE.md` / `DXF2BIM_MODELLER_LANE.md` (resume 2D); the nightly names each failing test's file | |
+| T1 | bim-ootb `UAT_KIT.md` (resume UAT) | |
+| Nightly section | `NIGHTLY_RESUME.md` (resume nightly): update the section after each run that changes it | |
+**Found, not fixed:** (1) `docs/course/` (lessons 1 and 2) is live but only on the local branch `film/factory`: a docs publish from master would be stopped by the guard, and no
+other lane can publish until it is on master. (2) V1 and M1's element counts were not re-checked on screen. (3) The Alpha "Revit path" now has a large film link on the
+suite's README (local, unpushed): say Alpha there too, or the sheet and the README disagree.
+
