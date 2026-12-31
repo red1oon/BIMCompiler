@@ -3,7 +3,7 @@
 **Viewer, Modeller and ERP** are the main line, and the only apps being checked for **Beta**. Everything else in the suite
 (PDF, spreadsheet, CAPEX, e-Invois, readiness, HR, teams, standards, the Revit path and other tools) is **Alpha**.
 
-**Status today: none of the three is Beta yet.** 16 of the 23 tasks below pass an automatic check on the live site. None has been run on a tagged version yet, and that is what counts.
+**Status today: none of the three is Beta yet.** 17 of the 23 tasks below pass an automatic check on the live site. None has been run on a tagged version yet, and that is what counts.
 
 **What Beta means here,** as in most open-source projects: the main tasks work on a **tagged version**, the known limits are written down, there is a place to report faults, and the release is
 marked as a pre-release. People outside the project try it **during** Beta; what they find decides when it leaves Beta. Only the owner declares it.
@@ -11,7 +11,7 @@ marked as a pre-release. People outside the project try it **during** Beta; what
 ## To enter Beta
 | # | Gate | State, 31 December 2026 |
 |:--|:--|:--|
-| 1 | The 23 tasks pass, by their automatic check, on the tagged version | 16 pass on the live site; no tagged version has been checked |
+| 1 | The 23 tasks pass, by their automatic check, on the tagged version | 17 pass on the live site; no tagged version has been checked |
 | 2 | Work saved on the release before opens unchanged (T2) | passes: from 1.99.5 to the live site of 31 December, in all three apps |
 | 3 | Supported, not supported and known limits are listed for each app | not written as one list; the [ERP guide](ERPUserGuide.md) has its limits in section 12, the [Modeller guide](ModellerGuide.md) beside each tool, the Viewer none |
 | 4 | A place to report a fault, linked from each app | the [issues page](https://github.com/red1oon/bim-ootb/issues); links inside the apps not checked |
@@ -28,7 +28,7 @@ marked as a pre-release. People outside the project try it **during** Beta; what
 | 11 | No open fault that loses work or shows a wrong figure | – |
 
 ## The 23 tasks
-**Do** the task, **confirm** you see what is stated. The last column is what the automatic check found on the **live site on 31 December 2026** (commit `b8f90f923`). *Partly* says what the check does not cover.
+**Do** the task, **confirm** you see what is stated. The last column is what the automatic check found on the **live site on 31 December 2026** (commit `b8f90f923`; M6 the same day at `07135a8ff`). *Partly* says what the check does not cover.
 
 ### Viewer ([first steps](AskFirstSteps.md))
 | # | Do | Confirm | Live site |
@@ -49,7 +49,7 @@ marked as a pre-release. People outside the project try it **during** Beta; what
 | M3 | Save | `Saved`, with a version number | **pass** |
 | M4 | Stretch a wall and hover it | the change in material cost | **pass**, partly: on a wall without a door |
 | M5 | Generate a Project Order | an order number and amount; it opens in the ERP | not judged: nine of ten steps pass; the amount shown by the Viewer could not be compared |
-| M6 | Walk plumbing on Duplex | the fixtures appear, and the screen says why no pipe is drawn: a house whose file holds no pipes gets none invented | the fixtures appear (18); the live site does not say why yet. It does in the next version |
+| M6 | Walk plumbing on Duplex | the fixtures appear, and the screen says why no pipe is drawn: a house whose file holds no pipes gets none invented | **pass**: 18 fixtures, *no runs drawn*, undone and redone in one step each (commit `07135a8ff`) |
 | M7 | Convert 2D drawings | a model from the sheets | no live check. 28 December, test copy: 138 of 157 tests passed, 5 failed, 14 could not run or were skipped |
 
 ### ERP ([first setup](ERP_FirstSetup.md))
