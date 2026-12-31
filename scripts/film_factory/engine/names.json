@@ -1,0 +1,18 @@
+{
+ "what": "The one table of names a lesson may use, and where each stands on the page. A renamed button is mended here, once. Read by engine/run.js.",
+ "buttons": {
+  "Change this house": "#first-step [data-go=house]",
+  "Start from an empty page": "#first-step [data-go=empty]",
+  "File": "#bar [data-head=file]", "Build": "#bar [data-head=build]", "Change": "#bar [data-head=change]", "View": "#bar [data-head=view]", "Fill": "#bar [data-head=fill]", "Share": "#bar [data-head=share]",
+  "Drag Item": "#b-itemdrag", "Palette": "#b-palette", "Delete": "#b-del", "Move": "#b-move", "Wall": "#b-wall", "Save": "#b-save", "Open": "#b-open", "Fit": "#b-fit", "Help": "#m-help",
+  "the red and blue pill": "#m-pill",
+  "Window": "#rl [data-id=\"architecture/build/window\"]", "Door": "#rl [data-id=\"architecture/build/door\"]",
+  "Wall menu": "#rl [data-drop=\"Build/Wall\"]", "Wall Architectural": "#rl-menu [data-id=\"architecture/build/wall/wall-architectural\"]",
+  "Component": "#rl [data-drop=\"Build/Component\"]", "Place a Component": "#rl-menu [data-id=\"architecture/build/component/place-a-component\"]",
+  "Keep it on this computer": "#keep-line [data-keep]",
+  "Close": "#keep-card [data-close]"
+ },
+ "places": { "the whole page": null, "the card": "#first-step", "the tools": "#bar", "the tabs": "#rl", "the keep card": "#keep-card", "the palette": "#palette-panel", "the parts list": "#bonsai-outliner", "the project browser": "#bonsai-outliner", "the component menu": "#rl-menu", "the wall menu": "#rl-menu", "the wall boxes": "#dim-row", "level": "#dim-level", "thickness": "#dim-wall-t", "height": "#dim-wall-h" },
+ "names_with_digits": ["Level 1", "Level 2", "3D"],
+ "refused_words": ["not yet", "cannot", "can't", "missing", "coming soon", "later version", "revit"]
+}

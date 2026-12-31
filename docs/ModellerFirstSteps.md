@@ -48,6 +48,7 @@ at the bottom-left says `selected feature #…`. Exactly one thing is selected.
 ### Step 6 — Click the Move button
 
 Click **Change** (the pencil) at the right edge, then the **four arrows** (**Move**). Three coloured arrows and a yellow ring appear on the wall.
+(With the ribbon on: the click on the wall has already opened the **Modify | Walls** tab; click **Move** there.)
 The **red arrow** moves it sideways (X).
 
 ![The Move handles on the selected wall: red X arrow, green, blue, and the yellow ring](img/modeller/first-steps-step6-move-gizmo.png)
@@ -60,6 +61,9 @@ so it can differ slightly from how far you dragged. (You may also see `ORANGE` �
 note, not an error.)
 
 ![After the drag: the wall has moved along the red arrow](img/modeller/first-steps-step7-moved.png)
+
+> **Or by two clicks:** with Move on, click a start point beside the arrows, then click the end point. For an exact distance, click the start,
+> point the way with the mouse, type the distance (`1.25`) and press **Enter**.
 
 ### Step 8 — Undo it
 
@@ -94,7 +98,10 @@ the numbers are what the app itself reported. This is the material cost and labo
 
 ### 2.1 — Stretch the wall
 
-With the wall selected click **Move**, then drag the small **cube** at the end of the gizmo along the wall's own
+The wall's sizes stand in boxes at the bottom left as soon as it is selected: **Length** and **Height**, in metres. Click a box, type the new size
+(`4.2`, `4.2 m` or `4200 mm`) and press **Enter**. The wall takes that length; a door in it keeps its place and its size.
+
+By eye instead: with the wall selected click **Move**, then drag the small **cube** at the end of the gizmo along the wall's own
 length. The wall grows. (In the test the wall went from 10.586 m² to 13.233 m² of face area.) Press **Esc** to leave the tool.
 
 ### 2.2 — Hover the wall

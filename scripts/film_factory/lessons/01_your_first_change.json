@@ -1,0 +1,23 @@
+{ "unit": 1, "slug": "your-first-change", "title": "Your first change", "sub": "open a house, move its front door, take it back, keep it",
+  "tip": "Open Change, take Drag Item, and pull a door or a window along its wall. Its hole goes with it. Ctrl+Z takes it back.",
+  "outcome": "You can open the Modeller, change something in a real house, take the change back, and keep the program on your computer.",
+  "numbers": { "one": "plain" },
+  "address": "red1oon.github.io/bim-ootb/modeller", "open": "/modeller/",
+  "parts": { "the front door": "146596" },
+  "cover": ["M: This address is all you need. No sign-up."],
+  "steps": [
+    { "say": ["F: It opened a house! Is that a picture?", "M: It is a real building. Every wall and every door is in there, ready to be changed."], "check": { "is": "shows", "place": "the card" }, "book": "Open the address. A house stands on the screen, with a card beside it.", "see": "The card says: A real house, ready to change" },
+    { "near": "the card", "say": ["F: Then let me change something."], "do": "click", "on": "Change this house", "check": { "is": "gone", "place": "the card" }, "book": "Click **Change this house**.", "see": "The card goes; the house is yours to change" },
+    { "near": "the whole page", "do": "look", "at": "the front door", "from": [13, -7, 6], "aim": [0, 1.5, 0.8], "move": 2, "say": ["F: This front door. I want it a little further along the wall."], "book": "Turn the house by dragging, and scroll to come closer, until you see its front door." },
+    { "near": "the tools", "say": ["M: Open Change, and take Drag Item."], "do": "click", "on": "Drag Item", "check": { "is": "says", "text": "drag item" }, "book": "In the tools on the right, open **Change** and click **Drag Item**.", "see": "The line at the bottom says: drag item" },
+    { "near": "the front door", "say": ["M: Now pull the door."], "do": "pull", "part": "the front door", "by": [0, 1.8, 0], "move": 1.8, "check": [{ "is": "moved", "part": "the front door", "by": [0, 1.8, 0] }, { "is": "hole", "part": "the front door", "by": [0, 1.8, 0], "across": 0, "at": "new" }], "book": "Press on the door, pull it along the wall, and let go.", "see": "The door stands in its new place, and its hole went with it" },
+    { "say": ["F: The hole went with it!", "M: And the wall closed where the door used to be."] },
+    { "near": "the whole page", "say": ["F: What if I change my mind?", "M: Control Z takes it back."], "do": "key", "press": "Control+z", "check": [{ "is": "back", "part": "the front door" }, { "is": "hole", "part": "the front door", "by": [0, 1.8, 0], "across": 0, "at": "old" }], "book": "Press **Ctrl+Z**.", "see": "The door is back where it was" },
+    { "near": "Keep it on this computer", "say": ["F: Can I have this at home, with no network?"], "do": "click", "on": "Keep it on this computer", "check": { "is": "shows", "place": "the keep card" }, "book": "Click the line **Keep it on this computer**. It appears after your first change.", "see": "A card with three ways, the simplest first" },
+    { "near": "the keep card", "say": ["M: Keep it on this computer. One click, and the whole program stays with you."] },
+    { "do": "click", "on": "Close", "check": { "is": "gone", "place": "the keep card" }, "book": "Choose one, or close the card and go on.", "rest": 0.2 },
+    { "near": "the whole page", "say": ["F: And my door?", "M: Control Y brings it again."], "do": "key", "press": "Control+y", "check": { "is": "moved", "part": "the front door", "by": [0, 1.8, 0] }, "book": "Press **Ctrl+Y**.", "see": "The door is in its new place again" },
+    { "say": ["F: Some of us like our tools in tabs, across the top."], "do": "click", "on": "the red and blue pill", "check": { "is": "shows", "place": "the tabs" }, "rest": 1.2, "book": "Click the red and blue pill, bottom right.", "see": "The same tools stand in tabs across the top" },
+    { "say": ["M: The same tools. Press the pill again, and you are back."], "do": "click", "on": "the red and blue pill", "check": { "is": "gone", "place": "the tabs" }, "book": "Click it again.", "see": "The round tools are back" },
+    { "near": "the whole page", "do": "look", "at": "the house", "from": [24, -22, 17], "move": 2.4, "say": ["F: I opened a house, and I moved its front door. What shall I change next?"] }
+  ] }
