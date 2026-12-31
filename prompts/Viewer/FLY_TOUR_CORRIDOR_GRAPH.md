@@ -2634,14 +2634,14 @@ thus L should extend to cover scene"* … *"Thus such without room info it can j
 **Read this as a decision, not a question: the ARCH package is NOT coming and is NOT the blocker.
 Stop gating anything on it.** L must do something useful on a pure-MEP model.
 
-### The model, measured (KUL070-…-OVERALL_complete.db, 87,333 elements, 311 MB)
+### The model, measured (DC-…-OVERALL_complete.db, 87,333 elements, 311 MB)
 `doors=0` · `stairs=0` · `IfcSpace=0` · `rel_contained_in_space=0` · `walls=8` · `slabs=1` ·
 `storeys=25` · `buildingCentres=1` · renders fine: **85,947 elements, 2,464 instanced groups**.
 
 ### ⚠ FINDING THAT CHANGES THE DIAGNOSIS — do NOT start by "fixing buildTour returns null"
 `_buildTourInner` pushes **PART 1 orbit and PART 2 approach UNCONDITIONALLY** (`actions.push({type:
 'orbit'…})` then `({type:'moveTo'…,name:'Entrance'})`), and the only early `return null`s are
-`if (!firstDoor && !bldgCtr)` and the empty-`storeys` guard. **KUL070 has `bldgCtr` and 25 storeys, so
+`if (!firstDoor && !bldgCtr)` and the empty-`storeys` guard. **The data centre has `bldgCtr` and 25 storeys, so
 `buildTour()` should already return ≥2 actions and `_startFlyTour` should already call `A._scrubShow()`.**
 Waypoint collection (PART 3) is what yields nothing — rooms-or-doors only, both zero — so `pathLen=0`
 and no interior flyPath. That degrades the tour; it should NOT suppress it.
@@ -2683,7 +2683,7 @@ emerge from the voids between trays/ducts/racks instead of from walls. The machi
 
 ⚠ **But it is starved on this model too, for a reason nobody has hit before:**
 `build_storey_walkable_raster.js` derives its extent from `WHERE m.ifc_class LIKE 'IfcSlab%'` — and
-**KUL070 has 1 slab.** So MOF-2 needs a second extent source (overall element bbox per storey) and an
+**The data centre has 1 slab.** So MOF-2 needs a second extent source (overall element bbox per storey) and an
 occupancy source (element bboxes as obstacles) before the existing raster is usable here. That is a
 real change to a shipped script — **spec it, measure it, do NOT bolt it on inside the tour.**
 
@@ -2693,12 +2693,12 @@ tray's AABB is far larger than the tray. Measure the walkable fraction per store
 out near zero, MOF-2 is dead on AABBs and would need real mesh occupancy.
 
 ### §MOF-3 Witness — W-FREE-FLY
-- On KUL070: `§FREE_FLY_MODE` fires, `buildTour()` returns ≥1 action, `§SCRUB_PREPARE` appears, and
+- On the data centre: `§FREE_FLY_MODE` fires, `buildTour()` returns ≥1 action, `§SCRUB_PREPARE` appears, and
   the camera position **actually changes over time** — assert a numeric position/tilt time series
   against the intended path, per the project's FUNDAMENTAL LAW. **No screenshots, not even as a
   supplement.**
 - **Regression, non-negotiable:** Clinic (118 spaces, 254 doors) and Duplex (5 spaces, 14 doors) must
   take the UNCHANGED room-graph path — `§FREE_FLY_MODE` must NOT fire, and their action counts and
   route must be byte-identical to `origin/main`. Free fly is a fallback, never a replacement.
-- Time-to-first-motion on KUL070 before vs after, in ms. If suspect 1 or 2 above is the real cause,
+- Time-to-first-motion on the data centre before vs after, in ms. If suspect 1 or 2 above is the real cause,
   this is the number that proves it fixed.

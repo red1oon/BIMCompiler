@@ -1,6 +1,6 @@
 # ⚠ DO NOT REMOVE
 **Scope:** ONE benchmark question — are the existing IFC-open code paths fit to open 3 very large
-private-project IFC files (KUL070-SWC-01, `~/bim-ootb/IFC/KUL/`), and what would break. **CLOSED
+private-project IFC files (a private data centre, `~/bim-ootb/IFC/KUL/`), and what would break. **CLOSED
 2026-07-30** — see the status block below. Read the log after every run if this lane is ever
 resumed.
 
@@ -19,7 +19,7 @@ resumed.
   root-caused, then recovered by an 8-way per-region split (`split_ifc_by_discipline.py`) run to
   true fixpoint, proven **lossless** (100% GUID recovery, vertex-identical on every comparable
   element).
-- **Complete merged DB built and shipped**: `KUL070-...-OVERALL_complete.db`, 311MB, **87,333
+- **Complete merged DB built and shipped**: `DC-...-OVERALL_complete.db`, 311MB, **87,333
   elements, zero orphans**, all 66,214 viewer-class GUIDs present. Merge pitfalls found and fixed
   in-session (`id` collision on `OR IGNORE`, `datum_plane` id collisions, `elements_rtree` needing
   a rebuild not a copy) — the last of these (§KUL013) was a self-introduced defect in the merge

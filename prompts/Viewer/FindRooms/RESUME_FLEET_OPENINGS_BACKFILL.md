@@ -38,7 +38,7 @@ All findings/status/proof go into THIS file as dated sections. Work-to-zero: eve
 
 Re-extract these 8 (in `~/bim-ootb/buildings/`): `Clinic`, `Duplex`, `HHS_Office_Federated`,
 `Hospital`, `Hospital_3`, `JKR`, `Terminal`, `TermRooms` (`*_extracted.db`).
-**DO NOT touch** `LTU_AHouse_extracted.db` (already correct) or anything KUL070.
+**DO NOT touch** `LTU_AHouse_extracted.db` (already correct) or anything of the data centre.
 
 Source IFCs seen locally: `bim-compiler/internal/UNMERGED/` (Clinic, Hospital, HHS, Duplex
 per-discipline sets), `bim-compiler/reference/residential/`, `~/Downloads/` (`Hospital 2.0.ifc`,

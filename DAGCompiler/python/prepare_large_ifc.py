@@ -3,7 +3,7 @@
 prepare_large_ifc.py — ONE entry point that makes an oversized IFC processable.
 
 WHY THIS EXISTS (read before changing it — two levers were already tried and one was given up):
-  The naive route — feed the whole file to extractIFCtoDB.py — was tried on KUL070 OVERALL.ifc
+  The naive route — feed the whole file to extractIFCtoDB.py — was tried on the data centre's OVERALL.ifc
   (2045 MB) and ABANDONED: systemd-oomd killed it at 44,000/66,214 elements and took the whole
   terminal with it (IFC_LARGE_PRIVATE_STRESS_TEST.md §CRASH). The browser route hits a harder wall:
   the wasm32 address space caps at 4,294,901,760 bytes and OVERALL.ifc spends ~3.4 GB of it on PARSE

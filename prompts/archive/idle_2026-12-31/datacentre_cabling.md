@@ -1,4 +1,4 @@
-# Datacentre Cabling — cable tray / containment pathing (KUL070)
+# Datacentre Cabling — cable tray / containment pathing (the data centre)
 
 ```
 # ⚠ DO NOT REMOVE
@@ -19,7 +19,7 @@ pathing we can learn from"** — reuse the room-graph / A* substrate that alread
 Every number below came from the real files on this machine, not from a run report.
 
 **1. `CONTAINMENT.ifc` IS the cable tray model.** Not an inference — the product names say so.
-`~/bim-ootb/IFC/KUL/KUL070-SWC-01-XX-3D-E-0001 - CONTAINMENT.ifc`, 56.7 MB, 774,041 STEP entities:
+`~/bim-ootb/IFC/KUL/DC-model - CONTAINMENT.ifc`, 56.7 MB, 774,041 STEP entities:
 
 | | |
 |---|---|
@@ -566,7 +566,7 @@ report (T5's 3,891 number). Ship that before anything clever.**
 prioritisation, and the user has not asked for an implementation. What it authorises is treating the
 substrate work (T1/T2/T3) as justified rather than speculative. Fill % in particular needs data that
 **does not exist in any file we hold** — there is no cable schedule (§THREE_WAY lists it as unknown),
-so #3 cannot be built from KUL070 alone no matter how confirmed the need is. **Ask what he has for
+so #3 cannot be built from the data centre alone no matter how confirmed the need is. **Ask what he has for
 cables before promising anything on fill.**
 
 ### The one thing still worth asking him
@@ -612,7 +612,7 @@ rules DB.
 `rule_joint_piece` for ELEC containment from CONTAINMENT.ifc's authored port graph, then replay those
 patterns to route. The survey already measured the rows that would be written: real joints are
 **97.8% `Segment|Fitting` at p50 gap 0.49 mm** (§AUTHORED_VS_DERIVED). That is a `rule_routing` row
-waiting to exist, with `n_measured=19142` and provenance `measured:KUL070/authored-ports`.
+waiting to exist, with `n_measured=19142` and provenance `measured:the data centre/authored-ports`.
 
 So he hand-built the tray once; we extract HIS pattern and replay it. Nothing invented — his geometry,
 his gaps, his fitting choices. **This makes T1 (persist the ports) a hard prerequisite for #2, not just
@@ -622,7 +622,7 @@ for #1.** Without ports there is no pattern to mine.
 1. **T1 persist ports** + **T2 stop stripping them** — now the prerequisite for the engineer's OWN
    priority, not a nice-to-have.
 2. **Mine ELEC-containment rules** from the authored graph into `rule_routing`/`rule_joint_piece`
-   (new: `measured:KUL070/authored-ports`). This is the RosettaStone pattern applied to a discipline
+   (new: `measured:the data centre/authored-ports`). This is the RosettaStone pattern applied to a discipline
    it has never covered.
 3. **T5 dead-end / island report** — still ship this first if anything ships early. 3,891 dead ends and
    1,486 components are defects he is currently finding by eye, and it needs no routing engine at all.
@@ -680,7 +680,7 @@ pulled; a #2 route that refuses gaps can never route anything.
 #2's free-space graph is **the same problem** as `FLY_TOUR_CORRIDOR_GRAPH.md` §MEP_ONLY_FREE_FLY /
 §MOF-2 ("regard spaces as arbitrary corridors"), and it hits the same measured wall recorded there:
 `common/storey_raster.js` + `scripts/build_storey_walkable_raster.js` exist, but the builder takes its
-extent from `ifc_class LIKE 'IfcSlab%'` and **KUL070 has 1 slab**; and AABB-as-obstacle over-blocks
+extent from `ifc_class LIKE 'IfcSlab%'` and **the data centre has 1 slab**; and AABB-as-obstacle over-blocks
 badly because a tray's AABB dwarfs the tray. **Measure walkable fraction per storey BEFORE committing
 to AABB occupancy — one measurement decides both lanes.** If it comes out near zero, both need real
 mesh occupancy, not boxes.
@@ -743,7 +743,7 @@ Endpoints are **equipment/panel names, not GUIDs**: `HVSS`, `MV-A`, `MV-B`, `RMU
 **To path a cable we must first resolve those names to elements.** Candidate source: `EQUIPMENT.ifc`
 (292 elements — the panels/transformers). **Unverified — nobody has checked whether its element names
 match this vocabulary.** That is the next cheap measurement, and it gates everything downstream of it.
-Note the rooms are also unresolvable today: KUL070 has `IfcSpace=0`, so `Location` has nothing to bind
+Note the rooms are also unresolvable today: the data centre has `IfcSpace=0`, so `Location` has nothing to bind
 to either.
 
 ### Data hygiene — the LV sheet needs cleaning before use
@@ -843,7 +843,7 @@ numbers means the table works for every project, and KUL-specific diameters — 
 send them — become an OVERRIDE layer on top, not a replacement.
 
 ## §SLD — Single/One-Line Diagrams landed, and they close the NAMING gap (2026-07-30)
-`~/Downloads/KUL070-SWC-SD-E-TRN-1312.3.zip` (17.8 MB) → extracted to `~/bim-ootb/IFC/KUL/SLD/`
+`~/Downloads/DC-drawings.zip` (17.8 MB) → extracted to `~/bim-ootb/IFC/KUL/SLD/`
 (private, under `origin/main`'s `.gitignore IFC/KUL/*`). 9 drawings, DWG + plotted PDF, `.bak` removed:
 
 `E-7000` MV SINGLE LINE · `E-7001` POWER ONE LINE HOUSE LINE UP · `E-7002` CATCHERS ·

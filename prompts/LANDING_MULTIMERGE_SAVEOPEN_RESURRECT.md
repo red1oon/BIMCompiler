@@ -168,11 +168,11 @@ verified. Do NOT widen into version/variant switching (§SM-5).
 **All file:line below re-verified against `origin/main` on 2026-07-30. Trust them; don't re-derive.**
 
 ### The driving use case (real, from the user, not hypothetical)
-KUL070 is delivered as multiple IFCs and **the ARCH/building-envelope package arrives later, separately.**
+The data centre is delivered as multiple IFCs and **the ARCH/building-envelope package arrives later, separately.**
 Today the user must re-drop every file together to see them as one building; opening the ARCH addition
 into the loaded MEP model **replaces** it. That is the whole point of this work.
 
-Concrete proof of why it matters, measured 2026-07-30 on `KUL070-...-OVERALL_complete.db`:
+Concrete proof of why it matters, measured 2026-07-30 on `DC-...-OVERALL_complete.db`:
 `doors=0  stairs=0  IfcSpace=0  walls=8  slabs=1` → `buildTour()` returns 0 actions → **Fly Tour (L)
 never starts and the timeline scrubber never appears** (`tour.js:364` `A._scrubShow()` is only reached
 from `_startFlyTour`). `ensureRooms` cannot rescue it — `navigate_find.js:1080` compiles rooms from
@@ -219,7 +219,7 @@ Open A, then Open→Merge B:
 - element total = A + B minus shared GUIDs (`INSERT OR IGNORE`, already proven)
 - **no page navigation** — same `§HIST_SESSION` id before and after (today's reload mints a new one)
 - both buildings non-zero in one `§CONTRACT_CHECK`
-- **the real one for this use case:** merge the ARCH package into KUL070-OVERALL and assert
+- **the real one for this use case:** merge the ARCH package into DC-OVERALL and assert
   `doors>0 AND IfcSpace>0` in the merged scene, then that `buildTour()` returns ≥1 action and
   `§SCRUB_PREPARE` appears on L. That is the user-visible payoff; a centres count alone doesn't prove it.
 
@@ -228,7 +228,7 @@ Open A, then Open→Merge B:
   code deriving a URL from it fails: witnessed `Fetch API cannot load import://…/patches/v0.sql —
   URL scheme "import" is not supported` → `§PATCH_APPLY_FAIL`. Harmless for the patch (opened files
   have no curated patch) but **do not build the merge on any DB_URL-derived fetch.**
-- **Memory is the real ceiling, and it is per-DB not per-wasm.** KUL070's DB alone is 311 MB resident
+- **Memory is the real ceiling, and it is per-DB not per-wasm.** The data centre's DB alone is 311 MB resident
   in sql.js. Two of these in one tab is ~620 MB before geometry. City-mode DBs are far smaller.
   **Measure before promising N-way merge** — and note `§QUOTA available=11816MB used=1576MB` is
   IndexedDB, not heap.
@@ -241,7 +241,7 @@ Open A, then Open→Merge B:
 - **Precache: bump `sw.js CACHE_VERSION` + the file's own `?v=`, then reload TWICE**, or the edit is
   invisible and looks like a code failure. Currently `v884`. See
   `IFC_LARGE_PRIVATE_STRESS_TEST.md §KUL008_CACHE`.
-- **Envelope-dependent UI will change behaviour once ARCH merges in.** KUL070's envelope is 9 of
+- **Envelope-dependent UI will change behaviour once ARCH merges in.** The data centre's envelope is 9 of
   87,333 (0.01%), so `§BBOX_GHOST_ALL` currently fires for Alt+Z. After an ARCH merge it won't — that
   is correct, not a regression. Don't "fix" it.
 
@@ -261,7 +261,7 @@ Branch `lane/scene-merge` off `origin/main@41510da`, worktree `/tmp/wt-scene-mer
    `Clinic_Architectural_IFC2x3 / _Electrical_ / _HVAC_ / _Plumbing_ / _Structural_` (2586 / 2118 /
    3704 / 6585 / 1078 = 16,114 elements). So the witness's literal "`buildingCentres` has 2 keys"
    cannot hold for Clinic: merging Clinic into Duplex gives **1 → 6**. Same proof, different number.
-   It is also the *exact* KUL070 shape (per-discipline packages arriving as separate names).
+   It is also the *exact* data-centre shape (per-discipline packages arriving as separate names).
 3. **Column sets differ between real DBs.** `Duplex.component_geometries` has a `normals` column;
    `Clinic.component_geometries` does **not**. A naive `INSERT INTO … SELECT *` therefore throws.
    The merge must intersect the destination's column list with the source's.
@@ -384,7 +384,7 @@ No screenshots anywhere — every claim is a `§` value or a number read out of 
    Guarding `_openDbBytes` itself covers both.
 4. **`Clinic_extracted.db` is FIVE buildings, not one** (`Clinic_{Architectural,Electrical,HVAC,
    Plumbing,Structural}_IFC2x3`), so §SM-4's literal "2 keys" reads 1→6 with this fixture. It is also
-   the exact KUL070 shape, which is why the sequential N-building drain (§SM-7.1 step 7) was needed
+   the exact data-centre shape, which is why the sequential N-building drain (§SM-7.1 step 7) was needed
    at all — `streamBuilding()` handles ONE name.
 5. **`A.modelOffset` must never be recomputed on merge** — A's meshes are already placed against it.
    The rebase is DB-side (`UPDATE element_transforms`), never a viewer-side offset change.
@@ -398,12 +398,12 @@ No screenshots anywhere — every claim is a `§` value or a number read out of 
    path with `sqlite3` inside a served tree.
 
 ### Still open / deliberately NOT done
-- **§SM-4's KUL070 payoff assertion is UNPROVEN** — merging the ARCH package into `KUL070-OVERALL`
+- **§SM-4's data-centre payoff assertion is UNPROVEN** — merging the ARCH package into `DC-OVERALL`
   and asserting `doors>0 AND IfcSpace>0` → `buildTour()` ≥1 action → `§SCRUB_PREPARE` on L was not
-  run: the ARCH package is not on this machine (`KUL070-…-OVERALL_complete.db` has `0 doors /
+  run: the ARCH package is not on this machine (`DC-…-OVERALL_complete.db` has `0 doors /
   0 IfcSpace` and there is no separate ARCH DB/IFC to merge into it). The mechanism it depends on is
-  proven above on Clinic+Duplex; the KUL070-specific payoff needs the ARCH file. **⛔ ONE QUESTION:
-  where is the KUL070 ARCH/envelope package?**
+  proven above on Clinic+Duplex; the data-centre-specific payoff needs the ARCH file. **⛔ ONE QUESTION:
+  where is the data-centre ARCH/envelope package?**
 - **§SM-5 memory is still unmeasured** for two 300MB-class DBs in one tab. Nothing here promises
   N-way merge at that size; the merge streams rows one at a time and closes the source DB immediately
   rather than materialising a second full table in JS, which is the cheap half of the problem only.

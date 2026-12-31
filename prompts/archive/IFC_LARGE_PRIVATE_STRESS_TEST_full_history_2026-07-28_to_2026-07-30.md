@@ -3,7 +3,7 @@
 Archived verbatim 2026-08-13, per the established closed-lane trim pattern (same as
 `prompts/archive/CINEMA_PATH_EDITOR_full_history_2026-07-26_to_2026-08-03.md` /
 `prompts/archive/PHOTOREAL_STILL_RENDER_full_history_2026-07-15_to_2026-08-11.md`). This lane
-(the KUL070 2GB-private-IFC stress test) is fully closed — see the short status block left in
+(the data-centre 2GB-private-IFC stress test) is fully closed — see the short status block left in
 `prompts/IFC_LARGE_PRIVATE_STRESS_TEST.md` for the summary and PR references. Nothing below is
 edited from the original — this is the removed content, verbatim, for reference.
 
@@ -12,7 +12,7 @@ edited from the original — this is the removed content, verbatim, for referenc
 # ⚠ DO NOT REMOVE
 **Scope:** ONE benchmark question — are the existing IFC-open code paths (Modeller's
 `str_walker_outliner.js#_openIfcFile` and Viewer's `import.js#importIFC`) fit to open 3 very large
-private-project IFC files (KUL070-SWC-01, staged at `~/bim-ootb/IFC/KUL/`), and what would break.
+private-project IFC files (a private data centre, staged at `~/bim-ootb/IFC/KUL/`), and what would break.
 **Not in scope:** no extraction, no actual open/import run, no code changes to the import pipeline.
 This is a static code-read against the files' sizes/names — PRIME RULE (EXTRACT OR COMPILE ONLY)
 means don't invent an outcome; report what the code as-written would do, and flag what's unverified
@@ -26,9 +26,9 @@ Copied from `~/Downloads/` to `~/bim-ootb/IFC/KUL/` (gitignored — see below, n
 
 | file | size | name hints |
 |---|---|---|
-| `KUL070-SWC-01-XX-3D-E-0001 - CONTAINMENT.ifc` | 57 MB | cable/duct containment — non-ARC |
-| `KUL070-SWC-01-XX-3D-E-0001 - EQUIPMENT.ifc` | 1.4 GB | plant/equipment — mostly non-ARC |
-| `KUL070-SWC-01-XX-3D-E-0001-OVERALL.ifc` | 2.0 GB | likely the full multi-discipline model |
+| `DC-model - CONTAINMENT.ifc` | 57 MB | cable/duct containment — non-ARC |
+| `DC-model - EQUIPMENT.ifc` | 1.4 GB | plant/equipment — mostly non-ARC |
+| `DC-model-OVERALL.ifc` | 2.0 GB | likely the full multi-discipline model |
 
 For scale: the IFC/ folder's own convention (`IFC/README.md`) tops out at 49 MB
 (`Ifc2x3_SampleCastle.ifc`, and even that needed a real ARC-extraction pass before it could be a
@@ -115,7 +115,7 @@ mature native library, not wasm32-memory-bound) and does real SHA256 `geometry_h
 (`geometry_hash(vertices_blob, faces_blob)`, confirmed reading the script directly). That's the
 same tool/pattern that produced LTU's working 122,667-element, 104,340-unique-geometry split DB.
 
-**This reframes the whole benchmark:** routing KUL070 through `tools/extract.py` (offline,
+**This reframes the whole benchmark:** routing the data centre through `tools/extract.py` (offline,
 server/CLI-side, once) — the same way LTU was built — sidesteps every browser-side risk in §RISK
 FINDINGS entirely, and would produce the REAL content-hash-deduped unique-mesh count (not the
 6,524 floor-estimate above) for a true KUL vs LTU comparison. The live-browser wasm import
@@ -456,7 +456,7 @@ A large building is *supposed* to get the **bbox wireframe ghost** (`§BBOX_SHEL
 | Clinic | 16,114 | 1,587 | (under 25k) |
 | JKR | 8,985 | 1,087 | (under 25k) |
 
-KUL070 is a pure MEP/plant datacentre model — `IfcBuildingElementProxy`=26,078,
+The data centre is a pure MEP/plant datacentre model — `IfcBuildingElementProxy`=26,078,
 `IfcFlowFitting`=7,249, `IfcMechanicalFastener`=6,689, `IfcFlowSegment`=3,984. No walls, no slabs,
 no roof. So `[MG] §BBOX_GHOST_EMPTY rows=44000` fires, `_shell` stays false, and it falls through
 to `§XRAY_DIM opacity=0.2`. **It is the first resident that is large AND envelope-less** — that
@@ -591,7 +591,7 @@ GUID instead of doubling to 42,018; and the importer emitted a SPLIT meta/geo pa
 rather than one blob, staying under the ~1 GB IndexedDB structured-clone ceiling that §RISK FINDINGS
 scored 8.
 
-**Saved DB** — `~/bim-ootb/IFC/KUL/KUL070-SWC-01-XX-3D-E-0001.db`, 484.7 MB, `pragma
+**Saved DB** — `~/bim-ootb/IFC/KUL/DC-model.db`, 484.7 MB, `pragma
 integrity_check: ok`, `elements_meta.building` present (so NOT subject to §KUL001), `project_metadata`
 carries `georef_offset=(0,-14420,0)`. Reopens directly, no patch, no re-import.
 
@@ -688,7 +688,7 @@ layers and must not be conflated.
    151 geometries = 14% of that model; 12 in OVERALL_partial).
 3. **✅ DONE (2026-07-30) — read §KUL011 + §KUL012.** Split run to true fixpoint (`--max-rounds 18`;
    the DEFAULT 12 is TOO LOW and its WARNING is real), all 8 parts extracted `7 PASS / 0 FAIL`, and
-   merged into **`~/bim-ootb/IFC/KUL/KUL070-SWC-01-XX-3D-E-0001-OVERALL_complete.db` — 311 MB, 87,333 elements, zero
+   merged into **`~/bim-ootb/IFC/KUL/DC-model-OVERALL_complete.db` — 311 MB, 87,333 elements, zero
    orphans.** Beat the estimate: 87,333 rows (not 66,214 — the extractor walks 81 product types vs
    the viewer's 68) and all 66,214 viewer-class GUIDs present, MISSING=0. **From 3,955 to 87,333.**
 4. **✅ DONE (2026-07-30) — spec lives in `prompts/LANDING_MULTIMERGE_SAVEOPEN_RESURRECT.md`
@@ -756,7 +756,7 @@ in 25,029 → Alt+Z's bbox state drew 9 boxes = visually nothing.
 Do NOT widen `_isEnvelope` itself — for models that HAVE an envelope the filter is the point
 (shell = far context); widening globally would take LTU from 28,569 to 122,667 boxes.
 ```
-KUL070_merged   9 → 25,033   *** FALLBACK FIRES ***
+DC_merged   9 → 25,033   *** FALLBACK FIRES ***
 Terminal    34,446   LTU 28,569   Hospital 4,518   JKR 1,087    all unchanged
 ```
 Margin: KUL 0.04%, nearest real case Hospital 7.1%. Live confirmation from the user's own console:
@@ -923,7 +923,7 @@ because those elements never reached the bbox code — the wasm heap died at ele
 ## §KUL011 — the 8-way split WORKS: 66,214 / 66,214 elements, zero skips, proven lossless
 Witness **W-KUL-SPLIT-COMPLETE** (2026-07-30). Closes §NEXT_SESSION item 3's "never run to completion".
 Logs: `/tmp/kul_split16/split.log`, `scratchpad/log_dump12.log`, `log_dump18.log`,
-`scratchpad/dump18_KUL070_OVERALL_P*.csv`.
+`scratchpad/dump18_DC_OVERALL_P*.csv`.
 
 ### Result
 `split_ifc_by_discipline.py --parts 8` on OVERALL.ifc, then the §KUL009 probe on every part:
@@ -980,7 +980,7 @@ the whole file never had.
 **Practical consequence, and it needs no new code:** the 8 parts can be dropped into the Viewer in ONE
 multi-file drop. `import.js:267` `importMultiIFC` already parses files sequentially in a fresh Worker
 each (`:391`), pins one shared `§GEOREF_SESSION` frame from the first, and dedups by GUID on insert.
-That path yields the complete 66,214-element KUL070 today.
+That path yields the complete 66,214-element data centre today.
 
 **Note for the `.apply` fix (§KUL010):** the parts' largest mesh is **1,182,257 verts** — far above
 anything the truncated whole-file import ever reached (187,134) and **18.6× the 63,608 Chrome-Worker
@@ -989,17 +989,17 @@ would `§GEOM_SKIP` every one of those. The two fixes are complementary and both
 
 ## §KUL012 — ✅ the complete OVERALL DB EXISTS: 87,333 elements, 311 MB, zero orphans
 Witness **W-KUL-DB-MERGE** (2026-07-30). Closes §NEXT_SESSION item 3 outright.
-Logs `/tmp/kul_db/extract_all.log` + `KUL070_OVERALL_P0*.log`; merge script `/tmp/kul_db/merge_parts.py`.
+Logs `/tmp/kul_db/extract_all.log` + `DC_OVERALL_P0*.log`; merge script `/tmp/kul_db/merge_parts.py`.
 
 **Artifacts (local only, `.gitignore`d — never git/LFS, per the DB rule):**
-- `~/bim-ootb/IFC/KUL/KUL070-SWC-01-XX-3D-E-0001-OVERALL_complete.db` — **311 MB, the whole building in one DB**
-- `~/bim-ootb/IFC/KUL/parts/KUL070-SWC-01-XX-3D-E-0001-OVERALL_P0{0..7}.db` — the 8 per-part DBs, 492 MB total
+- `~/bim-ootb/IFC/KUL/DC-model-OVERALL_complete.db` — **311 MB, the whole building in one DB**
+- `~/bim-ootb/IFC/KUL/parts/DC-model-OVERALL_P0{0..7}.db` — the 8 per-part DBs, 492 MB total
 
 ### Extraction: 8/8 clean
 Each fixpoint part through `extractIFCtoDB.py` under `systemd-run -p MemoryMax=12G`, sequentially,
 ~5-16 min each (67 min total, 25-55 elem/s):
 ```
-§PROOF KUL070_OVERALL_P00..P07   elements=14,178-14,191   failed=0   void_consumed=0   bbox_fallback=0
+§PROOF DC_OVERALL_P00..P07   elements=14,178-14,191   failed=0   void_consumed=0   bbox_fallback=0
 §PROOF RESULT: 7 PASS, 0 FAIL     ×8      FAIL_RATE 0/14,1xx (0.00%)   ×8
 ```
 ⚠ **Do NOT pass `--library`** — it expects a pre-migrated `component_library.db` and dies with
@@ -1078,7 +1078,7 @@ geometry. `element_transforms.bbox_x/y/z` is only the EXTENT (`maxK-minK`; verif
 | DB | rows | median ‖center − AABB centre‖ | within 10 mm |
 |---|---|---|---|
 | `KUL_CONTAINMENT_extracted.db` | 21,009 | **11.31 m** | 3.6% |
-| `KUL070-…-OVERALL_P00.db` | 14,183 | 0.11 m | 23.9% |
+| `DC-…-OVERALL_P00.db` | 14,183 | 0.11 m | 23.9% |
 | `KUL_EQUIPMENT_extracted.db` | 292 | 1.14 m | 0.0% |
 
 Cable-ladder placements sit metres from their geometry. **This is fleet-wide behaviour of the
