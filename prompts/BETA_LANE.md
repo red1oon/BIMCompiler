@@ -271,3 +271,12 @@ Code: bim-ootb local branch `jasad/beta-easy` (from main); logs `~/.cache/jasad_
 **Change, in the check only** (`modeller/tests/witness_s9_modeller_project.js`, P4): the Modeller's page is frozen (`Page.setWebLifecycleState` frozen) while the Viewer is judged, and active again before anything is read from it. A person's browser does the same to a page left behind.
 **Proof:** `§P4-STAGE` lines go past "sent" to "keys" and P4 to P10 are judged; a line `§P4-FROZEN` says the freeze took (frames counted in the Modeller's page while frozen: 0). No count = the step proves nothing.
 
+### Fourth sitting, 2026-12-31 night, live site at fd903af19 (bim-ootb #4482, #4483)
+| Row | Verdict | Evidence |
+|---|---|---|
+| E1 to E7 | **PASS**, 37 of 37 steps | `~/.cache/jasad_beta/e3n_live.log`. **E3 is closed:** S12b, the same Search Key a second time is refused (`sameKeyAgain={persist:false`), S26 322 of 322 changes back |
+| §SAVE-THEN-LEAVE | **PASS** live | `sl2_live.log`: asked=1, lost without a word 0 |
+| AI connector's download | **PASS** live, 8 of 8 | `mcp3_live.log` (the run needs NODE_PATH: without it D2 says "puppeteer not found") |
+| M5 | INCONCLUSIVE, further than ever | `m5n_live.log`: P1 to P5 PASS, P4 for the first time (the Viewer sees the same order, lines=+0, the same amount). Then the Modeller's own part ran out of time with the Viewer's page still open: the second half freezes that page (branch `jasad/beta-m5-second`) |
+**So 19 of 23.** Not proven: that the freeze is what cured P4. The Modeller's page drew 0 frames BEFORE it was frozen (it stood behind another window), and the machine was quieter than in the runs that hung.
+
