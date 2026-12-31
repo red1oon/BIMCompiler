@@ -184,7 +184,7 @@ Witness: **W-LIB-1** downloaded bytes sha256 == catalog sha256 (INCONCLUSIVE if 
 
 ## 4. Engine decision (one, not a menu)
 One shared core: web-ifc parse → entity graph in memory → closure-select → STEP re-write. U1/U2/U3/U4/U5 are all "select/transform a subgraph, re-emit STEP". Build the closure-select + STEP writer ONCE (U2 first); everything else is a mapping layer on top. Writer reuses `ifc_export_worker.js` STEP helpers (GUID encoding L22) instead of a second writer.
-Memory: log verts/heap per PERF BUDGET; large files (KUL070 2 GB case) stream-parse — cap and say so.
+Memory: log verts/heap per PERF BUDGET; large files (the data centre 2 GB case) stream-parse — cap and say so.
 
 ## 5. Build order
 U2 (engine + extract) → U1 (upgrade) → U1.2 (infer) → U3 → U6 → U5 → U4 → U7 → U8. Each: witness claim written first, headless run on `bim-ootb/IFC/Duplex_ARC.ifc` + `SampleHouse_ARC.ifc` (IFC2x3 samples — confirm schema header first), log read, then next.

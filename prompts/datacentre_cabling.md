@@ -1,4 +1,59 @@
-# Datacentre Cabling — cable tray / containment pathing (KUL070)
+# ⚠ DO NOT REMOVE — SCOPE: data-centre cabling, from the engineer's cable list to worksheets, and from trays in the model to routes and lengths. The project's files are PRIVATE: counts only here, no names, no lists. Read the log after every run. Honour this block until every part is ✅ or ⛔.
+
+## ▶ START HERE — SPEC of 2026-12-31 (nothing below is built; the study of July follows it unchanged)
+**Owner, 2026-12-31, verbatim:** *"The DC project will want ie a 4D/5D schedule that can assign resources with individual worksheets"* · *"Datacenter cabling can be spec'd first. The worksheets can be along C_Order (isSoTrx='N') 'purchase' work order to contractor, under a Project Order so as to be consistent."*
+**So:** A = worksheets (this needs no tray and no route) · B = the joint walker · C = lay a conduit or tray · D = lengths against the engineer's own. Order A, B, C, D. Laws that bind: AD-LAYER (no window code) · TWIN (what legacy does) · JOB = REQUEST · NL (the app asks).
+
+### A — WORKSHEETS
+**Issue.** The engineer keeps some 328 runs (22 medium voltage, 306 low voltage) in a workbook: per run its ends, cable, length, and the steps containment, cutting, pulling, termination, testing with their dates and "Done". Nobody can say from it who does what this week, what it costs, or where it stands in the model.
+**The shape, all of it legacy's own tables:**
+| Thing | Record | Why this one |
+|---|---|---|
+| the job as a whole | `C_Project`, the Project Order | as every BIM project here |
+| a step (containment, cutting, pulling, termination, testing) | `C_ProjectPhase` | order, dates, planned and committed money add up by phase already |
+| one run in one step | `C_ProjectLine`: service product of the step, planned quantity (metres for pulling and cutting, pieces for termination and testing), description = the run's tag and ends | carries `C_OrderPO_ID`: a line once ordered is not ordered again (`ProjectGenPO.java`, "Line was ordered previously") |
+| **the worksheet** | **`C_Order`, `IsSOTrx='N'`, `C_Project_ID` set, `C_BPartner_ID` = the contractor**; one line a run | the owner's word; committed cost follows from it with no new code |
+| who and when within it | `R_Request` on the order (`C_Order_ID`, `C_Project_ID`; its line by `AD_Table_ID` + `Record_ID`): status, dates, the person, evidence | JOB = REQUEST: the order holds the business truth, the Request the work truth |
+| done | receipt (`M_InOut`, vendor) against the order line: `QtyDelivered` | percent complete = delivered / ordered, not a typed figure |
+| what it really cost | the contractor's invoice, matched | 5D: planned · committed · invoiced, as today |
+**How it is made:** "Generate PO from Project" (`org.compiere.process.ProjectGenPO`, ported: `erp/processes/ProjectGenPO.js`), run for a phase. One order per contractor, because legacy groups by the product's vendor (`M_Product_PO`).
+**Limits of that process, read from its source, not to be bent:** the contractor comes from the product, so two contractors for one step need two service products · it sets no phase or task on the order line (both columns exist, both hidden in the Purchase Order window) · no price in the list or on the product = an order line at 0: shown YELLOW, never filled in.
+**Three kinds of purchase order will then stand on one project:** material, Variation Order (`viewer/vo_fold.js`, told by its Description today) and worksheet. They are told apart by the document type (a "Work Order" type on base type POO: data, not code), never by a text.
+**From the workbook:** a reader that asks (which sheet, which column is what; it offers its guess, the person says yes) and writes nothing before a yes. Rows are double-spaced, some "ends" are stray numbers: such a row is listed as refused, with its reason. "Done" with no date stays without a date. The same list read again adds only what is new (key = run tag + step).
+**The paper and the phone:** the day sheet = the lines of one worksheet for one day, printed (light-tier `/pdf`, `/xls`), and the same as a mission file (`viewer/mission_processor.js` takes a project's Requests today: built, WO-25 / 26). A mission task needs a place: a run whose ends are not found in the model goes on paper only and says so (about 4 in 10 runs had both ends named in July's study).
+**4D / 5D:** a phase's dates and its lines' dates give the bars; the crews by trade stay as they are. Colour in the model comes after B, when a run has a route.
+| Step | Proof (witness, real data where private, a made-up list of 12 runs in public) |
+|---|---|
+| A0 | **Oracle first, on the real iDempiere:** a service line ordered, received in part, invoiced: what do `QtyDelivered`, `CommittedAmt`, `InvoicedAmt` become? The spec follows the answer, not the other way round |
+| A1 | the list read: runs, steps, refused rows add up to the workbook's rows; nothing written before yes; read twice = 0 added |
+| A2 | Project Order with its phases and lines: sums by phase = the list's own sums; then Generate PO: one order a contractor, a second run adds 0; legacy given the same project makes the same orders |
+| A3 | the day sheet: every line of the day once, none of another day; sheet = order lines, by value |
+| A4 | a receipt of part of a line: percent complete, bar and money change, and go back when it is reversed |
+**Found while reading, to use:** `C_OrderLine.S_ResourceAssignment_ID` and the Resource window (a named person or crew with a calendar) exist in legacy. Not used in A: the contractor is the resource. It is the way if the owner wants OUR own people on a calendar.
+
+### B — THE JOINT WALKER (measured the same day; the scripts and logs are private, `~/.cache/rvt_bridge/runs/tray_links/`)
+**Rule:** work from OPEN ENDS, not from boxes that touch (July's rule). Two ends join when they stand at one point, or face each other along one line, or their axes meet in front of both (a bend); each must be the other's best, and a tie is refused.
+| Test | Result |
+|---|---|
+| ends of the 19,142 known joints face each other along the end's own axis | 99.8 % |
+| 1,500 real parts taken out, reach 1 m: put back | 97 %; 99 % of what is proposed is right |
+| on the 4,903 ends that are really open | 396 joints, 330 of them at the very same point; pieces 1,944 to 1,577, largest 2,134 to 3,441 of 21,008 parts |
+**Not solved by it:** some 4,100 ends stay open. Next: an end that runs into the SIDE of a tray (a branch); then the July gate again (runs that can be followed, 8 of 119).
+**Law:** an inferred joint is a proposal, YELLOW, with its rule and distance; a cable length that uses one says so. Never bridge further to make the number look better.
+**In a `.rvt`:** our reader already states what a conduit or tray joins (a public Revit 2025 sample: 415 of 530 conduits, 58 joints to panels).
+
+### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
+Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
+**Before it:** the owner's July condition, room paths clean first: check that the straighter router (1.04 / 1.22 times the straight line) is the one that is live.
+
+### D — LENGTHS
+Route + slack (5 %, a figure the person changes, always shown apart). Judge: the engineer's own 324 lengths, run by run.
+
+**Open, none blocks A0 and A1:** the Revit original and the plant model (chillers, pumps, air units: about half of the ends point there) may come from the BIM engineer · contractor names and rates: from the project, never made up.
+
+---
+
+# Datacentre Cabling — cable tray / containment pathing (the data centre)
 
 ```
 # ⚠ DO NOT REMOVE
@@ -19,7 +74,7 @@ pathing we can learn from"** — reuse the room-graph / A* substrate that alread
 Every number below came from the real files on this machine, not from a run report.
 
 **1. `CONTAINMENT.ifc` IS the cable tray model.** Not an inference — the product names say so.
-`~/bim-ootb/IFC/KUL/KUL070-SWC-01-XX-3D-E-0001 - CONTAINMENT.ifc`, 56.7 MB, 774,041 STEP entities:
+`~/bim-ootb/IFC/KUL/DC-model - CONTAINMENT.ifc`, 56.7 MB, 774,041 STEP entities:
 
 | | |
 |---|---|
@@ -566,7 +621,7 @@ report (T5's 3,891 number). Ship that before anything clever.**
 prioritisation, and the user has not asked for an implementation. What it authorises is treating the
 substrate work (T1/T2/T3) as justified rather than speculative. Fill % in particular needs data that
 **does not exist in any file we hold** — there is no cable schedule (§THREE_WAY lists it as unknown),
-so #3 cannot be built from KUL070 alone no matter how confirmed the need is. **Ask what he has for
+so #3 cannot be built from the data centre alone no matter how confirmed the need is. **Ask what he has for
 cables before promising anything on fill.**
 
 ### The one thing still worth asking him
@@ -612,7 +667,7 @@ rules DB.
 `rule_joint_piece` for ELEC containment from CONTAINMENT.ifc's authored port graph, then replay those
 patterns to route. The survey already measured the rows that would be written: real joints are
 **97.8% `Segment|Fitting` at p50 gap 0.49 mm** (§AUTHORED_VS_DERIVED). That is a `rule_routing` row
-waiting to exist, with `n_measured=19142` and provenance `measured:KUL070/authored-ports`.
+waiting to exist, with `n_measured=19142` and provenance `measured:the data centre/authored-ports`.
 
 So he hand-built the tray once; we extract HIS pattern and replay it. Nothing invented — his geometry,
 his gaps, his fitting choices. **This makes T1 (persist the ports) a hard prerequisite for #2, not just
@@ -622,7 +677,7 @@ for #1.** Without ports there is no pattern to mine.
 1. **T1 persist ports** + **T2 stop stripping them** — now the prerequisite for the engineer's OWN
    priority, not a nice-to-have.
 2. **Mine ELEC-containment rules** from the authored graph into `rule_routing`/`rule_joint_piece`
-   (new: `measured:KUL070/authored-ports`). This is the RosettaStone pattern applied to a discipline
+   (new: `measured:the data centre/authored-ports`). This is the RosettaStone pattern applied to a discipline
    it has never covered.
 3. **T5 dead-end / island report** — still ship this first if anything ships early. 3,891 dead ends and
    1,486 components are defects he is currently finding by eye, and it needs no routing engine at all.
@@ -680,7 +735,7 @@ pulled; a #2 route that refuses gaps can never route anything.
 #2's free-space graph is **the same problem** as `FLY_TOUR_CORRIDOR_GRAPH.md` §MEP_ONLY_FREE_FLY /
 §MOF-2 ("regard spaces as arbitrary corridors"), and it hits the same measured wall recorded there:
 `common/storey_raster.js` + `scripts/build_storey_walkable_raster.js` exist, but the builder takes its
-extent from `ifc_class LIKE 'IfcSlab%'` and **KUL070 has 1 slab**; and AABB-as-obstacle over-blocks
+extent from `ifc_class LIKE 'IfcSlab%'` and **the data centre has 1 slab**; and AABB-as-obstacle over-blocks
 badly because a tray's AABB dwarfs the tray. **Measure walkable fraction per storey BEFORE committing
 to AABB occupancy — one measurement decides both lanes.** If it comes out near zero, both need real
 mesh occupancy, not boxes.
@@ -743,7 +798,7 @@ Endpoints are **equipment/panel names, not GUIDs**: `HVSS`, `MV-A`, `MV-B`, `RMU
 **To path a cable we must first resolve those names to elements.** Candidate source: `EQUIPMENT.ifc`
 (292 elements — the panels/transformers). **Unverified — nobody has checked whether its element names
 match this vocabulary.** That is the next cheap measurement, and it gates everything downstream of it.
-Note the rooms are also unresolvable today: KUL070 has `IfcSpace=0`, so `Location` has nothing to bind
+Note the rooms are also unresolvable today: the data centre has `IfcSpace=0`, so `Location` has nothing to bind
 to either.
 
 ### Data hygiene — the LV sheet needs cleaning before use
@@ -843,7 +898,7 @@ numbers means the table works for every project, and KUL-specific diameters — 
 send them — become an OVERRIDE layer on top, not a replacement.
 
 ## §SLD — Single/One-Line Diagrams landed, and they close the NAMING gap (2026-07-30)
-`~/Downloads/KUL070-SWC-SD-E-TRN-1312.3.zip` (17.8 MB) → extracted to `~/bim-ootb/IFC/KUL/SLD/`
+`~/Downloads/DC-drawings.zip` (17.8 MB) → extracted to `~/bim-ootb/IFC/KUL/SLD/`
 (private, under `origin/main`'s `.gitignore IFC/KUL/*`). 9 drawings, DWG + plotted PDF, `.bak` removed:
 
 `E-7000` MV SINGLE LINE · `E-7001` POWER ONE LINE HOUSE LINE UP · `E-7002` CATCHERS ·

@@ -579,7 +579,7 @@ FHWA RSA guidelines · Autodesk Civil 3D 2023/2024 IFC export help.
 Civil 3D "10 km limit" — not confirmed; documented issue is float precision at large coordinates, practice is
 4–5 km sections. **Ours:** coordinates fine to ~100 km (centres double; verts per-element-relative; float32 after
 rebase: ±5 km → 0.49 mm, ±50 km → 3.9 mm). **Memory binds:** JELAPANG geometry 423.9 MB / 14.77 M verts / 5094
-geometries; wasm32 4 GB ceiling (measured on KUL070). Estimate ~212 MB/km → ~8–9 km per browser import —
+geometries; wasm32 4 GB ceiling (measured on the data centre). Estimate ~212 MB/km → ~8–9 km per browser import —
 **estimate, not measured.** Ways past: offline extractor, per-section DBs, decimation.
 
 ### §G Where we can beat the field

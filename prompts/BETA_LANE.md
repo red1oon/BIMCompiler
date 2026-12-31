@@ -266,3 +266,17 @@ Code: bim-ootb local branch `jasad/beta-easy` (from main); logs `~/.cache/jasad_
 | Check 3, spreadsheets | **PASS**, one workbook | `viewer/tests/beta_second_sheet.py`: LibreOffice, 7,760 cells, 1,015 numbers, 0 different |
 **So 18 of 23.** Left: M5 on a quiet machine · E3 once §SAVE-THEN-LEAVE is live · V1 (only when loading or drawing changes) · M7, T1 (private sets) · check 1 on a file with services · check 3 on an ERP sheet.
 
+### M5, the hang at the first press of › ERP: spec (2026-12-31, evening)
+**Issue:** three heavy pages share one capped browser; the Viewer's press waits behind the Modeller's page, which goes on drawing although nobody looks at it (`m5f_live.log`: "parts chosen" at 161 s, then no answer).
+**Change, in the check only** (`modeller/tests/witness_s9_modeller_project.js`, P4): the Modeller's page is frozen (`Page.setWebLifecycleState` frozen) while the Viewer is judged, and active again before anything is read from it. A person's browser does the same to a page left behind.
+**Proof:** `§P4-STAGE` lines go past "sent" to "keys" and P4 to P10 are judged; a line `§P4-FROZEN` says the freeze took (frames counted in the Modeller's page while frozen: 0). No count = the step proves nothing.
+
+### Fourth sitting, 2026-12-31 night, live site at fd903af19 (bim-ootb #4482, #4483)
+| Row | Verdict | Evidence |
+|---|---|---|
+| E1 to E7 | **PASS**, 37 of 37 steps | `~/.cache/jasad_beta/e3n_live.log`. **E3 is closed:** S12b, the same Search Key a second time is refused (`sameKeyAgain={persist:false`), S26 322 of 322 changes back |
+| §SAVE-THEN-LEAVE | **PASS** live | `sl2_live.log`: asked=1, lost without a word 0 |
+| AI connector's download | **PASS** live, 8 of 8 | `mcp3_live.log` (the run needs NODE_PATH: without it D2 says "puppeteer not found") |
+| M5 | INCONCLUSIVE, further than ever | `m5n_live.log`: P1 to P5 PASS, P4 for the first time (the Viewer sees the same order, lines=+0, the same amount). Then the Modeller's own part ran out of time with the Viewer's page still open: the second half freezes that page (branch `jasad/beta-m5-second`) |
+**So 19 of 23.** Not proven: that the freeze is what cured P4. The Modeller's page drew 0 frames BEFORE it was frozen (it stood behind another window), and the machine was quieter than in the runs that hung.
+
