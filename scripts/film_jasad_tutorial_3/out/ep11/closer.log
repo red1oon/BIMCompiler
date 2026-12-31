@@ -1,10 +1,10 @@
 §JOBQ waiting for 1 of 4 slots (jobq --status shows who holds them)
-§JOBQ run slots=1/4 waited=28s
+§JOBQ run slots=1/4 waited=51s
 §END_COLLAGE tiles=16 last_reach_px=9 hole_radius_px=230 PASS
 §END_POINTER tip_to_centre_px=0.0 icon_radius_px=37 PASS
 §END_DONE frames=501 secs=20.90 ffmpeg_exit=0
 §JOBQ waiting for 1 of 4 slots (jobq --status shows who holds them)
-§JOBQ run slots=1/4 waited=5s
+§JOBQ run slots=1/4 waited=3s
 §TENSION levels_db=['-15.6', '-12.4', '-9.9', '-6.6'] climbs=True hush_db=-41.0 hit_db=-4.0 pulses=23 peak=0.84
 §TENSION_BASS under_120hz_share=0.950 under_250hz_share=0.989
 §TENSION_VERDICT PASS mux_exit=0

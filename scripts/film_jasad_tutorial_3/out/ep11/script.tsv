@@ -1,23 +1,23 @@
 beat	line	spoken	means
 cover	0	F: I want to change how a line saves a record. How do I know it still saves the same thing?	
-line	0	M: This line renames a phase of the schedule, and saves it.	UPDATE tasks = a column of a record
+line	0	M: This line renames a phase of the schedule, and saves it.	UPDATE tasks = change one record of the table tasks
 line	1	F: In iDempiere I set the column on the record, and save.	
 line	2	M: Here the SQL was written by hand: the names inside the text, and two values after it, matched by their order. We move it to a save that goes by column name.	[name, tid] = two values, in the order of the two question marks
 keep	0	M: Before we touch it, we keep the old statement, as it stands.	
 keep	1	F: Like the old value in the Change Log.	
 keep	2	M: Frozen: the statement, and where each value came from.	FROZEN = written into a list that a test reads later
-write	0	F: The table, the values by column name, and which record.	
-write	1	M: And the save engine writes the SQL from those names.	{ column: value } = no place in a list to get wrong
+write	0	F: The table, the values by column name, and which record.	{ column: value } = no place in a list to get wrong
+write	1	M: The tool wrote it from the statement we kept, and only because the save engine gives that same statement back.	
 refused	0	F: And did it change anything?	
-refused	1	M: This test runs the old statement on a database and the new call on another, with the same values, and compares what is left.	
+refused	1	M: The test runs the old statement on a database and the new call on another, with the same values, and compares what is left.	
 refused	2	M: And it says no. This file has a second save of the same table, still written by hand.	left beside a moved one = half a move is refused, and the other line is named
-stays	0	M: Move it too, or write down why it stays. We move it in the case study, so we say so.	
+fix	0	M: Move it too, or write down why it stays. The editor offers to write it down.	Record why = the reason is kept beside the old statement
+stays	0	F: Now the next person can read why.	STAYS = left by hand on purpose, with the reason
 prove	0	F: Every moved save is proved the same, and ours is among them.	moved_proved = every moved save, old and new compared
-prove	1	M: Old and new leave the same rows.	verdict=PASS = the whole list holds
-diff	0	M: And the whole change in the code: a line out, a line in.	+  the new line = the old line is the one with the minus
-back	0	M: A practice copy, so we put it back.	
+prove	1	M: Old and new leave the same rows.	text_same = and the engine writes the same SQL as before
+diff	0	M: And the whole change in the code: a line out, a line in. This was a practice copy, so it goes back.	the new line = the old one is beside it, taken out
 recap	0	M: Keep the old statement.	
-recap	1	M: Write the new call by name.	
-recap	2	M: Run the test.	
+recap	1	M: Let it write the new call, by name.	
+recap	2	M: Ask for the proof.	
 recap	3	M: It proves the rows are the same. It does not prove what the screen shows.	
 trial	0	M: Still on trial. Testers are welcome.	

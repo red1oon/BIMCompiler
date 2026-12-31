@@ -1,23 +1,26 @@
-§JOBQ run slots=1/4 waited=0s
+§JOBQ waiting for 1 of 4 slots (jobq --status shows who holds them)
+§JOBQ run slots=1/4 waited=2s
 §CUT beat=cover kind=cover start=0.000 D=6.000 take_s=0.00 held_s=6.00 voice_at=0.40 voice_s=5.00
 §LOOK beat=line line=0 at=9.41 zoom=1.70 text=["UPDATE tasks SET name=? WHERE task_id=?"]
 §LOOK beat=line line=2 at=17.47 zoom=1.30 text=["[name, tid]"]
 §CUT beat=line kind=shot start=6.000 D=23.375 take_s=3.62 held_s=19.75 voice_at=9.66 voice_s=19.13
-§LOOK beat=keep line=2 at=45.38 zoom=1.60 text=["FROZEN viewer/schedule_author_ui.js:211"]
-§CUT beat=keep kind=shot start=29.375 D=20.250 take_s=9.25 held_s=11.00 voice_at=38.74 voice_s=10.29
-§LOOK beat=write line=1 at=61.95 zoom=1.60 text=["{ name: name }, { task_id: tid }"]
-§CUT beat=write kind=shot start=49.625 D=16.792 take_s=8.54 held_s=8.25 voice_at=58.28 voice_s=7.52
-§LOOK beat=refused line=2 at=87.34 zoom=1.70 text=["left beside a moved one"]
-§CUT beat=refused kind=shot start=66.417 D=27.458 take_s=10.25 held_s=17.21 voice_at=76.78 voice_s=16.50
-§CUT beat=stays kind=shot start=93.875 D=16.833 take_s=10.67 held_s=6.17 voice_at=104.66 voice_s=5.46
-§LOOK beat=prove line=0 at=120.57 zoom=2.00 text=["moved_proved=112/112"]
-§LOOK beat=prove line=1 at=124.69 zoom=2.00 text=["verdict=PASS"]
-§CUT beat=prove kind=shot start=110.708 D=16.833 take_s=10.00 held_s=6.83 voice_at=120.82 voice_s=6.13
-§LOOK beat=diff line=0 at=134.20 zoom=1.30 text=["+    DictSave.update"]
-§CUT beat=diff kind=shot start=127.542 D=10.875 take_s=6.79 held_s=4.08 voice_at=134.45 voice_s=3.36
-§CUT beat=back kind=shot start=138.417 D=17.958 take_s=15.17 held_s=2.79 voice_at=153.70 voice_s=2.07
-§CUT beat=recap kind=table start=156.375 D=11.708 take_s=0.00 held_s=11.71 voice_at=156.88 voice_s=10.61
-§CUT beat=trial kind=trial start=168.083 D=3.375 take_s=0.00 held_s=3.38 voice_at=168.48 voice_s=2.38
-§KEYS typed=646 of 646 returns=12 of 12 track_s=171.458 film_s=171.458 peak_before_scale=1.590
+§LOOK beat=keep line=2 at=38.38 zoom=1.60 text=["FROZEN viewer/schedule_author_ui.js:211"]
+§CUT beat=keep kind=shot start=29.375 D=13.250 take_s=2.42 held_s=10.83 voice_at=31.74 voice_s=10.29
+§LOOK beat=write line=0 at=45.41 zoom=1.60 text=["{ name: name }, { task_id: tid }"]
+§CUT beat=write kind=shot start=42.625 D=14.000 take_s=2.92 held_s=11.08 voice_at=45.66 voice_s=10.35
+§LOOK beat=refused line=2 at=69.66 zoom=1.70 text=["left beside a moved one"]
+§CUT beat=refused kind=shot start=56.625 D=19.583 take_s=2.67 held_s=16.92 voice_at=59.24 voice_s=16.37
+§LOOK beat=fix line=0 at=77.95 zoom=1.70 text=["Record why this save stays hand-written"]
+§CUT beat=fix kind=shot start=76.208 D=7.583 take_s=1.96 held_s=5.62 voice_at=78.20 voice_s=5.00
+§LOOK beat=stays line=0 at=87.16 zoom=1.60 text=["STAYS viewer/schedule_author_ui.js:180"]
+§CUT beat=stays kind=shot start=83.792 D=6.042 take_s=3.58 held_s=2.46 voice_at=87.41 voice_s=1.82
+§LOOK beat=prove line=0 at=91.95 zoom=2.00 text=["moved_proved=112/112"]
+§LOOK beat=prove line=1 at=96.07 zoom=1.60 text=["text_same=112/112"]
+§CUT beat=prove kind=shot start=89.833 D=9.083 take_s=2.42 held_s=6.67 voice_at=92.20 voice_s=6.13
+§LOOK beat=diff line=0 at=101.09 zoom=1.30 text=["DictSave.update(d, 'tasks'"]
+§CUT beat=diff kind=shot start=98.917 D=9.458 take_s=2.62 held_s=6.83 voice_at=101.34 voice_s=6.43
+§CUT beat=recap kind=table start=108.375 D=12.083 take_s=0.00 held_s=12.08 voice_at=108.87 voice_s=10.99
+§CUT beat=trial kind=trial start=120.458 D=3.375 take_s=0.00 held_s=3.38 voice_at=120.86 voice_s=2.38
+§KEYS typed=114 of 114 returns=7 of 7 track_s=123.833 film_s=123.833 peak_before_scale=1.466
 §KEYS_VERDICT PASS
-§COMPOSE_DONE film=171.46s frames=4115 beats=11 keys=658 clicks=2 hand_events=660 text_overflow=0
+§COMPOSE_DONE film=123.83s frames=2972 beats=11 keys=121 clicks=2 hand_events=123 text_overflow=0
