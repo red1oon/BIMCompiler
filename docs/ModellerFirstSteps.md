@@ -12,7 +12,7 @@ and the numbers quoted are what the app itself reported.
 ### Step 1 — Open the Modeller
 
 Go to **[red1oon.github.io/bim-ootb/modeller](https://red1oon.github.io/bim-ootb/modeller/)**. After a few seconds a real house, the Duplex, stands on the grid, with its parts
-listed in the **Outliner** on the left (196 building elements) and a small card beside it.
+listed in the **Outliner** on the left (215 building elements) and a small card beside it.
 
 ![The Modeller at the first visit: the Duplex on the grid and the card with three choices](img/modeller/first-steps-start.png)
 
@@ -30,7 +30,7 @@ If you have worked here before, the page opens where you left off. Then click **
 ### Step 4 — Click Fit
 
 Press **F**, or click **View** (the eye) at the right edge and **Fit** in it. The whole house is now centred in view
-(all 196 elements on screen).
+(all 215 elements on screen).
 
 ![After Fit: the whole Duplex centred on the grid](img/modeller/first-steps-step4-fit.png)
 
@@ -194,7 +194,7 @@ devices. Only **plumbing** was walked step by step for this page.*
 ### 3.1 — Open Duplex
 
 Open **Duplex** as in Part 1 step 3. It is a bare architecture model: no plumbing fixtures, no pipes yet
-(measured: 196 elements, 0 fixtures, 0 pipe runs).
+(measured: 215 elements, 0 fixtures, 0 pipe runs).
 
 ![Duplex opened bare](img/modeller/first-steps-mep1-duplex-bare.png)
 
