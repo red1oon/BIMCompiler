@@ -189,7 +189,7 @@ Approval of a Variation Order is done **on the ERP side**; the Modeller only sen
 ## Part 3 — Fill the building with services (MEP walk)
 
 *Duplex opens as a bare architectural model. A **walk** places the plumbing, ducts, cable or sprinkler
-components and draws their runs. Only **plumbing** was walked step by step for this page, on the live site.*
+devices. Only **plumbing** was walked step by step for this page.*
 
 ### 3.1 — Open Duplex
 
@@ -207,56 +207,33 @@ has a blue **▶** — its tooltip reads "Walk this discipline".
 
 ### 3.3 — Click ▶ on PLB
 
-Click the **▶** on the **PLB** row. After a few seconds the fixtures are placed and pipes are drawn between them. The
-status line reads **`PLB — 18 placed across 6/21 spaces · 22 nn-chains`**. Measured on the live site: **18 fixtures**, **22 pipe
-runs** all drawn, **22** written to the signed history, 5 bend fittings, one history step **"Walk PLB (45)"**, and the
-building itself untouched (196 elements before, 196 after). The pipes sit inside the solid building, so press **X-ray**
-(in **View** at the right edge, or the **X** key): the structure goes glass and the plumbing shows.
+Click the **▶** on the **PLB** row. After a few seconds the fixtures are placed. The status line reads
+**`PLB — 18 placed across 6/21 spaces · no runs drawn · no main: no sheet held`**: **18 fixtures**, one history step
+**"Walk PLB (18)"**, and the building itself untouched. The fixtures sit inside the solid building, so press **X-ray**
+(in **View** at the right edge, or the **X** key): the structure goes glass and they show.
 
-![The Duplex after the PLB walk and X-ray: fixtures and pipe runs inside the building](img/modeller/first-steps-mep3-walk-done.png)
+![The Duplex after the PLB walk and X-ray: the plumbing fixtures inside the building](img/modeller/first-steps-mep3-walk-done.png)
 
-### 3.4 — What the pipes are
+### 3.4 — Why there are no pipes
 
-Every pipe is a signed row that names the product it is drawn as, and its size is read from that row — never typed in:
-**25.4 mm** cold water (1 run) and **48.3 mm** waste (21 runs), all 22 rows citing a real product. *(You cannot click a pipe to
-select it yet: it sits inside the solid building and even the x-ray glass takes the click.)*
+A pipe run needs a main to run from, and the Modeller takes a main only from a file that holds it, or from a drawing.
+The Duplex sample holds no plumbing, so no pipe is drawn: it says so instead of guessing a route. There is no way yet to
+hand it a plumbing drawing in the page.
 
-![The pipes seen through the x-rayed building](img/modeller/first-steps-mep4-pipes-xray.png)
+### 3.5 — Ctrl + Z takes the whole walk back
 
-### 3.5 — Move a fixture and its pipes follow
+Press **Ctrl + Z** once. The **whole** walk goes — fixtures 18 → 0 — and the model is back to its opened state.
 
-Moving a walked fixture re-routes its pipes. **Today there is no drag handle on a walked fixture** (a gridline drag moves walls, not fixtures): clicking one
-only identifies it (`walked PLB · FlowTerminal … (generated — identify only)`, Move stays greyed out; measured with the building hidden). So this
-step was proven by moving a fixture 0.5 m with the same signed move the Move tool writes: the network re-routed in
-**about half a second** (524 ms on the live site, Duplex) — 22 runs became 16, and a run now ends **exactly** at the fixture's new spot
-(distance 0.0000 m; it was 0.500 m from the old spot). The re-routed runs and their bend fittings are written to the signed
-history too.
+![After Ctrl+Z: the bare building again (x-ray still on)](img/modeller/first-steps-mep7-undo-walk.png)
 
-![After the move: the pipes re-routed to the fixture's new spot](img/modeller/first-steps-mep5-after-move-reroute.png)
+### 3.6 — Ctrl + Y brings it back
 
-*(Terminal, a much larger building, has not been timed.)*
-
-### 3.6 — Ctrl + Z takes the move back
-
-Press **Ctrl + Z**. The fixture and its pipes return: the original 22 runs are back to within 1 mm.
-
-![After Ctrl+Z: the original pipe run set is back](img/modeller/first-steps-mep6-undo-move.png)
-
-### 3.7 — Ctrl + Z again takes the whole walk back
-
-Press **Ctrl + Z** once more. The **whole** walk goes — fixtures 18 → 0, pipe runs drawn 22 → 0 — and the model is back to its
-opened state (history position 196).
-
-![After the second Ctrl+Z: the bare building again (x-ray still on)](img/modeller/first-steps-mep7-undo-walk.png)
-
-### 3.8 — Ctrl + Y brings it back
-
-Press **Ctrl + Y**. The same 18 fixtures and 22 pipe runs return (history position 196 → 241).
+Press **Ctrl + Y**. The same 18 fixtures return.
 
 ![After Ctrl+Y: the walk is back](img/modeller/first-steps-mep8-redo-walk.png)
 
-**What is routed today:** plumbing, as above. In **Walk ALL Services** the Duplex also shows **ACMV** ducts (8 runs) and **FP** sprinklers (4 runs) routed and signed; **ELEC** cable is placed
-but not routed (0 runs on Duplex). Those were not walked step by step here.
+**Walk ALL Services** ends the same way for pipes, ducts and sprinkler pipes on this sample: devices are placed, and
+the status line names each trade that drew no run.
 
 ## Part 4 — Stretch the grid safely
 
