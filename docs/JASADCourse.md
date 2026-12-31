@@ -177,6 +177,7 @@ Short films show the same tools at work, one topic each. Where a film shows what
 | Tutorial 10 | [What did my change break?](https://www.youtube.com/watch?v=eCv77iBdSxc&list=PLBhFUndvc2q4) | One column renamed, and every statement that still uses the old name | 2:18 | exercise [3.7](#ex-3-7); Case study 01, part 1: a wrong column name, caught |
 | Tutorial 11 | [Keep the old, prove the new](https://youtu.be/BY282TXJHMw) | One hand-written save moved, and shown to save the same, inside VS Code | 2:25 | Case study 01: the Keep and Write steps |
 | Tutorial 12 | [I don't know its name](https://youtu.be/taz7Ec2Jwas) | Finding a function by what the code says about it, inside VS Code | 1:43 |  |
+| Tutorial 17 | [Where is MInvoice here?](https://youtu.be/nrWNi_xJ8rI) | From an iDempiere Java class or method to our line, with the Java beside it, inside VS Code | 1:32 |  |
 | Tutorials 01 to 08 | The complete series in one film | The eight tutorials above, joined | 7:13 |  |
 | Case study 01, part 1 | Change it | One save, moved from places to names | 3:13 | exercise [2.1](#ex-2-1) |
 | Case study 01, part 2 | Prove it | The same save before and after, proved on the same rows | 3:38 |  |
