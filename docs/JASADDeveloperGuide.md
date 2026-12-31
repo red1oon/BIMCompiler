@@ -590,6 +590,8 @@ hover on a column and the list's values offered while you type are the next step
 
 ### 4.6 Ask first, and who else answers this
 
+**▶ Watch:** [JASAD tutorial 12: I don't know its name](https://youtu.be/taz7Ec2Jwas) (1:43)
+
 **Ask first.** Before you compute a thing, or write what to do when it is missing, ask what the code already has about the noun:
 
 ```
@@ -735,6 +737,8 @@ database handle name, no SQL assembled at run time where a literal works, no cla
 What each number means: [Technical Guide §6](JASADTechnicalGuide.md#6-the-ratchets).
 
 ### 5.5 What did my change break
+
+**▶ Watch:** [JASAD tutorial 10: what did my change break?](https://youtu.be/eCv77iBdSxc) (2:18)
 
 > *Arrives with bim-ootb #4268. On an older checkout `code-facts help` does not list it.*
 

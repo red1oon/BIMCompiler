@@ -32,6 +32,8 @@ const fs = require('fs'), path = require('path');
     dblclick: async (kind, rx) => { const p = await span(kind, rx); await K.to(p.a + 4, p.y, 18); await K.click('double click', { wait: 1500, count: 2 }); },
     /** a click into an element the editor names (a box with no text in it yet) */
     box: async (css, label) => { const b = await K.pg.evaluate(q => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, css); if (!b) throw new Error('no element ' + css); await K.to(b.x, b.y, 18); await K.click(label || 'click', { wait: 600 }); },
+    /** the pointer rests on a text (and off a button whose tip would cover the screen) */
+    point: async (kind, rx) => { const p = await span(kind, rx); await K.to(p.a + 4, p.y + 14, 18); await K.sleep(900); await K.shot(4); },
     enter: () => K.enter(6),
     expect: async (kind, rx) => { const s = await K.screen(); if (!s[kind].some(r => re(rx).test(r.t))) throw new Error('expected on the screen: ' + kind + ' ' + rx + '\n' + s[kind].map(r => r.t).join('\n')); }
   };

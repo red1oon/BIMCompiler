@@ -23,7 +23,7 @@ BEATS = [
       look=[dict(k='toast', at=[r'STAYS viewer/schedule_author_ui\.js:180'], zoom=1.6, band=('STAYS', 'left by hand on purpose, with the reason'))]),
  dict(id='prove', step=4, where=CP, take='L11', shot=[('stays', 'prove')], near=(320, 0, 1.8), doing='I ask for the proof again', say=['F: Every moved save is proved the same, and ours is among them.', 'M: Old and new leave the same rows.'],
       look=[dict(k='toast', at=[r'moved_proved=\d+/\d+'], zoom=2.0, band=('moved_proved', 'every moved save, old and new compared')), dict(k='toast', at=[r'verdict=PASS'], zoom=2.0, band=('verdict=PASS', 'the whole list holds'))]),
- dict(id='diff', step=4, where=SC, take='L11', shot=[('prove', 'diff')], near=(320, 0, 1.8), doing='I read the whole change', say=['M: And the whole change in the code: a line out, a line in. This was a practice copy, so it goes back.'],
+ dict(id='diff', step=4, where=SC, take='L11', shot=[('prove', 'diff')], doing='I close the list and press the Open Changes button, top right', say=['M: And the whole change in the code: a line out, a line in. This was a practice copy, so it goes back.'],
       look=[dict(k='ed', at=[(r'DictSave\.update\(d', r"DictSave\.update\(d, 'tasks'")], zoom=1.3, band=('the new line', 'the old one is beside it, taken out'))]),
  dict(id='recap', where='WHAT YOU DO, IN FOUR LINES', draw='table', voice=0.5, say=['M: Keep the old statement.', 'M: Let it write the new call, by name.', 'M: Ask for the proof.', 'M: It proves the rows are the same. It does not prove what the screen shows.'],
       look=[dict(n=1), dict(n=2), dict(n=3), dict(n=4)]),
@@ -35,5 +35,5 @@ CARDS = dict(kicker='JASAD  ·  TUTORIAL 11', title='Keep the old,\nprove the ne
 if os.path.exists(FX):
     J = json.load(open(FX)); CARDS['last'] = J['last']
     for b in BEATS: b['say'] = [s.replace('{p}', J['proved_words']) for s in b['say']]; b['says'] = {k.replace('{p}', J['proved_words']): q for k, q in b.get('says', {}).items()}
-TYPED = ['viewer/schedule_author_ui.js:211', 'move a save 1', 'move a save 2', 'move a save 3', 'moved in case study 1', 'git open changes']
+TYPED = ['viewer/schedule_author_ui.js:211', 'move a save 1', 'move a save 2', 'move a save 3', 'moved in case study 1']
 HEARD = [('sqlite', 's q lite'), ('sql', 's q l'), ('idempiere', 'i dempiere'), ('jasad', 'ja sad')]
