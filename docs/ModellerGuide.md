@@ -38,7 +38,7 @@ Click the **red and blue pill**, bottom right. The tools stand in tabs across th
 ### With the ribbon on: change what you select
 
 Click a part. The tab **Modify | Walls** (or Doors, Floors, Furniture …) opens by itself, and the part's sizes stand in boxes at the bottom left. Click on nothing, or press **Esc**, and the tab you had comes back.
-Most buttons of this tab are pictures without words, in the places you know; rest the pointer on one for its name.
+Most buttons of this tab are pictures without words, in the places you know; rest the pointer on one for its name. The blue cross of four arrows is **Move**, the round arrow **Rotate**, the two sheets **Copy**, the bin **Delete**.
 
 ![A wall selected with the ribbon on: the tab Modify | Walls is open across the top, and the wall's Length and Height stand in boxes at the bottom left](img/modeller/ribbon-modify-walls.png)
 
@@ -102,7 +102,7 @@ That is the whole loop: open, select, change, undo if you like. Everything below
 
 ### Open your own building — straight from an `.ifc`
 
-Click **📂 Open** ▸ **Open local .db / .ifc…** and pick your `.ifc`, or a `.db` you exported earlier. A set of 2D drawings (`.dxf`) opens from the same menu.
+To open your own building, click **📂 Open** ▸ **Open local .db / .ifc…** and pick your `.ifc`, or a `.db` you exported earlier. A set of 2D drawings (`.dxf`) opens from the same menu.
 
 An IFC opens with its **architecture**, and its own **structure** where the file has it, both yours to edit. Pipes, ducts and cables are not loaded; you add them by [walking](#generate-walkers-fill-the-arc). Your own file may show more parts than the same building picked from the list: your file is simply richer.
 
@@ -493,7 +493,7 @@ After a walk, open the trade's **Route trunk** row, choose where the service ent
 
 ### The evidence behind the walk
 
-<a id="why-the-right-standard-matters-clash-collapse"></a><a id="does-the-residential-standard-reproduce-a-real-houses-mep"></a><a id="does-it-generalize-to-a-building-it-never-saw"></a>How close the walkers come to a real building's own services, and where they do not, is on the page of [measured results](ModellerMeasured.md#the-evidence-behind-the-walk).
+<a id="why-the-right-standard-matters-clash-collapse"></a><a id="does-the-residential-standard-reproduce-a-real-houses-mep"></a><a id="does-it-generalize-to-a-building-it-never-saw"></a>How close the walkers come to pipes and cables designed by people, and where they do not, stands with the [measured results](ModellerMeasured.md#the-evidence-behind-the-walk).
 
 ---
 
@@ -539,7 +539,7 @@ checked**, a starting detail for the engineer, not a design.
 
 ### 4. Export (IFC): send what this upgrade added
 
-At the bottom of the panel:
+To send away only what your upgrade added, use the foot of the Upgrade panel:
 
 1. Pick the schema beside **Export (IFC) as**: **IFC2X3** or **IFC4**.
 2. Tap **Export (IFC)** (hover: *Exports out what was added from this upgrade*). It is greyed out until a run
