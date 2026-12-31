@@ -1,0 +1,36 @@
+§JOBQ run slots=1/4 waited=0s
+§CHK_HAND_VERDICT PASS shown=660 in_the_take=660 red(a key left out)=caught
+§CHK_NUMBER beat=line said=two source=lines.txt there=2
+§CHK_NUMBER beat=line said=ninety-one source=lines.txt there=2
+§CHK_NUMBERS_VERDICT PASS numbers_said=1 wrong=[] red(ninety-one)=caught
+§CHK_SCREEN_VERDICT PASS texts=8 not_in_the_logs=[] red(a changed row)=caught
+§CHK_MEANS_VERDICT PASS close_ups=8 of 8 text_past_its_box=0
+§CHK_GUIDE_VERDICT PASS §FILM_GUIDE url=https://red1oon.github.io/BIMCompiler/JASADDeveloperGuide/#6-saving-through-the-dictionary-a-pilot http=200 anchor=Y
+§K2 OK   run 6.04-9.06 keys=34 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -9.2 dBFS
+§K2 OK   run 29.42-38.14 keys=67 returns=1 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -8.7 dBFS
+§K2 OK   run 49.67-49.77 keys=1 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -16.5 dBFS
+§K2 OK   run 52.08-57.68 keys=63 returns=0 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -8.6 dBFS
+§K2 OK   run 66.46-76.18 keys=108 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -8.5 dBFS
+§K2 OK   run 93.92-104.06 keys=115 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -8.5 dBFS
+§K2 OK   run 110.75-120.22 keys=107 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -9.1 dBFS
+§K2 OK   run 127.58-133.85 keys=48 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -9.4 dBFS
+§K2 OK   run 138.46-153.10 keys=115 returns=2 | voice over it: none | voice-only track there -180.0 dB vs voice -17.3 dB (gap 162.7) | film peak -9.5 dBFS
+§K2_VERDICT PASS runs=9 bad=0 mean_key_peak=-9.8 dBFS
+§CHK_K2_VERDICT PASS §K2_VERDICT PASS runs=9 bad=0 mean_key_peak=-9.8 dBFS
+§CHK_DECODE_VERDICT PASS errors=0
+§CHK_FRAMES_VERDICT PASS 4115 of 4115
+§CHK_BLACK_VERDICT PASS []
+§CHK_LOUD_VERDICT PASS I=-17.2 LUFS
+§CHK_SILENCE_VERDICT PASS runs over 2 s=[] over 5 s in the story=[]
+§CHK_ASR beat=cover words_heard=1.00 | I want to change how a line saves a record.  How do I know it still saves the same thing?
+§CHK_ASR beat=line words_heard=0.98 | This line renames a phase of the schedule and saves it.  In iDempierre I set the column on the record and save.  Here the SQL was written by hand.  The names inside the text and two values after it matched by their order.  We move it to a save that goes by column name.
+§CHK_ASR beat=keep words_heard=1.00 | Before we touch it, we keep the old statement as it stands.  Like the old value in the change log.  Frozen, the statement, and where each value came from.  You
+§CHK_ASR beat=write words_heard=1.00 | The table, the values by column name, and which record.  And the save engine writes the SQL from those names.
+§CHK_ASR beat=refused words_heard=1.00 | And did it change anything?  This test runs the old statement on a database and the new call on another, with the same  values and compares what is left.  When it says no, this file has a second save of the same table, still written by hand.
+§CHK_ASR beat=stays words_heard=0.93 | Move it to, or write down why it stays.  We move it in the case study, so we say so.
+§CHK_ASR beat=prove words_heard=1.00 | Every moved save is proved the same, and ours is among them.  Old and new leave the same rows.
+§CHK_ASR beat=diff words_heard=1.00 | And the whole change in the code, a line out, a line in.
+§CHK_ASR beat=back words_heard=1.00 | A  practice copy so we put it back.
+§CHK_ASR beat=recap words_heard=1.00 | Keep the old statement. Write the new call by name. Run the test. It proves the  rows are the same. It does not prove what the screen shows.
+§CHK_ASR beat=trial words_heard=1.00 | Still on trial, testers are welcome.
+§CHK_ASR_VERDICT PASS under 0.70: []

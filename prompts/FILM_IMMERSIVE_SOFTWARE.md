@@ -1051,3 +1051,22 @@ Filmed on bim-ootb `5b39c805e`, in the real VS Code 1.151 on a private display. 
 4. Course exercise 3.5 told the student to read `precached_files_changed=1`; the check has said `stale_codes=1` since the workers are generated: corrected. Its picture script found it, the generator's own checks did not (that step has no `check`).
 5. `gen_course.js` and its witness handed `--db` to every `cf q`; a question to the Application Dictionary is refused then. Both now set `CODE_FACTS_DICT` only.
 **Not checked:** nobody has watched the films on a phone, nor listened to them: the voice was judged by a speech recogniser, line by line. **Open with the owner:** review of the four; the YouTube addresses for `scripts/jasad_course/films.json`; whether part 2 is slow enough, and lesson 11 (keep the old statement, move the save, see old equal new), the one step of the case study that no lesson prepares.
+
+# JASAD TUTORIAL 11 AND ONWARDS — the third builder (2026-12-31; owner: *"Proceed with the series. Modeller lane uses factory to do its films, in case u can learn from it"*)
+**Builder:** `scripts/film_jasad_tutorial_3/` (copied from `_2`, which stays as it is so 09, 10 and the case study rebuild unchanged). Borrowed from the Modeller film factory (read only; its take stage plays the
+Modeller page only): **the take is ROWS** (`rowsNN.json`, one engine `take.js`), **a rehearsal** (`REHEARSE=1`) judges every row with no pictures, say the words then move the hand.
+**IDE FIRST (owner 2026-12-31, *"all tutorials are as IDE friendly"*):** command palette, search box, pick lists, clicks; the terminal only where no editor command exists, docked under the editor, never full size. A step with no editor command is a finding for the tool's roadmap.
+**Form changes:** the top strip holds ONLY the user's hand (owner 2026-12-24); the words spoken and their meaning are both below. Last card carries the two BIM engineers; the shared closer `scripts/film_closer/` ends it.
+**Run:** `OOTB=<clean bim-ootb worktree> CODE_FACTS_DICT/CODE_FACTS_CACHE=<private>`: `REHEARSE=1 node take.js NN` · `node take.js NN` · `python3 facts.py NN` · `bash build.sh NN v1`.
+
+**11, Keep the old, prove the new** (the lesson that prepares the case study's *Keep* and *Write* steps). One real save, `renamePhase` (`viewer/schedule_author_ui.js:211`), practice copy put back.
+Beats: the line · freeze it · type `DictSave.update` · the test REFUSES (a second hand-written save of the same table, line 180) · record why it stays (`--rev HEAD --stays`) · the test passes · the diff · put back.
+**Found while preparing it (reported, not patched):** (1) `dict_save_freeze.js` freezes a line that is on the `stays` list (`find_erp_push.js:497`, unprovable: its column is added at run time) without a word; the test
+then fails. (2) Moving one of two hand-written saves of a table in one file is refused by W-DICT-SAVE; the film shows it rather than hides it.
+
+**STATE AT THE 2026-12-31 CLOSE** (films in `~/Videos/_drafts/`, never committed, none reviewed by the owner):
+- **12** `JASAD_Tutorial_12_I_Do_Not_Know_Its_Name_EN_2026-12-31_v1.mp4` (103 s), IDE first (search box, palette, pick lists): 14 of 15 checks PASS; FAIL = NUMBERS, the word "four" had
+  no source. The words are fixed in `lesson12.py`, NOT rebuilt (`bash build.sh 12 v2`; the take stands).
+- **11** `…_Keep_The_Old_Prove_The_New_…_v1.mp4` is the OLD typed style (superseded). `rows11.json` now uses the editor commands (bim-ootb branch `feat/jasad-aa1-save-move`): rehearsal
+  `§STEP 1..20=PASS`, then it stopped at the quick fix (`press Control+Period` → `action "Record why"` never seen). Next: make that step pass, then rewrite `lesson11.py`'s beats for the new rows.
+

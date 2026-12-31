@@ -1,0 +1,3 @@
+  function renamePhase(tid, name) {
+    var d = db(); if (!d) return;
+    d.run("UPDATE tasks SET name=? WHERE task_id=?", [name, tid]);

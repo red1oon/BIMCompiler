@@ -1,0 +1,23 @@
+{ "restore": [],
+  "rows": [
+  ["mark", "start", 12],
+  ["press", "Control+Shift+KeyF", "Ctrl+Shift+F"],
+  ["type", "floor hole", 3],
+  ["press", "Control+Shift+KeyJ", "Ctrl+Shift+J"],
+  ["box", ".search-view .query-details .file-types.includes input", "click"],
+  ["type", "viewer/**,modeller/**,erp/**,common/**", 2],
+  ["enter"],
+  ["wait", "the search", "search", "No results found"],
+  ["mark", "grep", 10],
+  ["press", "Control+KeyB", "Ctrl+B"],
+  ["palette", "what do we already", "What do we already have"],
+  ["answer", "floor hole", "quick", "stairHoles"],
+  ["mark", "about", 14],
+  ["click", "quick", "stairHoles", "click"],
+  ["wait", "the line", "ed", "stairHoles\\(ex, ops\\)"],
+  ["mark", "jump", 10],
+  ["click", "ed", "stairHoles\\(ex", "click"],
+  ["palette", "who calls the function", "Who calls the function"],
+  ["wait", "the callers", "quick", "_kernelOps"],
+  ["mark", "callers", 12]
+  ] }

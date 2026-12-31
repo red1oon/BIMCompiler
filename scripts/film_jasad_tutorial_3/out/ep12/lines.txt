@@ -1,0 +1,9 @@
+      return out;
+    },
+    // §STAIR-HOLE (prompts/SPEC_STAIRS.md §3a — Witness: W-STAIR-HOLE): a cut tied to a stair (P.stair) is the stair's own plan, read here on every fold (its effective
+    // parameters + its own moves, from the SAME expansion the fold applies) and cut LAST, in world coordinates: a floor moved later keeps its hole over the stair.
+    // The worker keys a late cut by the solid it cuts. A floor with a later row that picks its edges / faces by number keeps the cut at its place in the log.
+    stairHoles(ex, ops) {
+      const par = (o) => (typeof o.parameters === 'string' ? JSON.parse(o.parameters) : (o.parameters || {})), S = String;
+      if (!ex.some(o => o.op_type === 'GEOM_CUT' && par(o).stair != null)) return ex;
+      const SG = window.StairGeom, DP = window.DesignerParam, NUMBERED = { GEOM_FILLET: 1, GEOM_FILLET_VARIABLE: 1, GEOM_SHELL: 1, GEOM_DRAFT: 1, GEOM_CHAMFER_DIST_ANGLE: 1, GEOM_ARRAY: 1 }, plans = new Map(), out = [], late = [];
