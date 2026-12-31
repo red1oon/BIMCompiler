@@ -266,3 +266,8 @@ Code: bim-ootb local branch `jasad/beta-easy` (from main); logs `~/.cache/jasad_
 | Check 3, spreadsheets | **PASS**, one workbook | `viewer/tests/beta_second_sheet.py`: LibreOffice, 7,760 cells, 1,015 numbers, 0 different |
 **So 18 of 23.** Left: M5 on a quiet machine · E3 once §SAVE-THEN-LEAVE is live · V1 (only when loading or drawing changes) · M7, T1 (private sets) · check 1 on a file with services · check 3 on an ERP sheet.
 
+### M5, the hang at the first press of › ERP: spec (2026-12-31, evening)
+**Issue:** three heavy pages share one capped browser; the Viewer's press waits behind the Modeller's page, which goes on drawing although nobody looks at it (`m5f_live.log`: "parts chosen" at 161 s, then no answer).
+**Change, in the check only** (`modeller/tests/witness_s9_modeller_project.js`, P4): the Modeller's page is frozen (`Page.setWebLifecycleState` frozen) while the Viewer is judged, and active again before anything is read from it. A person's browser does the same to a page left behind.
+**Proof:** `§P4-STAGE` lines go past "sent" to "keys" and P4 to P10 are judged; a line `§P4-FROZEN` says the freeze took (frames counted in the Modeller's page while frozen: 0). No count = the step proves nothing.
+

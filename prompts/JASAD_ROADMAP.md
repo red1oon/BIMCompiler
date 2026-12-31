@@ -1657,6 +1657,39 @@ A translated page gets the mark in English and the log says so. A page being wor
 
 ---
 
+## §SOC — SEPARATION OF CONCERN: where maintenance is tangled, and the steps that untangle it   (owner, 2026-12-31: "Sice you have oversight, look at how to instill more separation of concern to cut down entangled maintenance")
+Takes in §J6-NEXT below (its three items are S3, S5 and S8 here). Nothing changes at run time in any step; no build step, no framework.
+
+**Measured on bim-ootb main e2d2a1e26** (the code dictionary + git since 2026-11-01, 1,072 changes that touched app code):
+| Question | Answer | Reading |
+|---|---|---|
+| How many app files does one change touch? | median 2, one in ten 7 or more | healthy: most work is already local |
+| Shared `APP` fields with one writing file | 1,786 of 1,931 | healthy, not where the trouble is |
+| Tables with one writing file | 252 of 325; `kernel_ops` 20 files, `element_transforms` 13, `elements_meta` 10 | three tables are the trouble |
+| Files one app takes from another | Viewer from ERP 39 · Modeller from Viewer 26 · ERP from pdf 10 · and `common/`, the shared floor, from ERP 6 and the Modeller 1 | no direction: an ERP edit can break the Viewer |
+| The same file kept twice | `routewalker.js` (1,292 and 1,482 lines, 288 differ) · `kernel_ops.js` (1,074 and 666) · `team_sync.js` (886 and 470) · `real_placement_resolver.js` (2 lines differ) | a fix made once is half made |
+| Code written inside the page | `modeller.html` 8,879 lines · `idempiere.html` 8,389 · `viewer.html` 318 | cannot be loaded, tested or owned alone; the Viewer shows it can be done |
+| Whole files inside one function | 51 functions over 800 lines (`setupScene` 3,799) | the tools see "the whole file changed" |
+| Edits that are only version codes | 97 of 136 changes of `viewer/main.js`; 156 of 260 page diffs | noise, and the usual merge conflict |
+| Tests asked for by a small change | four COMMENTS in the Viewer asked for 8 proving tests (2026-12-31) | the price of the two rows above |
+
+**The rule to instil, one sentence:** an app may use `common/`, never another app; `common/` uses no app; one file writes a table; a page holds markup, not code.
+
+| Step | What | Counted by (may only fall) | Size |
+|---|---|---|---|
+| **S1** | **The direction ratchet.** The dictionary lists every file one app takes from another; today's list is frozen as rows (`<app>/questions.json`, beside the writers), a NEW one fails the fast checks and prints the line to add or the `common/` home to use | files across apps: today's number, by the tool's own count | small, first: it stops the growth while the rest is worked |
+| **S2** | **A change is judged by what changed.** `impact --changed` leaves out a diff that is comments and blank lines only (compared by the parsed code, not by a pattern), and names the innermost function, not the wrapper | proving tests asked for by the four-comment change: 8 to 0 | small |
+| **S3** | **Version codes made at deploy** (§J6-NEXT 1). `bump.js` also carries the ERP parity gate and the touch gate: both get their new home FIRST | page diffs that are only codes: 156 of 260 to 0 | middle |
+| **S4** | **One copy.** `real_placement_resolver` (2 lines), then `routewalker`, then the shared floor of `kernel_ops` (the ERP's and the Modeller's own operations stay with them), then `team_sync` | files kept twice: 4 to 0 | middle, one pull request each, both apps' tests |
+| **S5** | **Shared files go to `common/`** (§J6-NEXT 2), the seven that `common/` takes from an app first, then the 39 the Viewer takes from the ERP, by family (dictionary, documents, ledger) | S1's number | long, a family a sitting |
+| **S6** | **Code out of the page**, `modeller.html` first (most changed by hand), one block a time, same order of loading, into a file with an owner and a test | lines of script in the two pages: 17,268 | long |
+| **S7** | **One writer for the element tables**: position and box written through one function family, as `common/dict_save.js` does for the saves; walkers and merges call it | files writing `element_transforms`: 13 | long, after S4 |
+| **S8** | **Tests by lane** (§J6-NEXT 3): a change inside one app runs that app's tests; `common/` runs all | tests run for a one-app change | after S1 and S5: only true once the direction holds |
+
+**Not worth doing, measured:** a general clean-up of the shared `APP` object (92 % has one writer already) · splitting the film and camera files (fenced) · splitting long functions for their length alone.
+**Proof of each step:** the counter named in its row, before and after, by the tool; the touched apps' tests; a red control that plants the fault (S1: a new cross-app file; S2: a one-word code change inside a comment-only diff must still be seen).
+**Limits of these counts:** a file taken by a name built at run time is not seen; the ERP's own add-ons count as ERP. S1's own number replaces them.
+
 ## §J6-NEXT — separation of concern: version tags generated, shared files in `common/` (recorded 2026-12-31, owner: "can the codebase gain more separation of concern?" · "should this be in JASAD lane?")
 
 Continues J6-L3 (`<app>/sw.js` generated, not committed). NOT STARTED; spec before code.
