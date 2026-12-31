@@ -2,6 +2,7 @@
  "note": "The register of lanes (JASAD_ROADMAP.md AB1). One row per 'resume <key>'. Typed by hand: keys, title, repo, file, folders, state (paused | closed; absent = open), question (the ONE question that waits for the owner). Never typed: dates, branches, pull requests, sizes; scripts/lanes/lanes.js measures them. A lane that names a client lives in the private register on the owner's machine.",
  "lanes": [
   {"keys": ["JASAD", "software", "VSC"], "title": "JASAD: developer tools, all online documentation, the conductor", "repo": "bim-compiler", "file": "prompts/CODE_ARCHITECTURE_DESIGN.md", "folders": ["bim-ootb/devtools"]},
+  {"keys": ["cabling", "datacentre", "datacenter"], "title": "Data-centre cabling: the walker to the ERP (MAIN TASK, 2027-01-01)", "repo": "bim-compiler", "file": "prompts/datacentre_cabling.md"},
   {"keys": ["Beta"], "title": "Beta check sheet (sub-lane of JASAD)", "repo": "bim-compiler", "file": "prompts/BETA_LANE.md"},
   {"keys": ["readme"], "title": "READMEs and guide films (owned by JASAD)", "repo": "bim-compiler", "file": "prompts/README_SUITE_LANE.md"},
   {"keys": ["nightly"], "title": "Nightly run (oversight: JASAD)", "repo": "bim-compiler", "file": "prompts/NIGHTLY_RESUME.md"},
