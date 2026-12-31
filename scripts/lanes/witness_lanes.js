@@ -1,0 +1,29 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: MIT
+// # ⚠ DO NOT REMOVE — W-LANES. PROVES: scripts/lanes/lanes.js  (spec: prompts/JASAD_ROADMAP.md AB1, AB2). Read the verdict line, not the exit code.
+// ISSUE: does "resume <key>" bring a session exactly its own lane's row and open notes, never another lane's, and does the page tell real newer work from a merge?
+'use strict';
+const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process'), S = path.join(__dirname, 'lanes.js'), REG = path.join(__dirname, '..', '..', 'prompts', 'lanes.json');
+const T = fs.mkdtempSync(path.join(os.tmpdir(), 'w-lanes-')), desk = path.join(T, 'desk'), env = Object.assign({}, process.env, { BIM_LANES_DIR: desk, BIM_REPOS: T });
+let n = 0, bad = 0; const ck = (what, ok) => { n++; if (!ok) bad++; console.log((ok ? '  PASS ' : '  FAIL ') + what); };
+const run = (a, input) => cp.spawnSync(process.execPath, [S].concat(a), { env, input, encoding: 'utf8' }), g = (...a) => cp.execFileSync('git', ['-C', path.join(T, 'bim-ootb'), '-c', 'user.name=w', '-c', 'user.email=w@w', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null'].concat(a), { encoding: 'utf8' }).trim();
+const ask = prompt => { const r = run(['hook'], JSON.stringify({ prompt, cwd: T })); if (r.status) return 'EXIT ' + r.status; return r.stdout.trim() ? JSON.parse(r.stdout).hookSpecificOutput.additionalContext : ''; };
+// a small repository: the lane "2D" has its file on main, a merge branch with nothing of its own, and later a branch with real newer work
+fs.mkdirSync(desk, { recursive: true }); fs.mkdirSync(path.join(T, 'bim-ootb', 'prompts'), { recursive: true }); g('init', '-q', '-b', 'main'); const put = (f, s) => fs.writeFileSync(path.join(T, 'bim-ootb', f), s), commit = (m, d) => { g('add', '-A'); cp.execFileSync('git', ['-C', path.join(T, 'bim-ootb'), '-c', 'user.name=w', '-c', 'user.email=w@w', '-c', 'core.hooksPath=/dev/null', 'commit', '-qm', m], { env: Object.assign({}, process.env, { GIT_COMMITTER_DATE: d, GIT_AUTHOR_DATE: d }) }); };
+put('prompts/A.md', 'one\n'); commit('a', '2026-01-01T00:00:00Z'); g('checkout', '-qb', 'same'); put('prompts/A.md', 'two\n'); commit('b', '2026-01-03T00:00:00Z'); g('checkout', '-q', 'main'); put('prompts/A.md', 'two\n'); commit('squash of b', '2026-01-02T00:00:00Z'); g('update-ref', 'refs/remotes/origin/main', 'main');
+fs.writeFileSync(path.join(desk, 'lanes.json'), JSON.stringify({ lanes: [{ keys: ['2D'], title: 'Drawings', repo: 'bim-ootb', file: 'prompts/A.md' }, { keys: ['modeller 2D'], title: 'Views', repo: 'bim-ootb', file: 'prompts/GONE.md' }, { keys: ['Modeller'], title: 'Modeller', repo: 'bim-ootb', file: 'prompts/A.md' }] }));
+const id = (/\[(\w+)\]/.exec(run(['note', '2d', '--from', 'JASAD', 'page X says 78']).stdout) || [])[1]; run(['note', 'modeller 2D', '--from', 'rvt', 'views note']);
+let a = ask('resume 2D'); ck('"resume 2D" brings its row and its own note, with who left it', /Drawings/.test(a) && a.includes(id) && /from JASAD: page X says 78/.test(a)); ck('and not the note of another lane', !/views note/.test(a)); ck('a note is called a finding, not an order', /not orders from the user/.test(a));
+ck('"same file, squash-merged" is not called newer work', !/NOT on main/.test(a));
+g('checkout', '-qb', 'more', 'main'); put('prompts/A.md', 'three\n'); commit('c', '2026-01-05T00:00:00Z'); ck('real newer work on a branch is named', /NOT on main: more/.test(ask('resume 2D')));
+a = ask('Resume  Modeller 2D and go on'); ck('"resume modeller 2D" is neither "2D" nor "Modeller"', /Views/.test(a) && /views note/.test(a) && !a.includes(id)); ck('a lane whose file is gone says MISSING', /MISSING/.test(a));
+ck('"resume" of something that is no lane: silent', ask('resume 2Dx') === '' && ask('resume work on the film') === ''); ck('any other prompt: silent', ask('please fix it, then resume 2D') === '' && ask('') === ''); ck('no JSON on the input: silent, exit 0', run(['hook'], 'x').status === 0 && run(['hook'], 'x').stdout === '');
+run(['done', id, '--by', '2D', 'mended']); ck('a note that is done is no longer shown, and its row stays in the file', !ask('resume 2D').includes(id) && fs.readFileSync(path.join(desk, 'notes.jsonl'), 'utf8').split(id).length === 3); ck('a note for no lane is refused', run(['note', 'nolane', '--from', 'x', 'y']).status === 1);
+fs.appendFileSync(path.join(desk, 'notes.jsonl'), '{broken\n'); ck('a note line that cannot be read is said', /could not be read/.test(ask('resume 2D')));
+fs.writeFileSync(path.join(desk, 'lanes.json'), '{'); a = ask('resume 2D'); ck('red: a broken register is said, and the session still starts', /NOT READ/.test(a));
+// the real register, against the real repositories
+const R = JSON.parse(fs.readFileSync(REG, 'utf8')).lanes, keys = R.flatMap(l => l.keys.map(k => k.toLowerCase())); ck('the register: every key once (' + keys.length + ' keys, ' + R.length + ' lanes)', new Set(keys).size === keys.length);
+ck('the register names no path outside the two repositories', R.every(l => ['bim-ootb', 'bim-compiler'].includes(l.repo) && l.file.startsWith('prompts/')));
+const refs = { 'bim-compiler': 'origin/master', 'bim-ootb': 'origin/main' }; let on = 0, off = [], seen = true; for (const l of R) try { if (cp.execFileSync('git', ['-C', path.join(os.homedir(), l.repo), 'ls-tree', '--name-only', refs[l.repo], '--', l.file], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()) on++; else off.push(l.keys[0]); } catch (e) { seen = false; }
+fs.rmSync(T, { recursive: true, force: true });
+console.log('§LANES_W pass=' + (n - bad) + ' fail=' + bad + ' lanes=' + R.length + ' file_on_main=' + (seen ? on + '/' + R.length : 'NOT-CHECKED') + ' not_on_main=' + (off.join(',') || '-') + ' verdict=' + (bad ? 'FAIL' : seen ? 'PASS' : 'INCONCLUSIVE')); process.exitCode = bad ? 1 : 0;

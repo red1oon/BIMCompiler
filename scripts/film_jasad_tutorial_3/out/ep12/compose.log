@@ -1,17 +1,16 @@
-§JOBQ waiting for 1 of 4 slots (jobq --status shows who holds them)
-§JOBQ run slots=1/4 waited=25s
+§JOBQ run slots=1/4 waited=0s
 §CUT beat=cover kind=cover start=0.000 D=6.458 take_s=0.00 held_s=6.46 voice_at=0.40 voice_s=5.45
-§LOOK beat=grep line=1 at=18.33 zoom=2.00 text=["No results found"]
-§CUT beat=grep kind=shot start=6.458 D=14.875 take_s=6.54 held_s=8.33 voice_at=13.03 voice_s=7.72
-§LOOK beat=about line=1 at=31.62 zoom=1.60 text=["stairHolessays · modeller/bonsai_kernel.js"]
-§LOOK beat=about line=3 at=41.19 zoom=1.60 text=["proves modeller/bonsai_kernel.js"]
-§CUT beat=about kind=shot start=21.333 D=23.625 take_s=4.92 held_s=18.71 voice_at=26.12 voice_s=18.24
-§LOOK beat=jump line=1 at=48.59 zoom=1.60 text=["§STAIR-HOLE"]
-§CUT beat=jump kind=shot start=44.958 D=9.000 take_s=1.38 held_s=7.62 voice_at=46.45 voice_s=6.92
-§LOOK beat=callers line=1 at=59.48 zoom=1.80 text=["PROBABLE"]
-§CUT beat=callers kind=shot start=53.958 D=10.917 take_s=4.08 held_s=6.83 voice_at=57.99 voice_s=6.30
-§CUT beat=recap kind=table start=64.875 D=13.792 take_s=0.00 held_s=13.79 voice_at=65.38 voice_s=12.68
-§CUT beat=trial kind=trial start=78.667 D=3.375 take_s=0.00 held_s=3.38 voice_at=79.07 voice_s=2.38
-§KEYS typed=103 of 103 returns=4 of 4 track_s=82.042 film_s=82.042 peak_before_scale=1.446
+§LOOK beat=grep line=1 at=18.04 zoom=2.00 text=["No results found"]
+§CUT beat=grep kind=shot start=6.458 D=14.583 take_s=6.54 held_s=8.04 voice_at=13.03 voice_s=7.43
+§LOOK beat=about line=1 at=31.33 zoom=1.60 text=["stairHolessays · modeller/bonsai_kernel.js"]
+§LOOK beat=about line=3 at=40.90 zoom=1.60 text=["proves modeller/bonsai_kernel.js"]
+§CUT beat=about kind=shot start=21.042 D=23.625 take_s=4.92 held_s=18.71 voice_at=25.83 voice_s=18.24
+§LOOK beat=jump line=1 at=48.30 zoom=1.60 text=["§STAIR-HOLE"]
+§CUT beat=jump kind=shot start=44.667 D=9.000 take_s=1.38 held_s=7.62 voice_at=46.16 voice_s=6.92
+§LOOK beat=callers line=1 at=59.19 zoom=1.80 text=["PROBABLE"]
+§CUT beat=callers kind=shot start=53.667 D=10.917 take_s=4.08 held_s=6.83 voice_at=57.70 voice_s=6.30
+§CUT beat=recap kind=table start=64.583 D=13.792 take_s=0.00 held_s=13.79 voice_at=65.08 voice_s=12.68
+§CUT beat=trial kind=trial start=78.375 D=3.375 take_s=0.00 held_s=3.38 voice_at=78.78 voice_s=2.38
+§KEYS typed=103 of 103 returns=4 of 4 track_s=81.750 film_s=81.750 peak_before_scale=1.446
 §KEYS_VERDICT PASS
-§COMPOSE_DONE film=82.04s frames=1969 beats=7 keys=107 clicks=3 hand_events=110 text_overflow=0
+§COMPOSE_DONE film=81.75s frames=1962 beats=7 keys=107 clicks=3 hand_events=110 text_overflow=0

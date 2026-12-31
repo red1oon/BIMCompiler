@@ -1,10 +1,9 @@
-§JOBQ waiting for 1 of 4 slots (jobq --status shows who holds them)
-§JOBQ run slots=1/4 waited=101s
+§JOBQ run slots=1/4 waited=0s
 §VOICE card=0 turns=1 dur=5.45s
-§VOICE card=1 turns=2 dur=7.72s
+§VOICE card=1 turns=2 dur=7.43s
 §VOICE card=2 turns=4 dur=18.24s
 §VOICE card=3 turns=2 dur=6.92s
 §VOICE card=4 turns=2 dur=6.30s
 §VOICE card=5 turns=4 dur=12.68s
 §VOICE card=6 turns=1 dur=2.38s
-§VOICE_DONE cards=7 total=59.7s
+§VOICE_DONE cards=7 total=59.4s

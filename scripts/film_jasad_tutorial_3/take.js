@@ -28,14 +28,19 @@ const fs = require('fs'), path = require('path');
     answer: async (words, kind, rx) => { await K.wait('the box', s => s.quick.some(r => /What do we already have about/.test(r.t))); await K.shot(6, true); await K.type(words, 3); await K.enter(6); await K.wait('the answer', s => s[kind].some(r => re(rx).test(r.t))); },
     /** a click on a text on the screen */
     click: async (kind, rx, label) => { const p = await span(kind, rx); await K.to(p.a + 4, p.y, 18); await K.click(label || 'click', { wait: 1500 }); },
+    /** a double click on a row of Problems: the line opens AND the editor takes the keys (one click leaves them in the panel, whose own Ctrl+. menu is not the editor's) */
+    dblclick: async (kind, rx) => { const p = await span(kind, rx); await K.to(p.a + 4, p.y, 18); await K.click('double click', { wait: 1500, count: 2 }); },
     /** a click into an element the editor names (a box with no text in it yet) */
     box: async (css, label) => { const b = await K.pg.evaluate(q => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, css); if (!b) throw new Error('no element ' + css); await K.to(b.x, b.y, 18); await K.click(label || 'click', { wait: 600 }); },
+    /** the pointer rests on a text (and off a button whose tip would cover the screen) */
+    point: async (kind, rx) => { const p = await span(kind, rx); await K.to(p.a + 4, p.y + 14, 18); await K.sleep(900); await K.shot(4); },
     enter: () => K.enter(6),
     expect: async (kind, rx) => { const s = await K.screen(); if (!s[kind].some(r => re(rx).test(r.t))) throw new Error('expected on the screen: ' + kind + ' ' + rx + '\n' + s[kind].map(r => r.t).join('\n')); }
   };
   for (let i = 0; i < R.rows.length && !bad; i++) { const [verb, ...a] = R.rows[i];
     try { if (!V[verb]) throw new Error('no such verb: ' + verb); await V[verb](...a); pass++; K.log('§STEP ' + (i + 1) + '=PASS ' + verb + ' ' + String(a[0] || '').slice(0, 70)); }
     catch (e) { bad = i + 1; K.log('§STEP ' + bad + '=FAIL ' + verb + ' ' + e.message.slice(0, 600)); try { await K.mark('fail'); } catch (x) { /* no picture */ } } }
+  if (process.env.KEEP_OUT) fs.writeFileSync(process.env.KEEP_OUT, require("child_process").execSync("cat " + path.join(process.env.HOME, ".cache/film_jasad_tutorial_3/vscode_L" + EP + "/user/logs") + "/*/window1/exthost/output_logging_*/*Facts*.log"));
   await K.done(); if (R.restore && K.git('status', '--short')) { K.log('§TAKE_PUT_BACK by git'); K.git('checkout', '--', ...R.restore); }
   K.log('§LESSON ep=' + EP + ' mode=' + (process.env.REHEARSE ? 'rehearse' : 'take') + ' steps=' + pass + '/' + R.rows.length + ' tree_dirty=' + (K.git('status', '--short') ? 'Y' : 'N') + ' verdict=' + (!bad && pass === R.rows.length ? 'PASS' : 'FAIL'));
   process.exit(bad ? 1 : 0);
