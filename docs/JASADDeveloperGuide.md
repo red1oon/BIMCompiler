@@ -653,6 +653,8 @@ copied into the file). `code-facts context <file>` says it in a CONCEPTS block, 
 `§IMPACT_CONCEPTS concepts=…` when your change touches a concept: a change at one stage is a change to the concept, so look at the other stages.
 For a table row of the chain, `q @writers <table>` lists who writes it.
 
+**▶ Watch:** [JASAD tutorial 17: where is MInvoice here?](https://youtu.be/nrWNi_xJ8rI) (1:32)
+
 **The Java a function ports.** The ERP code cites its iDempiere source at each port (`MInvoice.java:1234`). Those citations are rows:
 
 ```
