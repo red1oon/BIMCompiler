@@ -82,8 +82,8 @@ a check that prints nothing has not passed (the key check read a file that was n
 ## §6b The next lessons (the session's plan; rows to be written and rehearsed, none run yet)
 | | lesson | what it shows | needs first |
 |---|---|---|---|
-| 3 | A room to live in | Floor Plans ▸ Level 1, Component ▸ Place a Component: a table, four chairs, a piano turned to the wall | written; its first cut (v1) was WRONG and is not to be used: the "table with 6 seats" has no chairs, the piano stood back to front |
-| 4 | A new wall inside | Upstairs: a wall by two clicks that takes hold of both faces, and a door in it | written, test 11 / 11 on the old ribbon |
+| 3 | A room to live in | Floor Plans ▸ Level 1, Component ▸ Place a Component: a table, four chairs, a piano turned to the wall | **v2 done** on the new ribbon, take 18 / 18 (`~/Videos/_drafts/Modeller_03_A_room_to_live_in_EN_v2/`); v1 was WRONG, not to be used (no chairs, the piano back to front). To post only when the ribbon it shows is live |
+| 4 | A new wall inside | Upstairs: a wall by two clicks that takes hold of both faces, and a door in it | written, test 11 / 11 on the new ribbon; filming |
 | 5 | Look inside, change from a list | The new room's area; Section X; the Schedule: type a door's width in the table | nothing new |
 | 6 to 10 | their own building from the empty page | `MODELLER_COURSE.md` §2, units 2, 5, 6, 7 and 10 | the Modify tab for 6 and later |
 
