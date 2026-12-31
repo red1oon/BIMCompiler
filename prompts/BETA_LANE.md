@@ -117,3 +117,24 @@ or known-red witnesses reads `NOT-JUDGED`), so it now says "not BLOCKED, and eve
 other lane can publish until it is on master. (2) V1 and M1's element counts were not re-checked on screen. (3) The Alpha "Revit path" now has a large film link on the
 suite's README (local, unpushed): say Alpha there too, or the sheet and the README disagree.
 
+
+## 2026-12-31 THE BETA SUB-LANE under JASAD — "resume Beta"   (owner: *"Yes"* to JASAD managing it; *"is it better it be sub linked to JASAD to assign an agent to?"* → yes)
+
+**▶▶ RESUME HERE (Beta).** The lane lives in THIS file; an agent lives only as long as its session. A session starts ONE agent (Sonnet) from this block; JASAD reviews what it
+brings back and merges. **Owner of the lane: JASAD** (`CODE_ARCHITECTURE_DESIGN.md`). **Owner of the decision: the owner** (only he declares Beta).
+
+**Aim:** move rows of `docs/BetaCheckSheet.md` from "passed on a test copy" to "passed on the released version".
+
+**The agent does, in this order:**
+1. **One automatic check per row against the LIVE site** (V1–V7, M1–M7, E1–E7, T1). Reuse the witness that already covers the row and give it the live address; write one only
+   where none exists (V1, V7 have none). Each prints a verdict line and has a `PROVES:` line. Register them in the nightly (bim-ootb `tests/nightly_heavy.json` or
+   `scripts/nightly/witnesses.json`).
+2. **T2 / B3:** a check that saves on the previous release and opens on the current one (none exists).
+3. **B4:** draft "supported / not supported" and known limits per app from the lanes' logs, for the owner to confirm.
+4. **After each night:** update the sheet's "Latest record" cells from the logs; tell the owning lane what blocks its row (map: the 2026-12-31 review above).
+
+**The agent does NOT:** fix app faults (they go to the owning lane) · tick a row (a tick is a person's) · publish (owner's word) · write to the iDempiere pilot · start a
+browser beside a bake or GPU work · run more than one heavy job at once (`jobq`, capped scope) · re-run what a lane's log already shows.
+
+**Waits for the owner:** what "the released version" is (advised: what is live on a named date, with that commit written on the sheet; the last numbered release, 1.99.5, is
+behind the live site) · who the outside person is · the blackout drill (C4c) is his own.
