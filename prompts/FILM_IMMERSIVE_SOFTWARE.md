@@ -1065,8 +1065,7 @@ Beats: the line · freeze it · type `DictSave.update` · the test REFUSES (a se
 then fails. (2) Moving one of two hand-written saves of a table in one file is refused by W-DICT-SAVE; the film shows it rather than hides it.
 
 **STATE AT THE 2026-12-31 CLOSE** (films in `~/Videos/_drafts/`, never committed, none reviewed by the owner):
-- **12** `JASAD_Tutorial_12_I_Do_Not_Know_Its_Name_EN_2026-12-31_v1.mp4` (103 s), IDE first (search box, palette, pick lists): 14 of 15 checks PASS; FAIL = NUMBERS, the word "four" had
-  no source. The words are fixed in `lesson12.py`, NOT rebuilt (`bash build.sh 12 v2`; the take stands).
+- **12** ✅ `JASAD_Tutorial_12_I_Do_Not_Know_Its_Name_EN_2026-12-31_v2.mp4` (102.6 s, IDE first): `§FILM_CHECKS ep=12 PASS not_passed=0` (13 of 13; v1's wrong number word mended). Sent to the owner's phone view; not reviewed.
 - **11** `…_Keep_The_Old_Prove_The_New_…_v1.mp4` is the OLD typed style (superseded). `rows11.json` now uses the editor commands (bim-ootb branch `feat/jasad-aa1-save-move`): rehearsal
   `§STEP 1..20=PASS`, then it stopped at the quick fix (`press Control+Period` → `action "Record why"` never seen). Next: make that step pass, then rewrite `lesson11.py`'s beats for the new rows.
 
