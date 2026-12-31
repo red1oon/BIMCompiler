@@ -13,7 +13,11 @@
 
 ### ▶ 2026-12-31 CLOSE: START HERE
 
-**▶ FIRST DUTY OF THE NEXT JASAD SESSION: the documentation pass, from the `README`s onwards** (owner, verbatim: *"wrap up close session so that new JASAD will also check
+**▶ ORDER (owner, at the close: *"new session can do documentation tasks after the present JASAD films are done"*):**
+1. **Finish the films** (the *Films* paragraph below): rebuild 12; make 11's quick-fix step pass, rewrite its words for the editor commands, shoot and build; then 13 to 17.
+2. **Then the documentation pass**, below.
+
+**The documentation pass, from the `README`s onwards** (owner, verbatim: *"wrap up close session so that new JASAD will also check
 from README onwards that all documentation are well pruned, organised and readable. Such is done by reading each lane's logs rather than repeating what the lane has done in
 testing and producing artifacts again. If in need of any artifact inform the lane prompt what to capture and where to keep such for JASAD to pick up from. This can be part
 of a lane's task besides ensuring JASAD compliant markers"*).
@@ -24,8 +28,8 @@ of a lane's task besides ensuring JASAD compliant markers"*).
 - **Each lane's standing task** (say it in the lane's prompt when you pass it): keep those artifacts, and keep its JASAD markers: a witness prints a verdict line, has a `PROVES:`
   line, its table writers are declared, its `§` tags exist.
 - **Done = committed locally**; push when the session wraps up; publish only on the owner's word. Publishing: see the trap below.
-- **Modeller guide:** the Modeller session is rewriting `docs/ModellerGuide.md` (local branch `docs/modify-tab`): leave the file alone until it says done. After that THIS lane keeps
-  it up, watching `MODELLER_MASTER.md` RESUME HERE (newest on `film/factory`), bim-ootb `prompts/SPEC_REVIT_LENS.md` §4f/§4g and `modeller/tools/revit_lens/state.json` (branch
+- **Modeller guide:** the Modeller session is rewriting `docs/ModellerGuide.md` (local branch `docs/modify-tab`): it is committed and held, and THIS lane now keeps
+  it up (publishing needs `ALLOW_SHRINK=1` naming `ModellerGuide/index.html` and the owner's word; merge `origin/master` first), watching `MODELLER_MASTER.md` RESUME HERE (newest on `film/factory`), bim-ootb `prompts/SPEC_REVIT_LENS.md` §4f/§4g and `modeller/tools/revit_lens/state.json` (branch
   `feat/ribbon-modify-tab`); after any guide edit run `node modeller/tools/build_guide.js` in bim-ootb.
 - **Publish trap:** the live site holds pages (`docs/course/`) that exist only on local `film/factory`. A publish from `master` is stopped by the guard. Until that branch is on
   master, publish from a sparse tree of `film/factory` + your files, `DRY_RUN=1` first, and tell the Modeller session (done this way 2026-12-31 for `BetaCheckSheet.md`).

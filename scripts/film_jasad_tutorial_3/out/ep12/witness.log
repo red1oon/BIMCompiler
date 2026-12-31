@@ -1,0 +1,1 @@
+§ABOUT_W words=storey+floor,storey+elevation,cost+rate,bom+line,kernel+op rows=1972 same_as_hand_sql=5/5 writers_of_named_tables=95 ranked=Y tipoffs=2/2 noise_pct=6.4 planted=4/4 red=1/1 says_same=5/5 says_rows=17 says_real=1/1 once=Y says_planted=5/5 says_red=1/1 verdict=PASS

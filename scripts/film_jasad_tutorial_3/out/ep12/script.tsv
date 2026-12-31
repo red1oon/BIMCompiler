@@ -1,0 +1,17 @@
+beat	line	spoken	means
+cover	0	F: I am new here. Where is the code that cuts a hole in a floor, for a stair? I do not know its name.	
+grep	0	M: First what anybody does: search for the words, in the four folders of the app.	
+grep	1	F: Nothing. No line holds them like that.	No results = no line holds those words together
+about	0	M: Now ask what the code says about itself: the names, and the comments above them.	
+about	1	F: Three of the answers speak of it. The first is called hole, the second stairHoles.	says = its own comment holds your words
+about	2	M: A third only mentions floors. Read before you trust it.	
+about	3	M: And under them, the tests that prove those files.	proves = a test that says it proves that file
+jump	0	M: A click, and we are on the line.	
+jump	1	F: The comment says it: a cut tied to a stair, so a floor moved later keeps its hole.	§STAIR-HOLE = the comment above the function, in its own words
+callers	0	F: Who calls it?	
+callers	1	M: One place. And it says probable: the tool claims no more than it can see.	PROBABLE = matched by the parse, not proved by a run
+recap	0	M: Search the words, as you would.	
+recap	1	M: Ask what the code is about.	
+recap	2	M: Open the line it gives.	
+recap	3	M: Ask who calls it. It finds what the comments say: a function with no comment stays hidden.	
+trial	0	M: Still on trial. Testers are welcome.	

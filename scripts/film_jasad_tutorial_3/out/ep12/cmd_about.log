@@ -1,0 +1,10 @@
+Kind     Name                     File                                        Line  Why                                                                                         Uses
+says     hole                     modeller/stair_geom.js                      62    its comment: ── hole(P, moves): the opening the flight needs in the floor above (SPEC_STA…
+says     stairHoles               modeller/bonsai_kernel.js                   113   its comment: §STAIR-HOLE (prompts/SPEC_STAIRS.md §3a — Witness: W-STAIR-HOLE): a cut tied…
+says     _ssgiCamSig              viewer/effects_gi_poc.js                    209   its comment: …user-observed ghosting/see-through-floors on real hardware, reviewed+refine…
+witness  witness_stair_hole.js    modeller/tests/witness_stair_hole.js              proves modeller/bonsai_kernel.js                                                            2
+witness  witness_stair.js         modeller/tests/witness_stair.js                   proves modeller/stair_geom.js                                                               1
+witness  witness_stair_page.js    modeller/tests/witness_stair_page.js              proves modeller/stair_geom.js                                                               1
+witness  witness_stair_report.js  modeller/tests/witness_stair_report.js            proves modeller/stair_geom.js                                                               1
+witness  witness_about.js         devtools/code-facts/tests/witness_about.js        names modeller/bonsai_kernel.js                                                             1
+§ABOUT words=floor+hole rows=14 shown=8 not_shown=6 (witness 6) · --all shows them
