@@ -24,7 +24,7 @@ Always into a **copy**; the file you opened is never changed. An edit is written
 - **Proven** here means: written into public sample files, then read back by two independent readers with every other element unchanged. **Revit itself has opened** a file with a new window Mark (2024); the public test of 17 December also covers wall and column moves, a door's change of type and a deleted element ([Modeller guide](ModellerGuide.md)). The other rows have not been opened in Revit yet.
 - **A pipe or duct moves alone:** its fittings stay, and the page says so. Close the joints in Revit.
 - **Not written yet:** a wall's height and offsets, levels, grids, a door's or window's move on its own, fittings, equipment, and anything drawn new in the Modeller.
-- **The rows for pipes, ducts, and the Marks and Comments added on 31 December need local instrument 0.5.3,** which is not released yet; 0.5.2 is the one to download.
+- **Use local instrument 0.5.4 or newer** ([downloads](https://github.com/red1oon/bim-ootb/releases)): the rows for pipes, ducts and a door's Mark, and the Marks and Comments added on 31 December, need it. It also writes many moved parts in one go: ten pipes no longer take ten times as long.
 
 *The table is taken from `modeller/rvt_write_capability.json` in bim-ootb, the same file the program obeys.*
 
