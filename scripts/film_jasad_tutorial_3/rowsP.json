@@ -1,0 +1,1 @@
+{ "restore": [], "rows": [ ["mark", "start", 1], ["open", "viewer/schedule_author_ui.js:211", "schedule_author_ui\\.js"], ["palette", "move a save 3", "Move a save 3"], ["wait", "the test", "toast", "verdict=|stopped before"], ["press", "F1", "F1"] ] }

@@ -17,7 +17,7 @@
   ["press", "Control+Shift+KeyM", "Ctrl+Shift+M"],
   ["wait", "the problem", "prob", "left beside a moved one"],
   ["mark", "refused", 12],
-  ["click", "prob", "left beside a moved one", "click"],
+  ["dblclick", "prob", "left beside a moved one"],
   ["wait", "the other line", "ed", "UPDATE tasks SET schedule_start"],
   ["mark", "other", 8],
   ["press", "Control+Period", "Ctrl+."],

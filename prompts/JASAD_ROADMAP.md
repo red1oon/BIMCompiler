@@ -1590,7 +1590,7 @@ with no kept row. End to end = the commands run in the real VS Code by film 11's
 **STATUS AA1, 2026-12-31:** built on the local branch `feat/jasad-aa1-save-move` (NOT pushed: the owner's push stop). `§SAVE_MOVE_W pass=6 fail=0` ·
 `rows=111 built=55 refused=56 same_as_the_hand_written_move=55/55`. Refused = prepared statements run in loops.
 
-## AB — THE CONDUCTOR'S DESK: every lane on one page, so that no session has to remember the project   (PROPOSED 2026-12-31, waits for the owner's yes; nothing built)
+## AB — THE CONDUCTOR'S DESK: every lane on one page, so that no session has to remember the project   (AB1 + AB2 ✅ built 2026-12-31 on the owner's *"yes"*; AB3, AB4 after some days of use)
 **Owner:** *"JASAD becomes a main orchestra conductor, as it has to eventually house all in a good working IDE framework … overcome the constraints of context, and disparate session promptings."*
 **Measured that day (origin/master):** 854 live prompt files, about 25 touched often in 14 days; 31 resume keywords, each a hand-written pointer; a session-start hook already prints the open CI reds.
 **Principle:** the conductor holds a TABLE, not the content. What a check or a hook can enforce is not left to a session's memory.
@@ -1600,6 +1600,14 @@ with no kept row. End to end = the commands run in the real VS Code by film 11's
   "resume 2D" shows what others left for 2D without anybody repeating it.
 - **AB3 one form for a resume block**, at most 60 lines: state · next · open question · do not touch. A check counts the lanes that do not have it (a ratchet: down only).
 - **AB4 in the editor:** *Code Facts: Lanes*: the page as a list; a click opens the prompt file; "who owns this file" from the folders column.
+**STATUS AB1 + AB2, 2026-12-31:** `scripts/lanes/lanes.js` + `prompts/lanes.json` (31 public lanes; lanes that name a client: a private register on the owner's machine, never in a repo).
+`§LANES_W pass=16 fail=0 lanes=31 file_on_main=30/31 not_on_main=cw verdict=PASS`. Installed by `lanes.js install` to `~/.local/share/bim-lanes/` (a hook must not run from a checkout: its branch changes).
+- **The page:** `node ~/.local/share/bim-lanes/lanes.js page`. **A note:** `… note <key> --from <who> "text"`; **done:** `… done <id> --by <who> "what was done"`. The notes file is append-only.
+- **Decided while building:** the hook is on the PROMPT (`UserPromptSubmit`), not on the session's start: at the start nobody has said which lane it is. "resume 2D" gets that lane's row and open notes; any
+  other prompt gets nothing. The "next item" is NOT typed in the register (it would go stale beside the resume block); measured instead: last change on main, newer work on a branch, open pull requests.
+- **First finding:** `resume cw` reads a file that never reached master (branch only). First count of "newer on a branch" said 14; 6 were merges with main's own text; the rule now compares the file: 8.
+- **Left:** after a merge that changes `prompts/lanes.json` run `install` again · copy the public notes into the repo at a close (the trail stays open) · a live session is told by a message too.
+
 **Order:** AB1, AB2, AB3, AB4. **Does not do:** start sessions, decide for a lane, or replace `AGENT_QUEUE.md` / `INDEX.md` before their open rows have moved in.
 
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
