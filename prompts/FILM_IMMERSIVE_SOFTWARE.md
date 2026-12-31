@@ -1083,3 +1083,15 @@ Each: one question a developer asks, one or two editor commands, about 80 to 100
 | 16 | Review my branch | "What did I really change?" | *Review my branch* | the rows: new writers, saves, statements |
 | 17 | Where is MInvoice here? | "I know the Java class. Where is it now?" | *Find the port of a Java class…* | the cited Java lines beside ours |
 **Order:** 17 first is allowed (it speaks to the iDempiere reader best); 16 last, it takes minutes and its wait is cut. **Before each:** a rehearsal; a step with no editor command is a finding for roadmap AA, not a terminal shot.
+
+### 17, Where is MInvoice here? — SPEC (2026-12-31, before the rehearsal)
+**The question:** an iDempiere developer knows `MInvoice.beforeSave`, and not our file names. **Editor commands:** *Find the port of a Java class…* · a click on the citation (`MInvoice.java:1144-1283`), which opens the Java beside ours.
+**Needs:** the add-on's setting `bimDevtools.legacyRoot` on a local iDempiere checkout (filled before the take; the film says so). Nothing is edited; the practice tree stays clean.
+| beat | the hand | what is seen | judged by |
+|---|---|---|---|
+| ask | Ctrl+Shift+P, *find the port*, `MInvoice.beforeSave` | the places that cite that method | the row of `erp/ad_modelval.js`, equal to `q @ports-of` run apart |
+| open | a click on the row | the comment "faithful port of MInvoice.beforeSave (MInvoice.java:1144-1283)" and the function under it | the line in the editor |
+| beside | Ctrl+Alt+click on the citation | the Java method, beside ours | `beforeSave` in the Java editor |
+| read | none | one step in both: the default price list, Java lines 1151 to 1169 | both texts read again from the two files |
+**Honest line, said on screen:** it finds what a comment cites with a line. A port nobody cited is not found, and a citation is a claim: read both sides.
+**Builder:** `rows17.json`, `lesson17.py`, `lesson17_facts.py`; new for all lessons: `settings` in a rows file, the verb `beside`, and `answer` takes the title of its box.

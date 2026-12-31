@@ -4,7 +4,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 (async () => {
-  const EP = process.argv[2], R = JSON.parse(fs.readFileSync(path.join(__dirname, 'rows' + EP + '.json'), 'utf8'));
+  const EP = process.argv[2], R = JSON.parse(fs.readFileSync(path.join(__dirname, 'rows' + EP + '.json'), 'utf8').replace(/\$IDEMPIERE/g, () => { if (!process.env.IDEMPIERE) throw new Error('set IDEMPIERE to an iDempiere checkout'); return process.env.IDEMPIERE; }));
   const K = await require('./kit.js').open('L' + EP, { settings: Object.assign({ 'editor.autoClosingBrackets': 'never', 'editor.autoClosingQuotes': 'never', 'editor.autoClosingDelete': 'never', 'editor.autoIndent': 'keep', 'editor.formatOnType': false, 'editor.autoSurround': 'never', 'editor.matchBrackets': 'never', 'editor.parameterHints.enabled': false }, R.settings || {}) });
   const re = s => new RegExp(s), PROMPT = /bim-ootb \$/; let pass = 0, bad = null;
   const span = async (kind, rx) => { const s = await K.screen(), r = s[kind].find(q => re(rx).test(q.t)); if (!r) throw new Error('not on the screen: ' + kind + ' ' + rx); const m = re(rx).exec(r.t); return { a: r.x[m.index], z: r.x[m.index + m[0].length], y: r.y + r.h / 2 }; };
@@ -25,9 +25,12 @@ const fs = require('fs'), path = require('path');
     /** the command palette: the words typed, the command waited for, return */
     palette: async (words, label) => { await K.press('Control+Shift+KeyP', 'Ctrl+Shift+P', 5); await K.type(words, 2); await K.wait('the command', s => s.quick.some(r => re(label).test(r.t))); await K.shot(8, true); await K.enter(6); },
     /** words typed into the box that is open, then return */
-    answer: async (words, kind, rx) => { await K.wait('the box', s => s.quick.some(r => /What do we already have about/.test(r.t))); await K.shot(6, true); await K.type(words, 3); await K.enter(6); await K.wait('the answer', s => s[kind].some(r => re(rx).test(r.t))); },
+    answer: async (words, kind, rx, title) => { await K.wait('the box', s => s.quick.some(r => re(title || 'What do we already have about').test(r.t))); await K.shot(6, true); await K.type(words, 3); await K.enter(6); await K.wait('the answer', s => s[kind].some(r => re(rx).test(r.t))); },
     /** a click on a text on the screen */
     click: async (kind, rx, label) => { const p = await span(kind, rx); await K.to(p.a + 4, p.y, 18); await K.click(label || 'click', { wait: 1500 }); },
+    /** Ctrl+Alt+click on a link in the text: what it leads to opens beside this file; wait for its text in the editor that is now active */
+    beside: async (rx, want) => { const p = await span('ed', rx); await K.to(p.a + 40, p.y, 18); await K.pg.keyboard.down('Control'); await K.sleep(900); await K.pg.mouse.move(p.a + 42, p.y); await K.sleep(900); await K.shot(5); await K.pg.keyboard.down('Alt');
+      K.ev('click', 'Ctrl+Alt+click'); await K.pg.mouse.click(p.a + 42, p.y); await K.pg.keyboard.up('Alt'); await K.pg.keyboard.up('Control'); await K.wait('the file beside', s => s.ed.some(r => re(want).test(r.t))); await K.shot(6, true); },
     /** a double click on a row of Problems: the line opens AND the editor takes the keys (one click leaves them in the panel, whose own Ctrl+. menu is not the editor's) */
     dblclick: async (kind, rx) => { const p = await span(kind, rx); await K.to(p.a + 4, p.y, 18); await K.click('double click', { wait: 1500, count: 2 }); },
     /** a click into an element the editor names (a box with no text in it yet) */

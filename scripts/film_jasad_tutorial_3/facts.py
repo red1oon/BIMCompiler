@@ -29,6 +29,8 @@ elif EP == '11':
     import lesson11_facts; lesson11_facts.go(run, verdict, guide, T, O, CF, head, V, S, HOW)
 elif EP == '12':
     import lesson12_facts; lesson12_facts.go(run, verdict, guide, T, O, CF, head, V, S, HOW)
+elif EP == '17':
+    import lesson17_facts; lesson17_facts.go(run, verdict, guide, T, O, CF, head, V, S, HOW)
 elif EP == 'C1':
     import lessonC_facts; lessonC_facts.go(run, verdict, guide, T, O, CF, head, V, S, HOW)
 else:
