@@ -20,7 +20,7 @@ const F = { head: git('rev-parse', 'HEAD').trim() };
   const RT = JSON.parse(fs.readFileSync(path.join(ROOT, 'devtools/code-facts/ratchets.json'), 'utf8')).ratchets.find(r => r.name === 'hand_written_row_saves'); F.gate = { direction: RT.direction, gate: RT.gate, what: RT.what.slice(0, 80) }; say('§FACT_GATE ' + JSON.stringify(F.gate));
   F.fileLines = fs.readFileSync(path.join(ROOT, FILE), 'utf8').split('\n').length;
   // the recorded ratchet steps
-  const RM = fs.readFileSync(path.join(REPO, 'prompts', 'JASAD_ROADMAP.md'), 'utf8').split('\n'), steps = [];
+  const RM = ['JASAD_ROADMAP.md', 'archive/JASAD_ROADMAP_done_2026-12-20_to_2026-12-31.md'].map(f => fs.readFileSync(path.join(REPO, 'prompts', f), 'utf8')).join('\n').split('\n'), steps = [];   // the finished letters moved to the archive 2026-12-31
   RM.forEach((l, i) => { const m = /`hand_written_row_saves` (\d+) → \*\*(\d+)\*\*/.exec(l); if (m) steps.push({ from: +m[1], to: +m[2], line: i + 1 }); });
   steps.sort((a, b) => b.from - a.from); F.history = steps.length ? [steps[0].from, ...steps.map(s => s.to)] : []; say('§FACT_RATCHET_HISTORY file=prompts/JASAD_ROADMAP.md lines=' + steps.map(s => s.line).join(',') + ' values=' + F.history.join('>'));
   // the course

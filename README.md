@@ -11,7 +11,7 @@
 [![Java 17+](https://img.shields.io/badge/Java-17+-orange.svg)](https://openjdk.org/)
 [![SQLite](https://img.shields.io/badge/Database-SQLite-003B57.svg)](https://www.sqlite.org/)
 [![Tests](https://img.shields.io/badge/Tests-382_PASS_%2F_94_intentional_RED-brightgreen.svg)](#project-stats)
-[![Docs](https://img.shields.io/badge/Docs-78_pages-8CA1AF.svg)](https://red1oon.github.io/BIMCompiler/)
+[![Docs](https://img.shields.io/badge/Docs-90_pages-8CA1AF.svg)](https://red1oon.github.io/BIMCompiler/)
 
 ### [▶ Open the app — bim-ootb (zero install)](https://red1oon.github.io/bim-ootb/) · [Read the docs](https://red1oon.github.io/BIMCompiler/) · [Film: a Revit file in the browser, to 4D and ERP (2 min)](https://youtu.be/F9U6qZWBWVE)
 
@@ -25,7 +25,7 @@ The project started here as a deterministic Java compiler: IFC in, Bill of Mater
 
 | Role | Where | State |
 |:---|:---|:---|
-| **Documentation site** — 78 pages with search | [`docs/`](docs/) → [red1oon.github.io/BIMCompiler](https://red1oon.github.io/BIMCompiler/) | active; published only through `scripts/safe_gh_deploy.sh` |
+| **Documentation site** — 90 pages with search | [`docs/`](docs/) → [red1oon.github.io/BIMCompiler](https://red1oon.github.io/BIMCompiler/) | active; published only through `scripts/safe_gh_deploy.sh` |
 | **Specification base** — the living lane specs the product is built against (BIM, ERP parity, Modeller, 4D/5D, the Revit connector) | [`prompts/`](prompts/) | active |
 | **Witness and oracle base** — a claim here is a script you can run: the parity runner against legacy iDempiere, the Revit file readers and writers, the proofs and POCs | [`scripts/`](scripts/), `build/` | active |
 | **The original compiler** — extract, classify, compile, six gates; the reference implementation of the BOM algebra and the Rosetta Stone proofs | `DAGCompiler/`, `IFCtoBOM/`, `BIM_COBOL/`, `BIMEyes/`, `orm-core/` | kept as reference: the pipeline last changed 2026-10-17, the other modules earlier; **not on the browser path** |
@@ -66,7 +66,7 @@ IFC file → extract → classify.yaml → IFCtoBOM → BOM.db → compile → o
 | Data footprint per building | **0.1-173 MB** (single SQLite file) |
 | Server required | **None** |
 
-See [RTree.md](docs/RTree.md) for architecture, [CHANGELOG.md](CHANGELOG.md) for release history.
+See [RTree.md](docs/internal/RTree.md) for architecture, [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ### nD Analysis (4D-8D)
 
@@ -95,7 +95,7 @@ Read the [technical abstract](https://red1oon.github.io/bim-ootb/erp/OpLogERP.md
 | Link | What |
 |:---|:---|
 | [bim-ootb — the app](https://red1oon.github.io/bim-ootb/) · [source](https://github.com/red1oon/bim-ootb) | The main gate: viewer, modeller, ERP, zero install |
-| [Documentation](https://red1oon.github.io/BIMCompiler/) | 78 pages, full-text search |
+| [Documentation](https://red1oon.github.io/BIMCompiler/) | 90 pages, full-text search |
 | [Glassbowl](https://red1oon.github.io/bim-ootb/erp/glassbowl.html) | The ERP engine rendered from its own data |
 | [Op-Log ERP abstract](https://red1oon.github.io/bim-ootb/erp/OpLogERP.md) | The fold-over-a-signed-log engine, technical |
 | [Film](https://youtu.be/F9U6qZWBWVE) | A Revit file in the browser, to 4D and ERP (2 min) |
@@ -123,7 +123,7 @@ mvn compile -q                                        # Compile all modules
 
 **https://red1oon.github.io/BIMCompiler/**
 
-78 pages with full-text search, dark mode, and sidebar navigation. Live demos and the film are in [Live & Online](#live--online) above.
+90 pages with full-text search, dark mode, and sidebar navigation. Live demos and the film are in [Live & Online](#live--online) above.
 
 Where to start: the [User Guide](https://red1oon.github.io/BIMCompiler/USER_GUIDE/) for everyone; the [Fast Script Guide](https://red1oon.github.io/BIMCompiler/FastScriptGuide/) to drive the apps from the command line or with an AI; the [Migration User Guide](https://red1oon.github.io/BIMCompiler/MigrationGuide/) to move a company in from Odoo, Business Central or SAP Business One; the [Developer Guide](https://red1oon.github.io/BIMCompiler/DeveloperGuide/) to read or change the code.
 
@@ -131,7 +131,7 @@ Where to start: the [User Guide](https://red1oon.github.io/BIMCompiler/USER_GUID
 
 ```
 BIMCompiler/
-├── docs/                  # the documentation site source (78 pages in the nav)
+├── docs/                  # the documentation site source (90 pages in the nav)
 ├── prompts/               # the living specs and lane documents (the specification base)
 ├── scripts/               # witnesses, oracles, POCs, tools: parity runner (bridge/), Revit file bridge (rvt_bridge/), film builders
 ├── build/                 # run outputs and the GardenWorld oracle (ad_full.db)
@@ -150,7 +150,7 @@ BIMCompiler/
 ## About
 
 **Redhuan D. Oon** ([red1](mailto:red1org@gmail.com)) — Kuala Lumpur, Malaysia.
-Led [ADempiere](https://www.adempierebr.com/User:Red1) (2006), paved the way for
+Led ADempiere (2006), paved the way for
 [iDempiere](https://idempiere.org/) (2010), authored
 *[Open Source ERP](https://www.amazon.com/Open-Source-ERP-Redhuan-Oon/dp/9673490228)*
 (Pearson Malaysia, 2010). Two decades of ERP manufacturing BOM expertise applied to construction — and the iDempiere model now extracted back into the browser as an operation-log engine.
@@ -164,7 +164,7 @@ Led [ADempiere](https://www.adempierebr.com/User:Red1) (2006), paved the way for
 | **Java Tests** | 201 test classes; gate baseline 382 PASS / 94 intentional RED / 1 SKIP |
 | **SQL** | 365 migration scripts (append-only) |
 | **Databases** | 35 per-building single DBs (0.1-173 MB each) |
-| **Documentation** | 78 pages in the site nav, measured 2026-11-18 (the spec set is governed by SystemContract.md) |
+| **Documentation** | 90 pages in the site menu, counted 2026-12-31 (the spec set is governed by SystemContract.md) |
 | **Buildings** | 35 compiled (34 extracted + 1 generative) |
 | **Scale** | 1,063,563 elements federated, 35 buildings, 6 disciplines |
 
