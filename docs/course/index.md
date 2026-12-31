@@ -1,6 +1,6 @@
 # The Modeller, step by step
 
-Short lessons on a real house. Each has a film of about a minute and a page with every step in pictures. Start at the first, or open the one you need.
+Short lessons on a real house. Each is a page with every step in pictures, and a film of about a minute where a link stands beside it. Start at the first, or open the one you need.
 
 **Open the Modeller:** [red1oon.github.io/bim-ootb/modeller](https://red1oon.github.io/bim-ootb/modeller/)
 
