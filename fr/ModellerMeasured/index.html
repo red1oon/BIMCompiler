@@ -1,0 +1,4590 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Construction is manufacturing. A building IS its Bill of Materials.">
+      
+      
+        <meta name="author" content="Redhuan D. Oon">
+      
+      
+        <link rel="canonical" href="https://red1oon.github.io/BIMCompiler/ModellerMeasured/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Modeller — measured results - BIM Intent Compiler</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  <script data-goatcounter="https://red1oon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  <meta name="robots" content="noindex">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#modeller-measured-results" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../" title="BIM Intent Compiler" class="md-header__button md-logo" aria-label="BIM Intent Compiler" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BIM Intent Compiler
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Modeller — measured results
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source md-header__source--stacked">
+        <a href="https://github.com/red1oon/bim-ootb" title="red1oon/bim-ootb on GitHub" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    OOTB
+  </div>
+</a>
+        <a href="https://github.com/red1oon/BIMCompiler" title="red1oon/BIMCompiler on GitHub" class="md-source" id="bim-compiler-source" target="_blank" rel="noopener">
+          <div class="md-source__icon md-icon">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+          </div>
+          <div class="md-source__repository" id="bim-compiler-repository">
+            Compiler
+          </div>
+        </a>
+        <span id="repo-totals" class="md-source-totals" title="Combined stars / forks across both repos"></span>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start Here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../BIMUserGuide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  The 3 Apps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DeveloperGuide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Go Deeper
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SpatialCompilationPaper/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Papers & Positioning
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../HalalTrace/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Prototypes & Demos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../PROJECT_CHRONOLOGY/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  History & Legacy
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="BIM Intent Compiler" class="md-nav__button md-logo" aria-label="BIM Intent Compiler" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BIM Intent Compiler
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/red1oon/bim-ootb" title="red1oon/bim-ootb on GitHub" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    OOTB
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../USER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    📖 User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BetaCheckSheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ✅ Beta check sheet (the Trilogy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMToolsGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🧰 BIM Tools — User Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OFFLINE_INSTALL_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🔒 Fully Offline / Air-Gapped Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PostQuantumSecurity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🔐 Post Quantum Security? Checked!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NLGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🗣 Talk to your building and your books (NL tab)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WhatsNew/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🆕 What's New
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AboutMore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About BIM OOTB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FeatureComparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MigrateComparisonPaper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate & Compare (ERP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TwoAppsOneKernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two Apps, One Kernel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TwoAppsOneKernelInfographicLandscape.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One Page InfoGraphics - Landscape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bench_suite.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmark Comparison (live)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../age_demo.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Does Your ERP Age? (live)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MANIFESTO/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The ERP World View
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CONTRIBUTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../course/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The 3 Apps
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The 3 Apps
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMUserGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM Viewer Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AskFirstSteps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer Ask — First Steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ModellerFirstSteps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modeller — First Steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ModellerGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAGeVu Modeller — User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ProposerGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Proposer Guide (propose an edit, get the proof)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MCPUserGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP User Guide (your AI, one connector, BIM and ERP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FastScriptGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Script Guide (one door: commands and scripts)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FastScriptReference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Script Reference (every command with its output)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIMGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2D Drawings → BIM (DXF2BIM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_Yellow_List/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — the yellow list (what you fill in, defaults used)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_Prior_Art/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — prior art (what is new, what we learned, cost of using others)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_FORMAT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — format contract (marks, outputs, registry, codes; generated)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERPUserGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kernel-ERP User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EInvoiceMalaysia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    e-Invoice Malaysia (MyInvois)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TillUserGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uniCenta-style Till & Kitchen Screen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CapexDashboardGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM → ERP and CAPEX Dashboard — for iDempiere users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CapexUATGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAPEX UAT Guide — step-by-step test script
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERP_FirstSetup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kernel-ERP — Your First Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MigrationGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration User Guide (Odoo · Business Central · SAP Business One)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OdooMigration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moving from Odoo — how it works, what is proven
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NinjaExcelReport_UserManual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NinjaExcel Report — User Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PdfPageGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The PDF page: change, check, organise, into the books
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../XlsPageGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The /xls page: change a number in your own spreadsheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HRBIMAssetGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HR / Tenancy / Operate Module
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CivilWorksGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Civil Works — Step by Step
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TeamsOverlayGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teams Overlay — Collaboration & Optics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Go Deeper
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Go Deeper
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DeveloperGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Developer Guide (read first if you will change the code)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADQuickStart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD hands-on: the developer tools in 47 steps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADCourse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD course: student exercise guide (practice, with pictures; a PDF to print)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADDeveloperGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD Developer Guide (use the tools day to day)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JASADTechnicalGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JASAD Technical Guide (how it works inside, and how to extend it)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ArchitectureOverview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Overview (for reviewers)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FoldEngineBlackBook.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fold Engine Black Book (dev manual)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HolyGrail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Holy Grail (editable rules, live)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ERPConceptRosetta.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-ERP Rosetta Stone (concept + cost)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIM_Modeller_OOTB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM Modeller OOTB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SpatialERP_OOTB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial ERP — Every Record Has a Place
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SpatialERPIntegration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial ERP × BIM × HR — One Building, One Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DistributedERP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed ERP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TermsHowToVerify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to verify the terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERP_AI_ADVISORY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Letting an AI work on the ERP, safely
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SQLiteWasmArchitectureActual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How the Database Works (big picture)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ViewerComponentModel.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewer Component Model (dev architecture)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLASH_DETECTION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clash Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../JKR_SKATA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset Classification & JKR/SKATA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../IFC_ExportGuide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IFC Export Guide (for the BIM author)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TimeMachine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time Machine (4D Scheduling & Editing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4D5DAnalysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4D/5D Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMtoProject/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIM → Project Order (ERP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ModellerKernelFold/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry as a Signed-Log Fold
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers & Positioning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Papers & Positioning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SpatialCompilationPaper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deterministic Spatial Compilation (academic paper)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AIProposerDefensiveDisclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defensive Disclosure: an Outside AI Proposes, the App Decides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DXF2BIM_TechnicalNote/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DXF2BIM — Deterministic 2D ⇄ BIM Round Trip (technical note)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BrowserScaleBenchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser-Scale Benchmark (one tab, local first)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EnterpriseAuthentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enterprise Authentication (security)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../StrategicIndustryPositioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategic Positioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LocalFirstPriorArt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local-First Prior Art
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LegacyOracleAdapterSpec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legacy-as-Oracle Adapter (migrate / test an ERP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ShipYard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beyond Buildings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RouteTemplate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Find & Navigate (wayfinding)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../halal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prototypes & Demos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Prototypes & Demos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HalalTrace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Halalan Thayiban — halal track & trace (paper)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RetailScaleStory.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retail at Scale — two messages a day (benchmark story)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bim_architecture_viz.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it works — interactive architecture tour
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    History & Legacy
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    History & Legacy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PROJECT_CHRONOLOGY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Chronology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VibeProgramming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vibe Programming — AI + Domain Expertise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4DGenerator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The 4D Generator — Failure Catalogue & AI Findings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../EnablingTechTimeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enabling-Tech Timeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RED_PILL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Red Pill — Design From Grammar (origin)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LAST_MILE_PROBLEM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Last Mile — drift tracking (Java era)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BIMERPPaper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction Economy / ERP Wave (Java era)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SYSTEMS_INSTALLER_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Self-Host the Java toolchain (legacy installer)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-wall-is-made-of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a wall is made of
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stair
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#palette" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Palette
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-what-you-placed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change what you placed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Change what you placed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#doors-and-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doors and windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#railings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Railings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-each-rule-comes-from" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where each rule comes from
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grid-stretch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grid-Stretch
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Grid-Stretch">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-a-real-building-not-a-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        On a real building, not a diagram
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grid-span-colours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grid span colours
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#room-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Room Move
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-walkers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The walkers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-walk-actually-places" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a walk actually places
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-evidence-behind-the-walk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The evidence behind the walk
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The evidence behind the walk">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-the-right-standard-matters-clash-collapse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why the right standard matters — clash collapse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#does-the-residential-standard-reproduce-a-real-houses-mep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does the residential standard reproduce a real house's MEP?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#does-it-generalize-to-a-building-it-never-saw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Does it generalize to a building it never saw?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sheets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sheets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#round-trip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round trip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ifc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IFC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bcf-and-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BCF and IDS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-each-tool-writes-in-the-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each tool writes in the log
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  <p class="i18n-note"><small>Cette page n'est pas encore traduite ; elle s'affiche en anglais. <a href="https://red1oon.github.io/BIMCompiler/ModellerMeasured/">Page en anglais</a>.</small></p>
+  
+                  
+
+
+  
+  
+
+
+<h1 id="modeller-measured-results">Modeller — measured results<a class="headerlink" href="#modeller-measured-results" title="Permanent link">&para;</a></h1>
+<p><em><a href="../ModellerGuide/">← The Modeller guide</a></em></p>
+<p>What the Modeller was measured to do, on named buildings, with dates where the run is dated. You do not need this page to use the program: the <a href="../ModellerGuide/">guide</a> says how. The passages below stood in the guide until 2026-12-31 and are kept word for word.</p>
+<h2 id="what-a-wall-is-made-of">What a wall is made of<a class="headerlink" href="#what-a-wall-is-made-of" title="Permanent link">&para;</a></h2>
+<p>A real wall is not one solid lump — it is a stack of layers. Take the party wall between two Duplex
+units (<code>2O2Fr$t4X7Zf8NOew3FKRH</code>): it is built from 7 layers — plasterboard (16mm), metal stud (41mm),
+block (193mm), an air gap (50mm), block again (193mm), metal stud (41mm), plasterboard (16mm), 550mm in
+all. The source file draws that wall as <strong>one outer shape</strong> and keeps the 7 thicknesses in a side list
+("this shape is made of, in order..."). The Modeller reads that list and draws the wall as <strong>7 real
+slabs</strong>, one per layer, each at its own measured thickness.</p>
+<p>Two of the Duplex party walls (<code>2O2Fr$t4X7Zf8NOew3FNbT</code> and its twin <code>2O2Fr$t4X7Zf8NOew3FKRi</code>) show
+<strong>5 slabs, not 7</strong> — and that is correct. The source file itself trims off the neighbour-side stud and
+plasterboard, because those belong to the wall on the other side. The Modeller draws the 5 layers that
+are really there (493mm) and makes up nothing for the 2 that aren't.</p>
+<p>On Duplex, 50 of its 57 walls draw as layer stacks this way. The other 7 are not authored with more than one
+layer, so they stay one plain box — which is exactly what their source says. Floor slabs and coverings carry layers
+too.</p>
+<p><strong>No layers, no stand-in.</strong> If an element is authored with several layers but its layer slabs can't be
+found, the Modeller does not draw a plain box in its place — it leaves that element out and reports it by
+name in the browser console.</p>
+<p><strong>Only Duplex, for now.</strong> Duplex is the only resident that ships the layer data of each wall today (its patch adds the per-element
+layer table). The other residents ship the <em>types'</em> layer sets (Clinic, Garage, HHS, Hospital, SampleCastle and SampleHouse each carry
+their wall-type layers, which the <a href="../ModellerGuide/#palette-draw-and-place-with-your-own-models-types">Palette</a> lists), but not the per-wall layer slabs, so they
+still draw each wall as the one outer shape its file gives — real geometry at the detail the file authored, not a placeholder.</p>
+<p><strong>Why the Viewer shows more on the same building.</strong> The Viewer also loads the services (pipes, ducts and the
+rest: 904 more parts on Duplex). The Modeller opens architecture and structure only; the services are added by
+<a href="../ModellerGuide/#generate-walkers-fill-the-arc">walking</a>.</p>
+<h2 id="stair">Stair<a class="headerlink" href="#stair" title="Permanent link">&para;</a></h2>
+<p><strong>The count.</strong> It takes the fewest risers that keep each one at or under your limit, and divides the rise evenly, so the top lands exactly
+on the floor above. On the Duplex, from Level 1 to Level 2 (3.1 m) with <code>0.2x0.25</code>: 16 risers of 194 mm and 15 treads, a run of 3.75 m.
+Nobody types a step count.</p>
+<p><strong>The floor above opens by itself.</strong> Where a floor of the level above lies over the flight, its opening is cut in the same action, through
+the slab, its finishes and the ceiling that hangs under it. The opening is read from the stair: widen the stair, change its type, move or
+turn it, raise a level, and the opening follows. A floor of an opened file that is not a plain box cannot be cut: the stair is placed and
+that floor is named (on the Duplex 18 of its 21 floors can be cut).</p>
+<p>On export it is an <code>IfcStair</code> holding one <code>IfcStairFlight</code> (the number of risers and treads, the riser height and the tread length
+stated), with its <code>IfcStairType</code>, and one <code>IfcOpeningElement</code> for each floor or ceiling it opened.</p>
+<h2 id="palette">Palette<a class="headerlink" href="#palette" title="Permanent link">&para;</a></h2>
+<p><strong>What you see when you edit a borrowed type</strong> (here: four walls drawn with Duplex's <em>Basic Wall:Interior - Plumbing (152mm
+Stud)</em>, then <code>layer1=0.066</code> typed in the type field). The change is 5 cm, small on screen, so check it in these places:</p>
+<p><img alt="Straight down on one corner of the four walls, the same camera before and after: 0.184 m (layers 0.016 + 0.152 + 0.016), then 0.234 m (0.066 + 0.152 + 0.016) on all four walls" src="../../img/modeller/palette-type-edit-zoom.png" /></p>
+<ul>
+<li><strong>The canvas:</strong> zoom in on a corner from above. Every wall of the type gets thicker at once (the picture: 0.184 m → 0.234 m).</li>
+<li><strong>The status line</strong> (bottom):
+  <code>Type Basic Wall:Interior - Plumbing (152mm Stud): layers[0].thickness 0.016 → 0.066 — 4 of 4 element(s) follow (one signed row, Ctrl+Z undoes it)</code></li>
+<li><strong>The Outliner's Walls rows:</strong> <code>Wall 8.00m × 0.18</code> becomes <code>Wall 8.00m × 0.23</code> (thickness rounded to 2 decimals), on every wall of the type.</li>
+<li><strong>The history counter</strong> (right of the slider): <code>5/5 · TYPE</code> becomes <code>6/6 · TYPE_OVERRIDE</code>: one new row for all four walls.</li>
+<li><strong>Ctrl+Z</strong> puts all four back to 0.184 m in one step.</li>
+</ul>
+<p><em>Taken from a real run that read each wall's thickness off the model before and after (<code>scripts/film_long_march_p2/guide_shot_type_edit.js</code>).</em>
+layers and a door type as an <code>IfcDoorType</code> with its doors; the door type keeps the ID it had in the model it came from.</p>
+<p>Measured on Duplex (2026-12-13, the film's recording run): <strong>Add</strong> took 27 types in 68 ms (8 wall, 5 slab, 1 covering,
+1 roof, 6 door, 6 window); four walls of <em>Basic Wall:Interior - Plumbing (152mm Stud)</em> came out 0.184 m, the sum of its
+three layers; the door <em>0762 x 2032mm</em> went into one of them in 22 ms.</p>
+<h2 id="change-what-you-placed">Change what you placed<a class="headerlink" href="#change-what-you-placed" title="Permanent link">&para;</a></h2>
+<p>Measured: a height or thickness change on a wall holding a door lands in under 0.1 s. Refused, with the reason and
+nothing written: a height below a door's top, a wall too thin for its door, a base move on a wall that holds
+openings (use <strong>Move</strong>, which carries them), a value that is not a change.</p>
+<p>Measured (headless test machine): one type edit moved 10 walls in 44 ms, 100 in 121 ms, 1,000 in 0.95 s — always one
+row. On export each type is an <code>IfcWallType</code> with its walls tied to it (<code>IfcRelDefinesByType</code>) and its layers as an
+<code>IfcMaterialLayerSet</code>, checked by IfcOpenShell.</p>
+<h3 id="doors-and-windows">Doors and windows<a class="headerlink" href="#doors-and-windows" title="Permanent link">&para;</a></h3>
+<p><strong>How the rule is found.</strong> Nothing is drawn or named by hand. The Modeller looks at the part's own shape: along
+each axis it finds the slice through the middle that no edge crosses, and stretches only there. It never reads
+what kind of part it is: on Duplex it accepts every door design, 5 of 6 window designs and 12 of 13 furniture
+designs, and refuses the round fittings. A door from your model made as wide as the model's own wider door of the
+same design lands on that door's shape exactly.</p>
+<p>Measured on Duplex (headless test machine): a size change lands in about 60 ms, re-cutting only that door's wall.
+On export each door keeps its type (<code>IfcDoorType</code>) and carries its new <code>OverallWidth</code> / <code>OverallHeight</code>.</p>
+<h3 id="railings">Railings<a class="headerlink" href="#railings" title="Permanent link">&para;</a></h3>
+<p><strong>How the rule is found.</strong> The Modeller splits the part into its pieces and looks for three or more that are exact
+copies of each other in a row at one spacing. It never reads what kind of part it is (a switchboard's stacked panels
+multiply on its height the same way). The first piece keeps its distance from the start; the leftover of less than
+one spacing goes to the end.</p>
+<h3 id="where-each-rule-comes-from">Where each rule comes from<a class="headerlink" href="#where-each-rule-comes-from" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>sibling</strong>: your model holds the same design at another size, and that size confirms the rule.</li>
+<li><strong>ifc</strong>: the part's IFC file states the frame (lining) thickness, and it matches.</li>
+<li><strong>shape</strong>: the part's own shape leaves no other choice.</li>
+<li><strong>convention</strong> (yellow): a published rule for that kind of part. Every one cites its standard and clause, for
+  example the 100 mm sphere for guard openings (Approved Document K, England) and the 4 inch sphere (IBC 1015.4).</li>
+<li><strong>default</strong> (yellow): the Modeller's own choice, because nothing above decides it.</li>
+<li><strong>you</strong> (blue): you switched it.</li>
+</ul>
+<p><strong>Sloped rails.</strong> A rail whose members all run along one slope, such as a ramp's guard rail or a stair handrail,
+grows along that slope. Its posts are added at the same step, its low end stays put, and the rule shows as a
+default. A rail that mixes a sloped flight with a level landing in one piece (Duplex's guard rails) is still
+refused: one rule cannot keep both directions.</p>
+<h2 id="grid-stretch">Grid-Stretch<a class="headerlink" href="#grid-stretch" title="Permanent link">&para;</a></h2>
+<p>Which door belongs to which wall is read from the building's own IFC, never guessed from what looks close; where a
+model never states it, the Modeller says so. The relationship is exact on
+<em>SampleHouse</em> (all 7 hosted openings), <em>Duplex</em> (36 of its 38), <em>SampleCastle</em> (all 74 — its
+window-frame walls are consumed by their own openings, so they take part as invisible anchors that are
+never drawn or counted), <em>HHS</em> (99), <em>Clinic</em> (302), <em>Hospital</em> (506) and <em>Garage</em> (36). <em>Terminal</em>
+has none: its source IFC declares no opening/filling relationship at all, so there is nothing to follow.</p>
+<p><strong>A carved hole comes along too.</strong> If the held or ridden opening has a real cut-through void (a door or
+window opening actually subtracted from the wall, not a catalog frame sitting in front of it), the hole
+itself is kept in sync with it — its centre never drifts off the door under a stretch, its width is held
+exactly (not silently widened by the stretch's own scale factor), and it survives the host wall being
+rotated a multiple of 90° after the cut. The status line names it directly: <code>N hole(s) held</code>, with a
+<code>(Δw ±x.xxm)</code> suffix only on the rare axis this can't correct (the wall's own thickness direction, where
+holding the width could stop the cut from reaching all the way through).</p>
+<h4 id="on-a-real-building-not-a-diagram">On a real building, not a diagram<a class="headerlink" href="#on-a-real-building-not-a-diagram" title="Permanent link">&para;</a></h4>
+<p>The two frames above are a teaching diagram. It works the same on a full building, with nothing cleared first.
+On Duplex's ground floor, near the stair, gridline "2" dragged 0.5 m with a real mouse:</p>
+<ul>
+<li>the wall it governs grew from <strong>2.920 m to 3.420 m</strong>, exactly the drag;</li>
+<li>its door (the door the IFC itself puts in that wall) <strong>held its place</strong> (Anchor, the default); Ctrl+click it first
+  and repeat the drag to see it <strong>Ride</strong>;</li>
+<li>the whole drag is <strong>one</strong> step: one Ctrl+Z restores the wall exactly.</li>
+</ul>
+<p>The clash check runs on every drag here too. If a stretch pushes an element into its neighbours, the status line
+names it at once: <code>⛔ N RED</code> for a hard clash, <code>⚠ N ORANGE</code> for a soft one.</p>
+<p><img alt="Before — Duplex's real ground floor near the stair, the authoring grid aligned to a real wall's own measured edge" src="../../img/modeller/grid-editor-before.png" />
+<img alt="After — gridline &quot;2&quot; dragged 0.5 m: the wall stretched, its door held in place" src="../../img/modeller/grid-editor-after.png" /></p>
+<h4 id="grid-span-colours">Grid span colours<a class="headerlink" href="#grid-span-colours" title="Permanent link">&para;</a></h4>
+<p>On a building framed with columns (measured on <em>HospitalGarage</em>), <strong>Move Grid</strong> lays the building's own column lines as the grid, and a drag
+colours each bay it widens or narrows: <strong>green</strong> fine, <strong>orange</strong> the span needs a deeper beam than the building has (hover shows the depth,
+span / ratio), <strong>red</strong> over the limit for the material (hover: "Limit for this column span (12 m, RC). Add one more?"). The rules are the
+preliminary Eurocode-cited table in <code>str_walker.js</code> (RC: depth about span/12, max 12 m; steel: span/20, max 18 m); ORANGE uses the building's own
+median beam depth (0.535 m on Garage, so orange from 6.42 m). The material is the majority material of the building's own beam names
+(Garage: RC, 166 of 195). Release on red opens <strong>Add one more</strong> / <strong>Cancel</strong>: Add one more inserts a column line at the bay midpoint (5 columns on
+Garage, real copies of the building's own column, one Ctrl+Z); Cancel stops the drag at the limit. Wall-bearing or hand-drawn grids get no
+colours. Every message says "preliminary — the structural engineer confirms". </p>
+<p>Roofs follow the same way. <em>SampleHouse</em>'s barrel-vault roof spans the two outer gridlines; dragging the far one
+<strong>0.5 m</strong> grows the roof from <strong>14.841 m to 15.341 m</strong>, exactly the drag, with the near edge held at the other
+gridline, while the wall under it moves with it in the same step. Undo restores it exactly.</p>
+<p><img alt="The roof stretched 0.5 m along with the wall it sits on — gridline &quot;2&quot; dragged for real on SampleHouse" src="../../img/modeller/grid-editor-roof.png" /></p>
+<h2 id="room-move">Room Move<a class="headerlink" href="#room-move" title="Permanent link">&para;</a></h2>
+<p>Checked on SampleHouse's "1 - Living room": 16 members (12 contained, 4 by footprint) move as one step, each landing
+exactly on the offset; moving back returns all 16 to where they were (0.000 mm off). On Duplex the same is checked
+through the Outliner's ⛶ grab with a real mouse drag.</p>
+<h2 id="the-walkers">The walkers<a class="headerlink" href="#the-walkers" title="Permanent link">&para;</a></h2>
+<p><strong>How real is the fixture mesh, up close?</strong> It depends on whether the rule-set was mined from <em>this</em>
+building. Duplex is the building <code>duplex_rules.db</code>'s residential standard was mined from, so its own
+walked fixtures resolve to their own real extracted device mesh — a genuine ceiling fan, motor housing and
+all, not a box:</p>
+<p><img alt="Close-up of a Duplex-walked ceiling fan — a real rule-mined LOD400 device mesh (motor housing, blades, mount stem), not a box stand-in" src="../../img/modeller/duplex-fixture-lod400-closeup.png" /></p>
+<p>SampleCastle walks the <em>same</em> residential rule-set (it's a different building — see the table below). A
+walk places a fixture only when it can seat a real extracted mesh for it (LOD400). Where a fixture class has
+no mesh match, the walk <strong>refuses</strong> that placement and says so; it never stands a box in for the real shape.
+Today that is why SampleHouse gets no plumbing devices (table below). SampleCastle has no rooms in its file, so its devices come from the measured bands: since 2026-11-10 each band device takes one of the real meshes its rule row was measured from, in the measured mix, and is always <em>provisional</em> (drawn and flagged, never counted as placed). SampleHouse's electrical devices are placed since 2026-11-10: its source IFC states four rooms, the Modeller now reads them, and a device placed from a room schedule carries its own real mesh.</p>
+<p><strong>One engine, two standards.</strong> A single walker drives every discipline; the discipline is just a data
+filter. It carries two measured rule-sets and auto-selects by building class:</p>
+<table>
+<thead>
+<tr>
+<th>Building class</th>
+<th>Standard used</th>
+<th>Mined from</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>House / residential (SampleHouse, Duplex, SampleCastle)</td>
+<td><strong>residential</strong> (<code>duplex_rules.db</code>)</td>
+<td>the Duplex's <em>own</em> real MEP — 908 elements</td>
+<td>tight residential cadence (~0.5 m trade separation)</td>
+</tr>
+<tr>
+<td>Large / complex (airport, hospital)</td>
+<td><strong>large-complex</strong> (<code>terminal_rules.db</code>)</td>
+<td>a real airport terminal</td>
+<td>sparse, plenum-scale cadence</td>
+</tr>
+</tbody>
+</table>
+<p>When a building opens, the browser console names the standard in force and where it was mined from. The tables
+below are the evidence; every figure comes from a test run's log, not an estimate.</p>
+<p><img alt="SampleCastle opened as its bare ARC twin — the largest of the residential-class buildings the tables below cover, 7 storeys / 3,621 features in the Outliner's BOM tree, real per-element geometry (dormers, window frames, skylights), before any walk" src="../../img/modeller/samplecastle-arc-open.png" /></p>
+<h2 id="what-a-walk-actually-places">What a walk actually places<a class="headerlink" href="#what-a-walk-actually-places" title="Permanent link">&para;</a></h2>
+<p><strong>Walk ALL</strong> on the three residential buildings, measured on a real Open → Walk ALL (Modeller sw v267,
+2026-11-09; the walk's own <code>§DISC-WALK</code> lines). <em>Placed</em> = devices seated with a real mesh; <em>provisional</em> =
+see below; <em>refused</em> = what the walk declined and why:</p>
+<table>
+<thead>
+<tr>
+<th>Building</th>
+<th>Discipline</th>
+<th style="text-align: right;">Placed</th>
+<th style="text-align: right;">Provisional</th>
+<th>What the walk reported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SampleHouse</strong></td>
+<td>HVAC (ACMV)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>refused: 4 duct or pipe pieces with no main</td>
+</tr>
+<tr>
+<td></td>
+<td>Electrical</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td>from its own 4 rooms: Living room 11, Bedroom 7, Entrance hall 3; the Roof space gets none (re-measured 2026-11-10, sw v269)</td>
+</tr>
+<tr>
+<td></td>
+<td>Plumbing</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>refused: no real mesh for any of 7; none of its rooms has a plumbing schedule (the file has no bathroom or kitchen space)</td>
+</tr>
+<tr>
+<td></td>
+<td>Fire-Protection</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>refused: no real mesh for any of 17</td>
+</tr>
+<tr>
+<td><strong>Duplex</strong></td>
+<td>HVAC (ACMV)</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
+<td>Electrical</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">0</td>
+<td>15 gated, 27 clashes flagged</td>
+</tr>
+<tr>
+<td></td>
+<td>Plumbing</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+<td>8 gated, 2 clashes flagged</td>
+</tr>
+<tr>
+<td></td>
+<td>Fire-Protection</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">38</td>
+<td>sprinklers at borrowed spacing</td>
+</tr>
+<tr>
+<td><strong>SampleCastle</strong></td>
+<td>HVAC (ACMV)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>refused: 12 duct or pipe pieces with no main</td>
+</tr>
+<tr>
+<td></td>
+<td>Electrical</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">88</td>
+<td>band devices with the meshes of their rule row's own source elements, in the measured mix (re-measured 2026-11-10, sw v272)</td>
+</tr>
+<tr>
+<td></td>
+<td>Plumbing</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">21</td>
+<td>same: band devices in the measured mix</td>
+</tr>
+<tr>
+<td></td>
+<td>Fire-Protection</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">126</td>
+<td>sprinklers at borrowed spacing</td>
+</tr>
+</tbody>
+</table>
+<p>The status line says the same: <em>Walk ALL — 4/4 disciplines · 139 placed · 38 provisional</em> on the Duplex.
+Structure is not part of Walk ALL; it keeps its own row. Walking an <em>unknown</em> discipline returns
+<strong>REFUSE — no measured rule</strong> rather than guessing.</p>
+<p><strong>Provisional devices.</strong> Two kinds. A building with no rooms gets its devices from measured bands: their count follows the measured density and each takes a mesh from the mix its rule row was measured from, so neither its position nor which device it is can be claimed for this building. And some devices are placed at a spacing <em>borrowed</em> from another building, because this
+building's own rules have none for that trade (the residential rules hold no sprinkler rule, so FP borrows
+the Terminal's). Their positions follow that borrowed spacing, so their count is not a claim about this
+building. They are drawn, flagged <em>provisional</em> in the Outliner row and the status line, and <strong>left out of
+the placed totals</strong>.</p>
+<p><strong>Plumbing is routed, not just placed.</strong> Walking <strong>PLB</strong> on a bare building also draws the pipe runs
+between the fixtures: cold water and waste. It works through the same path as any walk; measured on a real Open → Walk:</p>
+<table>
+<thead>
+<tr>
+<th>Building</th>
+<th style="text-align: right;">PLB fixtures</th>
+<th style="text-align: right;">Pipe runs drawn</th>
+<th style="text-align: right;">Runs signed into the log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplex</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>SampleCastle</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td style="text-align: right;">969</td>
+<td style="text-align: right;">2,915</td>
+<td style="text-align: right;">60 (a size cap; every run is drawn)</td>
+</tr>
+</tbody>
+</table>
+<p>Typical run length is 2–3 m. The pipe sizes are real, measured from the Duplex plumbing model:
+- cold water 25.4 mm (1″, the mains size; the Duplex also has ½″ branches)
+- waste 48.3 mm (1½″)</p>
+<p>A pipe is never drawn at an invented size. A stand-alone PLB walk on the live Duplex measured 18 fixtures and 22 pipe runs (1 cold-water 25.4 mm, 21 waste 48.3 mm), all signed. In <strong>Walk ALL</strong> the Duplex also routes ducts (ACMV, 8 runs) and sprinklers (FP, 4 runs), signed; cable (ELEC) is placed but not routed (0 runs on Duplex).</p>
+<p><strong>Move a fixture and its pipes follow.</strong> Moving a walked fixture, by dragging it or a gridline, re-routes
+that trade's pipes from the new positions (a 1 m move re-routes the Duplex network so a
+run ends at the fixture's new spot). Undo the move and the pipes route back. The re-routed runs and their bend fittings are written to
+the signed history too (measured on the live Duplex: after a 0.5 m move, 14 runs kept, 2 new, 8 superseded; fittings 3 kept, 1 new, 2 superseded; re-route about 0.5 s).
+Walked fixtures have no drag handle yet (clicking one only identifies it), so that move is made by the engine — see <a href="../ModellerFirstSteps/#part-3-fill-the-building-with-services-mep-walk">First Steps, Part 3</a>.</p>
+<h2 id="the-evidence-behind-the-walk">The evidence behind the walk<a class="headerlink" href="#the-evidence-behind-the-walk" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>These three tables quote logs written before the real-mesh-only rule above (the clash and Duplex re-growth logs
+are dated 2026-06-28) and have not been re-run since: read them as that walker's results, not today's counts.</p>
+</blockquote>
+<h4 id="why-the-right-standard-matters-clash-collapse">Why the right standard matters — clash collapse<a class="headerlink" href="#why-the-right-standard-matters-clash-collapse" title="Permanent link">&para;</a></h4>
+<p>The walk gates clashes between the fixtures it placed. Using the <strong>right</strong> standard for the building class
+collapses the phantom clashes a mismatched (too-wide) standard would raise — same layout, only the
+clearance standard changes (<code>witness_disc_walk_duplex_generalize.log</code>, gated irreducible residual):</p>
+<table>
+<thead>
+<tr>
+<th>Building</th>
+<th style="text-align: right;">Residual @ large-complex standard</th>
+<th style="text-align: right;">Residual @ residential standard</th>
+<th style="text-align: right;">Collapse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SampleHouse</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;">56 %</td>
+</tr>
+<tr>
+<td>Duplex</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;">94 %</td>
+</tr>
+<tr>
+<td>SampleCastle</td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;"><strong>3</strong></td>
+<td style="text-align: right;">99.4 %</td>
+</tr>
+</tbody>
+</table>
+<p>Every residual is <strong>flagged, none silent</strong> — the walk never hides a clash to make the number look good.</p>
+<h4 id="does-the-residential-standard-reproduce-a-real-houses-mep">Does the residential standard reproduce a real house's MEP?<a class="headerlink" href="#does-the-residential-standard-reproduce-a-real-houses-mep" title="Permanent link">&para;</a></h4>
+<p>The residential standard was mined from the Duplex's own MEP, so the acid test is whether it <em>re-grows</em>
+that MEP (<code>witness_duplex_rules.log</code>, <code>§DXM-RT</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Discipline</th>
+<th>Verdict</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plumbing</td>
+<td>✅ <strong>GREEN</strong> (4/4 classes)</td>
+<td>the bulk of a house's MEP reproduces — segments 0.93, fittings 0.85</td>
+</tr>
+<tr>
+<td>Electrical</td>
+<td>🟡 <strong>WEAK</strong></td>
+<td>fixtures (n = 89) GREEN; the sparse 8-segment conduit is honestly WEAK</td>
+</tr>
+<tr>
+<td>HVAC</td>
+<td>🔴 <strong>RED</strong> (n = 2)</td>
+<td>a house has ~no ductwork — honest RED, <em>not</em> a failure</td>
+</tr>
+</tbody>
+</table>
+<p>RED/WEAK here are <strong>honesty</strong>, not breakage: a single-family house genuinely has almost no ducting, so the
+walk declines to fabricate it.</p>
+<h4 id="does-it-generalize-to-a-building-it-never-saw">Does it generalize to a building it never saw?<a class="headerlink" href="#does-it-generalize-to-a-building-it-never-saw" title="Permanent link">&para;</a></h4>
+<p>We routed the residential rules (mined from the Duplex) onto held-out buildings and scored each against
+<em>that building's own pipes</em> (<code>witness_generalize_curve_*.log</code>, <code>§GC</code>). Precision is the <strong>don't-fabricate</strong>
+score: of the joins the walker drew, how many land on a real pipe touch.</p>
+<table>
+<thead>
+<tr>
+<th>Building</th>
+<th>Type</th>
+<th>In/out of domain</th>
+<th style="text-align: right;">Segments</th>
+<th style="text-align: right;">Precision @0.15 m</th>
+<th style="text-align: right;">Fabricated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplex <em>(self-consistency ceiling)</em></td>
+<td>house</td>
+<td>—</td>
+<td style="text-align: right;">358</td>
+<td style="text-align: right;"><strong>0.969</strong></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>LTU_AHouse</strong></td>
+<td>house</td>
+<td><strong>in-domain</strong></td>
+<td style="text-align: right;">32 138</td>
+<td style="text-align: right;"><strong>0.839</strong></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>WBDG_Office</td>
+<td>office</td>
+<td>out-of-domain</td>
+<td style="text-align: right;">2 241</td>
+<td style="text-align: right;">0.749</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Clinic</td>
+<td>healthcare</td>
+<td>out-of-domain</td>
+<td style="text-align: right;">4 906</td>
+<td style="text-align: right;">0.705</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>HHS_Office</td>
+<td>office</td>
+<td>out-of-domain</td>
+<td style="text-align: right;">1 380</td>
+<td style="text-align: right;">0.620</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The model <strong>degrades gracefully</strong> and never collapses. On <strong>every</strong> building <strong>0 joins were fabricated</strong> and
+<strong>0 exceeded the gap bound</strong>. That table scores the walker against a building's <em>own</em> pipes. On an ARC-only
+building there are none to join, so the walk <strong>generates</strong> plumbing instead — see <a href="../ModellerGuide/#what-a-walk-gives-you-now-pipes-one-step-undo-and-pipes-that-follow">What a walk gives you now</a>
+above.</p>
+<h2 id="sheets">Sheets<a class="headerlink" href="#sheets" title="Permanent link">&para;</a></h2>
+<p><strong>Export ▸ 2D drawings</strong> draws the standard set (plans, elevations, roof, section). Below its report, the <strong>SHEET</strong> section puts
+several of those views on <strong>one printed sheet</strong>:</p>
+<ol>
+<li>Tick the views you want and give each its <strong>scale</strong> (1:10 … 1:500, the ISO 5455 list). Plans at 1:50 and elevations at 1:100 on
+   the same sheet is fine: every view keeps its own scale in its title, the title block names the main one.</li>
+<li>Pick the <strong>paper</strong> (A4 … A0, ISO 5457) or leave <strong>Auto</strong>: the smallest sheet that holds the views. The sample sheet of two plans at 1:50 with the front and the section at 1:100 still needs <strong>A0</strong>: on A1 the section, with its level labels, is 18.3 mm wider than the column A1 leaves beside the two plans, so a view you pick for A1 is refused (no fit). Pick the <strong>line group</strong>
+   (0.5 by default: cut walls 0.5 mm, everything seen, dimensions and grid 0.25 mm, symbols 0.35 mm, the frame 0.7 mm).</li>
+<li><strong>Compose sheet.</strong> The views are placed automatically (their rows show in yellow: a first fit). Type an x / y for a view to move
+   it, then <strong>Apply rows + title block</strong>. A view never lands on another view or on the title block: such a row is refused.</li>
+</ol>
+<p><img alt="The SHEET section after Compose: views with their scales, the paper, and one row per view (yellow = placed automatically). This picture was taken before the Register input was added, which now sits in the same section" src="../../img/modeller/sheet-panel.png" /></p>
+<p><strong>The title block</strong> (ISO 7200) fills itself from your model where the model says it: the project name from the IFC project, the
+author from the IFC's owner. What the model does not say (drawing number, date of issue, revision, approved by, legal owner) stays a
+<strong>yellow placeholder with a <code>?</code></strong> until you type it or, for the drawing number, revision and status, load the project's register (below) (the TITLE BLOCK rows in the picture above). Nothing is made up.</p>
+<p><strong>Download sheet PDF</strong> gives a vector PDF at the true paper size: lines are real lines with their weights, text is real text (you
+can search and copy it), and a 1 m wall at 1:50 measures exactly 20 mm on the printed page. <strong>Download sheet DXF</strong> gives the same
+sheet as one drawing in paper millimetres, which any DXF viewer shows the same way (the per-view DXF set in the .zip stays in model
+millimetres, for CAD work and for re-import).</p>
+<p><strong>Dimension values</strong> stand just above their dimension line and run along it (the left and right strings read sideways), so the
+strings beside each other never print over one another. A value too long for its own short piece is moved off the line and slid
+along it until it is clear of every other value, at any scale.</p>
+<p><strong>General notes</strong> under a plan (such as the slab edge note) wrap to the width of the plan they belong to, so they never make a view
+wider than its drawing on the sheet.</p>
+<p><strong>The sheet frame follows ISO 5457:</strong> four <strong>centring marks</strong> in the middle of each edge, and the <strong>grid reference system</strong> around the
+frame: fields 50 mm long counted from those marks, numbered 1, 2, 3 … along the top and bottom and lettered A, B, C … (no I or O) down
+the sides (on A4 only along the top and the right). Say "detail in C4" and everyone finds it. Views are placed so a centring mark never
+runs into a drawing.</p>
+<p><strong>Title block from the project register.</strong> If the project keeps its sheets as <strong>BIM Documents</strong> in the ERP, run <strong>Export Register
+(JSON)</strong> there and load that file with <strong>Register</strong> in the SHEET section. The register row of the file you opened (matched by the file's
+own fingerprint, never by name) fills the <strong>drawing number</strong>, the <strong>revision</strong> and the <strong>document status</strong> (the register's own words,
+for example "Published - A Authorized and accepted"). Nothing else is taken from it: the date of issue, approval and legal owner stay
+yellow until you type them. The ERP is only read, never changed.</p>
+<p><strong>Foundation plan cut.</strong> A building with footings gets a foundation plan, cut at a height the Modeller states as its own method (shown
+in yellow, for example 0.562 m above the foundation level). Type another height in <strong>Foundation plan cut</strong> in the 2D export panel to
+set it yourself, or empty the field to go back. If a foundation wall is not cut at your height, the panel says so beside the field.</p>
+<p><img alt="The downloaded PDF sheet: two plans at 1:50, an elevation and the section at 1:100, the ISO frame and the title block. This picture was taken before the centring marks and the grid reference were added to the frame, so it does not show them" src="../../img/modeller/sheet-pdf.png" /></p>
+<p><strong>After an edit</strong>, export again: the sheet you composed comes back (same paper, scales, positions and title block), so only what you
+changed moves on paper. The 2D export reads the IFC you opened; <strong>Redraw from the current model</strong> draws from the Modeller's own IFC
+of your edited model instead, with the opened building's own storeys and the parts you do not edit here (footings, beams, the
+roof) carried along, so an unedited model draws the same set as the opened file.</p>
+<h2 id="round-trip">Round trip<a class="headerlink" href="#round-trip" title="Permanent link">&para;</a></h2>
+<p><em>Writing drawings changes nothing in the model. Reading them back is the same reader as <a href="../DXF2BIMGuide/">2D Drawings → BIM</a>.</em></p>
+<p><strong>How to do it</strong></p>
+<ol>
+<li><strong>Export ▸ 2D drawings (DXF)</strong> writes the standard set: plans, elevations, roof and section, with the markings that state what a drawing cannot (see <a href="../DXF2BIMGuide/#the-metadata-for-cad-users">the metadata, for CAD users</a>). The per-view <code>.dxf</code> files are in the <code>.zip</code>, in model millimetres.</li>
+<li><strong>📂 Open ▸ Open 2D drawings (.dxf)…</strong>, and select all the sheets of the set at once (<a href="../DXF2BIMGuide/#1-open-the-drawings">step 1 of the 2D guide</a>).</li>
+<li><strong>Convert</strong> (<a href="../DXF2BIMGuide/#5-convert">step 5</a>).</li>
+<li><strong>Compare</strong> the converted building with the one you started from. The comparison below was made by a test (W-ROUNDTRIP-CLOSED) that pairs every element by its position: a plan position must agree within 6.25 mm and a height within 12.5 mm (half of a 0.25 mm line, at 1:50 for plans and 1:100 for heights). Every difference is written in the test's log with its reason.</li>
+</ol>
+<p><strong>What comes back — the Duplex (public sample), class by class.</strong> Every class matches, at 0.000 m deviation:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>In the model</th>
+<th>Back from the drawings</th>
+<th>Left out by rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Walls</td>
+<td>57</td>
+<td>43 of 43 drawn</td>
+<td>14 (7 of the 43 are a yellow default, see the foundation plan below)</td>
+</tr>
+<tr>
+<td>Doors</td>
+<td>14</td>
+<td>14 of 14</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>24</td>
+<td>24 of 24, the 2 roof skylights included</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Slabs</td>
+<td>20</td>
+<td>6 of 6 drawn</td>
+<td>14 floor finishes</td>
+</tr>
+<tr>
+<td>Footings</td>
+<td>7</td>
+<td>7 of 7</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Stairs</td>
+<td>2</td>
+<td>2 of 2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Roof, grid lines, levels</td>
+<td>1, 7, 3</td>
+<td>1, 7, 3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A second lap also holds.</strong> The building that came back was written out as IFC and drawn again: its grid is the original's (3 lines one way, 4 the other), and a wall moved 0.5 m moves exactly its 2 drawn lines by 10.00 mm at 1:50, with every other line unchanged.</p>
+<p><strong>What stays out of the drawing, by a plain rule</strong> (each is named in the writer's log, so it is a stated difference, not a loss):</p>
+<ul>
+<li><strong>Floor finishes under 50 mm.</strong> A slab thinner than 50 mm is not drawn as a floor (Duplex: 14 finishes, 13 and 19 mm thick).</li>
+<li><strong>Walls above a plan's cut.</strong> A plan draws a wall only where its cut plane crosses it. Duplex has 10 thin walls (furring of 54 mm, a 124 mm partition) above their plan's cut, and 4 roof-level parapets (6.000 to 6.609 m) under any 1.2 m cut.</li>
+<li><strong>Furniture, beams, coverings, railings and spaces.</strong> A 2D set does not carry them: the set writer does not read these classes (Duplex: 61 furniture items, 8 beams, 13 coverings, 4 railings, 21 spaces).</li>
+</ul>
+<p><strong>The foundation plan.</strong> A building with footings gets a foundation plan: its footings are drawn dashed below the cut and the reader makes them back as footings (<code>@BODYZ=footing</code>). The foundation walls are usually lower than the 1.2 m cut of the other plans, so, when the lowest foundation wall's top is under 1.2 m above the foundation level, this plan is cut at half of that height (Duplex: 0.562 m above its level), which cuts every foundation wall. No published drafting rule for this height was found, so it is the Modeller's own stated method and it is <strong>yellow</strong>, with <code>@DEFAULT=plan.foundation_cut</code> written on the sheet. To set it yourself, type a height in <strong>Foundation plan cut</strong> in the 2D export panel (empty the field to go back to the method). Try 1.2 m on the Duplex and the panel warns in amber that one of its 7 foundation walls is not cut.</p>
+<p><strong>The Clinic (public sample), honestly: about 98%.</strong> Walls come back 989 of 1012 (97.7%) and doors 243 of 250 on the set (97.2%); windows 58 of 58, slabs 3 of 3, stairs 6 of 6, grid lines 52 of 52 and levels 3 of 3 match, and roofs and footings had nothing to judge. The remainder, each with its measured reason:</p>
+<ul>
+<li><strong>7 doors.</strong> Six curtain-wall glass doors come back 40 to 45 mm off the centre of their curtain band: the set states no door depth inside a band. One 1.73 m double door comes back 0.183 m off, because its wall is only the part over the door, which no plan cuts.</li>
+<li><strong>14 walls</strong> where the plan draws less than the wall, or an empty opening it hosts is not marked. Two 18.5 m parapets among them still start 5.18 m late.</li>
+<li><strong>7 walls</strong> whose original is not a rectangle at the cut (an L, or a narrowing outline): the wall comes back as its box.</li>
+<li><strong>2 walls</strong> not yet probed.</li>
+<li><strong>Four fence-gate doors</strong> lie wholly below the lowest plan cut, so they are outside the set by the cut rule above: they are not counted in the 250.</li>
+</ul>
+<p><strong>Not read back.</strong> A sheet exported as <strong>PDF</strong> is not read back: the PDF reader knows its own house types only. A skylight comes back as an opening record in the roof (size, sill and head), not as its library body.</p>
+<p><strong>After an edit.</strong> Edit the building, then <strong>Redraw from the current model</strong>: the opened building's storeys are written (Duplex: T/FDN, Level 1, Level 2, Roof) and the parts you do not edit here (footings, beams, the roof) are carried along, so an unedited model draws the same views, grid and storeys as the file you opened. Then read the new set back as above.</p>
+<h2 id="ifc">IFC<a class="headerlink" href="#ifc" title="Permanent link">&para;</a></h2>
+<p>Export ▸ IFC downloads <code>bonsai_model.ifc</code>. It carries <strong>every element of the building you opened</strong> plus
+everything you drew, placed or cut:</p>
+<ul>
+<li>Each element keeps its <strong>real class</strong> — a door stays an <code>IfcDoor</code>, a slab an <code>IfcSlab</code>, a stair an
+  <code>IfcStair</code>. A class the exporter doesn't know becomes a generic <code>IfcBuildingElementProxy</code>, never
+  dropped.</li>
+<li>An element of <strong>your own IFC</strong> keeps its <strong>source shape</strong> (the same representation the authoring tool wrote,
+  not triangles) as long as you did not edit it; Duplex 196 of 215, SampleHouse 44 of 58, every pairable element.
+  An edited element, or one from a resident building or a <code>.db</code>, is written as the triangles you see on screen.</li>
+<li><strong>Openings travel with their walls</strong> (<code>IfcOpeningElement</code> + voids + fills), and a door you copied into a wall
+  adds its own.</li>
+<li>What you <strong>drew</strong> leaves as what it is: walls <code>IfcWall</code>, floors <code>IfcSlab</code> FLOOR, ceilings <code>IfcCovering</code>
+  CEILING, flat roofs <code>IfcSlab</code> ROOF, pitched roofs <code>IfcRoof</code> with their type; wall types as <code>IfcWallType</code> with
+  their layers; <a href="../ModellerGuide/#palette-draw-and-place-with-your-own-models-types">Palette</a> door and window types as <code>IfcDoorType</code> /
+  <code>IfcWindowType</code> with their doors and windows (checked for doors: IfcOpenShell reads the type with its door, no schema
+  complaint on what was drawn, and the door type keeps its ID from the model it came from). The file opens again in the
+  Modeller with all of it.</li>
+<li>An element whose shape can't be found is <strong>left out and counted</strong>, never swapped for a plain box.</li>
+<li>The invisible ride anchors some buildings carry (SampleCastle has 65) are left out — they aren't real
+  building parts.</li>
+</ul>
+<p>Checked by re-reading the exported file: Duplex's 196 elements come back as 196 products (about 4 MB);
+SampleCastle's 3,225 come back as 3,225 (about 26 MB).</p>
+<p>Each storey the opened building declares leaves as an <code>IfcBuildingStorey</code> (its own name, height and GlobalId) with its
+elements in it; an element the source puts in no storey stays in the building.
+<strong>Not in the file yet</strong> for the opened building's own elements: the property sets they carry (the file's only property set is the
+Modeller's own, on walked devices), the materials they named, and the rooms (<code>IfcSpace</code>) the source declares. An unedited element keeps its
+source shape together with the colour (style) the source gave that shape; an edited one is written as the triangles you see. It carries the
+building's real shapes, openings and storeys, not yet a fully furnished IFC. What you <strong>drew</strong>
+does carry its structure: each level as an <code>IfcBuildingStorey</code> with its elements in it, and each room as an <code>IfcSpace</code>
+with its floor area.</p>
+<p>The status line after an IFC export (<code>IFC exported walls=4 openings=1 24832 bytes</code>) counts only the walls and
+openings you drew, so on an opened building it can read <code>walls=0</code> even though the file is full: the byte count is
+the one to trust.</p>
+<h2 id="bcf-and-ids">BCF and IDS<a class="headerlink" href="#bcf-and-ids" title="Permanent link">&para;</a></h2>
+<p>The camera in the file is in the <strong>model's own coordinates</strong> (IFC world, metres, Z up), the frame every other BIM tool reads: the
+Modeller's 3D view already works in that frame, measured against IfcOpenShell on the Duplex sample (12 of 12 elements equal to
+0.0004 mm). The file is valid BCF 2.1 (checked against buildingSMART's schema). An issue someone sends back can be read in the
+<strong>Viewer</strong> (Issues ▸ Import BCF), and the Viewer exports it again unchanged — same issue, title, comments and dates — so their tool
+sees its own issue come back, with only the status you changed.</p>
+<p>The checks are the ones buildingSMART's own tester (<code>ifctester</code>, IfcOpenShell) makes: on the Duplex sample against our own IDS, 11
+of 11 requirements give the same verdict and the same failing elements; on buildingSMART's <em>wooden windows</em> example, 27 of 28, the
+28th shown as <em>not checked</em>. Checked today: entity, attribute, property, classification, material and part-of (aggregation and
+containment). Other part-of relations are listed as <em>not checked</em>.</p>
+<h2 id="what-each-tool-writes-in-the-log">What each tool writes in the log<a class="headerlink" href="#what-each-tool-writes-in-the-log" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert</td>
+<td>Commits <code>GEOM_INSERT</code>.</td>
+</tr>
+<tr>
+<td>Wall</td>
+<td>Commits one <code>GEOM_WALL</code> row per wall, all in ONE gesture (one Ctrl+Z).</td>
+</tr>
+<tr>
+<td>Slab</td>
+<td>Commits one <code>GEOM_SLAB</code> row; the kind is a field of the row, so each leaves the file as what it is.</td>
+</tr>
+<tr>
+<td>Roof</td>
+<td>Commits one <code>GEOM_ROOF</code> row.</td>
+</tr>
+<tr>
+<td>Column and Beam</td>
+<td>Commits one <code>GEOM_COLUMN</code> or <code>GEOM_BEAM</code> row.</td>
+</tr>
+<tr>
+<td>Stair</td>
+<td>Commits one <code>GEOM_STAIR</code> row, and one <code>GEOM_CUT</code> row for each floor or ceiling it opens: one Ctrl+Z takes all of it.</td>
+</tr>
+<tr>
+<td>Room</td>
+<td>Commits one <code>GEOM_SLAB</code> row of kind room; it leaves the file as an <code>IfcSpace</code>.</td>
+</tr>
+<tr>
+<td>Levels and corners</td>
+<td>A new level is one <code>GEOM_LEVEL</code> row; a level edit is one <code>GEOM_LEVEL_SET</code> row.</td>
+</tr>
+<tr>
+<td>Copy into wall</td>
+<td>Commits ONE gesture: <code>GEOM_INSERT</code> (the copy) + <code>GEOM_CUT</code> (its opening) + <code>GEOM_LINK</code> (the copy belongs to the wall).</td>
+</tr>
+<tr>
+<td>Palette</td>
+<td>Adds nothing to the model by itself; drawing with a type writes the type (<code>GEOM_TYPE</code>) in the same gesture as its first element.</td>
+</tr>
+<tr>
+<td>Sketch → Extrude</td>
+<td>Commits <code>GEOM_EXTRUDE_POLY</code> (a real occt B-rep solid).</td>
+</tr>
+<tr>
+<td>Circle → Extrude</td>
+<td>Commits <code>GEOM_EXTRUDE_POLY</code> with a <code>circle</code> profile (a real occt cylinder, not a tessellated polygon).</td>
+</tr>
+<tr>
+<td>Route → Sweep-Run</td>
+<td>Commits <code>GEOM_SWEEP</code>.</td>
+</tr>
+<tr>
+<td>Cut</td>
+<td>Commits <code>GEOM_CUT</code> (a child of the selected wall).</td>
+</tr>
+<tr>
+<td>Fillet</td>
+<td>Commits <code>GEOM_FILLET</code>.</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td>A cell edit is the same one-row change as typing on the element (<code>GEOM_PARAM</code> or <code>GEOM_RETYPE</code>), with the same refusals.</td>
+</tr>
+<tr>
+<td>Change a dimension after placing</td>
+<td>Commits one <code>GEOM_PARAM</code> row.</td>
+</tr>
+<tr>
+<td>Wall types</td>
+<td>A type is one <code>GEOM_TYPE</code> row; an edit of the type is one <code>GEOM_TYPE_OVERRIDE</code> row; a change of type is <code>GEOM_RETYPE</code>.</td>
+</tr>
+<tr>
+<td>Door and window sizes</td>
+<td>A size change is one <code>GEOM_PARAM</code> row; a new type is one gesture (<code>GEOM_TYPE</code> + <code>GEOM_RETYPE</code>); a type size is one <code>GEOM_TYPE_OVERRIDE</code> row.</td>
+</tr>
+<tr>
+<td>Railings that grow</td>
+<td>A length change is one <code>GEOM_PARAM</code> row, the same as a door's width.</td>
+</tr>
+<tr>
+<td>Move</td>
+<td>Commits <code>GEOM_MOVE {dx,dy,dz}</code>.</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>Commits <code>GEOM_SCALE {fx,fy,fz}</code>.</td>
+</tr>
+<tr>
+<td>Rotate</td>
+<td>Commits <code>GEOM_ROTATE {drot}</code>.</td>
+</tr>
+<tr>
+<td>Grid-Stretch</td>
+<td>Commits <code>GEOM_GRID_MOVE</code>.</td>
+</tr>
+<tr>
+<td>Copy &amp; paste</td>
+<td>Commits one gesture: a <code>GEOM_INSERT</code> per copied element plus every edit it carries.</td>
+</tr>
+<tr>
+<td>Room Move</td>
+<td>Commits <code>GEOM_ROOM_MOVE {spaceGuid,dx,dy,members[]}</code>.</td>
+</tr>
+<tr>
+<td>Item Drag</td>
+<td>Commits <code>GEOM_MOVE {parent,dx,dy,dz}</code>.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+  <h2 id="__comments">Feedback and questions</h2>
+  <p><small>Anyone can read these. To write, sign in with GitHub.</small></p>
+  <script src="https://giscus.app/client.js" data-repo="red1oon/BIMCompiler" data-repo-id="R_kgDORA12Lg" data-category="Announcements" data-category-id="DIC_kwDORA12Ls4DL3LB"
+    data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme"
+    data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/red1oon/bim-ootb" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/red1oon/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "toc.follow", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/fold-footnotes.js"></script>
+      
+        <script src="../../javascripts/bim_compiler_source.js"></script>
+      
+    
+  </body>
+</html>

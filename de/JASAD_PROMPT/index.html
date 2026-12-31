@@ -3470,6 +3470,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#2026-12-31-close-start-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ▶ 2026-12-31 CLOSE: START HERE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#keywords-rebuild-the-context-from-these-before-thinking-each-names-a-rule-written-elsewhere-none-is-new" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3621,7 +3632,46 @@
 <code>prompts/</code>, <code>docs/</code>, <code>scripts/code_arch/</code>, <code>scripts/film_*</code> are <strong>bim-compiler</strong>.</p>
 <hr />
 <h2 id="resume-here-first">▶▶ RESUME HERE FIRST<a class="headerlink" href="#resume-here-first" title="Permanent link">&para;</a></h2>
-<p><strong>▶ PENDING FROM THE 2026-12-31 CI SESSION: <code>JASAD_ROADMAP.md</code> §CI-NEXT</strong> (witness / CI waste, in order; item 1 done 2026-12-31, <strong>next is item 2</strong>), then §J6-NEXT. First read the night's <code>heavy:*</code> results.</p>
+<h3 id="2026-12-31-close-start-here">▶ 2026-12-31 CLOSE: START HERE<a class="headerlink" href="#2026-12-31-close-start-here" title="Permanent link">&para;</a></h3>
+<p><strong>▶ ORDER (owner agreed at the close, 2026-12-31). Agents are allowed on this resume</strong> (<em>"You may use agents when resume JASAD after closing here"</em>): Sonnet, one or two at a time, the
+brief says what they may NOT run.
+1. <strong>Films 11 and 12:</strong> rebuild 12; make 11's quick-fix step pass, rewrite its words, shoot, build.
+2. <strong>Beta sub-lane</strong> (<code>BETA_LANE.md</code>, last block; "resume Beta"): one agent. The documentation pass runs inside it: both read the same logs.
+3. <strong>Films 13 to 17.</strong></p>
+<p><strong>Also owned by this lane since that day, each a brief and an agent when needed, not work to hold in one session:</strong>
+- <strong>README lane</strong> (<code>README_SUITE_LANE.md</code>).
+- <strong>Git, CI and nightly oversight</strong> (<em>"to ensure sessions are more efficient, no redundancy"</em>): §CI-NEXT 3, 4, 6, 7; the same witnesses run at three gates; <code>jobq</code> counts jobs, not processors.
+- <strong><code>prompts/</code> upkeep</strong> (<em>"revise and remove redundancy, stale, while archiving long ones"</em>). Measured: bim-compiler 855 live files, 23 MB, 45 over 100 KB (top: <code>SQLiteIDEMPIERE.md</code> 900 KB,
+  <code>4D_MODEL_INTEGRITY.md</code> 700 KB, <code>SHEET_FRONT_DOOR.md</code>, <code>VOCAB_MESSAGE_CATALOG.md</code>); bim-ootb 131, 5 MB, 13 over 100 KB (top: <code>DXF2BIM_MODELLER_LANE.md</code> 660 KB). Move history
+  verbatim to <code>prompts/archive/&lt;NAME&gt;_&lt;from&gt;_to_&lt;to&gt;.md</code>, keep a short head (resume block, standing rules); cited headings stay findable; never edit a lane's file while its session
+  is live; delete nothing. <code>JASAD_ROADMAP.md</code> (450 KB) is ours: start there.</p>
+<p><strong>The documentation pass, from the <code>README</code>s onwards</strong> (owner, verbatim: <em>"wrap up close session so that new JASAD will also check
+from README onwards that all documentation are well pruned, organised and readable. Such is done by reading each lane's logs rather than repeating what the lane has done in
+testing and producing artifacts again. If in need of any artifact inform the lane prompt what to capture and where to keep such for JASAD to pick up from. This can be part
+of a lane's task besides ensuring JASAD compliant markers"</em>).
+- <strong>Order:</strong> bim-ootb <code>README.md</code>, BIMCompiler <code>README.md</code>, then the site's menu (<code>mkdocs.yml</code> nav), page by page. Judge: pruned, organised, readable, still true.
+- <strong>Evidence = the lanes' own logs, saved witness records, nightly and prompt files. Run nothing again, make no artifact a lane already makes.</strong>
+- <strong>Missing an artifact</strong> (a screenshot, a figure, a number, a film link): write into THAT lane's prompt file <code>§DOC-ARTIFACTS</code>: what to capture, the file and folder to keep it in,
+  which page will use it. Pick it up from there.
+- <strong>Each lane's standing task</strong> (say it in the lane's prompt when you pass it): keep those artifacts, and keep its JASAD markers: a witness prints a verdict line, has a <code>PROVES:</code>
+  line, its table writers are declared, its <code>§</code> tags exist.
+- <strong>Done = committed locally</strong>; push when the session wraps up; publish only on the owner's word. Publishing: see the trap below.
+- <strong>Modeller guide:</strong> the Modeller session is rewriting <code>docs/ModellerGuide.md</code> (local branch <code>docs/modify-tab</code>): it is committed and held, and THIS lane now keeps
+  it up (publishing needs <code>ALLOW_SHRINK=1</code> naming <code>ModellerGuide/index.html</code> and the owner's word; merge <code>origin/master</code> first), watching <code>MODELLER_MASTER.md</code> RESUME HERE (newest on <code>film/factory</code>), bim-ootb <code>prompts/SPEC_REVIT_LENS.md</code> §4f/§4g and <code>modeller/tools/revit_lens/state.json</code> (branch
+  <code>feat/ribbon-modify-tab</code>); after any guide edit run <code>node modeller/tools/build_guide.js</code> in bim-ootb.
+- <strong>Publish trap:</strong> the live site holds pages (<code>docs/course/</code>) that exist only on local <code>film/factory</code>. A publish from <code>master</code> is stopped by the guard. Until that branch is on
+  master, publish from a sparse tree of <code>film/factory</code> + your files, <code>DRY_RUN=1</code> first, and tell the Modeller session (done this way 2026-12-31 for <code>BetaCheckSheet.md</code>).
+- <strong>Beta check sheet</strong> <code>docs/BetaCheckSheet.md</code> is this lane's to keep from the logs; who owns each part: end of <code>BETA_LANE.md</code>. Never tick a row: a tick is a person's.
+- <strong>Waiting on the owner:</strong> publish the Revit legal-table correction? (he approved the wording; the Modeller's rewrite holds it too) · say Alpha beside the README's Revit film link?</p>
+<p><strong>Also done this session (detail: <code>JASAD_ROADMAP.md</code> §CI-NEXT, AA):</strong> slow witnesses run at night (#4468, #2262) · silent witnesses counted and gated (#4471) · ratchet job
+4 min 54 s → 2 min 6 s (#4474) · two <code>PROVES:</code> lines keep both (#4475) · <strong>AA1 save move in the editor: pushed branch <code>feat/jasad-aa1-save-move</code>, NOT merged</strong>, proven by
+W-SAVE-MOVE and 20 rehearsal steps in the real VS Code; the quick-fix step did not finish, so prove it before the merge and run every witness that names <code>extension.js</code>.</p>
+<p><strong>Films</strong> (<code>FILM_IMMERSIVE_SOFTWARE.md</code>; all IDE first, roadmap AA): 12 "I don't know its name" built (103 s), 14 of 15 checks (one number word, fixed in the script, not rebuilt), not reviewed · 11 has a v1 in the old typed style; its
+rows are moved to the editor commands, its words (<code>lesson11.py</code>) are not, and its rehearsal stops at the quick fix · 13 to 17 proposed, not scripted.</p>
+<p><strong>Still open from §CI-NEXT:</strong> 2 (fixing the silent witnesses belongs to their lanes), 3, 4, 6, 7 (jobq counts jobs, not processors), then §J6-NEXT. Read the night's <code>heavy:*</code> results first.</p>
+<p><strong>Older: the CI session's hand-over, <code>JASAD_ROADMAP.md</code> §CI-NEXT</strong> (witness / CI waste). <strong>State 2026-12-31:</strong> ✅ item 1 (slow witnesses to the night) · item 2: the count and the gate are in (V1), the fixing is left ·
+✅ item 5 (ratchet job 4 min 54 s → 2 min 6 s). <strong>Not started: 3, 4, 6, 7 (jobq counting), 8 = §J6-NEXT.</strong> First read the night's <code>heavy:*</code> results in
+<code>~/bim-ootb/logs/nightly.txt</code> (20 of the 23 have not run through the night runner yet).</p>
 <h3 id="keywords-rebuild-the-context-from-these-before-thinking-each-names-a-rule-written-elsewhere-none-is-new">KEYWORDS (rebuild the context from these before thinking; each names a rule written elsewhere, none is new)<a class="headerlink" href="#keywords-rebuild-the-context-from-these-before-thinking-each-names-a-rule-written-elsewhere-none-is-new" title="Permanent link">&para;</a></h3>
 <p><strong>THE FRAME: RECOGNITION, NOT LEARNING.</strong> For an iDempiere person this codebase is a PORT of a system already known, the Java class cited at
 each port. An outside read said so unprompted (DeepSeek on the Developer Guide, owner's paste 2026-12-22; each row below checked against the
@@ -3769,6 +3819,10 @@ O, P, R (but R4, R7b), T, V1 / V1b / V2 rows 1 to 4, X's J1 to J3, Y1 + Y3 are b
 above, <code>erp/create_from_statement.js</code> has no layer (a registered per-table form: the enum has no word for it), the start-up bytes · the Modeller lane: its
 start-up bytes; T0b and <code>§JASAD</code> of <code>MODELLER_MASTER.md</code> · the rvt lane: U1 is in.</p>
 <p><strong>Standing rules.</strong>
+- <strong>This lane oversees ALL online documentation</strong> (owner 2026-12-31: <em>"Your lane can be overseeing all online documentation as you are user and developer
+  facing"</em>): review it against what is true today, correct it or name the owning prompt (the map for the Beta sheet is at the end of <code>BETA_LANE.md</code>). <strong>Done = committed locally</strong>
+  (owner, same day: <em>"as long it is committed locally it is considered done"</em>); push and publish only on his word.
+- <strong>A tool for every task, in the editor</strong> (owner, same day): roadmap letter AA. Tutorials are IDE friendly.
 - Design questions of this lane: the session decides, says it in one line, records it (owner 2026-12-20: <em>"keep using your advice on arising
   questions as I am no such expert coder"</em>; bias: easy for BIM and ERP developers, table-first). Still his: money, shipped behaviour, the laws.
 - Push and merge (owner 2026-12-20: <em>"merge only when fully tested or more done"</em>): slices of one sitting go up as ONE PR, pushed once; no
