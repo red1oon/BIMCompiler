@@ -65,7 +65,7 @@ and the Modeller; to turn it off, add `?rvt=0` to the address.
 **The local instrument** is a small program, `rvt-vault`, that runs on your own computer and reads large Revit files for the Viewer.
 It only answers your own machine, never the network. Start it, and the waiting page carries on by itself. Measured on a 1.1 GB
 model: read in about 108 seconds, while the browser tab stayed at 1.4 GB of memory. Downloads for Windows, macOS and Linux are
-on the [bim-ootb releases page](https://github.com/red1oon/bim-ootb/releases) as a **pre-release** (`rvt-vault-v0.2.0-rc.2`), each with
+on the [bim-ootb releases page](https://github.com/red1oon/bim-ootb/releases) (the newest one named `rvt-vault`), each with
 its SHA-256 in `SHA256SUMS`; nothing else to install. The first time, your browser asks whether this site may reach apps on this
 computer: choose **Allow**.
 
@@ -79,10 +79,8 @@ computer: choose **Allow**.
   places on a different storey.
 - Files up to 160 MB read in the tab give the same result as the native reader, entity for entity (8 of 8 files measured).
 
-**Save back to Revit (trial).** In the Modeller you can change an element's **Mark** or **Comments** (proven end to end on windows) and choose **Save back to
-Revit (trial)…**. The local instrument writes a NEW copy of your `.rvt` (your original is never changed) and shows, per change, what was
-written and what was not, and why. Today it covers text values on the element kinds its writer has verified; moves, deletes and other
-changes are listed as not written. A model kept in Autodesk's cloud is refused: save a standalone local copy in Revit first. Details:
+**Save back to Revit (trial).** In the Modeller you can change an element and choose **Export ▸ Save back to Revit (trial)…**. The local instrument writes a NEW copy of your `.rvt` (your original is never changed) and shows, per change, what was
+written and what was not, and why. It covers the **Mark** and **Comments** of doors, windows and walls, and a few moves, on some Revit versions: [the exact list](RvtWriteBack.md#what-can-be-saved-back-today-31-december-2026). A model kept in Autodesk's cloud is refused: save a standalone local copy in Revit first. Details:
 [Writing back to .rvt](RvtWriteBack.md).
 
 ---
