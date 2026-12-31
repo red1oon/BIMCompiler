@@ -164,3 +164,33 @@ Corrections to the sheet's "Latest record" column, for the next edit of it:
 - **M2:** "26th failed" is `witness_gesture_undo.js`, a node test of grouped undo, not this row's steps (those passed on the 30th).
 - **E6:** "27th a ledger check failed" is `witness_ledger_core.js`, the signed change log, not the journal or Trial Balance.
 - **E2 E3 E4:** their passing records (`witness_genesis_access`, `witness_master_save_rules`, `witness_orderpost`) read the tree's seed in node and cannot judge a live address.
+
+## 2026-12-31 §LIVE-CHECKS results, first sitting — HALF DONE, stopped on the owner closing the session
+**▶▶ GO ON WITH: row T2**, then E7 (`witness_backup_tenant.js`), then M5 again; run by `~/.cache/jasad_beta/run_rows.sh` (one at a time, `CPUQuota=300%`, never raise a time limit).
+Code: bim-ootb LOCAL branch `jasad/beta-live-checks` (worktree `/tmp/wt-ootb-beta`); logs `~/.cache/jasad_beta/<name>_live.log`. Nothing pushed, no row ticked.
+Live site = v1.99.5 line; it was redeployed during the sitting (076058e49 → 6e321f80f → b8f90f923), so each row carries its commit.
+
+| Row | Verdict on the live site | Commit | Evidence / note |
+|---|---|---|---|
+| V1 | **not judged** (no verdict line: stopped) | 6e321f80f | Terminal does not finish in software drawing (21 % after 205 s on 7 processors). Needs a graphics card |
+| V2 | INCONCLUSIVE | b8f90f923 | Duplex, SampleHouse hold no MEP cost (SampleHouse whole-building total answers). Terminal has it |
+| V3 | PASS | b8f90f923 | Duplex ARC/MEP, equal to the engine |
+| V4 | INCONCLUSIVE | b8f90f923 | no exit route can be built in Duplex or SampleHouse |
+| V5, V6 | PASS | b8f90f923 | V6: workbook built and parsed; the Save button not pressed |
+| V7 | PASS | 6e321f80f | dropped IFC: 3 doors in file, 3 listed by Find |
+| M1-M3 | PASS 9/9 | b8f90f923 | M1's count 196 still not asserted |
+| M4 | PASS 10/10 | b8f90f923 | wall without a door only |
+| M5 | **not judged** | b8f90f923 | 4 steps passed, then a browser call timed out under the cap; its log line says FAIL, printed before the verdict fix |
+| M6 | **FAIL** (steps 3, 4; run stopped after step 4) | b8f90f923 | Walk PLB on Duplex: 18 fixtures, 0 pipe runs → Modeller lane |
+| M7 | not run | | no live address possible as written |
+| E1, E2, E4, E5 | PASS | b8f90f923 | E4, E5 in the demo company |
+| E3 | FAIL line, cause not established | b8f90f923 | S10: the create persisted, the witness read no record count (`gridIds=[]`). It also creates no product |
+| E6 | FAIL line, cause not established | b8f90f923 | S23 preview empty; S24 Trial Balance table not found (`shown=null`) |
+| E7 | FAIL line, cause not established | b8f90f923 | S26: ops, tip, partners all return; the witness wanted 0 changes after the wipe, found 24 |
+| T1 | not run | | live address wired, unrun (private set, 25 min) |
+| T2 | **half done** | | `tests/witness_beta_t2_update.js`: modeller save on v1.99.5 worked; the old Viewer then gave up on main.js (test server too slow). Fixed by unpacking the old release; NOT rerun |
+
+Never run: the live mode of `witness_ask_cards.js`, `witness_backup_tenant.js`, `witness_uat_chain.js`; T2 after its fix; the Modeller harness-failure mapping and V1's new wait (syntax-checked only).
+Not done: red controls and `PROVES:` lines on the reused Modeller and ERP witnesses; `code-facts check --ci` / `impact --changed --gate`; B4; nightly registration.
+Seen, not a row: `viewer/loader.js:251-253` gives up with "main.js failed to load" after 5 s (seen on v1.99.5 from a slow server); no lane owns the Viewer.
+**Questions for the owner:** may the Terminal checks (V1, V2) use the graphics card when no bake or GPU work runs? And (standing) what "the released version" is.
