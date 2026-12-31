@@ -1095,3 +1095,5 @@ Each: one question a developer asks, one or two editor commands, about 80 to 100
 | read | none | one step in both: the default price list, Java lines 1151 to 1169 | both texts read again from the two files |
 **Honest line, said on screen:** it finds what a comment cites with a line. A port nobody cited is not found, and a citation is a claim: read both sides.
 **Builder:** `rows17.json`, `lesson17.py`, `lesson17_facts.py`; new for all lessons: `settings` in a rows file, the verb `beside`, and `answer` takes the title of its box.
+**BUILD STATUS (2026-12-31): BUILT, v1**, `~/Videos/_drafts/JASAD_Tutorial_17_Where_Is_MInvoice_Here_EN_2026-12-31_v1.mp4` (91.8 s) and `_mobile`; take 13 of 13, `§FILM_CHECKS ep=17 PASS not_passed=0`, one look at nine frames. The film asks for the class first
+(11 places), then the method (1). Sent to the owner's phone; not reviewed, not posted. **Rebuild:** `~/.cache/film_jasad_tutorial_3/run17.sh <version>`; needs `IDEMPIERE` (a checkout) and a dictionary of the filmed tree. Learned: the kit reads a box's prompt, not its title.

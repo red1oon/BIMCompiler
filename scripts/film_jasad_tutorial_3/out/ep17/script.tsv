@@ -1,0 +1,17 @@
+beat	line	spoken	means
+cover	0	F: I know iDempiere. The invoice checks itself before it is saved, in MInvoice, beforeSave. Where is that here?	
+class	0	M: Ask with the name you know: the Java class.	
+class	1	F: Eleven places here name a line of it.	MInvoice = each row: our file and line, and the Java lines it cites
+ports	0	M: Now the class, a dot, and the method.	
+ports	1	F: Only our port of that method is left.	ad_modelval.js:500 = our file and line, for the Java method you named
+ours	0	M: A click, and we are there.	
+ours	1	F: The comment names its source: the class, and the lines.	MInvoice.java:1144-1283 = the Java this function was ported from
+beside	0	M: Hold Control and Alt, and click that name.	
+beside	1	F: The Java itself, beside ours, at the line.	beforeSave = the original, in your own copy of iDempiere
+pair	0	F: No price list on the invoice? Then take the default one.	
+pair	1	M: The same step in both. The comment is a claim: read both sides.	
+recap	0	M: Ask for the port of the Java class.	
+recap	1	M: Open our place.	
+recap	2	M: Open the Java beside it.	
+recap	3	M: It finds what a comment cites with a line. A port nobody cited is not in the list.	
+trial	0	M: Still on trial. Testers are welcome.	
