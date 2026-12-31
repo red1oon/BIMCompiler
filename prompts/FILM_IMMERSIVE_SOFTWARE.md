@@ -1070,3 +1070,13 @@ then fails. (2) Moving one of two hand-written saves of a table in one file is r
 - **11** `…_Keep_The_Old_Prove_The_New_…_v1.mp4` is the OLD typed style (superseded). `rows11.json` now uses the editor commands (bim-ootb branch `feat/jasad-aa1-save-move`): rehearsal
   `§STEP 1..20=PASS`, then it stopped at the quick fix (`press Control+Period` → `action "Record why"` never seen). Next: make that step pass, then rewrite `lesson11.py`'s beats for the new rows.
 
+## TUTORIALS 13 TO 17 — SPEC (2026-12-31; picked from "The gap" table above: a command the editor has, that no film shows; built after the Beta sub-lane's first round)
+Each: one question a developer asks, one or two editor commands, about 80 to 100 s, third builder (`rowsNN.json`), IDE first, a practice copy put back.
+| # | Title | The question | Editor commands (`devtools/vscode/code-facts/package.json`) | Ends on |
+|---|---|---|---|---|
+| 13 | Copy how the app does it | "How do we write to this table here?" | *Insert a read / write of a table…* | the inserted lines, and the place they were copied from |
+| 14 | Told before the push | "Will CI refuse this?" | *Advise this file* · *Put this file on its table's line in questions.json* | the Problems row gone |
+| 15 | What must I test again? | "I changed one function. What now?" | *Impact of the function under the cursor* · *Run the witnesses of my change* | verdicts in the Problems list |
+| 16 | Review my branch | "What did I really change?" | *Review my branch* | the rows: new writers, saves, statements |
+| 17 | Where is MInvoice here? | "I know the Java class. Where is it now?" | *Find the port of a Java class…* | the cited Java lines beside ours |
+**Order:** 17 first is allowed (it speaks to the iDempiere reader best); 16 last, it takes minutes and its wait is cut. **Before each:** a rehearsal; a step with no editor command is a finding for roadmap AA, not a terminal shot.

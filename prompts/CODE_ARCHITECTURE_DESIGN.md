@@ -24,8 +24,7 @@ brief says what they may NOT run.
 - **Git, CI and nightly oversight** (*"to ensure sessions are more efficient, no redundancy"*): §CI-NEXT 3, 4, 6, 7; the same witnesses run at three gates; `jobq` counts jobs, not processors.
 - **`prompts/` upkeep** (*"revise and remove redundancy, stale, while archiving long ones"*). Measured: bim-compiler 855 live files, 23 MB, 45 over 100 KB (top: `SQLiteIDEMPIERE.md` 900 KB,
   `4D_MODEL_INTEGRITY.md` 700 KB, `SHEET_FRONT_DOOR.md`, `VOCAB_MESSAGE_CATALOG.md`); bim-ootb 131, 5 MB, 13 over 100 KB (top: `DXF2BIM_MODELLER_LANE.md` 660 KB). Move history
-  verbatim to `prompts/archive/<NAME>_<from>_to_<to>.md`, keep a short head (resume block, standing rules); cited headings stay findable; never edit a lane's file while its session
-  is live; delete nothing. `JASAD_ROADMAP.md` (450 KB) is ours: start there.
+  verbatim to `prompts/archive/<NAME>_<from>_to_<to>.md`, keep a short head (resume block, standing rules); cited headings stay findable; a lane with a live session: THE CONDUCTOR RULE, 2; delete nothing. `JASAD_ROADMAP.md` (450 KB) is ours: start there.
 
 **The documentation pass, from the `README`s onwards** (owner, verbatim: *"wrap up close session so that new JASAD will also check
 from README onwards that all documentation are well pruned, organised and readable. Such is done by reading each lane's logs rather than repeating what the lane has done in
@@ -163,6 +162,14 @@ start-up bytes; T0b and `§JASAD` of `MODELLER_MASTER.md` · the rvt lane: U1 is
 
 
 **Standing rules.**
+- **THE CONDUCTOR RULE** (owner, 2026-12-31: *"what it learns or noted is handled in further agents for each lane … they must not be present active in session lanes. If there are,
+  merely update their prompts/# and notify them for advice"*, then *"Yes, and hopefully JASAD becomes a main orchestra conductor"*):
+  1. ONE documentation sweep, read-only: one row per finding (page · what is wrong · evidence · owning lane). Small fixes (dead link, old count, stale wording) are made here.
+  2. The lane has a LIVE session (`ListAgents`; it shows this computer only): no agent. A dated note at the END of its prompt file, nothing else touched there, and a message to
+     that session asking its advice. (This replaces "never edit a lane's file while its session is live".)
+  3. No live session, and enough rows for a sitting: one Sonnet agent, briefed from that lane's own resume block. It first adds "agent working here since <time>" to the lane's file.
+     Live sessions are checked before it starts AND before it commits. It commits locally; this lane reviews, then merges. Two agents at most at a time.
+  4. Money, shipped behaviour, the laws, "Beta": written down as one question for the owner, never decided by an agent.
 - **This lane oversees ALL online documentation** (owner 2026-12-31: *"Your lane can be overseeing all online documentation as you are user and developer
   facing"*): review it against what is true today, correct it or name the owning prompt (the map for the Beta sheet is at the end of `BETA_LANE.md`). **Done = committed locally**
   (owner, same day: *"as long it is committed locally it is considered done"*); push and publish only on his word.

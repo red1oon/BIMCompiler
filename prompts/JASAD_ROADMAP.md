@@ -1590,6 +1590,18 @@ with no kept row. End to end = the commands run in the real VS Code by film 11's
 **STATUS AA1, 2026-12-31:** built on the local branch `feat/jasad-aa1-save-move` (NOT pushed: the owner's push stop). `§SAVE_MOVE_W pass=6 fail=0` ·
 `rows=111 built=55 refused=56 same_as_the_hand_written_move=55/55`. Refused = prepared statements run in loops.
 
+## AB — THE CONDUCTOR'S DESK: every lane on one page, so that no session has to remember the project   (PROPOSED 2026-12-31, waits for the owner's yes; nothing built)
+**Owner:** *"JASAD becomes a main orchestra conductor, as it has to eventually house all in a good working IDE framework … overcome the constraints of context, and disparate session promptings."*
+**Measured that day (origin/master):** 854 live prompt files, about 25 touched often in 14 days; 31 resume keywords, each a hand-written pointer; a session-start hook already prints the open CI reds.
+**Principle:** the conductor holds a TABLE, not the content. What a check or a hook can enforce is not left to a session's memory.
+- **AB1 the register** `prompts/lanes.json`, one row per lane: keyword · prompt file · folders it owns · state (active / parked / closed) · next item · the one question for the owner. A script adds
+  what git and gh know (last commit, unmerged branches, open PRs, reds) and prints one page. Typed by hand: only what cannot be measured.
+- **AB2 the notes reach the session by themselves.** One notes file, a row per finding (lane · date · from · text · open / done). The existing session-start hook prints the open rows, so
+  "resume 2D" shows what others left for 2D without anybody repeating it.
+- **AB3 one form for a resume block**, at most 60 lines: state · next · open question · do not touch. A check counts the lanes that do not have it (a ratchet: down only).
+- **AB4 in the editor:** *Code Facts: Lanes*: the page as a list; a click opens the prompt file; "who owns this file" from the folders column.
+**Order:** AB1, AB2, AB3, AB4. **Does not do:** start sessions, decide for a lane, or replace `AGENT_QUEUE.md` / `INDEX.md` before their open rows have moved in.
+
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
 - **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new
   failures only, 10-minute budget (§F.33). With A3 it could also run the witnesses of files that READ what the change WRITES.
