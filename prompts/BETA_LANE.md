@@ -236,8 +236,8 @@ Code: bim-ootb branch `jasad/beta-live-checks` (`df31b58fc`, local); logs `~/.ca
 | T2 | **PASS** 3 of 3 | saved on 1.99.5, opened on today's: a wall moved 0.417 m, an imported model (58 elements), a company with 311 accounts, all the same. First runs: the test read the wrong database handle, then typed after the prefilled company name, so no company existed |
 | E3 | **PASS** | records 2 to 3, each shown once. The check read a "N records" text the page no longer has; windows open as legacy opens them (Find first, or a New record) |
 | E7 | **PASS** 8 of 8, and S26 | the restored company equals the one saved. "Two tables differ" was the core plugin BIM Document, which adds its document type and access rows to a company at the next start: both sides are now compared after a start |
-| E6 | half: the journal preview PASS; Trial Balance running | it reads the report viewer now; the first oracle left out the documents the same run had just posted |
+| E6 | **PASS** | journal preview balanced and complete; Trial Balance equals the ledger row for row: 25 rows, 18,401.64 = 18,401.64, the run's own 12 postings included. The check reads the report viewer now; its first oracle had left those postings out |
 | M5 | INCONCLUSIVE, 9 of 10 | no failure; the tenth step could not be judged: find out which and why |
 | E1 E2 E4 E5 | PASS again | |
-**Left:** E6's last run · M5's tenth step · M6 (Modeller lane) · M7, T1 (private sets) · V2, V4 on a small building that holds the data · red controls and `PROVES:` lines on the reused witnesses · `check --ci` and the gate, then the pull request ·
+**Left:** M5's tenth step (P4: the Viewer's own planned cost read `undefined`, so "Viewer equals Modeller" was not judged) · M6 (Modeller lane) · M7, T1 (private sets) · V2, V4 on a small building that holds the data · red controls and `PROVES:` lines on the reused witnesses · `check --ci` and the gate, then the pull request ·
 register them in the nightly · rewrite `docs/BetaCheckSheet.md` from §SHORT-SHEET.
