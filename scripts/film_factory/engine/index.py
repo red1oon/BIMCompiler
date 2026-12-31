@@ -4,7 +4,7 @@
 import json, os, glob
 E = os.path.dirname(os.path.abspath(__file__)); D = os.path.abspath(E + '/../../../docs/course'); FL = json.load(open(E + '/../films.json')); MARK = '<!-- lessons: written by film_factory/engine/index.py -->'
 L = [x for x in sorted((json.load(open(f)) for f in glob.glob(E + '/../lessons/*.json')), key=lambda x: x['unit']) if os.path.exists(D + '/' + x['slug'] + '/index.md')]
-o = ['# The Modeller, step by step', '', 'Short lessons on a real house. Each has a film of about a minute and a page with every step in pictures. Start at the first, or open the one you need.', '', '**Open the Modeller:** [%s](https://%s/)' % (L[0]['address'], L[0]['address']), '', '| | Lesson | After it | |', '|---|---|---|---|']
+o = ['# The Modeller, step by step', '', 'Short lessons on a real house. Each is a page with every step in pictures, and a film of about a minute where a link stands beside it. Start at the first, or open the one you need.', '', '**Open the Modeller:** [%s](https://%s/)' % (L[0]['address'], L[0]['address']), '', '| | Lesson | After it | |', '|---|---|---|---|']
 for x in L:
     p = sorted(glob.glob(D + '/' + x['slug'] + '/[0-9]*.jpg'))[-1]; f = FL.get(x['slug'])
     o.append('| [![%s](%s/%s){ width="220" }](%s/index.md) | **%d. [%s](%s/index.md)** | %s | %s |' % (x['title'], x['slug'], os.path.basename(p), x['slug'], x['unit'], x['title'], x['slug'], x['outcome'], '[Film](%s)' % f if f else ''))

@@ -73,4 +73,4 @@ You should see: The door stands on the floor, in its own opening.
 [The whole Modeller guide](../../ModellerGuide.md)
 
 <!-- lessons: written by film_factory/engine/index.py -->
-← [1. Your first change](../your-first-change/index.md) · [All lessons](../index.md)
+← [1. Your first change](../your-first-change/index.md) · [All lessons](../index.md) · [3. A room to live in](../a-room-to-live-in/index.md) →
