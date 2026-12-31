@@ -12,9 +12,9 @@
 ## ▶▶ RESUME HERE FIRST
 
 ### ▶ 2027-01-01, sixth close: START HERE   (the block before it, word for word: `prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2026-12-31_fifth_close.md`)
-**What comes next is `resume rvt`, not this lane.** His words of tonight: *"we shall be in Revit partition as long as it takes. We shall use 'resume rvt' prepare for it. The other tasks in JASAD oversight wrap up clean so our trip there is smooth and fulfil as much for whatever Modeller needs too. Avoid returning again"* ·
+**THE MAIN TASK NOW (owner, 2027-01-01: *"Set the Datacenter cabling walker to ERP as main task instead"*): `prompts/datacentre_cabling.md` START HERE, "resume cabling".** After it `resume rvt`: write-back into the `.rvt` (*"new session to solve write back for rvt"*), then the stay in Revit. His words of the night: *"we shall be in Revit partition as long as it takes. We shall use 'resume rvt' prepare for it. The other tasks in JASAD oversight wrap up clean so our trip there is smooth and fulfil as much for whatever Modeller needs too. Avoid returning again"* ·
 *"Important is that every rvt file is snapshot its perspective angles to compare with our canvas depiction to detect gaps right away such as uncut walls thru roofs"* · *"good catch, reduce trip, resolve as much here then"* · on the USB stick: *"u may remove files that are not needed and already has a copy in this machine"*, then *"eject USB for now. Ask when u need it again"*.
-**So this lane is parked clean until the stay in Revit is over.** Nothing below is urgent; none of it goes to Revit but item 4's one line.
+**So the rest of this lane is parked clean.** Nothing in the list below is urgent.
 
 **Handed to `resume rvt`** (bim-ootb `prompts/RVT_LANE.md` §1 item 0; the plan, reviewed, is private: `~/rvt_luggage/next_revit_days/PLAN_ALL_GAPS.md`, §0a first): the walls through roofs and the other gaps found WITHOUT Revit (`RVT_LANE_LOG.md` §RVT-GAP-VIEWS), then what must be made before leaving, then the stick (ask him for it).
 **Landed tonight:** bim-ootb #4485: walked fixtures go back into the `.rvt` again, plumbing stands under Plumbing, the length of a pipe or duct, insulated parts refused (instrument 0.5.5: `rvt-vault-v0.5.5`, three archives, published 2027-01-01).
@@ -25,7 +25,7 @@
 1. **Beta, 19 of 23.** M5: one run on a quiet machine with `CPUQuota=1200%`; branch `jasad/beta-m5-second` holds the test; if it passes, take both freezes out. Then the sheet and the docs are published.
 2. **Separation of concern, S4** (`JASAD_ROADMAP.md` §SOC): one copy of `real_placement_resolver` first, `kernel_ops` last.
 3. **Modeller easy gaps, batch 2** (desk of the Modeller lane): copy, paste, mirror for drawn floors, roofs, stairs; a row of copies; a room from one click; the schedule by category. Revit's own way of the ten missing edits comes home from the stay (plan, M2): build Align, Extend and the stair AFTER it.
-4. **Data-centre cabling:** `prompts/datacentre_cabling.md` START HERE; first step A0, ask the real iDempiere what a part-received service line does. Conduit and tray moves are on the Revit plan (§2 row 12).
+4. **Data-centre cabling** is the main task now (above). Conduit and tray moves are on the Revit plan (§2 row 12).
 5. **The ERP guide's four walk-throughs** from old pull request #238 (each step checked on today's ERP, then #238 closed; it is the red CI the session start names).
 6. **Small:** one log line each time a guard refuses (three hooks) · misspelled links among the dead ones in memory · branch `jasad/names-viewer-comments` with the next Viewer change · `witness_vsc_operational` red on main · W-HOST-NOTNULL H3 (parity) · W-RVT-SAVEDB-REOPEN S4 red on main too (rvt desk note 175bade).
 **He asked: "Why is it rather chaotic?"** Because five things ran at once and he saw pieces of all of them. **ONE piece of work at a time to its end; a message to him only when it is finished or needs his word. Never two test queues beside each other:** two guide commands timed out under our own load and passed in four minutes alone.

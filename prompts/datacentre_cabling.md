@@ -1,6 +1,19 @@
 # ⚠ DO NOT REMOVE — SCOPE: data-centre cabling, from the engineer's cable list to worksheets, and from trays in the model to routes and lengths. The project's files are PRIVATE: counts only here, no names, no lists. Read the log after every run. Honour this block until every part is ✅ or ⛔.
 
-## ▶ START HERE — SPEC of 2026-12-31 (nothing below is built; the study of July follows it unchanged)
+## ▶ START HERE — THE MAIN TASK (owner, 2027-01-01, verbatim: *"Set the Datacenter cabling walker to ERP as main task instead"*; instead of the `.rvt` write-back, which comes after it). "resume cabling"
+**Meaning, my reading of it:** one thread from end to end, the walker's result INTO the ERP: joints → a run followed through the trays → its route and length → a project line → the contractor's worksheet. Not four parts built one after the other to their full width.
+**So the order below (A, B, C, D) is replaced by this one; the specs of A, B and D stand. C (laying new trays) waits.** One piece at a time, each with its proof, before the next begins:
+| # | piece | done when |
+|---|---|---|
+| 1 | **A0, the oracle first:** on the real iDempiere, a service line ordered, received in part, invoiced: `QtyDelivered`, `CommittedAmt`, `InvoicedAmt` | the answers stand here, by value |
+| 2 | **The walker made a tool of ours** (B): the private script's rule in code of the repository, on a PUBLIC tray model (the Revit 2025 electrical sample), the private one judged by counts only. Then the open end that runs into the SIDE of a tray | the figures of B again (97 % put back, 99 % right), and with side branches |
+| 3 | **Runs followed:** the engineer's list against the joined trays, X of N (8 of 119 in July, before the joint walker) | X of N, each miss with its reason: an end not named, an end not in the model, a gap |
+| 4 | **Lengths** (D): route + slack, against the engineer's own, run by run | the spread, and every run off by more than a tenth named |
+| 5 | **Into the ERP** (A1, A2): project, phases, one line a run and step. Quantity in metres = the engineer's figure; the walker's stands beside it as a check, YELLOW where an inferred joint carries it, never put in its place unasked | sums = the list's sums; read twice adds 0; Generate PO as legacy does |
+| 6 | **The worksheet** (A3, A4), and the run lit in the model from its line | one day's sheet = its order lines; a part receipt moves percent, bar and money |
+**A run the walker cannot follow still goes into the ERP** with the engineer's own length: the list is the truth, the walker is the check and the picture.
+
+## SPEC of 2026-12-31 (nothing below is built; the study of July follows it unchanged)
 **Owner, 2026-12-31, verbatim:** *"The DC project will want ie a 4D/5D schedule that can assign resources with individual worksheets"* · *"Datacenter cabling can be spec'd first. The worksheets can be along C_Order (isSoTrx='N') 'purchase' work order to contractor, under a Project Order so as to be consistent."*
 **So:** A = worksheets (this needs no tray and no route) · B = the joint walker · C = lay a conduit or tray · D = lengths against the engineer's own. Order A, B, C, D. Laws that bind: AD-LAYER (no window code) · TWIN (what legacy does) · JOB = REQUEST · NL (the app asks).
 
