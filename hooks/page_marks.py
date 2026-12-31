@@ -64,7 +64,8 @@ def on_page_context(context, page, config, nav):
     src = LANG.sub('.md', page.file.src_uri); m = STATE['marks'].get(src)
     if m:
         from mkdocs.utils import get_relative_url
-        files = {f.src_uri: f for f in STATE['files']}
+        files = {}   # by the English name: a translated page (USER_GUIDE.fr.md) stands in for the English one in its language's site
+        for f in sorted(STATE['files'], key=lambda f: bool(LANG.search(f.src_uri))): files[LANG.sub('.md', f.src_uri)] = f
         page.meta['page_mark'] = render(m, lambda p: get_relative_url(files[p].url, page.url), config['docs_dir'])
         lang = config.theme.get('language') or 'en'; STATE['shown'].setdefault(lang, set()).add(src)
         if src != page.file.src_uri: STATE['translated'].add(page.file.src_uri)
