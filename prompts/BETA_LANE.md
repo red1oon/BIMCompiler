@@ -253,3 +253,16 @@ Rows the page writes by itself (session, recent items, preferences) never ask.
 **Not covered, stated:** documents made by a process (Generate Invoices and the like) go through `applyOpGroup`, the same door as the page's own session rows; they need a mark on the call to tell them apart.
 **Witness.** W-SAVE-THEN-LEAVE (`erp/tests/witness_save_then_leave.js`): left inside the gap: asked, or kept = PASS; lost without a word = FAIL; the control (left after the write) must be there, else INCONCLUSIVE. It fails on the live site before the fix.
 
+## 2026-12-31 §LIVE-CHECKS-3: third sitting, live site at 07135a8ff ("on the Beta, look for easy marks", the owner)
+Code: bim-ootb local branch `jasad/beta-easy` (from main); logs `~/.cache/jasad_beta/`. The sheet: local branch `jasad/docs-beta-2026-12-31`, not published.
+| Row | Verdict | Evidence |
+|---|---|---|
+| V2, V4 | **PASS** | on HHS_Office_Federated, a small building that holds the data: MEP materials 3,115,097; an exit route, equal to the engine's (`ask_hhs_live.log`) |
+| M1 | **PASS**, the count too | 215 parts on the screen = 215 with a shape in `modeller/Duplex_ARC.db`; the guide's 196 dated from before the file's own structure was held (19 parts) |
+| M5 | INCONCLUSIVE, 9 of 10 | cause found: the order exists already, so the Viewer asks "Push again?" (since `_askPushAgainDom`) and the check did not answer. It answers now; the re-run timed out on a full machine (`m5c`) |
+| E3 | open | the new product step S12b found §SAVE-THEN-LEAVE. Its own faults, mended: it read the new id, and the emptied browser of S26, before the page had settled |
+| E7 | **PASS** again | 322 of 322 changes back; S26 now waits until the page's own sign-in rows stand still |
+| Check 1, a second IFC reader | **PASS**, one file | `viewer/tests/beta_second_reader.py`: IfcOpenShell against the BROWSER's own import of `IFC/Duplex_ARC.ifc`: 215 of 215 the same in class, name, storey, size (0.02 m). Never judge a shipped building file this way: IfcOpenShell made those |
+| Check 3, spreadsheets | **PASS**, one workbook | `viewer/tests/beta_second_sheet.py`: LibreOffice, 7,760 cells, 1,015 numbers, 0 different |
+**So 18 of 23.** Left: M5 on a quiet machine · E3 once §SAVE-THEN-LEAVE is live · V1 (only when loading or drawing changes) · M7, T1 (private sets) · check 1 on a file with services · check 3 on an ERP sheet.
+
