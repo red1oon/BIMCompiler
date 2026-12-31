@@ -481,11 +481,14 @@ After a walk, the list has **Walked Fixtures**, one row for each type. Click a r
 
 Change a value, **Save**, and walk again. **Download edits** saves your changes to send to us; **Reset to shipped** removes them. A rule belongs to a kind of building, not to one: the heading names every building that uses it.
 
-### What a walk gives you now — pipes, one-step undo, and pipes that follow
+<a id="what-a-walk-gives-you-now-pipes-one-step-undo-and-pipes-that-follow"></a>
 
-- **Pipes are drawn** between the plumbing devices, in sizes measured on a real building. Ducts and sprinkler pipes too; cables are not routed yet.
+### What a walk gives you now — devices, one-step undo, runs where there is a main
+
+- **Runs are drawn only from a main** that the file holds or a drawing gives. A building opened bare has neither, so
+  its walk places the devices and says `no runs drawn`. Cables can be routed without one.
 - **One Ctrl + Z** takes the whole walk back.
-- **Move a grid line** and the pipes find their way again to the devices.
+- Where a walk did draw runs, **move a grid line** and they find their way again to the devices.
 
 ### Seed-Trunk — route a service trunk
 
