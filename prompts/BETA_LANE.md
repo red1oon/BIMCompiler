@@ -205,7 +205,7 @@ Seen, not a row: `viewer/loader.js:251-253` gives up with "main.js failed to loa
    - the signed CAPEX UAT, when it is signed, counts as the first outside evidence.
 3. Only the owner declares it. The shortened sheet goes to him BEFORE `docs/BetaCheckSheet.md` is edited.
 
-## 2026-12-31 §SHORT-SHEET — DECIDED by the JASAD session under the owner's hands-free word of the same day (he may turn it back); `docs/BetaCheckSheet.md` is to be rewritten from it, locally
+## 2026-12-31 §SHORT-SHEET — DECIDED by the JASAD session under the owner's hands-free word of the same day (he may turn it back); `docs/BetaCheckSheet.md` rewritten from it 2026-12-31, locally
 **To ENTER Beta** (one tagged version, marked pre-release):
 | # | Gate | From today's sheet |
 |---|---|---|
@@ -239,7 +239,7 @@ Code: bim-ootb branch `jasad/beta-live-checks` (`df31b58fc`, local); logs `~/.ca
 | E6 | **PASS** | journal preview balanced and complete; Trial Balance equals the ledger row for row: 25 rows, 18,401.64 = 18,401.64, the run's own 12 postings included. The check reads the report viewer now; its first oracle had left those postings out |
 | M5 | INCONCLUSIVE, 9 of 10 | no failure; the tenth step could not be judged: find out which and why |
 | E1 E2 E4 E5 | PASS again | |
-**Not explained, outside the E rows:** the first-setup run still differs from its spec on S01, S10b, S17, S20, S20b, S25a, S25b (so its own verdict is DRIFT). S17's boxes ARE filled right (61.75, 100, 104) while the check reads another place; **S20 / S20b (a POS order must make its shipment and invoice: read `ship=0 invoice=0`)
-is to be judged first: it may be the check, it may be the ERP.** The same steps differed on 27 December.
-**Left:** those seven steps · M5's tenth step (P4: the Viewer's own planned cost read `undefined`, so "Viewer equals Modeller" was not judged) · M6 (Modeller lane) · M7, T1 (private sets) · V2, V4 on a small building that holds the data · red controls and `PROVES:` lines on the reused witnesses · `check --ci` and the gate, then the pull request ·
-register them in the nightly · rewrite `docs/BetaCheckSheet.md` from §SHORT-SHEET.
+**The first-setup run is whole again: 36 of 36 VERIFIED on our copy and on the live site** (`erp_local7.log`, `erp7_live.log`; code `2bfc0e6d0`). Every step that had differed was the check's own fault: texts and places the page no longer has, a wait that ended before the start did,
+one set of books judged where the demo company keeps two (euro = dollar x 0.85, the one active rate), an address step that did not know legacy's next rule (no SALES price list until its box is ticked, MOrder.java:910-911). S20: a till order makes one completed shipment and one completed invoice, a standard order none, read from the records.
+**E3 saves no product**: write that step. **Left:** M5's tenth step (P4: the Viewer's own planned cost read `undefined`, so "Viewer equals Modeller" was not judged) · M6 (Modeller lane) · M7, T1 (private sets) · V2, V4 on a small building that holds the data · red controls and `PROVES:` lines on the reused witnesses · `check --ci` and the gate, then the pull request ·
+register them in the nightly · `docs/BetaCheckSheet.md` is rewritten from §SHORT-SHEET (local; its publish waits for the owner's yes).
