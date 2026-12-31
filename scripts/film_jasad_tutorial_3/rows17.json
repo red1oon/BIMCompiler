@@ -1,0 +1,17 @@
+{ "restore": [],
+  "settings": { "bimDevtools.legacyRoot": "$IDEMPIERE" },
+  "rows": [
+  ["mark", "start", 12],
+  ["palette", "find the port of", "Find the port of a Java class"],
+  ["answer", "MInvoice", "quick", "CreateFromInvoice\\.js:4", "a Java class, or Class"],
+  ["mark", "class", 12],
+  ["press", "Escape", "Esc"],
+  ["palette", "find the port of", "Find the port of a Java class"],
+  ["answer", "MInvoice.beforeSave", "quick", "ad_modelval\\.js:500", "a Java class, or Class"],
+  ["mark", "ports", 12],
+  ["click", "quick", "ad_modelval\\.js:500", "click"],
+  ["wait", "the line", "ed", "faithful port of MInvoice\\.beforeSave"],
+  ["mark", "ours", 10],
+  ["beside", "MInvoice\\.java:1144", "beforeSave \\("],
+  ["mark", "beside", 14]
+  ] }

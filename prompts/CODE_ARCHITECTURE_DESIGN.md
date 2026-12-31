@@ -11,27 +11,26 @@
 
 ## ▶▶ RESUME HERE FIRST
 
-### ▶ 2026-12-31, third close: START HERE   (the block before it, word for word: `prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2026-12-31_second_close.md`)
-Open with the desk: `node ~/.local/share/bim-lanes/lanes.js page` and `… notes`. **He is hands free** (conductor rule, points 6 and 7): decide, say it in one line, go on.
+### ▶ 2026-12-31, fourth close: START HERE   (the block before it, word for word: `prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2026-12-31_third_close.md`)
+Open with the desk: `node ~/.local/share/bim-lanes/lanes.js page` and `… notes`. **He is hands free** (conductor rule, points 6 and 7): decide, say it in one line, go on. **New tasks may go to OPUS at high effort** (his word), two agents at a time.
 
-**▶ FIRST: is the closing train of 2026-12-31 home?** bim-ootb #4481 is MERGED (`07135a8ff`: Beta checks, the ribbon judged, a door's Mark, many moves in one write, Route runs in the IFC); BIMCompiler #2270 and the pull request that carries this line too.
-1. **The instrument:** one release, `rvt-vault-v0.5.4`, tagged on main after its save-back tests; `gh release view rvt-vault-v0.5.4 -R red1oon/bim-ootb` must show three archives and SHA256SUMS (a platform missing: re-run the failed job). 0.5.3 was never published, on purpose.
-2. **The docs publish, on the owner's yes** (a yes each time): the Beta sheet rewritten, Contribute, the guides without the pipe promise, what saves back to Revit, one more page mark. `DRY_RUN=1` first; pages that shrink on purpose are named with their seven language copies. In bim-ootb after it: `node modeller/tools/build_guide.js`.
-3. ✅ Beta row M6 passes on the live site (`07135a8ff`, 6 of 6).
+**▶ FIRST: are the two live repairs home?** bim-ootb **#4482** (`gh pr view 4482 -R red1oon/bim-ootb`). MERGED: do the live checks of point 1. Still OPEN: the two long tests had not ended at the close; run `bash ~/.cache/jasad_beta/two_long.sh` (tree `/tmp/wt-ootb-beta`; both PASS and the log's date of that day), merge, then point 1. RvtIO's test run on their newest code: `bash ~/.cache/rvt_bridge/runs/rvtio_help/final_run.sh`.
+1. On the live site, once out: `erp/tests/witness_save_then_leave.js` (LIVE_URL=1) PASS · `common/door/tests/witness_mcp_download.js` D2 PASS (the AI connector downloads the same `edit_cli.js`) · then Beta E3.
+2. ✅ The docs publish: done on his yes, 2026-12-31 evening (Beta sheet 18 of 23, 215 parts, the yellow list; BIMCompiler #2272). Next one when E3 and M5 change.
+3. **Beta M5** (`BETA_LANE.md` §LIVE-CHECKS-3): the app does it right (probe: asked, then `lines=+0`, the same amount). The long check hangs at its FIRST press of › ERP (stage "parts chosen"): three heavy pages in one capped browser. Freeze the Modeller's page for that step (CDP `Page.setWebLifecycleState`), run it alone.
 
-**▶ THEN, in this order**
-4. **Beta** (`BETA_LANE.md` §LIVE-CHECKS-2, §SHORT-SHEET): 17 of 23 tasks pass on the live site, all seven of the ERP's; the first-setup run 36 of 36. Next: V2 and V4 on a small building that holds the data · M5's step P4 · a step that saves a product (E3) · M7, T1 live · register the live checks in the nightly · then a tagged version to run them on.
-5. **RVT and Modeller, one agent each at the session's start** (Sonnet): the desk's notes are their first jobs. Modeller: the unfinished tests on a quiet machine, then the ten lacks (`SPEC_REVIT_LENS.md` §9), measuring first. RVT: `RVT_LANE_LOG.md`, last sections.
-6. **Films:** next = 17 "Where is MInvoice here?", then 13, 14, 15, 16; specs at the end of `FILM_IMMERSIVE_SOFTWARE.md`.
-7. **The documentation sweep,** now with marks: `python3 hooks/page_marks.py --due` lists the pages to read; each is brought up to date or marked (`hooks/page_marks.yml`, roadmap AC). All links of the English site were checked 2026-12-31. bim-ootb's README: *Roadmap*, *History* and *Links* are long and partly dated: propose a cut to him.
-8. **Memory** (roadmap AB5): `scripts/lanes/memory_check.py` at every close, its numbers only fall. Next subjects to merge: films, architecture. **A shorter `CLAUDE.md`, rules loaded by lane: a draft goes to the owner first.**
-9. **`prompts/` upkeep:** `4D_MODEL_INTEGRITY.md`, `SHEET_FRONT_DOOR.md`, `VOCAB_MESSAGE_CATALOG.md`, then `SQLiteIDEMPIERE.md`. · A private project's code still stands in viewer comments and ten prompt files: desk note.
-10. Roadmap AB3, AB4 · §CI-NEXT 3, 4, 6, 7 · §J6-NEXT · carried over: Y2 and ONE reader shape for "a named thing and its places" · Z1, Z2 (the largest hole left in "who writes table X") · V2 rows 5, 6 and V4, then lesson 11 · small: W-MANIFEST-ROUNDTRIP C9, R4, R7b, O3, O7b, B5, N0, N1, N3, N4, M2, G2b.
+**▶ THE SUB LANES, reviewed with him at this close** (each lane's first job is in its desk notes)
+4. **RVT** (branch `feat/rvt-pipe-with-fittings`, §RVT-W8-FITTINGS, §RVT-W8-STRETCH): the LENGTH of a pipe or duct goes back, proven without Revit, branch pushed, no pull request; FIRST the released move leaves insulation behind without a word (warn or refuse), then land the length (page and instrument together: a vault release needs his word), then why the fittings rule missed 10 of 20,104, then the move with fittings. **No RVT film before complete parity** (his word). **The final Revit trip** (his word: one last trip, Jebel and the School first): `~/rvt_luggage/next_revit_days/STATE.md`, ready by 2027-01-10, the trial ends about 01-17.
+5. **Upstream, STRICT (his word): Eric Raymond's rules**, the 13 points in the memory note on upstream messages; he reads the full final text. RvtIO: branch `help/wall-height-refusal` in `~/.cache/rvt_bridge/src/RvtIO-help`, result of the run on their newest code in `runs/rvtio_help/final_*.log`; the text goes to him as a pull request with their checklist filled. Then rvt-rs, the beam fix 0022, measured on files they can fetch.
+6. **Modeller:** Measure, Align, Flip a door (`SPEC_REVIT_LENS.md` §9; ribbon 11 have, 78 partly, 331 none of 420) · the nightly's four open reds.
+7. **ERP parity:** a window save accepts a second record with the same Search Key; legacy's unique index refuses it. S12b is the proof.
+8. **Films:** JASAD 13 to 16 (17 is built and on his phone) · Modeller lesson 5, then 6 to 10 rehearsed.
+9. **The documentation sweep, memory, `prompts/` upkeep:** as in the archived block, points 7 to 10. ✅ `CLAUDE.md` cut from 39.8 to 12.9 KB on his word (*"Review your prompts, memory and claude mds for stale, bloat"*): his laws whole at the top, lane-only text word for word in `prompts/rules/` (0 of 364 lines lost); 356 idle prompt files moved to `prompts/archive/idle_2026-12-31/`; `memory_check.py` now fails when the loaded `CLAUDE.md` is old. **Left, biggest first:** the 45 files over 100 KB (`SQLiteIDEMPIERE` 903, `4D_MODEL_INTEGRITY` 702, `SHEET_FRONT_DOOR` 554, `VOCAB_MESSAGE_CATALOG` 488 KB), each by its lane at its next start; 13 in bim-ootb (`DXF2BIM_MODELLER_LANE` 658); `MEMORY.md` 18.5 KB; 30 links to notes that do not exist.
 
-**Questions only he can answer, none blocks:** massing, energy study, generative design and Autodesk's add-ins: "not planned" or "not there"? · the ERP World View (his manifesto) carries a mark: keep it?
-**Learned this day:** a link sweep makes YouTube refuse this machine for some ten minutes, and the PDF check then fails: sweep after the publish, not before · a check that differs is the check's fault first (every one of nine was) · a scripted edit asserts that its text occurs ONCE and `git diff --stat` is read before the commit
-(one cut 520 lines) · never say a run passed before its last line · no merge into a tree while a check reads it · GitHub runs CI in 4 minutes, this machine under load in 20 and more.
-**Nightly:** last run 2026-12-28; it needs an idle machine.
+**Questions only he can answer, none blocks:** massing, energy study, generative design and Autodesk's add-ins: "not planned" or "not there"? · tutorial 17: he gives its link in the new session (his word); put it into the Developer Guide §4.7 and the course list.
+**Learned this day:** a test that reads too early invents faults, and also hid a real one (E3): wait for the page's own line, then judge · a control that cannot tell "refused" from "slow" proves nothing · the runner marks NO-VERDICT as FAIL: read the test's own last line, then compare with unchanged main ·
+an outside judge must read what the BROWSER made, never a file its own tool made · a file that a guide tells people to copy alone is tested alone · heavy runs in one browser: the probe of one minute finds what the run of nine does not · `bump.js` needs legacy running (`docker start postgres`, then the pilot).
+**Nightly:** last run 2026-12-31 (weekly full), 14 of 17 groups; the run now makes the page workers it tests.
 
 ### KEYWORDS (rebuild the context from these before thinking; each names a rule written elsewhere, none is new)
 

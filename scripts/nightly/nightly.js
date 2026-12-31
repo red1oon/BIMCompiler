@@ -153,6 +153,10 @@ function prepWorktree(repoDir, wt, ref) {
 // the run's checkout borrows the main checkout's installed modules (the root's and the test folder's, where the browser lives)
 function linkModules(repoDir, wt) { ['node_modules', path.join('tests', 'node_modules')].forEach(d => { const from = path.join(repoDir, d), to = path.join(wt, d); if (fs.existsSync(from) && !fs.existsSync(to)) fs.symlinkSync(from, to); }); }
 
+// <app>/sw.js is generated, not committed (bim-ootb gen_manifest.js --sw; the deploy job and CI run the same): without it the page tests of a run meet a 404 and fail for no fault of the code
+function makeWorkers(wt, L) { const g = path.join(wt, 'scripts', 'gen_manifest.js'); if (!fs.existsSync(g)) return null; let e = ''; try { sh('cd ' + wt + ' && node scripts/gen_manifest.js --sw'); } catch (x) { e = String(x.message).split('\n')[0].slice(0, 160); }
+  const have = ['viewer', 'modeller', 'erp'].filter(a => fs.existsSync(path.join(wt, a, 'sw.js'))); L('§NIGHTLY_WORKERS made=' + have.length + '/3 ' + have.join(',') + (e ? ' error=' + e : '')); return have.length; }
+
 function cmdRun() {
   fs.mkdirSync(DIR, { recursive: true });
   if (lockInfo()) { console.log('§NIGHTLY already running'); return; }
@@ -164,6 +168,7 @@ function cmdRun() {
     const WT = { ootb: path.join(DIR, 'wt-ootb'), bc: path.join(DIR, 'wt-bc') };
     const heads = { ootb: prepWorktree(C.OOTB_REPO, WT.ootb, 'origin/main'), bc: prepWorktree(C.BC_REPO, WT.bc, 'origin/master') };
     linkModules(C.OOTB_REPO, WT.ootb);
+    makeWorkers(WT.ootb, L);
     const changed = {}; ['ootb', 'bc'].forEach(r => { const old = (st.heads || {})[r];
       changed[r] = !old ? ['(first run)'] : old === heads[r] ? [] : sh('git -C ' + WT[r] + ' diff --name-only ' + old + '..' + heads[r]).split('\n').filter(Boolean); });
     const sets = Object.keys(C.SETS || {}), hashes = {}; sets.forEach(n => { hashes[n] = [].concat(C.SETS[n]).map(hashSet).join('.'); });   // a set = one path or a list of input paths (never a folder the runs write into)

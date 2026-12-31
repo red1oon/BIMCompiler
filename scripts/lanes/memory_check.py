@@ -3,7 +3,7 @@
 # ⚠ DO NOT REMOVE — SPEC: prompts/JASAD_ROADMAP.md AB5. Read the §MEMORY line, not the exit code. It reads the memory folder; it never edits it.
 # ISSUE: memory only grows, and nothing says when a note is lost, points nowhere, or the part loaded at every start gets longer.
 # USE: memory_check.py [--dir <folder>] [--show] | --accept (keeps lower numbers) | --accept-higher <count> "why" | --selftest (red control)
-import sys, os, re, glob, json, shutil, tempfile, datetime
+import sys, os, re, glob, json, shutil, tempfile, datetime, subprocess
 HOME = os.path.expanduser('~'); A = sys.argv[1:]
 opt = lambda k: A[A.index(k) + 1] if k in A else None
 DIR = opt('--dir') or HOME + '/.claude/projects/-home-red1-bim-compiler/memory'
@@ -33,6 +33,12 @@ def measure(d):
          'start_bytes': len(index.encode()) + sum(os.path.getsize(f) for f in START if os.path.exists(f)), 'longest_index_line': max(map(len, index.split('\n')))}
     return m, {'lost': lost, 'dead_index_links': dead, 'links_to_no_note': nowhere}
 
+# 2026-12-31: sessions had loaded an old CLAUDE.md for months (the checkout stands on another branch): six rules the owner had approved were not in it.
+def rules_state(loaded, master): return 'NOT-CHECKED' if master is None or loaded is None else 'SAME' if loaded.strip() == master.strip() else 'OLD'
+def rules_now():
+    f = HOME + '/bim-compiler/CLAUDE.md'; r = subprocess.run(['git', '-C', HOME + '/bim-compiler', 'show', 'origin/master:CLAUDE.md'], capture_output=True, text=True)
+    return rules_state(open(f).read() if os.path.exists(f) else None, r.stdout if r.returncode == 0 else None)
+
 def judge(m, base): return [k for k in m if k in base and m[k] > base[k]]
 
 if '--selftest' in A:
@@ -43,6 +49,7 @@ if '--selftest' in A:
         w('MEMORY.md', '[a](a.md)\n'); w('a.md', '---\nname: a\n---\nsee [[a]]\n'); b, _ = measure(d); ok.append(('clean', b['lost'] == b['dead_index_links'] == b['links_to_no_note'] == 0))
         w('b.md', '---\nname: b\n---\n[[ghost]]\n'); w('MEMORY.md', '[a](a.md) [c](gone.md) and a longer line\n'); m, _ = measure(d)
         for k in ('notes', 'lost', 'dead_index_links', 'links_to_no_note', 'longest_index_line'): ok.append(('planted ' + k + ' is caught', k in judge(m, b)))
+        ok += [('an old CLAUDE.md is caught', rules_state('a', 'a\nb') == 'OLD'), ('the same one passes', rules_state('a\n', 'a') == 'SAME'), ('no master to compare is not SAME', rules_state('a', None) == 'NOT-CHECKED')]
     finally: shutil.rmtree(d)
     for n, r in ok: print('  ' + ('ok  ' if r else 'BAD ') + n)
     print('§MEMORY_W claims=%d failed=%d verdict=%s' % (len(ok), sum(not r for _, r in ok), 'PASS' if all(r for _, r in ok) else 'FAIL')); sys.exit(not all(r for _, r in ok))
@@ -61,4 +68,5 @@ if write: B['at'] = day; os.makedirs(os.path.dirname(BASE), exist_ok=True); json
 up = judge(m, old)
 if '--show' in A:
     for k, l in lists.items(): print(k + ': ' + (', '.join(l) or 'none'))
-print('§MEMORY ' + ' '.join('%s=%d%s' % (k, v, '' if k not in old or old[k] == v else '(was %d)' % old[k]) for k, v in m.items()) + ' verdict=' + ('NO-BASELINE' if not old else 'FAIL rose: ' + ','.join(up) if up else 'PASS')); sys.exit(1 if up else 0)
+R = rules_now(); print('§RULES loaded_claude_md=%s against=origin/master%s' % (R, '' if R == 'SAME' else ' (bring ~/bim-compiler/CLAUDE.md and prompts/rules/ up to master, or fetch)'))
+print('§MEMORY ' + ' '.join('%s=%d%s' % (k, v, '' if k not in old or old[k] == v else '(was %d)' % old[k]) for k, v in m.items()) + ' verdict=' + ('NO-BASELINE' if not old else 'FAIL rose: ' + ','.join(up) if up else 'PASS')); sys.exit(1 if up or R == 'OLD' else 0)

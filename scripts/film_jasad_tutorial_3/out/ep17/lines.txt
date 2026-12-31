@@ -1,0 +1,35 @@
+  }
+
+  // installMInvoiceSaveHooks(db) — faithful port of MInvoice.beforeSave (MInvoice.java:1144-1283).
+  function installMInvoiceSaveHooks(db) {
+    function d(info) { return (info.derived = info.derived || {}); }
+    function chg(info, col) { return !!(info.recordOld && info.record && String(info.recordOld[col]) !== String(info.record[col])); }
+    function pick(r, info, col) { var dv = info.derived && info.derived[col]; return dv != null ? dv : r[col]; }
+    var H = [
+      ['MInvoice.issotrxFromWindow', function (ctx, info) {
+        // Implementing ERP_P2P_INVOICE_MATCH.md §Fix 4 — Witness: W-INVOICE-ISSOTRX. c_invoice's real
+        // AD_Tab family (263 "IsSOTrx='Y'", 290/470 "IsSOTrx='N'") already matches the EXISTING
+        // window.APP._createIsSOTrx regex (ERP_BUSINESS_CYCLE_E2E.md §Fix 2026-07-21) — but crud_ops.json's
+        // c_invoice entry declares no IsSOTrx field, so nothing ever wrote ctx.issotrx onto the new record
+        // itself (MOrder's docTypeTargetDefault derives BOTH doctype AND issotrx together; MInvoice's own
+        // docTypeTargetDefault below only READS r.issotrx, assuming something upstream already set it — for
+	}	//	validatePaySchedule
+
+	private static final ThreadLocal<Boolean> recursiveCall = new ThreadLocal<>();
+	
+	@Override
+	protected boolean beforeSave (boolean newRecord)
+	{
+		if (log.isLoggable(Level.FINE)) log.fine("");
+		// Set default from business partner
+		if (getC_BPartner_Location_ID() == 0)
+			setBPartner(new MBPartner(getCtx(), getC_BPartner_ID(), null));
+
+		//	Set default Price List
+		if (getM_PriceList_ID() == 0)
+		{
+			int ii = Env.getContextAsInt(getCtx(), Env.M_PRICELIST_ID);
+			if (ii != 0)
+			{
+				MPriceList pl = new MPriceList(getCtx(), ii, null);
+				if (isSOTrx() == pl.isSOPriceList())
