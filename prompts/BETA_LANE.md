@@ -165,8 +165,8 @@ Corrections to the sheet's "Latest record" column, for the next edit of it:
 - **E6:** "27th a ledger check failed" is `witness_ledger_core.js`, the signed change log, not the journal or Trial Balance.
 - **E2 E3 E4:** their passing records (`witness_genesis_access`, `witness_master_save_rules`, `witness_orderpost`) read the tree's seed in node and cannot judge a live address.
 
-## 2026-12-31 §LIVE-CHECKS results, first sitting — HALF DONE, stopped on the owner closing the session
-**▶▶ GO ON WITH: row T2**, then E7 (`witness_backup_tenant.js`), then M5 again; run by `~/.cache/jasad_beta/run_rows.sh` (one at a time, `CPUQuota=300%`, never raise a time limit).
+## 2026-12-31 §LIVE-CHECKS results, first sitting (T2, E3, E6, E7 and M5 are judged again in §LIVE-CHECKS-2, at the end of this file)
+Run by `~/.cache/jasad_beta/run_rows.sh` (one at a time, `CPUQuota=300%`, never raise a time limit).
 Code: bim-ootb LOCAL branch `jasad/beta-live-checks` (worktree `/tmp/wt-ootb-beta`); logs `~/.cache/jasad_beta/<name>_live.log`. Nothing pushed, no row ticked.
 Live site = v1.99.5 line; it was redeployed during the sitting (076058e49 → 6e321f80f → b8f90f923), so each row carries its commit.
 
@@ -228,3 +228,16 @@ Seen, not a row: `viewer/loader.js:251-253` gives up with "main.js failed to loa
 **Changed against his earlier words, put to him the same day:** on 2026-12-27 he made the course and the films *"part of the criteria of passing"*. His answer 2 moves the course; the films (9) and the drill (10) are moved here by the
 same reasoning, not by his word: asked, he answered *"i want to go hands free, leaving you to direct"*. Declaring Beta stays his.
 **The tick:** a row is ticked by its check's log, with the tag written beside it. A person's tick belongs to gate 7.
+
+## 2026-12-31 §LIVE-CHECKS-2: second sitting, live site at b8f90f923 (v1.99.5 line)
+Code: bim-ootb branch `jasad/beta-live-checks` (`df31b58fc`, local); logs `~/.cache/jasad_beta/`.
+| Row | Verdict | Evidence, and what the first sitting had got wrong |
+|---|---|---|
+| T2 | **PASS** 3 of 3 | saved on 1.99.5, opened on today's: a wall moved 0.417 m, an imported model (58 elements), a company with 311 accounts, all the same. First runs: the test read the wrong database handle, then typed after the prefilled company name, so no company existed |
+| E3 | **PASS** | records 2 to 3, each shown once. The check read a "N records" text the page no longer has; windows open as legacy opens them (Find first, or a New record) |
+| E7 | **PASS** 8 of 8, and S26 | the restored company equals the one saved. "Two tables differ" was the core plugin BIM Document, which adds its document type and access rows to a company at the next start: both sides are now compared after a start |
+| E6 | half: the journal preview PASS; Trial Balance running | it reads the report viewer now; the first oracle left out the documents the same run had just posted |
+| M5 | INCONCLUSIVE, 9 of 10 | no failure; the tenth step could not be judged: find out which and why |
+| E1 E2 E4 E5 | PASS again | |
+**Left:** E6's last run · M5's tenth step · M6 (Modeller lane) · M7, T1 (private sets) · V2, V4 on a small building that holds the data · red controls and `PROVES:` lines on the reused witnesses · `check --ci` and the gate, then the pull request ·
+register them in the nightly · rewrite `docs/BetaCheckSheet.md` from §SHORT-SHEET.
