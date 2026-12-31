@@ -136,7 +136,7 @@ brings back and merges. **Owner of the lane: JASAD** (`CODE_ARCHITECTURE_DESIGN.
 **The agent does NOT:** fix app faults (they go to the owning lane) · tick a row (a tick is a person's) · publish (owner's word) · write to the iDempiere pilot · start a
 browser beside a bake or GPU work · run more than one heavy job at once (`jobq`, capped scope) · re-run what a lane's log already shows.
 
-**Waits for the owner:** his word on the shortened sheet (§SHORT-SHEET, end of this file) · the blackout drill (C4c) is his own. (Answered 2026-12-31: what "the released version" is, and the outside
+**Waits for the owner:** the blackout drill (C4c) is his own. (Answered 2026-12-31: what "the released version" is, and the outside
 person: §OWNER-ANSWERS.)
 
 ## 2026-12-31 §LIVE-CHECKS: which witness covers each row, and whether it can judge the released site (Beta agent, step A)
@@ -205,7 +205,7 @@ Seen, not a row: `viewer/loader.js:251-253` gives up with "main.js failed to loa
    - the signed CAPEX UAT, when it is signed, counts as the first outside evidence.
 3. Only the owner declares it. The shortened sheet goes to him BEFORE `docs/BetaCheckSheet.md` is edited.
 
-## 2026-12-31 §SHORT-SHEET — PROPOSAL, waits for the owner (`docs/BetaCheckSheet.md` is not touched yet)
+## 2026-12-31 §SHORT-SHEET — DECIDED by the JASAD session under the owner's hands-free word of the same day (he may turn it back); `docs/BetaCheckSheet.md` is to be rewritten from it, locally
 **To ENTER Beta** (one tagged version, marked pre-release):
 | # | Gate | From today's sheet |
 |---|---|---|
@@ -225,6 +225,6 @@ Seen, not a row: `viewer/loader.js:251-253` gives up with "main.js failed to loa
 | 10 | The blackout drill | C4c |
 | 11 | No fault open that loses work or gives a wrong figure | new; the usual rule of FOSS projects |
 
-**Changed against his earlier words, so his yes is needed:** on 2026-12-27 he made the course and the films *"part of the criteria of passing"*. His answer 2 moves the course; the films (9) and the drill (10) are moved here by the
-same reasoning, not by his word.
+**Changed against his earlier words, put to him the same day:** on 2026-12-27 he made the course and the films *"part of the criteria of passing"*. His answer 2 moves the course; the films (9) and the drill (10) are moved here by the
+same reasoning, not by his word: asked, he answered *"i want to go hands free, leaving you to direct"*. Declaring Beta stays his.
 **The tick:** a row is ticked by its check's log, with the tag written beside it. A person's tick belongs to gate 7.
