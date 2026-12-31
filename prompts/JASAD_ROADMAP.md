@@ -1666,7 +1666,7 @@ Takes in §J6-NEXT below (its three items are S3, S5 and S8 here). Nothing chang
 | How many app files does one change touch? | median 2, one in ten 7 or more | healthy: most work is already local |
 | Shared `APP` fields with one writing file | 1,786 of 1,931 | healthy, not where the trouble is |
 | Tables with one writing file | 252 of 325; `kernel_ops` 20 files, `element_transforms` 13, `elements_meta` 10 | three tables are the trouble |
-| Files one app takes from another | Viewer from ERP 39 · Modeller from Viewer 26 · ERP from pdf 10 · and `common/`, the shared floor, from ERP 6 and the Modeller 1 | no direction: an ERP edit can break the Viewer |
+| Files one app takes from another | **216, by S1's own count** (it replaces my estimate here): Viewer 74 (ERP 44, the plugin `hr_bim_asset` 21) · `common/` 40 (ERP 27, Viewer 8, Modeller 5; 35 of them only by command-line tools) · Modeller 37 (Viewer 26) · ERP 22 · capex 22 · `hr_bim_asset` 9 · pdf 7 · nl 4 · sql 1 | no direction: an ERP edit can break the Viewer |
 | The same file kept twice | `routewalker.js` (1,292 and 1,482 lines, 288 differ) · `kernel_ops.js` (1,074 and 666) · `team_sync.js` (886 and 470) · `real_placement_resolver.js` (2 lines differ) | a fix made once is half made |
 | Code written inside the page | `modeller.html` 8,879 lines · `idempiere.html` 8,389 · `viewer.html` 318 | cannot be loaded, tested or owned alone; the Viewer shows it can be done |
 | Whole files inside one function | 51 functions over 800 lines (`setupScene` 3,799) | the tools see "the whole file changed" |
@@ -1685,6 +1685,11 @@ Takes in §J6-NEXT below (its three items are S3, S5 and S8 here). Nothing chang
 | **S6** | **Code out of the page**, `modeller.html` first (most changed by hand), one block a time, same order of loading, into a file with an owner and a test | lines of script in the two pages: 17,268 | long |
 | **S7** | **One writer for the element tables**: position and box written through one function family, as `common/dict_save.js` does for the saves; walkers and merges call it | files writing `element_transforms`: 13 | long, after S4 |
 | **S8** | **Tests by lane** (§J6-NEXT 3): a change inside one app runs that app's tests; `common/` runs all | tests run for a one-app change | after S1 and S5: only true once the direction holds |
+
+**S1, S2: BUILT 2026-12-31**, bim-ootb branch `jasad/soc-s1-s2`. S1: rows `takes <file>` in `<app>/questions.json`, ratchet `cross_app_files` 216, `q @cross-app`, a CI step; the rule stands in bim-ootb `CLAUDE.md`, `AGENTS.md` only points there. S2: the four-comment change asks for 0 tests (was 11 proving, 375 in all).
+S2's price, accepted: when an inner function changed, the tests that only the function around it leads to no longer block the merge; they are printed by name. The rule "run every test that names a changed file before a merge" stays with the directing session.
+**Order from here:** S4 (one copy), `real_placement_resolver` first (one word in a comment differs), `kernel_ops` last (it writes the signed history).
+Next to it, from the talk of that night: one line logged each time a guard or gate refuses something (date, rule, what), so that the rules that are really broken can be seen · the misspelled links among the 30 dead ones in memory corrected, none removed.
 
 **Not worth doing, measured:** a general clean-up of the shared `APP` object (92 % has one writer already) · splitting the film and camera files (fenced) · splitting long functions for their length alone.
 **Proof of each step:** the counter named in its row, before and after, by the tool; the touched apps' tests; a red control that plants the fault (S1: a new cross-app file; S2: a one-word code change inside a comment-only diff must still be seen).
