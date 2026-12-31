@@ -170,7 +170,7 @@ The Viewer is a static web app. SQLite runs in the page through sql.js (WebAssem
 
 **Offline.** `viewer.html` links a web manifest and registers `sw.js`. Its `CACHE_VERSION` must change with every deploy that changes a file. Otherwise users keep running stale code, which is the error recorded in §CRISIS (section 9). Since 2026-12-21 the version is worked out from the files when the worker is written at deploy (bim-ootb #4243), so nobody raises it by hand.
 
-**Measured browser limit** (`prompts/IFC_LARGE_PRIVATE_STRESS_TEST.md`, closed 2026-07-30). Importing IFC in the browser hits the 4 GB WebAssembly (wasm32) memory ceiling. A real Chrome Web Worker failed at 63,608 elements, while Node on the main thread reached 125,570. A 2.0 GB IFC (KUL070, 66,214 elements) was extracted without loss by splitting it into 8 regions, recovering 100% of GUIDs. The earlier suspect, a call-stack overflow in `.apply()`, was real but minor.
+**Measured browser limit** (`prompts/IFC_LARGE_PRIVATE_STRESS_TEST.md`, closed 2026-07-30). Importing IFC in the browser hits the 4 GB WebAssembly (wasm32) memory ceiling. A real Chrome Web Worker failed at 63,608 elements, while Node on the main thread reached 125,570. A 2.0 GB IFC (a private data centre, 66,214 elements) was extracted without loss by splitting it into 8 regions, recovering 100% of GUIDs. The earlier suspect, a call-stack overflow in `.apply()`, was real but minor.
 
 **Doc drift to note.** `GH_DEPLOY.md` says `viewer/*.js` has about 80 files, but there are now 173. A comment in `scene.js:34` names Three.js r184, while the shipped library is r186.
 
