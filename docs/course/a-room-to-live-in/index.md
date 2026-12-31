@@ -4,6 +4,8 @@
 
 **After this page:** You can look into any floor of the house and furnish a room from the library.
 
+**Watch it first:** [the film](https://youtu.be/1lOMVx7R-oQ)
+
 **Open the Modeller:** [red1oon.github.io/bim-ootb/modeller](https://red1oon.github.io/bim-ootb/modeller/)
 
 **1.** Click the red and blue pill, bottom right.

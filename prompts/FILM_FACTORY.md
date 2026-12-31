@@ -82,8 +82,8 @@ a check that prints nothing has not passed (the key check read a file that was n
 ## §6b The next lessons (the session's plan; rows to be written and rehearsed, none run yet)
 | | lesson | what it shows | needs first |
 |---|---|---|---|
-| 3 | A room to live in | Floor Plans ▸ Level 1, Component ▸ Place a Component: a table, four chairs, a piano turned to the wall | **v2 done** on the new ribbon, take 18 / 18 (`~/Videos/_drafts/Modeller_03_A_room_to_live_in_EN_v2/`); v1 was WRONG, not to be used (no chairs, the piano back to front). To post only when the ribbon it shows is live |
-| 4 | A new wall inside | Upstairs: a wall by two clicks that takes hold of both faces, and a door in it | **v1 done** on the new ribbon, take 11 / 11, checks 13 / 13 (`~/Videos/_drafts/Modeller_04_A_new_wall_inside_EN_v1/`) |
+| 3 | A room to live in | Floor Plans ▸ Level 1, Component ▸ Place a Component: a table, four chairs, a piano turned to the wall | **v2 done** on the new ribbon, take 18 / 18 (`~/Videos/_drafts/Modeller_03_A_room_to_live_in_EN_v2/`); v1 was WRONG, not to be used (no chairs, the piano back to front). Posted: https://youtu.be/1lOMVx7R-oQ |
+| 4 | A new wall inside | Upstairs: a wall by two clicks that takes hold of both faces, and a door in it | **v1 done** on the new ribbon, take 11 / 11, checks 13 / 13 (`~/Videos/_drafts/Modeller_04_A_new_wall_inside_EN_v1/`). Posted: https://youtu.be/g61vURogDHk |
 | 5 | Look inside, change from a list | The new room's area; Section X; the Schedule: type a door's width in the table | nothing new |
 | 6 to 10 | their own building from the empty page | `MODELLER_COURSE.md` §2, units 2, 5, 6, 7 and 10 | the Modify tab for 6 and later |
 
