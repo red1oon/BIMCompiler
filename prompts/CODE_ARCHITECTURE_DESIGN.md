@@ -36,7 +36,7 @@ of a lane's task besides ensuring JASAD compliant markers"*).
 4 min 54 s → 2 min 6 s (#4474) · two `PROVES:` lines keep both (#4475) · **AA1 save move in the editor: pushed branch `feat/jasad-aa1-save-move`, NOT merged**, proven by
 W-SAVE-MOVE and 20 rehearsal steps in the real VS Code; the quick-fix step did not finish, so prove it before the merge and run every witness that names `extension.js`.
 
-**Films** (`FILM_IMMERSIVE_SOFTWARE.md`; all IDE first, roadmap AA): 12 "I don't know its name" rebuilding at the close, not reviewed · 11 has a v1 in the old typed style; its
+**Films** (`FILM_IMMERSIVE_SOFTWARE.md`; all IDE first, roadmap AA): 12 "I don't know its name" built (103 s), 14 of 15 checks (one number word, fixed in the script, not rebuilt), not reviewed · 11 has a v1 in the old typed style; its
 rows are moved to the editor commands, its words (`lesson11.py`) are not, and its rehearsal stops at the quick fix · 13 to 17 proposed, not scripted.
 
 **Still open from §CI-NEXT:** 2 (fixing the silent witnesses belongs to their lanes), 3, 4, 6, 7 (jobq counts jobs, not processors), then §J6-NEXT. Read the night's `heavy:*` results first.
