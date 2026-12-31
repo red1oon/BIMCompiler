@@ -1,0 +1,17 @@
+# ⚠ DO NOT REMOVE — the marks shown at the top of old pages (hooks/page_marks.py; spec: prompts/JASAD_ROADMAP.md AC). One row per page.
+#   since   = no longer watched since: the last day its text was brought up to date (git), never later   ·   instead = read these in its place   ·   also = read these with it   ·   why = one plain sentence
+# A page that is worked on again loses its row in the same pull request. Which pages to look at next: python3 hooks/page_marks.py --due
+SYSTEMS_INSTALLER_GUIDE.md: {since: 2026-11-03, instead: [USER_GUIDE.md, OFFLINE_INSTALL_GUIDE.md], why: "This is the set-up of the first, Java version. The apps now run in the browser and need no install."}
+RED_PILL.md: {since: 2026-11-03, instead: [ModellerGuide.md], why: "An early design idea; its button is no longer in the Viewer."}
+BIM_Modeller_OOTB.md: {since: 2026-11-03, instead: [ModellerGuide.md, ModellerFirstSteps.md], why: "The argument for building a Modeller in the browser, written before it existed."}
+BIMERPPaper.md: {since: 2026-11-03, also: [TwoAppsOneKernel.md, MigrateComparisonPaper.md], why: "The first paper, about the Java compiler. Its idea still holds; its software has been replaced."}
+MANIFESTO.md: {since: 2026-07-03, also: [TwoAppsOneKernel.md, ArchitectureOverview.md], why: "The idea behind the project, and it still holds; its examples and tables are from the first, Java version."}
+LAST_MILE_PROBLEM.md: {since: 2026-11-03, also: [VibeProgramming.md, DeveloperGuide.md], why: "Working notes of the Java period."}
+PROJECT_CHRONOLOGY.md: {since: 2026-11-03, also: [WhatsNew.md], why: "Its counts were taken on 22 June 2026."}
+EnablingTechTimeline.md: {since: 2026-07-03, why: "A dated record of browser technology; nothing after that day is in it."}
+4DGenerator.md: {since: 2026-08-27, also: [TimeMachine.md], why: "A study of how the schedule generator was built, as it stood that day. The guide to using it is kept up to date."}
+EnterpriseAuthentication.md: {since: 2026-07-03, also: [PostQuantumSecurity.md], why: "A design paper on sign-in and permissions. What is built and checked today is on the security page."}
+OdooMigrationGuide.md: {instead: [MigrationGuide.md]}
+BusinessCentralMigrationGuide.md: {instead: [MigrationGuide.md]}
+DXF2BIM_TechnicalNote.md: {also: [DXF2BIMGuide.md]}
+RouteTemplate.md: {also: [BIMUserGuide.md, AskFirstSteps.md]}

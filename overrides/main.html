@@ -6,6 +6,8 @@
 {% endblock %}
 {% block content %}
   {% if page and page.meta and page.meta.i18n_note %}<p class="i18n-note"><small>{{ page.meta.i18n_note }}</small></p>{% endif %}
+  {#- the page's mark: no longer watched since / read instead / read also (hooks/page_marks.yml, JASAD_ROADMAP AC) -#}
+  {% if page and page.meta and page.meta.page_mark %}{{ page.meta.page_mark }}{% endif %}
   {{ super() }}
   {#- the feedback box (VOCAB_MESSAGE_CATALOG §19.21 item 5): giscus over GitHub Discussions, one thread per page path; config.extra.giscus.enabled is the switch -#}
   {% set g = config.extra.giscus %}

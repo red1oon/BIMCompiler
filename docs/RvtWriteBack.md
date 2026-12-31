@@ -1,8 +1,32 @@
 # Writing back to a Revit `.rvt` file
 
-**For developers.** Status on 2026-12-15: **proven on one value, not yet a feature.** There is no button for it in the Viewer or the
-Modeller. This page records how it works, what has been proven, and how to repeat the proof. The full lab notes are in
-`prompts/MODELLER_MASTER.md` (§RVT-PAGE-HANDLER, §RVT-ROUNDTRIP-B) in this repository.
+**For developers.** This page records what can be written back into a `.rvt`, how it works, and how to repeat the proof. In the Modeller it is **Export ▸ Save back to Revit (trial)…** ([Modeller guide](ModellerGuide.md)).
+
+## What can be saved back today (31 December 2026)
+Always into a **copy**; the file you opened is never changed. An edit is written only if this table allows it; every other edit is listed on screen as not written, with the reason.
+
+| Edit | Element | Files saved by Revit |
+|---|---|---|
+| Mark | door | 2024, 2025, 2026 |
+| Mark | wall | 2024, 2026 |
+| Mark | window | 2024, 2026 |
+| Comments | door | 2024, 2026 |
+| Comments | wall | 2024, 2025, 2026 |
+| Comments | window | 2024, 2025, 2026 |
+| Move | column | 2024 |
+| Move | straight duct | 2025, 2026 |
+| Move | straight pipe | 2025, 2026 |
+| Move | wall | 2024 |
+| Change of type | door | 2024 |
+| Delete | column | 2024 |
+| Place a new one (by the walk) | sanitary fixture | 2025 |
+
+- **Proven** here means: written into public sample files, then read back by two independent readers with every other element unchanged. **Revit itself has opened** a file with a new window Mark (2024); the public test of 17 December also covers wall and column moves, a door's change of type and a deleted element ([Modeller guide](ModellerGuide.md)). The other rows have not been opened in Revit yet.
+- **A pipe or duct moves alone:** its fittings stay, and the page says so. Close the joints in Revit.
+- **Not written yet:** a wall's height and offsets, levels, grids, a door's or window's move on its own, fittings, equipment, and anything drawn new in the Modeller.
+- **The rows for pipes, ducts, and the Marks and Comments added on 31 December need local instrument 0.5.3,** which is not released yet; 0.5.2 is the one to download.
+
+*The table is taken from `modeller/rvt_write_capability.json` in bim-ootb, the same file the program obeys.*
 
 ## The goal
 
@@ -23,7 +47,7 @@ layers of checks protect it, and an edit must keep all three right:
 | **Compressed members** | The data is a chain of gzip members, each about 128 KB unpacked, with its own CRC-32 and size. | Ours: with the page seals removed, all 6,537 members of one partition check out. |
 | **Record checksums** | Each element's record carries an Adler-32 of its body. | RvtIO's reader. Our first attempt missed this. RvtIO's checker caught it. |
 
-## What has been proven (A0: one value)
+## How it began (A0: one value, 15 December 2026)
 
 In a **copy** of a real model, one 6-character text value of one material was changed by one letter. Then:
 
@@ -41,8 +65,6 @@ In a **copy** of a real model, one 6-character text value of one material was ch
   not a circular one.
 - **Independent (RvtIO `save-as --check`).** It accepts the copy on all three layers: page seals, framing and record checksums.
 
-**Not proven yet:** any value other than a same-length text value; edits in a stream's last page; Revit itself opening the file. Under
-the project owner's rule, our checks plus the independent checker are the proof. Revit opening the file is optional extra evidence.
 
 ## How to repeat it
 

@@ -186,7 +186,7 @@ Normals precomputed at IFC extraction time — viewer just copies and applies Y�
 
 | Library | License | What it does | How loaded |
 |---|---|---|---|
-| [web-ifc](https://github.com/ThatOpenCompany/engine_web-ifc) @0.0.77 | MPL-2.0 | C++/WASM IFC parser + tessellator | CDN `unpkg.com` in `import_worker.js` |
+| [web-ifc](https://github.com/ThatOpen/engine_web-ifc) @0.0.77 | MPL-2.0 | C++/WASM IFC parser + tessellator | CDN `unpkg.com` in `import_worker.js` |
 | [sql.js](https://github.com/sql-js/sql.js) @1.10.3 | MIT | SQLite compiled to WASM — runs SQL in browser | Local `lib/` (CDN fallback) |
 | [Three.js](https://github.com/mrdoob/three.js) r160 ESM | MIT | WebGL 3D renderer + BatchedMesh | Local `lib/` (CDN fallback) |
 | [dxf-parser](https://github.com/gdsestimating/dxf-parser) | MIT | DXF file parsing for 2D plans | Vendored minified `dxf-parser.js` |

@@ -18,25 +18,23 @@ engine, can't break the core, and lands in an afternoon. Pick one, send a PR.
 
 | # | Contribution | What to do | Knowledge needed | Effort |
 |---|---|---|---|---|
-| 1 | **Add a rate template** | Copy an existing per-country rates JSON, swap in your jurisdiction's published unit rates (labour, material, equipment). We ship ~17 countries; the world has ~195. | Your local QS rates | hours |
-| 2 | **Add a test building** | Drop any IFC into the viewer — it self-verifies through the Rosetta gates. Open a PR adding the file + the gate result. Each new building hardens the compiler. | None — just a file | minutes |
-| 3 | **Add a product catalog** | Add `M_Product` rows for a region (real products, units of measure, prices) so BOM costing prices *actual* products, not generic IFC classes. | Product data | hours |
-| 4 | **Add a locale** | We auto-detect 18 languages. Add the string file for one more. | Bilingual | hours |
-| 5 | **Add a format importer** | One isolated importer per new mesh/BIM format. Well-bounded, can't touch the core. | JS + the format | 1–2 days |
-| 6 | **Improve IFC export fidelity** | Carry property sets / openings / type objects through export (a known, scoped code gap). | IFC + JS | a few days |
+| 1 | **Add a rate template** | Copy one of the 16 country files in [`viewer/rates/`](https://github.com/red1oon/bim-ootb/tree/main/viewer/rates) and put in your country's published unit rates (labour, material, equipment). Name the publication and year in it. | Your local QS rates | hours |
+| 2 | **Try your own building** | Open the [Viewer](https://red1oon.github.io/bim-ootb/) and drop in an IFC file. If something is missing or wrong, [open an issue](https://github.com/red1oon/bim-ootb/issues) with what you saw, and the file if you may share it. | None, just a file | minutes |
+| 3 | **Correct or add a language** | The Viewer speaks 18 languages ([`viewer/locales/`](https://github.com/red1oon/bim-ootb/tree/main/viewer/locales)). Several were machine-translated: a correction by a native speaker is worth as much as a new one. | Bilingual | hours |
+| 4 | **Test a guide** | Do one [first-steps guide](USER_GUIDE.md) exactly as written and report the first place where you got stuck. | None | minutes |
+| 5 | **Add a file format** | One importer per new mesh or BIM format, on its own. | JavaScript + the format | 1–2 days |
 
-Items 1–4 are the true low-hanging fruit: **no core code, fully parallel, each one makes
-the tool more useful to the next contributor's country or format.**
+Items 1 to 4 need **no code**. To change the code, start with the [JASAD Quick Start](JASADQuickStart.md): it sets up the tools that show what a change touches, and which tests prove it.
 
 ---
 
 ## How to send a PR (the whole flow)
 
-1. **Fork** the repo on GitHub and clone your fork.
+1. **Fork** [bim-ootb](https://github.com/red1oon/bim-ootb) on GitHub and clone your fork.
 2. **Branch:** `git checkout -b add-<thing>` (e.g. `add-rate-template-india`).
 3. **Make the change** — one contribution per PR, kept small.
 4. **Prove it:** if there's a witness for that area, run it and paste the `§` log line in
-   your PR. For data (rates, buildings, catalogs), show it loading in the browser.
+   your PR. For data (rates, languages), show it loading in the browser.
 5. **Open the PR** with a one-line "what + source." Cite where the data came from.
 
 That's it. No CLA, no ceremony. Small, sourced, witnessed.
@@ -54,12 +52,13 @@ That's it. No CLA, no ceremony. Small, sourced, witnessed.
 
 - **Invented data.** No synthetic rates, fabricated products, or guessed geometry.
 - **Big, sprawling PRs.** One contribution at a time.
-- **Touching `deploy/live/` or the production snapshot.**
+- **Database files (`.db`) in a pull request.** Send the change as a small SQL script.
+- **Names or files of a private project.**
 
 ---
 
 For where the project is and where it's going, see
 [`StrategicIndustryPositioning.md`](StrategicIndustryPositioning.md) (what's landed vs the
-frontier) and `PROJECT_CHRONOLOGY.md` (how it got here).
+frontier) and [What's New](WhatsNew.md).
 
 *Copyright (c) 2025–2026 Redhuan D. Oon. MIT Licensed.*

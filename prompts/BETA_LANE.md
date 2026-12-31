@@ -136,8 +136,8 @@ brings back and merges. **Owner of the lane: JASAD** (`CODE_ARCHITECTURE_DESIGN.
 **The agent does NOT:** fix app faults (they go to the owning lane) · tick a row (a tick is a person's) · publish (owner's word) · write to the iDempiere pilot · start a
 browser beside a bake or GPU work · run more than one heavy job at once (`jobq`, capped scope) · re-run what a lane's log already shows.
 
-**Waits for the owner:** what "the released version" is (advised: what is live on a named date, with that commit written on the sheet; the last numbered release, 1.99.5, is
-behind the live site) · who the outside person is · the blackout drill (C4c) is his own.
+**Waits for the owner:** the blackout drill (C4c) is his own. (Answered 2026-12-31: what "the released version" is, and the outside
+person: §OWNER-ANSWERS.)
 
 ## 2026-12-31 §LIVE-CHECKS: which witness covers each row, and whether it can judge the released site (Beta agent, step A)
 "Takes live" = file:line in bim-ootb. `LIVE_URL=1` is new (branch `jasad/beta-live-checks`, helper `witness_kit/live.js`: says `§LIVE_VERSION`).
@@ -165,8 +165,8 @@ Corrections to the sheet's "Latest record" column, for the next edit of it:
 - **E6:** "27th a ledger check failed" is `witness_ledger_core.js`, the signed change log, not the journal or Trial Balance.
 - **E2 E3 E4:** their passing records (`witness_genesis_access`, `witness_master_save_rules`, `witness_orderpost`) read the tree's seed in node and cannot judge a live address.
 
-## 2026-12-31 §LIVE-CHECKS results, first sitting — HALF DONE, stopped on the owner closing the session
-**▶▶ GO ON WITH: row T2**, then E7 (`witness_backup_tenant.js`), then M5 again; run by `~/.cache/jasad_beta/run_rows.sh` (one at a time, `CPUQuota=300%`, never raise a time limit).
+## 2026-12-31 §LIVE-CHECKS results, first sitting (T2, E3, E6, E7 and M5 are judged again in §LIVE-CHECKS-2, at the end of this file)
+Run by `~/.cache/jasad_beta/run_rows.sh` (one at a time, `CPUQuota=300%`, never raise a time limit).
 Code: bim-ootb LOCAL branch `jasad/beta-live-checks` (worktree `/tmp/wt-ootb-beta`); logs `~/.cache/jasad_beta/<name>_live.log`. Nothing pushed, no row ticked.
 Live site = v1.99.5 line; it was redeployed during the sitting (076058e49 → 6e321f80f → b8f90f923), so each row carries its commit.
 
@@ -194,3 +194,52 @@ Never run: the live mode of `witness_ask_cards.js`, `witness_backup_tenant.js`, 
 Not done: red controls and `PROVES:` lines on the reused Modeller and ERP witnesses; `code-facts check --ci` / `impact --changed --gate`; B4; nightly registration.
 Seen, not a row: `viewer/loader.js:251-253` gives up with "main.js failed to load" after 5 s (seen on v1.99.5 from a slow server); no lane owns the Viewer.
 **Questions for the owner:** may the Terminal checks (V1, V2) use the graphics card when no bake or GPU work runs? And (standing) what "the released version" is.
+
+## 2026-12-31 §OWNER-ANSWERS (they rank above every older line of this file)
+1. **The Terminal building.** Owner: *"Why do we need to check on Terminal bldg? Isn't that only when code change impacts it?"* So V1 and V2 run on Terminal ONLY when a change touches loading or drawing;
+   otherwise its last passing record stands. The everyday live check uses a small building that holds the data the row needs. No graphics card is needed.
+2. **What Beta is.** Owner: *"Follow standard convention for FOSS projects on achieving Beta. ATM i mostly self use, test, on friendly projects, with a signed CapexUAT in progress."* So:
+   - the released version = a TAGGED version, never the moving live site;
+   - Beta = the scope is complete, the main tasks pass, the known limits are listed, there is a place to report faults, and the release is marked as a pre-release;
+   - outside users test DURING Beta. So B2 (someone else completed the tasks) and the course (C1) are gates for LEAVING Beta, not for entering it;
+   - the signed CAPEX UAT, when it is signed, counts as the first outside evidence.
+3. Only the owner declares it. The shortened sheet goes to him BEFORE `docs/BetaCheckSheet.md` is edited.
+
+## 2026-12-31 §SHORT-SHEET — DECIDED by the JASAD session under the owner's hands-free word of the same day (he may turn it back); `docs/BetaCheckSheet.md` rewritten from it 2026-12-31, locally
+**To ENTER Beta** (one tagged version, marked pre-release):
+| # | Gate | From today's sheet |
+|---|---|---|
+| 1 | The 23 task rows pass on that tag, by the automatic check | V1-V7, M1-M7, E1-E7, T1, T2 |
+| 2 | Work saved on the release before opens on it | T2 (the row is the gate; B3) |
+| 3 | Supported / not supported and the known limits are written, one short list per app | "What is supported" (empty today) |
+| 4 | A place to report a fault is linked from each app | the issues page |
+| 5 | The independent checks have a kept log | C3a to C3d |
+| 6 | Code fitness by command | C4a, C4b |
+
+**To LEAVE Beta** (stable):
+| # | Gate | From today's sheet |
+|---|---|---|
+| 7 | Someone who did not build it did the rows with the guide alone; the signed CAPEX UAT is the first | outside sign-off, B2 |
+| 8 | A course for each app | C1 |
+| 9 | The films match the screens | C2 |
+| 10 | The blackout drill | C4c |
+| 11 | No fault open that loses work or gives a wrong figure | new; the usual rule of FOSS projects |
+
+**Changed against his earlier words, put to him the same day:** on 2026-12-27 he made the course and the films *"part of the criteria of passing"*. His answer 2 moves the course; the films (9) and the drill (10) are moved here by the
+same reasoning, not by his word: asked, he answered *"i want to go hands free, leaving you to direct"*. Declaring Beta stays his.
+**The tick:** a row is ticked by its check's log, with the tag written beside it. A person's tick belongs to gate 7.
+
+## 2026-12-31 §LIVE-CHECKS-2: second sitting, live site at b8f90f923 (v1.99.5 line)
+Code: bim-ootb branch `jasad/beta-live-checks` (`df31b58fc`, local); logs `~/.cache/jasad_beta/`.
+| Row | Verdict | Evidence, and what the first sitting had got wrong |
+|---|---|---|
+| T2 | **PASS** 3 of 3 | saved on 1.99.5, opened on today's: a wall moved 0.417 m, an imported model (58 elements), a company with 311 accounts, all the same. First runs: the test read the wrong database handle, then typed after the prefilled company name, so no company existed |
+| E3 | **PASS** | records 2 to 3, each shown once. The check read a "N records" text the page no longer has; windows open as legacy opens them (Find first, or a New record) |
+| E7 | **PASS** 8 of 8 (`witness_backup_tenant.js`); S26 of the first-setup run: PASS once, then GAP once by a race in the check (one log row written between its reading and the backup; what came back equals the file); mended, run again | the restored company equals the one saved. "Two tables differ" was the core plugin BIM Document, which adds its document type and access rows to a company at the next start: both sides are now compared after a start |
+| E6 | **PASS** | journal preview balanced and complete; Trial Balance equals the ledger row for row: 25 rows, 18,401.64 = 18,401.64, the run's own 12 postings included. The check reads the report viewer now; its first oracle had left those postings out |
+| M5 | INCONCLUSIVE, 9 of 10 | no failure; the tenth step could not be judged: find out which and why |
+| E1 E2 E4 E5 | PASS again | |
+**The first-setup run is whole again: 36 of 36 VERIFIED on our copy and on the live site** (`erp_local7.log`, `erp7_live.log`; code `2bfc0e6d0`). Every step that had differed was the check's own fault: texts and places the page no longer has, a wait that ended before the start did,
+one set of books judged where the demo company keeps two (euro = dollar x 0.85, the one active rate), an address step that did not know legacy's next rule (no SALES price list until its box is ticked, MOrder.java:910-911). S20: a till order makes one completed shipment and one completed invoice, a standard order none, read from the records.
+**E3 saves no product**: write that step. **Left:** M5's tenth step (P4: the Viewer's own planned cost read `undefined`, so "Viewer equals Modeller" was not judged) · M6: judged by the owner's ruling of 2026-11-07 now (`DISC_WALK_DRAWN_MAINS.md` §9: a file with none of the service gets no runs, and the walker says why); the walker was right, the guide and this row were wrong; mended in bim-ootb `3cd825ebe`, run again on the live site after the merge · M7, T1 (private sets) · V2, V4 on a small building that holds the data · red controls and `PROVES:` lines on the reused witnesses · `check --ci` and the gate, then the pull request ·
+register them in the nightly · `docs/BetaCheckSheet.md` is rewritten from §SHORT-SHEET (local; its publish waits for the owner's yes).

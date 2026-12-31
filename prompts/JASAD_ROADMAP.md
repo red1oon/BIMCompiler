@@ -1609,7 +1609,26 @@ its verdict says why; the message starts with the verdict. **Watch:** once in fo
 - **First finding:** `resume cw` reads a file that never reached master (branch only). First count of "newer on a branch" said 14; 6 were merges with main's own text; the rule now compares the file: 8.
 - **Left:** after a merge that changes `prompts/lanes.json` run `install` again · copy the public notes into the repo at a close (the trail stays open) · a live session is told by a message too.
 
-**Order:** AB1, AB2, AB3, AB4. **Does not do:** start sessions, decide for a lane, or replace `AGENT_QUEUE.md` / `INDEX.md` before their open rows have moved in.
+- **AB5 the memory check** (owner 2026-12-31: *"review your memory or context retention … Recommend changes to avoid rot"*, then *"let's try that"*). **Issue:** memory only grows; nothing says when a note is lost, contradicts or points nowhere. `scripts/lanes/memory_check.py` counts, over the session's
+  memory folder: notes · notes no index names (lost) · links to a missing file · `[[links]]` to no note · bytes loaded at every start (index + the two CLAUDE.md) · longest index line. Each number is compared with the last accepted one, kept beside the desk; it may fall, not rise. `--accept` writes lower
+  numbers only; `--accept-higher <count> "why"` is the one way up, and its reason is kept. It reads, never edits. Red control: a temporary copy with a planted lost note, dead link and longer line must FAIL. An empty folder = INCONCLUSIVE. Run at every close. Not judged by it: two notes that contradict each other (a reader's work).
+- **AB6 the work-folder maker.** **Issue:** the recipe for a sparse bim-compiler folder was a note; read, half followed, and a commit was refused (2026-12-31). `scripts/lanes/tree.sh <name> <new branch> [paths …]` makes `/tmp/wt-bc-<name>` from `origin/master` with the paths asked for, `pom.xml` and every module `pom.xml`
+  names. It refuses an existing folder or branch by name, never forces. Witness: a folder made, every module present, removed again.
+- **One note per subject:** notes on the same subject are merged into one, the newest word first, with what still holds of the older ones; the old notes move word for word to `memory/archive/`. Nothing is deleted.
+
+**STATUS AB5 + AB6, 2026-12-31:** built. `§MEMORY_W claims=7 failed=0 verdict=PASS` (five planted faults caught, an empty folder not judged) · `§TREE … modules=10 missing=0 … verdict=PASS`, a second folder of the same name REFUSED. First pass: notes 507 to 462, lost 88 to 0.
+- **Left:** run it by itself at a close (a line in the desk's page) · the CLAUDE.md split by lane (a shorter draft goes to the owner first) · AB3 for the lanes' own hand-over blocks.
+
+**Order:** AB1, AB2, AB5, AB6, AB3, AB4. **Does not do:** start sessions, decide for a lane, or replace `AGENT_QUEUE.md` / `INDEX.md` before their open rows have moved in.
+
+## AC — PAGE MARKS: an old page says so itself, and names what to read (owner 2026-12-31)
+**Owner:** *"when u go thru old present docs, you may mark some as 'no longer watched since..' or 'read this instead / also' markings. This way, content can also organically evolve."*
+**Issue:** 95 pages; those that are history say it in different places and words, or not at all; a reader cannot tell a kept page from a left one.
+**Shape:** one table, `hooks/page_marks.yml`, a row per page: `since` (no longer watched since this date = the last day its text was brought up to date, taken from git, never later) · `instead` (pages to read in its place) · `also` (pages to read with it) · `why` (one plain sentence).
+`hooks/page_marks.py` puts the mark at the top of the page when the site is built; nothing is typed into the page, nothing is deleted, its address stays. A row for a page that is gone, a target that is gone, a page naming itself, a `since` later than the page's last commit, or a row that says nothing STOPS the build.
+A translated page gets the mark in English and the log says so. A page being worked on again loses its row in the same pull request.
+**Evolving:** `python3 hooks/page_marks.py --due [days]` lists the unmarked pages whose text has not changed for that long (90): each is read, then brought up to date or marked. The sweep (START HERE, item 6) works from that list.
+**Witness** `scripts/tests/witness_page_marks.py` (W-PAGE-MARKS), on the built site: every row's page shows its mark once with working links; no other page shows one; red: five bad rows are each refused.
 
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
 - **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new

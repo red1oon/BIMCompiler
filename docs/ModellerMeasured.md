@@ -227,26 +227,16 @@ the Terminal's). Their positions follow that borrowed spacing, so their count is
 building. They are drawn, flagged *provisional* in the Outliner row and the status line, and **left out of
 the placed totals**.
 
-**Plumbing is routed, not just placed.** Walking **PLB** on a bare building also draws the pipe runs
-between the fixtures: cold water and waste. It works through the same path as any walk; measured on a real Open → Walk:
+**Runs need a main (measured 2026-12-31).** A walk draws a run only from a main the file holds or a drawing gives.
+Where there is neither, plumbing, duct and sprinkler walks place devices and say `no runs drawn · no main: no sheet held`.
 
-| Building | PLB fixtures | Pipe runs drawn | Runs signed into the log |
-|---|---:|---:|---:|
-| Duplex | 18 | 22 | 22 |
-| SampleCastle | 84 | 18 | 18 |
-| Terminal | 969 | 2,915 | 60 (a size cap; every run is drawn) |
+| Building (opened bare) | PLB fixtures | Pipe runs drawn |
+|---|---:|---:|
+| Duplex | 18 | 0 |
+| SampleCastle | 21, all provisional | 0 |
 
-Typical run length is 2–3 m. The pipe sizes are real, measured from the Duplex plumbing model:
-- cold water 25.4 mm (1″, the mains size; the Duplex also has ½″ branches)
-- waste 48.3 mm (1½″)
-
-A pipe is never drawn at an invented size. A stand-alone PLB walk on the live Duplex measured 18 fixtures and 22 pipe runs (1 cold-water 25.4 mm, 21 waste 48.3 mm), all signed. In **Walk ALL** the Duplex also routes ducts (ACMV, 8 runs) and sprinklers (FP, 4 runs), signed; cable (ELEC) is placed but not routed (0 runs on Duplex).
-
-**Move a fixture and its pipes follow.** Moving a walked fixture, by dragging it or a gridline, re-routes
-that trade's pipes from the new positions (a 1 m move re-routes the Duplex network so a
-run ends at the fixture's new spot). Undo the move and the pipes route back. The re-routed runs and their bend fittings are written to
-the signed history too (measured on the live Duplex: after a 0.5 m move, 14 runs kept, 2 new, 8 superseded; fittings 3 kept, 1 new, 2 superseded; re-route about 0.5 s).
-Walked fixtures have no drag handle yet (clicking one only identifies it), so that move is made by the engine — see [First Steps, Part 3](ModellerFirstSteps.md#part-3-fill-the-building-with-services-mep-walk).
+Earlier figures on this page's history (22 runs on the Duplex, 2,915 on Terminal) were routes from the walker's pattern,
+with no main to start from; they were stopped for that reason.
 
 ## The evidence behind the walk
 

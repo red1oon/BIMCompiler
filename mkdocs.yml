@@ -238,3 +238,4 @@ plugins:
           build: true
 hooks:
   - hooks/i18n_pages.py
+  - hooks/page_marks.py
