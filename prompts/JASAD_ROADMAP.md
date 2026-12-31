@@ -3371,6 +3371,23 @@ Z1 → Z3 step 1 (inside Z1's PR) → Z2 (after X) → Z3 step 2 → Z4 → Z3 s
 ### STATUS — Z (the builder appends here)
 - 2026-12-25: measured, spec written (twenty-seventh session); pasted here 2026-12-30. Nothing built. The parity lane was told the contract plan the same day.
 
+## AA — A TOOL FOR EVERY TASK, IN THE EDITOR   (owner 2026-12-31: *"JASAD supposed to add tooling to assist any task"*; with *"all tutorials are as IDE friendly"*)
+**The rule:** a step a developer has to type in the terminal is a gap in the tools. A film shows the editor; it never works around a missing command.
+
+### AA1 — The save move in the editor (dev-side add-on only; one PR; spec before code)
+Today: keep the old statement, record why one stays and run the save test are terminal commands. Three commands over the SAME scripts (one implementation each):
+- **Code Facts: Keep this save before moving it** (cursor on the line): runs `scripts/dict_save_freeze.js <file>:<line>`; its own FROZEN / REFUSED line is shown.
+- **Code Facts: Write this save as a dictionary save**: the `DictSave.<verb>(…)` call built from the frozen row, ONLY for `UPDATE … SET c=? … WHERE k=? [AND …]`,
+  `INSERT [OR REPLACE|IGNORE] INTO t (cols) VALUES (?…)`, `DELETE FROM t [WHERE k=? …]`; before editing, the engine's `sqlOf` of the new call must equal the frozen
+  statement, else it refuses and says why (the tooling never guesses). The edit is one undoable editor edit.
+- **Code Facts: Prove the moved saves**: runs `common/tests/witness_dict_save.js`; each FAIL is a Problems row at the line it names; on "left beside a moved one" a
+  quick fix **Record why this save stays** (asks the reason, runs the freeze with `--rev HEAD --stays`). The verdict line is shown, never the exit code.
+**Witness W-SAVE-MOVE:** the call built from EVERY frozen row of `common/tests/dict_save_sites.json` gives back that row's statement and the call a person
+wrote for it (X of N; a row outside the three forms is counted as refused, never guessed) · red: a value written inside the SQL is refused, and no edit is made
+with no kept row. End to end = the commands run in the real VS Code by film 11's rehearsal (`§STEP` lines).
+**STATUS AA1, 2026-12-31:** built on the local branch `feat/jasad-aa1-save-move` (NOT pushed: the owner's push stop). `§SAVE_MOVE_W pass=6 fail=0` ·
+`rows=111 built=55 refused=56 same_as_the_hand_written_move=55/55`. Refused = prepared statements run in loops.
+
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
 - **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new
   failures only, 10-minute budget (§F.33). With A3 it could also run the witnesses of files that READ what the change WRITES.
@@ -3428,9 +3445,24 @@ Start cold here. Done already and the measurements: `CODE_ARCHITECTURE_DESIGN.md
    **Not yet proven:** the other 20 of 23 have not run through the runner; the first night run is their proof (read `logs/nightly.txt`, ids `heavy:*`).
    Found on the way: the installed nightly had a broken spawn line and a due rule the repo never got (`WITNESS_INTERFACE_FRAMEWORK.md` §NIGHTLY).
 2. **Every witness a clear verdict:** of 665 recorded, 42 FAIL, 29 INCONCLUSIVE, 80 NO-VERDICT. Fix, list in `tests/known_red.json` with the reason, or retire. Known: `witness_sw_generated` G1/G2 red on main, in no CI list.
+   **Measured again, 2026-12-31 (the older counts took an exit code for a PASS):** 670 recorded: only **288 PRINTED a PASS**; 318 printed no verdict line the
+   runner reads (221 of them "PASS" by exit code alone), 22 printed FAIL, 29 INCONCLUSIVE. Static, all tracked: **at least 1,015 of 2,068 print none**.
+   **V1 (session decision; bim-ootb #4469):** `scripts/count_witness_verdicts.js` (parser; helpers followed) + gated ratchet `witnesses_without_a_verdict_line`
+   (down only; WORSE names the new file). It stops growth; it edits no other lane's witness. Cross-check: of 331 runs that printed a verdict it misses none.
+   ✅ V1 merged, bim-ootb #4471 → `b8b1f49e0` (all CI jobs green); Modeller and RVT sessions told.
+   **Left of 2:** (a) the silent ones are fixed by their lanes as they touch them (hundreds of files: not this lane's to edit in bulk) · (b) FAIL /
+   INCONCLUSIVE rows need one run on current main each before a reason can be written (records predate the merges) · (c) found: `results.js` reads ANY
+   `verdict=` line, an app's own log included (`witness_delete_po` was judged by `§CRUD-GATE … verdict=PASS`): a false PASS is possible; make the reader
+   take the witness's own line.
 3. **Lane selection** (owner: *"need not run every test not in its lane?"*): change inside one app folder (+ its tests) runs that app's witnesses; anything shared runs all. Covers ~1/3 of code commits today (§J6-NEXT raises it).
 4. **A pass lasts until the witness's own inputs change**; then **one header per witness** (proves, seconds, needs, processors) feeding CI, the fast list, bump.js and the gate.
-5. **Ratchet step is CI's longest** (~175-200 s of 233 s): time its parts, then speed it.
+5. ✅ **Ratchet step is CI's longest** (~175-200 s of 233 s): time its parts, then speed it.
+   **Timed 2026-12-31** (locally, loaded machine): `table_contract_undeclared` 342 s · dictionary build 138 s · `app_surface` 72 + 57 s · verdict count 18 s.
+   CI's ratchet step: 262 s (run 52806280127). **Cause:** that ratchet started the whole W-TABLE-CONTRACT witness (four apps, red controls), which CI's
+   `table-contract` job runs anyway. **Decision:** the ratchet reads `§CODE_DICT_CONTRACT` from the dictionary build it already makes (`gen_code_dict.js
+   contractLines`, the same `judgeWriters`; `code-facts review` uses it too). The job stays the gate with its red controls. Witness W-CONTRACT-LINE.
+   ✅ merged, bim-ootb #4474 → `9d1070237`: gate step **262 s → 87 s**, ratchet job **4 min 54 s → 2 min 6 s** (all jobs green; 31 witnesses that name a
+   changed file: 30 PASS, the 31st red on main already and fixed right after).
 6. Other waste: bump.js parity gate = ~15 min for any byte change and no preflight when legacy is down · "BIM tools" macOS jobs hit the 15 min limit (3 of 3) · bim-compiler CI's 501 s step has no timings, its ERP bundle passes 0/39 on a clean runner every run.
-7. Loose ends: `jobq` is advisory and counts jobs, not processors (a software-rendered browser test used ~9) · the session-start CI-reds hook passed its witness but has not yet been seen in a new real session · open reds left for their lanes: bim-compiler #238.
+7. Loose ends: `jobq` is advisory and counts jobs, not processors (a software-rendered browser test used ~9) · ✅ the session-start CI-reds hook was seen in a new real session (2026-12-31, the JASAD resume: it named bim-compiler #238) · open reds left for their lanes: bim-compiler #238.
 8. Then §J6-NEXT.

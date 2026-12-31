@@ -1,5 +1,22 @@
 # ⚠ DO NOT REMOVE — SCOPE: the film "CH 0 · Immersive Software" (the canvas hover of `prompts/CODE_ARCHITECTURE_DESIGN.md` §F.21): how the hover is set up, then two dramatic moves on the real Modeller, ENGLISH ONLY. Read the log after every run (`out/*.log`): exit code is not evidence. Every number spoken or shown comes from a `§` line in `out/facts.json` / `out/shots.log`; a number that no longer matches FAILS the build (`§FILM_GUARD`). The film file is never committed, only the scripts.
 
+## ▶ INDEX OF THE JASAD SERIES (added 2026-12-31: read this first; keep it current when a film is built. The sections below are in date order)
+Built, English, never committed. Specs and build status: the headings "JASAD TUTORIAL SERIES", "COMBINED CUT", "FILM 11 v2", "TUTORIAL 09 AND 10" below. The course's own table: `scripts/jasad_course/films.json` (01 to 08 have addresses).
+
+| # | Title | Built |
+|---|---|---|
+| 01 – 08 | Install · Hover and jump · Ask the code · Outline · Callers · Touch panel: building · Touch panel: ERP · Writers contract | 12-20 (also one combined film) |
+| 09 | Ask the business dictionary (`ad`, `@code-of-window`) | 12-24 |
+| 10 | What did my change break? (`broken`) | 12-24 |
+| CS 01 part 1 | Change it | 12-24 (v3) |
+| CS 01 part 2 | Prove it | 12-24 (v4) |
+
+09, 10 and both parts are not reviewed by the owner and have no address (2026-12-24: prototypes, not for upload until he says); a combined film of the four exists.
+**Seen 2026-12-31:** only the 720p `_mobile` copies of 09, 10 and case study 1 were found on this machine (home folder and /data), and of 01 to 08 only the combined film.
+**Next (named 2026-12-24):** tutorial 11, keep the old statement, move the save, prove old equals new. Case studies named, not specced: 2 "The review", 3 "Rename a column".
+**Proposed 2026-12-31, the owner has not decided:** 12 `about` · 13 who reads a table, where the apps meet · 14 which witness proves it, and the change gate · 15 `advise` · 16 `pattern` · 17 `review`.
+
+
 Owner, 2026-11-15: *"Make a film that shows, CH 0 'Immersive Software' - Soverignity begins with visbility in a single window.. how the hover is setup, and show at least 2 dramatic moves to show the point."* then *"last card to indicate the cost in mem, priort art lesson, and project credentials"*.
 
 House style: `prompts/FILM_NARRATION.md` "HOUSE STYLE FOR ALL FUTURE FILMS" (split screen, REAL key sounds from `~/.local/share/film_narration/keys_eklee/`, typing first, voice after the return key, the key-sound credit on the end card). Mechanics copied from `scripts/film_ide_erp_debug/` (film 3: real VS Code on a private virtual display above, the real app page below, `facts.js` → `shoot.sh` → `build.sh`, `guard.js`, `k2.py`, `priorart.json` + guard check P). Scripts: `scripts/film_immersive_software/`.
