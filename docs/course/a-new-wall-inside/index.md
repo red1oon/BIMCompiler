@@ -4,6 +4,8 @@
 
 **After this page:** You can draw a wall between two others on any floor, and put a door in it.
 
+**Watch it first:** [the film](https://youtu.be/g61vURogDHk)
+
 **Open the Modeller:** [red1oon.github.io/bim-ootb/modeller](https://red1oon.github.io/bim-ootb/modeller/)
 
 **1.** Click the red and blue pill, bottom right.
