@@ -3458,6 +3458,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#what-can-be-saved-back-today-31-december-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What can be saved back today (31 December 2026)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-goal" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3480,10 +3491,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-has-been-proven-a0-one-value" class="md-nav__link">
+  <a href="#how-it-began-a0-one-value-15-december-2026" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What has been proven (A0: one value)
+        How it began (A0: one value, 15 December 2026)
       
     </span>
   </a>
@@ -3546,9 +3557,92 @@
 
 
 <h1 id="writing-back-to-a-revit-rvt-file">Writing back to a Revit <code>.rvt</code> file<a class="headerlink" href="#writing-back-to-a-revit-rvt-file" title="Permanent link">&para;</a></h1>
-<p><strong>For developers.</strong> Status on 2026-12-15: <strong>proven on one value, not yet a feature.</strong> There is no button for it in the Viewer or the
-Modeller. This page records how it works, what has been proven, and how to repeat the proof. The full lab notes are in
-<code>prompts/MODELLER_MASTER.md</code> (§RVT-PAGE-HANDLER, §RVT-ROUNDTRIP-B) in this repository.</p>
+<p><strong>For developers.</strong> This page records what can be written back into a <code>.rvt</code>, how it works, and how to repeat the proof. In the Modeller it is <strong>Export ▸ Save back to Revit (trial)…</strong> (<a href="../ModellerGuide/">Modeller guide</a>).</p>
+<h2 id="what-can-be-saved-back-today-31-december-2026">What can be saved back today (31 December 2026)<a class="headerlink" href="#what-can-be-saved-back-today-31-december-2026" title="Permanent link">&para;</a></h2>
+<p>Always into a <strong>copy</strong>; the file you opened is never changed. An edit is written only if this table allows it; every other edit is listed on screen as not written, with the reason.</p>
+<table>
+<thead>
+<tr>
+<th>Edit</th>
+<th>Element</th>
+<th>Files saved by Revit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mark</td>
+<td>door</td>
+<td>2024, 2025, 2026</td>
+</tr>
+<tr>
+<td>Mark</td>
+<td>wall</td>
+<td>2024, 2026</td>
+</tr>
+<tr>
+<td>Mark</td>
+<td>window</td>
+<td>2024, 2026</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>door</td>
+<td>2024, 2026</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>wall</td>
+<td>2024, 2025, 2026</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>window</td>
+<td>2024, 2025, 2026</td>
+</tr>
+<tr>
+<td>Move</td>
+<td>column</td>
+<td>2024</td>
+</tr>
+<tr>
+<td>Move</td>
+<td>straight duct</td>
+<td>2025, 2026</td>
+</tr>
+<tr>
+<td>Move</td>
+<td>straight pipe</td>
+<td>2025, 2026</td>
+</tr>
+<tr>
+<td>Move</td>
+<td>wall</td>
+<td>2024</td>
+</tr>
+<tr>
+<td>Change of type</td>
+<td>door</td>
+<td>2024</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>column</td>
+<td>2024</td>
+</tr>
+<tr>
+<td>Place a new one (by the walk)</td>
+<td>sanitary fixture</td>
+<td>2025</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Proven</strong> here means: written into public sample files, then read back by two independent readers with every other element unchanged. <strong>Revit itself has opened</strong> a file with a new window Mark (2024); the public test of 17 December also covers wall and column moves, a door's change of type and a deleted element (<a href="../ModellerGuide/">Modeller guide</a>). The other rows have not been opened in Revit yet.</li>
+<li><strong>A pipe or duct moves alone:</strong> its fittings stay, and the page says so. Close the joints in Revit.</li>
+<li><strong>Not written yet:</strong> a wall's height and offsets, levels, grids, a door's or window's move on its own, fittings, equipment, and anything drawn new in the Modeller.</li>
+<li><strong>Use local instrument 0.5.4 or newer</strong> (<a href="https://github.com/red1oon/bim-ootb/releases">downloads</a>): the rows for pipes, ducts and a door's Mark, and the Marks and Comments added on 31 December, need it. It also writes many moved parts in one go: ten pipes no longer take ten times as long.</li>
+</ul>
+<p><em>The table is taken from <code>modeller/rvt_write_capability.json</code> in bim-ootb, the same file the program obeys.</em></p>
 <h2 id="the-goal">The goal<a class="headerlink" href="#the-goal" title="Permanent link">&para;</a></h2>
 <p>A user opens a <code>.rvt</code> in our tools, edits it, and hands back a <code>.rvt</code> that Revit users can keep working in. There are two routes:</p>
 <ul>
@@ -3585,7 +3679,7 @@ layers of checks protect it, and an edit must keep all three right:</p>
 </tr>
 </tbody>
 </table>
-<h2 id="what-has-been-proven-a0-one-value">What has been proven (A0: one value)<a class="headerlink" href="#what-has-been-proven-a0-one-value" title="Permanent link">&para;</a></h2>
+<h2 id="how-it-began-a0-one-value-15-december-2026">How it began (A0: one value, 15 December 2026)<a class="headerlink" href="#how-it-began-a0-one-value-15-december-2026" title="Permanent link">&para;</a></h2>
 <p>In a <strong>copy</strong> of a real model, one 6-character text value of one material was changed by one letter. Then:</p>
 <ol>
 <li>The value <strong>and</strong> its record's Adler-32 were changed together.</li>
@@ -3602,8 +3696,6 @@ layers of checks protect it, and an edit must keep all three right:</p>
   not a circular one.</li>
 <li><strong>Independent (RvtIO <code>save-as --check</code>).</strong> It accepts the copy on all three layers: page seals, framing and record checksums.</li>
 </ul>
-<p><strong>Not proven yet:</strong> any value other than a same-length text value; edits in a stream's last page; Revit itself opening the file. Under
-the project owner's rule, our checks plus the independent checker are the proof. Revit opening the file is optional extra evidence.</p>
 <h2 id="how-to-repeat-it">How to repeat it<a class="headerlink" href="#how-to-repeat-it" title="Permanent link">&para;</a></h2>
 <p>The scripts are in <code>scripts/rvt_bridge/</code>. Logs and edited copies go outside the repository (<code>~/.cache/rvt_bridge/runs/</code>). Never
 commit a private model or its output.</p>

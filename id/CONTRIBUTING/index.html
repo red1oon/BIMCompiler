@@ -3650,57 +3650,49 @@ real source — a published rate, a real building, a real product. No made-up nu
 <tr>
 <td>1</td>
 <td><strong>Add a rate template</strong></td>
-<td>Copy an existing per-country rates JSON, swap in your jurisdiction's published unit rates (labour, material, equipment). We ship ~17 countries; the world has ~195.</td>
+<td>Copy one of the 16 country files in <a href="https://github.com/red1oon/bim-ootb/tree/main/viewer/rates"><code>viewer/rates/</code></a> and put in your country's published unit rates (labour, material, equipment). Name the publication and year in it.</td>
 <td>Your local QS rates</td>
 <td>hours</td>
 </tr>
 <tr>
 <td>2</td>
-<td><strong>Add a test building</strong></td>
-<td>Drop any IFC into the viewer — it self-verifies through the Rosetta gates. Open a PR adding the file + the gate result. Each new building hardens the compiler.</td>
-<td>None — just a file</td>
+<td><strong>Try your own building</strong></td>
+<td>Open the <a href="https://red1oon.github.io/bim-ootb/">Viewer</a> and drop in an IFC file. If something is missing or wrong, <a href="https://github.com/red1oon/bim-ootb/issues">open an issue</a> with what you saw, and the file if you may share it.</td>
+<td>None, just a file</td>
 <td>minutes</td>
 </tr>
 <tr>
 <td>3</td>
-<td><strong>Add a product catalog</strong></td>
-<td>Add <code>M_Product</code> rows for a region (real products, units of measure, prices) so BOM costing prices <em>actual</em> products, not generic IFC classes.</td>
-<td>Product data</td>
-<td>hours</td>
-</tr>
-<tr>
-<td>4</td>
-<td><strong>Add a locale</strong></td>
-<td>We auto-detect 18 languages. Add the string file for one more.</td>
+<td><strong>Correct or add a language</strong></td>
+<td>The Viewer speaks 18 languages (<a href="https://github.com/red1oon/bim-ootb/tree/main/viewer/locales"><code>viewer/locales/</code></a>). Several were machine-translated: a correction by a native speaker is worth as much as a new one.</td>
 <td>Bilingual</td>
 <td>hours</td>
 </tr>
 <tr>
-<td>5</td>
-<td><strong>Add a format importer</strong></td>
-<td>One isolated importer per new mesh/BIM format. Well-bounded, can't touch the core.</td>
-<td>JS + the format</td>
-<td>1–2 days</td>
+<td>4</td>
+<td><strong>Test a guide</strong></td>
+<td>Do one <a href="../USER_GUIDE/">first-steps guide</a> exactly as written and report the first place where you got stuck.</td>
+<td>None</td>
+<td>minutes</td>
 </tr>
 <tr>
-<td>6</td>
-<td><strong>Improve IFC export fidelity</strong></td>
-<td>Carry property sets / openings / type objects through export (a known, scoped code gap).</td>
-<td>IFC + JS</td>
-<td>a few days</td>
+<td>5</td>
+<td><strong>Add a file format</strong></td>
+<td>One importer per new mesh or BIM format, on its own.</td>
+<td>JavaScript + the format</td>
+<td>1–2 days</td>
 </tr>
 </tbody>
 </table>
-<p>Items 1–4 are the true low-hanging fruit: <strong>no core code, fully parallel, each one makes
-the tool more useful to the next contributor's country or format.</strong></p>
+<p>Items 1 to 4 need <strong>no code</strong>. To change the code, start with the <a href="../JASADQuickStart/">JASAD Quick Start</a>: it sets up the tools that show what a change touches, and which tests prove it.</p>
 <hr />
 <h2 id="how-to-send-a-pr-the-whole-flow">How to send a PR (the whole flow)<a class="headerlink" href="#how-to-send-a-pr-the-whole-flow" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Fork</strong> the repo on GitHub and clone your fork.</li>
+<li><strong>Fork</strong> <a href="https://github.com/red1oon/bim-ootb">bim-ootb</a> on GitHub and clone your fork.</li>
 <li><strong>Branch:</strong> <code>git checkout -b add-&lt;thing&gt;</code> (e.g. <code>add-rate-template-india</code>).</li>
 <li><strong>Make the change</strong> — one contribution per PR, kept small.</li>
 <li><strong>Prove it:</strong> if there's a witness for that area, run it and paste the <code>§</code> log line in
-   your PR. For data (rates, buildings, catalogs), show it loading in the browser.</li>
+   your PR. For data (rates, languages), show it loading in the browser.</li>
 <li><strong>Open the PR</strong> with a one-line "what + source." Cite where the data came from.</li>
 </ol>
 <p>That's it. No CLA, no ceremony. Small, sourced, witnessed.</p>
@@ -3716,12 +3708,13 @@ the tool more useful to the next contributor's country or format.</strong></p>
 <ul>
 <li><strong>Invented data.</strong> No synthetic rates, fabricated products, or guessed geometry.</li>
 <li><strong>Big, sprawling PRs.</strong> One contribution at a time.</li>
-<li><strong>Touching <code>deploy/live/</code> or the production snapshot.</strong></li>
+<li><strong>Database files (<code>.db</code>) in a pull request.</strong> Send the change as a small SQL script.</li>
+<li><strong>Names or files of a private project.</strong></li>
 </ul>
 <hr />
 <p>For where the project is and where it's going, see
 <a href="../StrategicIndustryPositioning/"><code>StrategicIndustryPositioning.md</code></a> (what's landed vs the
-frontier) and <code>PROJECT_CHRONOLOGY.md</code> (how it got here).</p>
+frontier) and <a href="../WhatsNew/">What's New</a>.</p>
 <p><em>Copyright (c) 2025–2026 Redhuan D. Oon. MIT Licensed.</em></p>
 
 

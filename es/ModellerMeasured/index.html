@@ -4019,47 +4019,31 @@ building's own rules have none for that trade (the residential rules hold no spr
 the Terminal's). Their positions follow that borrowed spacing, so their count is not a claim about this
 building. They are drawn, flagged <em>provisional</em> in the Outliner row and the status line, and <strong>left out of
 the placed totals</strong>.</p>
-<p><strong>Plumbing is routed, not just placed.</strong> Walking <strong>PLB</strong> on a bare building also draws the pipe runs
-between the fixtures: cold water and waste. It works through the same path as any walk; measured on a real Open → Walk:</p>
+<p><strong>Runs need a main (measured 2026-12-31).</strong> A walk draws a run only from a main the file holds or a drawing gives.
+Where there is neither, plumbing, duct and sprinkler walks place devices and say <code>no runs drawn · no main: no sheet held</code>.</p>
 <table>
 <thead>
 <tr>
-<th>Building</th>
+<th>Building (opened bare)</th>
 <th style="text-align: right;">PLB fixtures</th>
 <th style="text-align: right;">Pipe runs drawn</th>
-<th style="text-align: right;">Runs signed into the log</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Duplex</td>
 <td style="text-align: right;">18</td>
-<td style="text-align: right;">22</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr>
 <td>SampleCastle</td>
-<td style="text-align: right;">84</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">18</td>
-</tr>
-<tr>
-<td>Terminal</td>
-<td style="text-align: right;">969</td>
-<td style="text-align: right;">2,915</td>
-<td style="text-align: right;">60 (a size cap; every run is drawn)</td>
+<td style="text-align: right;">21, all provisional</td>
+<td style="text-align: right;">0</td>
 </tr>
 </tbody>
 </table>
-<p>Typical run length is 2–3 m. The pipe sizes are real, measured from the Duplex plumbing model:
-- cold water 25.4 mm (1″, the mains size; the Duplex also has ½″ branches)
-- waste 48.3 mm (1½″)</p>
-<p>A pipe is never drawn at an invented size. A stand-alone PLB walk on the live Duplex measured 18 fixtures and 22 pipe runs (1 cold-water 25.4 mm, 21 waste 48.3 mm), all signed. In <strong>Walk ALL</strong> the Duplex also routes ducts (ACMV, 8 runs) and sprinklers (FP, 4 runs), signed; cable (ELEC) is placed but not routed (0 runs on Duplex).</p>
-<p><strong>Move a fixture and its pipes follow.</strong> Moving a walked fixture, by dragging it or a gridline, re-routes
-that trade's pipes from the new positions (a 1 m move re-routes the Duplex network so a
-run ends at the fixture's new spot). Undo the move and the pipes route back. The re-routed runs and their bend fittings are written to
-the signed history too (measured on the live Duplex: after a 0.5 m move, 14 runs kept, 2 new, 8 superseded; fittings 3 kept, 1 new, 2 superseded; re-route about 0.5 s).
-Walked fixtures have no drag handle yet (clicking one only identifies it), so that move is made by the engine — see <a href="../ModellerFirstSteps/#part-3-fill-the-building-with-services-mep-walk">First Steps, Part 3</a>.</p>
+<p>Earlier figures on this page's history (22 runs on the Duplex, 2,915 on Terminal) were routes from the walker's pattern,
+with no main to start from; they were stopped for that reason.</p>
 <h2 id="the-evidence-behind-the-walk">The evidence behind the walk<a class="headerlink" href="#the-evidence-behind-the-walk" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>These three tables quote logs written before the real-mesh-only rule above (the clash and Duplex re-growth logs

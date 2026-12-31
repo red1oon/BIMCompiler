@@ -3470,10 +3470,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#2026-12-31-second-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2026-12-31_first_closemd" class="md-nav__link">
+  <a href="#2026-12-31-third-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2026-12-31_second_closemd" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ▶ 2026-12-31, second close: START HERE (the block before it, word for word: prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2026-12-31_first_close.md)
+        ▶ 2026-12-31, third close: START HERE (the block before it, word for word: prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2026-12-31_second_close.md)
       
     </span>
   </a>
@@ -3632,31 +3632,24 @@
 <code>prompts/</code>, <code>docs/</code>, <code>scripts/code_arch/</code>, <code>scripts/film_*</code> are <strong>bim-compiler</strong>.</p>
 <hr />
 <h2 id="resume-here-first">▶▶ RESUME HERE FIRST<a class="headerlink" href="#resume-here-first" title="Permanent link">&para;</a></h2>
-<h3 id="2026-12-31-second-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2026-12-31_first_closemd">▶ 2026-12-31, second close: START HERE   (the block before it, word for word: <code>prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2026-12-31_first_close.md</code>)<a class="headerlink" href="#2026-12-31-second-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2026-12-31_first_closemd" title="Permanent link">&para;</a></h3>
-<p><strong>What changed today: JASAD is the ONE session</strong> (owner: <em>"I won't maintain more sessions only yours"</em>; rules: THE CONDUCTOR RULE below, points 1 to 5). Open with the desk, not with the 854 prompt files:
-<code>node ~/.local/share/bim-lanes/lanes.js page</code> (every lane, newer work on branches, pull requests, open notes) and <code>… notes</code>.</p>
-<p><strong>▶ ORDER for the new session</strong>
-1. <strong>Two pushes were left to finish by themselves</strong> (owner: <em>"push can forget"</em>): bim-ootb <strong>#4480</strong> (the save move in the editor) and the BIMCompiler pull request of branch <code>film/jasad-11-12-v2</code>. Merged? If red, read the failed step.
-   After #4480: <code>git -C ~/bim-ootb merge --ff-only origin/main</code>, <code>node devtools/vscode/pack.js --install</code> there; the owner reloads the window. Film 11 is PUBLIC and shows those commands: first thing.
-2. <strong>Publish the docs</strong> (owner, asked for this publish: <em>"u as admin, handles that"</em>): the course page and the JASAD Developer Guide with films 10, 11, 12 and §6's three commands. From a docs-only sparse tree of master,
-   <code>DRY_RUN=1</code> first (recipe: Traps, <em>CI and merges</em>); <code>docs/course/</code> is on master now, so the old publish trap is gone.
-3. <strong>RVT and Modeller, one agent each</strong> (Sonnet, two at most in all). He said no agent there <em>"until we refresh new session"</em>: this is that session. Their first jobs are notes on the desk. <strong>Vault releases: sparingly, at a session's end, never by an agent</strong>
-   (the tag alone starts a public release; 0.5.3's run 52881520501 is cancelled, its tag is on main, and the Viewer tells 0.5.2 users that theirs is older until it goes out).
-4. <strong>Beta, half done</strong> (<code>BETA_LANE.md</code>, the two dated §LIVE-CHECKS sections; code on bim-ootb branch <code>jasad/beta-live-checks</code>, pushed, NO pull request: the gate and <code>check --ci</code> have not run on it). On the live site:
-   V3 V5 V6 V7 · M1 to M4 · E1 E2 E4 E5 = PASS; V2 V4 INCONCLUSIVE (the building lacks the data); V1 M5 not judged; M6 FAIL (walked pipes on Duplex, told to Modeller); E3 E6 E7 read FAIL, cause not established. Go on with T2, E7, M5.
-   Two questions for the owner: may the Terminal checks use the graphics card when no bake runs? · what is "the released version"?
-5. <strong>Films:</strong> 11 (youtu.be/BY282TXJHMw) and 12 (youtu.be/taz7Ec2Jwas) are posted. <strong>Next = 17 "Where is MInvoice here?"</strong>, then 13, 14, 15, 16; specs at the end of <code>FILM_IMMERSIVE_SOFTWARE.md</code>.
-6. <strong>The documentation sweep</strong> (one agent, reads only, a row per finding; owner: <em>"Yes"</em>). Done: both <code>README</code>s checked link by link, BIMCompiler's corrected, bim-ootb's three false pointers in #4480. Left there: bim-ootb's <em>Roadmap</em>, <em>History</em>
-   and <em>Links</em> sections are long and partly dated: propose a cut to him first. Then the site's menu, 90 pages, page by page. Evidence = the lanes' logs; a missing artifact = a note to its lane (<code>§DOC-ARTIFACTS</code>).
-7. <strong><code>prompts/</code> upkeep:</strong> ours is done (<code>JASAD_ROADMAP.md</code> 446 KB to 215 KB). Next the largest whose lane is quiet: <code>4D_MODEL_INTEGRITY.md</code>, <code>SHEET_FRONT_DOOR.md</code>, <code>VOCAB_MESSAGE_CATALOG.md</code>; then <code>SQLiteIDEMPIERE.md</code>.
-8. Then roadmap AB3 and AB4 (after some days with the desk) · §CI-NEXT 3, 4, 6, 7 · §J6-NEXT.
-9. Carried over from the list of 2026-12-30 (each a letter of <code>JASAD_ROADMAP.md</code>, its STATUS first): Y2 promises as rows, and ONE reader shape for "a named thing and its places" before a fourth table · Z1 then Z2, the ERP's writes that no SQL string
-   names (the largest hole left in "who writes table X") · a reported count of Modeller functions with a comment above · V2 rows 5, 6 and V4, then lesson 11 · small: W-MANIFEST-ROUNDTRIP C9, R4, R7b, O3, O7b, B5, N0, N1, N3, N4, M2, G2b.</p>
-<p><strong>Built today:</strong> the lane desk (AB1, AB2) · AA1 · films 11 v3 and 12 v2 · <code>youtube.py</code> (a film's YouTube text from its cut) · <code>~/Videos</code> cleaned: 6.7 GB to 6.0, everything in the Trash, nothing deleted for good.
-<strong>Waits for the owner:</strong> may <code>film_m2_work</code>, <code>p2p_work</code> and three older UAT films in <code>~/Videos</code> go to the Trash (2.2 GB)? · keep or drop <code>Bake_of_3_projects</code>, <code>HospitalNarrative</code>, <code>4D.mp4</code>?
-<strong>Not explained, watch for it:</strong> in one of four editor runs the save proof ended with no verdict line (terminal: never). Since #4480 the command prints why.
-<strong>Nightly:</strong> last run 2026-12-28 21:30Z; it starts only on an idle machine (load under 10, no session for 20 min). Fewer sessions should let it run: read its <code>heavy:*</code> results first.
-<strong>Machine, measured today:</strong> a software-drawn browser test takes 7 to 9 processors in one <code>jobq</code> slot: give every browser run <code>-p CPUQuota=300%</code>.</p>
+<h3 id="2026-12-31-third-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2026-12-31_second_closemd">▶ 2026-12-31, third close: START HERE   (the block before it, word for word: <code>prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2026-12-31_second_close.md</code>)<a class="headerlink" href="#2026-12-31-third-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2026-12-31_second_closemd" title="Permanent link">&para;</a></h3>
+<p>Open with the desk: <code>node ~/.local/share/bim-lanes/lanes.js page</code> and <code>… notes</code>. <strong>He is hands free</strong> (conductor rule, points 6 and 7): decide, say it in one line, go on.</p>
+<p><strong>▶ FIRST: is the closing train of 2026-12-31 home?</strong> bim-ootb #4481 is MERGED (<code>07135a8ff</code>: Beta checks, the ribbon judged, a door's Mark, many moves in one write, Route runs in the IFC); BIMCompiler #2270 and the pull request that carries this line too.
+1. <strong>The instrument:</strong> one release, <code>rvt-vault-v0.5.4</code>, tagged on main after its save-back tests; <code>gh release view rvt-vault-v0.5.4 -R red1oon/bim-ootb</code> must show three archives and SHA256SUMS (a platform missing: re-run the failed job). 0.5.3 was never published, on purpose.
+2. <strong>The docs publish, on the owner's yes</strong> (a yes each time): the Beta sheet rewritten, Contribute, the guides without the pipe promise, what saves back to Revit, one more page mark. <code>DRY_RUN=1</code> first; pages that shrink on purpose are named with their seven language copies. In bim-ootb after it: <code>node modeller/tools/build_guide.js</code>.
+3. ✅ Beta row M6 passes on the live site (<code>07135a8ff</code>, 6 of 6).</p>
+<p><strong>▶ THEN, in this order</strong>
+4. <strong>Beta</strong> (<code>BETA_LANE.md</code> §LIVE-CHECKS-2, §SHORT-SHEET): 17 of 23 tasks pass on the live site, all seven of the ERP's; the first-setup run 36 of 36. Next: V2 and V4 on a small building that holds the data · M5's step P4 · a step that saves a product (E3) · M7, T1 live · register the live checks in the nightly · then a tagged version to run them on.
+5. <strong>RVT and Modeller, one agent each at the session's start</strong> (Sonnet): the desk's notes are their first jobs. Modeller: the unfinished tests on a quiet machine, then the ten lacks (<code>SPEC_REVIT_LENS.md</code> §9), measuring first. RVT: <code>RVT_LANE_LOG.md</code>, last sections.
+6. <strong>Films:</strong> next = 17 "Where is MInvoice here?", then 13, 14, 15, 16; specs at the end of <code>FILM_IMMERSIVE_SOFTWARE.md</code>.
+7. <strong>The documentation sweep,</strong> now with marks: <code>python3 hooks/page_marks.py --due</code> lists the pages to read; each is brought up to date or marked (<code>hooks/page_marks.yml</code>, roadmap AC). All links of the English site were checked 2026-12-31. bim-ootb's README: <em>Roadmap</em>, <em>History</em> and <em>Links</em> are long and partly dated: propose a cut to him.
+8. <strong>Memory</strong> (roadmap AB5): <code>scripts/lanes/memory_check.py</code> at every close, its numbers only fall. Next subjects to merge: films, architecture. <strong>A shorter <code>CLAUDE.md</code>, rules loaded by lane: a draft goes to the owner first.</strong>
+9. <strong><code>prompts/</code> upkeep:</strong> <code>4D_MODEL_INTEGRITY.md</code>, <code>SHEET_FRONT_DOOR.md</code>, <code>VOCAB_MESSAGE_CATALOG.md</code>, then <code>SQLiteIDEMPIERE.md</code>. · A private project's code still stands in viewer comments and ten prompt files: desk note.
+10. Roadmap AB3, AB4 · §CI-NEXT 3, 4, 6, 7 · §J6-NEXT · carried over: Y2 and ONE reader shape for "a named thing and its places" · Z1, Z2 (the largest hole left in "who writes table X") · V2 rows 5, 6 and V4, then lesson 11 · small: W-MANIFEST-ROUNDTRIP C9, R4, R7b, O3, O7b, B5, N0, N1, N3, N4, M2, G2b.</p>
+<p><strong>Questions only he can answer, none blocks:</strong> massing, energy study, generative design and Autodesk's add-ins: "not planned" or "not there"? · the ERP World View (his manifesto) carries a mark: keep it?
+<strong>Learned this day:</strong> a link sweep makes YouTube refuse this machine for some ten minutes, and the PDF check then fails: sweep after the publish, not before · a check that differs is the check's fault first (every one of nine was) · a scripted edit asserts that its text occurs ONCE and <code>git diff --stat</code> is read before the commit
+(one cut 520 lines) · never say a run passed before its last line · no merge into a tree while a check reads it · GitHub runs CI in 4 minutes, this machine under load in 20 and more.
+<strong>Nightly:</strong> last run 2026-12-28; it needs an idle machine.</p>
 <h3 id="keywords-rebuild-the-context-from-these-before-thinking-each-names-a-rule-written-elsewhere-none-is-new">KEYWORDS (rebuild the context from these before thinking; each names a rule written elsewhere, none is new)<a class="headerlink" href="#keywords-rebuild-the-context-from-these-before-thinking-each-names-a-rule-written-elsewhere-none-is-new" title="Permanent link">&para;</a></h3>
 <p><strong>THE FRAME: RECOGNITION, NOT LEARNING.</strong> For an iDempiere person this codebase is a PORT of a system already known, the Java class cited at
 each port. An outside read said so unprompted (DeepSeek on the Developer Guide, owner's paste 2026-12-22; each row below checked against the
@@ -3751,6 +3744,7 @@ language; it becomes a compiler the day a declaration generates the access code 
   5. <strong>ONE SESSION</strong> (owner, 2026-12-31: <em>"I won't maintain more sessions only yours"</em>; the same day: <em>"I wrapped them up. Their prompt roadmaps are good enough to let them be hands free under your oversight"</em>):
      the Modeller and RVT lanes run by agents from their own resume blocks, one bounded item at a time. He opens a lane himself only to shape something by talking.
   4. Money, shipped behaviour, the laws, "Beta": written down as one question for the owner, never decided by an agent.
+  7. <strong>A CAP ON AGENTS near the end</strong> (owner, 2026-12-31: <em>"put a cap to agents as we need to wrap up amicably after context expended"</em>): once much of the session's context is used, no new agent starts; the running ones get a time limit, commit what is proven, mark what is not, and report; the rest goes on the desk for the next session.
   6. <strong>HANDS FREE</strong> (owner, 2026-12-31: <em>"i want to go hands free, leaving you to direct, and just observing. I only step in when direction is not right."</em>): this session picks the next work, decides arising questions,
      says each decision in one line and goes on; it does not stop to ask. My reading, not his words: point 4 stands (money, shipped behaviour, the laws, declaring Beta), and so do the standing rules on vault releases,
      messages to other projects, bakes and the graphics card, and pushes at the close.
