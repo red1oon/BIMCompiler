@@ -4,7 +4,7 @@
 
 Type "Find fire pump" in BIM OOTB. Walk to it from the front door.
 
-**Live demo:** [BIM OOTB](https://objectstorage.ap-kulai-2.oraclecloud.com/n/ax3cp6tzwuy2/b/bim-ootb-full/o/index.html)
+**Live demo:** [BIM OOTB](https://red1oon.github.io/bim-ootb/)
  — load any building, type `Find door` in the search bar, click Navigate.
 
 ## How to Use

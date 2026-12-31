@@ -1621,6 +1621,15 @@ its verdict says why; the message starts with the verdict. **Watch:** once in fo
 
 **Order:** AB1, AB2, AB5, AB6, AB3, AB4. **Does not do:** start sessions, decide for a lane, or replace `AGENT_QUEUE.md` / `INDEX.md` before their open rows have moved in.
 
+## AC — PAGE MARKS: an old page says so itself, and names what to read (owner 2026-12-31)
+**Owner:** *"when u go thru old present docs, you may mark some as 'no longer watched since..' or 'read this instead / also' markings. This way, content can also organically evolve."*
+**Issue:** 95 pages; those that are history say it in different places and words, or not at all; a reader cannot tell a kept page from a left one.
+**Shape:** one table, `hooks/page_marks.yml`, a row per page: `since` (no longer watched since this date = the last day its text was brought up to date, taken from git, never later) · `instead` (pages to read in its place) · `also` (pages to read with it) · `why` (one plain sentence).
+`hooks/page_marks.py` puts the mark at the top of the page when the site is built; nothing is typed into the page, nothing is deleted, its address stays. A row for a page that is gone, a target that is gone, a page naming itself, a `since` later than the page's last commit, or a row that says nothing STOPS the build.
+A translated page gets the mark in English and the log says so. A page being worked on again loses its row in the same pull request.
+**Evolving:** `python3 hooks/page_marks.py --due [days]` lists the unmarked pages whose text has not changed for that long (90): each is read, then brought up to date or marked. The sweep (START HERE, item 6) works from that list.
+**Witness** `scripts/tests/witness_page_marks.py` (W-PAGE-MARKS), on the built site: every row's page shows its mark once with working links; no other page shows one; red: five bad rows are each refused.
+
 ## ⛔ OWNER ITEMS (specced so that a "yes" starts the work; nothing is built before the answer)
 - **G1 the gate runs the impact's witnesses.** Today `scripts/bump.js`'s touch gate runs the changed file's OWN witnesses, new
   failures only, 10-minute budget (§F.33). With A3 it could also run the witnesses of files that READ what the change WRITES.
