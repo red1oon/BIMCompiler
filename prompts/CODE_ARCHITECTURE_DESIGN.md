@@ -23,7 +23,9 @@
    `DRY_RUN=1` first (recipe: Traps, *CI and merges*); `docs/course/` is on master now, so the old publish trap is gone.
 3. **RVT and Modeller, one agent each** (Sonnet, two at most in all). He said no agent there *"until we refresh new session"*: this is that session. Their first jobs are notes on the desk. **Vault releases: sparingly, at a session's end, never by an agent**
    (the tag alone starts a public release; 0.5.3's run 52881520501 is cancelled, its tag is on main, and the Viewer tells 0.5.2 users that theirs is older until it goes out).
-4. **Beta:** the agent's result and the row to go on with are in `BETA_LANE.md` (last dated section); its branches are named there.
+4. **Beta, half done** (`BETA_LANE.md`, the two dated §LIVE-CHECKS sections; code on bim-ootb branch `jasad/beta-live-checks`, pushed, NO pull request: the gate and `check --ci` have not run on it). On the live site:
+   V3 V5 V6 V7 · M1 to M4 · E1 E2 E4 E5 = PASS; V2 V4 INCONCLUSIVE (the building lacks the data); V1 M5 not judged; M6 FAIL (walked pipes on Duplex, told to Modeller); E3 E6 E7 read FAIL, cause not established. Go on with T2, E7, M5.
+   Two questions for the owner: may the Terminal checks use the graphics card when no bake runs? · what is "the released version"?
 5. **Films:** 11 (youtu.be/BY282TXJHMw) and 12 (youtu.be/taz7Ec2Jwas) are posted. **Next = 17 "Where is MInvoice here?"**, then 13, 14, 15, 16; specs at the end of `FILM_IMMERSIVE_SOFTWARE.md`.
 6. **The documentation sweep** (one agent, reads only, a row per finding; owner: *"Yes"*). Done: both `README`s checked link by link, BIMCompiler's corrected, bim-ootb's three false pointers in #4480. Left there: bim-ootb's *Roadmap*, *History*
    and *Links* sections are long and partly dated: propose a cut to him first. Then the site's menu, 90 pages, page by page. Evidence = the lanes' logs; a missing artifact = a note to its lane (`§DOC-ARTIFACTS`).
