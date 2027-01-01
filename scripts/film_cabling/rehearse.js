@@ -1,0 +1,171 @@
+// ⚠ DO NOT REMOVE — the Cabling Film, REHEARSAL WITHOUT PICTURES of scenes 1 to 4 on the LIVE site (spec: prompts/datacentre_cabling.md, FILM part; prompts/FILM_NARRATION.md point 15).
+// ISSUE it exposes: a step of the film's story that does not run on the public site, refuses, says something else than the story, is slow, or would lose a first-time viewer.
+// One browser profile through all scenes. Real clicks and keys, headless, software GL with the draw calls switched off (no pictures; no graphics card). Nothing of the app is changed.
+// PRIVACY: the model is a private client's. Use only the neutral copy, named DataCentre.db. Every output goes under $FILM_DIR (outside any repository). Read the log after every run.
+// usage: NODE_PATH=$HOME/bim-ootb/node_modules ~/.cache/jasad_2027c/one.sh timeout 1800 node scripts/film_cabling/rehearse.js [1] [2] [3] [4]      (no number = all four, on a new profile)
+//   FILM_DIR (default ~/.cache/jasad_2027c/film_cabling) holds DataCentre.db, profile/, saved/, logs/. Scenes run alone go on in the kept profile.
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os');
+const { chromium } = require('playwright');
+const SITE = 'https://red1oon.github.io/bim-ootb/';
+const DIR = process.env.FILM_DIR || path.join(os.homedir(), '.cache/jasad_2027c/film_cabling'), FILE = path.join(DIR, 'DataCentre.db'), SAVED = path.join(DIR, 'saved', 'DataCentre_cabled.db');
+const scenes = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [1, 2, 3, 4], fresh = !process.argv.slice(2).length || process.env.FRESH === '1';
+const PROFILE = path.join(DIR, 'profile'), STAMP = new Date().toTimeString().slice(0, 8).replace(/:/g, ''), LOG = path.join(DIR, 'logs', 'rehearse_' + scenes.join('') + '_' + STAMP + '.log');
+fs.mkdirSync(path.dirname(LOG), { recursive: true }); fs.mkdirSync(path.dirname(SAVED), { recursive: true });
+if (fresh) fs.rmSync(PROFILE, { recursive: true, force: true });
+const T0 = Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const note = (m) => { const l = ((Date.now() - T0) / 1000).toFixed(1).padStart(7) + ' ' + m; fs.appendFileSync(LOG, l + '\n'); console.log(l.slice(0, 700)); };
+const SLOG = [], OUT = { posts: 0, hosts: {}, errors: [] };
+let ctx, page, scene = 0, steps = 0, stopped = 0;
+
+// no pictures: the draw calls of WebGL do nothing, in every page of the profile. Scene, camera, clicks and texts work as ever.
+const NO_DRAW = () => { [window.WebGLRenderingContext, window.WebGL2RenderingContext].forEach((C) => { if (!C) return; ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements'].forEach((k) => { if (C.prototype[k]) C.prototype[k] = function () {}; });
+  const ge = C.prototype.getExtension; C.prototype.getExtension = function (n) { const x = ge.call(this, n); if (x && n === 'WEBGL_multi_draw') return new Proxy(x, { get: () => function () {} }); return x; }; }); };
+
+function watch(p) {
+  p.on('console', (m) => { const t = m.text(); if (t.includes('§')) { SLOG.push(t); fs.appendFileSync(LOG, '        | ' + t.slice(0, 600) + '\n'); } else if (m.type() === 'error') { OUT.errors.push(t.slice(0, 300)); fs.appendFileSync(LOG, '        | [error] ' + t.slice(0, 300) + '\n'); } });
+  p.on('pageerror', (e) => { OUT.errors.push('[pageerror] ' + e.message.slice(0, 300)); note('[pageerror] ' + e.message.slice(0, 300)); });
+  p.on('dialog', (d) => { note('§REHEARSE_DIALOG type=' + d.type() + ' says="' + d.message() + '"'); d.dismiss().catch(() => {}); });
+}
+/** the words a person can read in the things that float over the page, and the buttons in sight */
+const look = (p, why) => p.evaluate(() => {
+  const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 2 && r.height > 2 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 && r.top < innerHeight && r.left < innerWidth && r.bottom > 0 && r.right > 0; };
+  const floats = Array.from(document.querySelectorAll('body *')).filter((e) => { const s = getComputedStyle(e); return (s.position === 'fixed' || s.position === 'absolute') && vis(e) && +s.zIndex >= 20 && e.innerText && e.innerText.trim(); });
+  const top = floats.filter((e) => !floats.some((o) => o !== e && o.contains(e))).map((e) => (e.id || e.className || e.tagName) + ': ' + e.innerText.trim().replace(/\s+/g, ' ').slice(0, 400));
+  const ctl = Array.from(document.querySelectorAll('button,a,[role=button],select,input')).filter(vis).map((e) => (e.id || e.tagName) + '=' + ((e.innerText || e.value || '').trim().replace(/\s+/g, ' ').slice(0, 30) || '(' + (e.title || e.getAttribute('aria-label') || '').slice(0, 40) + ')'));
+  return { top, ctl };
+}).then((d) => { fs.appendFileSync(LOG, '        # look ' + why + '\n' + d.top.map((x) => '        #   ' + x).join('\n') + '\n        #   controls: ' + d.ctl.join(' | ') + '\n'); return d; }, () => null);
+
+/** one step: do(), with the clock and the page's own § lines of that time. A throw = the step stopped, recorded, the story goes on. */
+async function step(name, doIt) {
+  steps++; const from = SLOG.length, t = Date.now(); note('§REHEARSE_STEP scene=' + scene + ' step="' + name + '"');
+  try { const said = await doIt(); const s = ((Date.now() - t) / 1000).toFixed(1); note('§REHEARSE_DONE scene=' + scene + ' step="' + name + '" seconds=' + s + ' new_log_lines=' + (SLOG.length - from) + ' said=' + JSON.stringify(said === undefined ? '' : said)); return true; }
+  catch (e) { stopped++; note('§REHEARSE_STOPPED scene=' + scene + ' step="' + name + '" seconds=' + ((Date.now() - t) / 1000).toFixed(1) + ' why=' + JSON.stringify(String(e.message).split('\n')[0])); await look(page, 'after the stop'); return false; }
+}
+/** a real click on the middle of a control; says its visible name and whether something else lies over it */
+async function press(p, sel, ms) {
+  const loc = p.locator(sel).first(); await loc.waitFor({ state: 'visible', timeout: ms || 30000 });
+  const first = await loc.boundingBox(); await loc.scrollIntoViewIfNeeded(); const b = await loc.boundingBox();
+  const d = await loc.evaluate((e) => { const r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { text: (e.innerText || '').trim().replace(/\s+/g, ' '), title: e.title || e.getAttribute('aria-label') || '', covered: hit && hit !== e && !e.contains(hit) ? ((hit.closest('[id]') || {}).id || hit.tagName) : '' }; });
+  note('§REHEARSE_PRESS name="' + (d.text || d.title) + '"' + (d.text && d.title ? ' title="' + d.title + '"' : '') + ' at=' + Math.round(b.x + b.width / 2) + ',' + Math.round(b.y + b.height / 2) + (first && Math.abs(first.y - b.y) > 4 ? ' scrolled_into_view=1' : '') + (d.covered ? ' COVERED_BY=' + d.covered : ''));
+  await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await sleep(40); await p.mouse.up();
+  return d;
+}
+const until = async (fn, ms, what) => { const t = Date.now(); while (Date.now() - t < ms) { const v = await fn().catch(() => null); if (v) return v; await sleep(200); } throw new Error('not in ' + Math.round(ms / 1000) + ' s: ' + what); };
+const slog = (re, from, ms) => until(async () => SLOG.slice(from || 0).filter((x) => re.test(x)).pop(), ms || 60000, 'log line ' + re);
+const textOf = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s); return e && getComputedStyle(e).display !== 'none' ? e.innerText.trim().replace(/\s+/g, ' ') : ''; }, sel);
+
+// ── scene 1 and 2: the Modeller ──
+const panel = () => textOf(page, '#cable-walk');
+const phase = (re, ms) => until(() => page.evaluate((q) => { const e = document.getElementById('cable-walk'); return e && new RegExp('^(' + q + ')$').test(e.dataset.phase) ? e.dataset.phase : null; }, re), ms || 300000, 'panel phase ' + re);
+const bodyOnly = async () => (await panel()).replace(/ Settings of this layout.*$/, '');
+
+async function scene1() {
+  scene = 1;
+  await step('the Modeller page', async () => { await page.goto(SITE + 'modeller/modeller.html', { waitUntil: 'load', timeout: 120000 }); await page.waitForFunction(() => window.__sceneReady === true, null, { timeout: 120000 }); await sleep(4000); await look(page, 'first visit of the Modeller');
+    note('§REHEARSE_GL ' + await page.evaluate(() => { const g = document.createElement('canvas').getContext('webgl2'), x = g && g.getExtension('WEBGL_debug_renderer_info'); return x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : 'no name'; })); return await textOf(page, '#stat'); });
+  await step('Open: the choice of what to open', async () => { await press(page, '#b-open'); await page.waitForSelector('#m-open-panel .mo-row[data-key="__local"]', { state: 'visible', timeout: 30000 }); await sleep(1000); return (await textOf(page, '#m-open-panel')).slice(0, 600); });
+  await step('Open: the file DataCentre.db', async () => { const ch = page.waitForEvent('filechooser', { timeout: 30000 }); await press(page, '#m-open-panel .mo-row[data-key="__local"]'); await (await ch).setFiles(FILE);
+    await page.waitForFunction(() => window.__dwName === 'DataCentre.db' && window.Bonsai.oplog.length > 0 && !!document.querySelector('[data-bnode="dw-root"]'), null, { timeout: 600000, polling: 300 });
+    await until(() => page.evaluate(() => window.FileServices && window.FileServices.state() && window.FileServices.state().n), 600000, 'the trays drawn'); await sleep(3000); await look(page, 'the file open');
+    return { stat: await textOf(page, '#stat'), trays_drawn: await page.evaluate(() => window.FileServices.state().n) }; });
+  await step('the Walk list, its row Cabling', async () => { const d = await page.evaluate(() => { const r = document.querySelector('[data-bnode="dw-cabling"]'); if (!r) return null; const box = r.getBoundingClientRect(), g = document.querySelector('[data-bnode="dw-cabling-root"]'); let p = r.parentElement; while (p && !(p.id && getComputedStyle(p).position !== 'static')) p = p.parentElement;
+      return { row: r.innerText.trim().replace(/\s+/g, ' '), group: g ? g.innerText.trim().replace(/\s+/g, ' ').slice(0, 120) : '', panel: p ? p.id + ': ' + p.innerText.trim().replace(/\s+/g, ' ').slice(0, 300) : '', in_sight: box.width > 0 && box.top >= 0 && box.bottom <= innerHeight, y: Math.round(box.top) }; });
+    if (!d) throw new Error('no Cabling row'); return d; });
+  await step('Cabling › walk', async () => { const from = SLOG.length; await press(page, '[data-bnode="dw-cabling"] .bn-walk'); await phase('ready|kept'); await slog(/§CABLE-WALK open /, from); await sleep(500); await look(page, 'the Cabling panel');
+    return { panel: await panel(), log: SLOG.slice(from).filter((x) => /§CABLE-WALK/.test(x)) }; });
+  await step('Yes, walk (the joints)', async () => { const from = SLOG.length; await press(page, '#cw-yes'); await sleep(2500); note('§REHEARSE_WHILE panel="' + await bodyOnly() + '"'); await phase('offer|nolist'); await sleep(500); await look(page, 'after the joints');
+    return { panel: await bodyOnly(), log: SLOG.slice(from).filter((x) => /§CABLE-WALK/.test(x)) }; });
+}
+async function scene2() {
+  scene = 2;
+  await step('one cable on trial: Yes', async () => { const from = SLOG.length; await press(page, '#cw-yes'); await phase('shown'); await sleep(500); return { panel: await bodyOnly(), log: SLOG.slice(from).filter((x) => /§CABLE-WALK/.test(x)) }; });
+  await step('Is this right? Yes', async () => { await press(page, '#cw-yes'); await phase('others'); return { panel: await bodyOnly() }; });
+  await step('Yes, all the others', async () => { const from = SLOG.length; await press(page, '#cw-yes'); await sleep(1500); note('§REHEARSE_WHILE panel="' + await bodyOnly() + '"'); await phase('ask|done'); await sleep(500); return { panel: await bodyOnly(), log: SLOG.slice(from).filter((x) => /§CABLE-WALK/.test(x)) }; });
+  for (let n = 1; n <= 12; n++) {
+    if (await page.evaluate(() => (document.getElementById('cable-walk') || { dataset: {} }).dataset.phase) !== 'ask') break;
+    await step('the app asks (question ' + n + '): Yes', async () => { const q = await bodyOnly(), from = SLOG.length; note('§REHEARSE_ASKED "' + q + '"'); await press(page, '#cw-yes'); await sleep(800); await phase('ask|done'); return { asked: q, then: await bodyOnly(), log: SLOG.slice(from).filter((x) => /§CABLE-WALK/.test(x)) }; });
+  }
+  await step('Keep', async () => { const from = SLOG.length; await press(page, '#cw-yes'); await phase('kept|done'); await sleep(1000); await look(page, 'kept'); return { panel: await bodyOnly(), stat: await textOf(page, '#stat'), log: SLOG.slice(from).filter((x) => /§CABLE-WALK/.test(x)) }; });
+  await step('Save for the Viewer', async () => { const from = SLOG.length, dl = page.waitForEvent('download', { timeout: 300000 }); await press(page, '#cw-save'); const d = await dl; await d.saveAs(SAVED); await sleep(1000);
+    return { offered_name: d.suggestedFilename(), bytes: fs.statSync(SAVED).size, stat: await textOf(page, '#stat'), log: SLOG.slice(from).filter((x) => /§CABLE/.test(x)) }; });
+}
+
+// ── scene 3 and 4: the Viewer ──
+const viewerReady = () => page.waitForFunction(() => { const A = window.APP; return !!(A && A.db && !A.streaming && !(A._bboxPlaceholders || []).length); }, null, { timeout: 900000, polling: 500 });
+async function openSaved() {
+  await page.goto(SITE + 'viewer/viewer.html', { waitUntil: 'load', timeout: 120000 }); await sleep(5000); await look(page, 'the Viewer as a person comes to it');
+  if (!(await page.evaluate(() => !!(window.APP && typeof window.APP.openModelDb === 'function')))) { await page.goto(SITE + 'viewer/viewer.html?blank=1', { waitUntil: 'load', timeout: 120000 }); note('§REHEARSE_NOTE the bare viewer page has no Open; ?blank=1 used'); }
+  await page.waitForFunction(() => !!(window.APP && typeof window.APP.openModelDb === 'function' && window.APP._SQL), null, { timeout: 120000 }); await sleep(2500);
+}
+const findOpen = async () => { if (await page.locator('#find-axis-toggle').isVisible().catch(() => false)) return; if (await page.locator('#pill-find').isVisible().catch(() => false)) await press(page, '#pill-find'); else { note('§REHEARSE_PRESS name="key F" (no Find button in sight)'); await page.keyboard.press('f'); } await page.waitForSelector('#find-axis-toggle', { state: 'visible', timeout: 120000 }); await sleep(1500); };
+
+async function scene3() {
+  scene = 3;
+  await step('the Viewer page', async () => { if (!fs.existsSync(SAVED)) throw new Error('no saved copy from scene 2'); await openSaved(); return await textOf(page, '#status'); });
+  await step('Open: the saved copy DataCentre_cabled.db', async () => { if (!(await page.locator('#pill-open').isVisible().catch(() => false))) await press(page, '#mobile-trigger'); const from = SLOG.length, ch = page.waitForEvent('filechooser', { timeout: 60000 }); await press(page, '#pill-open'); await sleep(800); await look(page, 'after Open'); await (await ch).setFiles(SAVED);
+    await page.waitForFunction(() => !!(window.APP && window.APP.db && window.APP.activeBuilding), null, { timeout: 900000, polling: 500 }); await viewerReady(); await sleep(8000); await look(page, 'the saved copy open');
+    return { status: await textOf(page, '#status'), building: await page.evaluate(() => window.APP.activeBuilding), elements: await page.evaluate(() => window.APP.dbQuery('SELECT COUNT(*) FROM elements_meta')[0][0]), log: SLOG.slice(from).filter((x) => /§(DUP|STANDIN|STREAM|LOAD)/.test(x)).slice(0, 12) }; });
+  await step('Find', async () => { await findOpen(); await look(page, 'Find'); return { axis: await page.locator('#find-axis-toggle').getAttribute('data-axis'), toggle: await textOf(page, '#find-axis-toggle'), rows: await page.evaluate(() => Array.from(document.querySelectorAll('.find-tree-row')).filter((x) => x.offsetParent).slice(0, 20).map((x) => x.innerText.replace(/\s+/g, ' '))) }; });
+  await step('Find › Discipline', async () => { for (let i = 0; i < 8 && await page.locator('#find-axis-toggle').getAttribute('data-axis') !== 'disc'; i++) { await press(page, '#find-axis-toggle'); await sleep(1200); } const a = await page.locator('#find-axis-toggle').getAttribute('data-axis'); if (a !== 'disc') throw new Error('no Discipline axis, stands at ' + a);
+    return { toggle: await textOf(page, '#find-axis-toggle'), rows: await page.evaluate(() => Array.from(document.querySelectorAll('.find-tree-row')).filter((x) => x.offsetParent).map((x) => x.innerText.replace(/\s+/g, ' ')).slice(0, 20)) }; });
+  await step('Find › Discipline › Cabling', async () => { const from = SLOG.length; await press(page, '[data-find-parent="CABLE"] > span:nth-child(2)'); await until(async () => SLOG.slice(from).some((t) => /§FIND_COST scope=.* precision=\d/.test(t)), 60000, 'the cost of the selection').catch((e) => note('§REHEARSE_NOTE ' + e.message));
+    let was = null, now = ''; for (let i = 0; i < 40; i++) { now = await textOf(page, '#find-selected'); if (now && now === was) break; was = now; await sleep(700); } await look(page, 'Cabling picked'); return { bar: now, cost: await textOf(page, '#find-selected-cost'), title: await page.evaluate(() => (document.getElementById('find-selected-cost') || {}).title || ''), log: SLOG.slice(from).filter((x) => /§(FIND_COST|ITEM_SELECT|FIND_SELECT|DISC_SELECT)/.test(x)).slice(-6) }; });
+  await step('Settings', async () => { if (!(await page.locator('#pill-settings').isVisible().catch(() => false))) await press(page, '#mobile-trigger'); await press(page, '#pill-settings'); await page.waitForSelector('#settings-panel', { state: 'visible', timeout: 30000 }); await sleep(1500); return (await textOf(page, '#settings-panel')).slice(0, 400); });
+  await step('Settings › Edit Project JSON', async () => { await press(page, '#settings-panel >> text=Edit Project JSON'); await sleep(1200); return (await textOf(page, '#settings-panel')).slice(-500); });
+  await step('Settings › Edit Project JSON › 5D Rate Pack', async () => { await press(page, '#settings-panel >> text=/^5D Rate Pack \\(/'); await page.waitForSelector('[data-row-id^="materials/"] input', { state: 'attached', timeout: 120000 }); await sleep(2000); await look(page, 'the rate pack editor');
+    const rows = await page.evaluate(() => Array.from(document.querySelectorAll('[data-row-id]')).filter((r) => /CABLE|Cabl/i.test(r.getAttribute('data-row-id'))).map((r) => { const i = r.querySelector('input,textarea'), b = r.getBoundingClientRect(); return { id: r.getAttribute('data-row-id'), value: i ? i.value : '', label: r.innerText.trim().replace(/\s+/g, ' ').slice(0, 80), in_sight: b.top >= 0 && b.bottom <= innerHeight && b.height > 0 }; }));
+    const first = await page.evaluate(() => Array.from(document.querySelectorAll('[data-row-id^="materials/"]')).slice(0, 8).map((r) => r.getAttribute('data-row-id'))); return { cable_rows: rows, first_materials_rows: first }; });
+  await step('close the editor and Settings', async () => { await page.keyboard.press('Escape'); await sleep(500); await page.keyboard.press('Escape'); await sleep(800); await look(page, 'after Escape twice');
+    const left = await page.evaluate(() => ['settings-panel'].concat(Array.from(document.querySelectorAll('[id^="json-editor-"]')).map((e) => e.id)).filter((i) => { const e = document.getElementById(i); return e && getComputedStyle(e).display !== 'none'; })); return { still_open: left }; });
+}
+async function scene4() {
+  scene = 4;
+  await step('Find, Cabling again', async () => { if (!(await page.evaluate(() => !!(window.APP && window.APP.db && window.APP.activeBuilding)))) throw new Error('no model open in the Viewer');
+    if (!(await page.locator('#find-erp-btn').isVisible().catch(() => false))) { await findOpen(); for (let i = 0; i < 8 && await page.locator('#find-axis-toggle').getAttribute('data-axis') !== 'disc'; i++) { await press(page, '#find-axis-toggle'); await sleep(1200); } await press(page, '[data-find-parent="CABLE"] > span:nth-child(2)'); await sleep(5000); }
+    return { bar: await textOf(page, '#find-selected') }; });
+  await step('Find › ERP', async () => { const from = SLOG.length; await press(page, '#find-erp-btn'); await sleep(1000); note('§REHEARSE_WHILE status="' + await textOf(page, '#status') + '"');
+    await until(async () => { const again = page.locator('#find-erp-again-push'); if (await again.isVisible().catch(() => false)) { note('§REHEARSE_ASKED "Push again?"'); await press(page, '#find-erp-again-push'); } return SLOG.slice(from).some((t) => /§PROJ_PUSH_(LINK|DEFER|ERR|DBERR|REFUSED) /.test(t)); }, 900000, 'the end of the push'); await sleep(3000); await look(page, 'after ERP');
+    return { status: await textOf(page, '#status'), link: await textOf(page, '#find-erp-open'), href: await page.evaluate(() => (document.getElementById('find-erp-open') || { getAttribute: () => '' }).getAttribute('href')), bar: await textOf(page, '#find-selected'), log: SLOG.slice(from).filter((x) => /§(PROJ_|WORK_STEPS|ERP)/.test(x)).map((x) => x.slice(0, 400)) }; });
+  let erp = null;
+  await step('the link to the Project Order', async () => { const pop = ctx.waitForEvent('page', { timeout: 30000 }); await press(page, '#find-erp-open'); erp = await pop; erp.setDefaultTimeout(60000); await erp.waitForLoadState('load', { timeout: 300000 });
+    await until(() => erp.evaluate(() => { const l = document.getElementById('idmp-login'); return (l && getComputedStyle(l).display !== 'none' && document.querySelector('.idmp-login-user')) || document.querySelector('.idmp-dtab'); }), 600000, 'the ERP page ready'); await sleep(2000); await look(erp, 'the ERP page as it opens');
+    return { url: erp.url().replace(SITE, ''), login: await textOf(erp, '#idmp-login') }; });
+  await step('ERP sign-in: the first user, OK', async () => { if (!erp) throw new Error('no ERP page'); const login = await erp.evaluate(() => { const l = document.getElementById('idmp-login'); return !!l && getComputedStyle(l).display !== 'none'; }); if (!login) return 'no sign-in asked';
+    const users = await erp.evaluate(() => Array.from(document.querySelectorAll('.idmp-login-user')).map((x) => x.innerText.replace(/\s+/g, ' ').trim())); await press(erp, '.idmp-login-user:not(.disabled)'); await sleep(1500); const role = await textOf(erp, '#idmp-login'); await press(erp, '#idmp-login-ok');
+    await erp.waitForSelector('.idmp-dtab', { state: 'attached', timeout: 600000 }); await sleep(8000); await look(erp, 'signed in'); return { users, role_page: role.slice(0, 300) }; });
+  await step('the Project Order "Data Centre · Cabling"', async () => { if (!erp) throw new Error('no ERP page'); await sleep(3000); const d = await erp.evaluate(() => ({ tabs: Array.from(document.querySelectorAll('.idmp-dtab')).map((t) => ({ name: t.innerText.trim(), i: t.dataset.tabIdx, dim: t.classList.contains('dis') })), text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 1500), has_name: document.body.innerText.includes('Data Centre · Cabling') || Array.from(document.querySelectorAll('input')).some((i) => i.value === 'Data Centre · Cabling') }));
+    await look(erp, 'the project record'); return d; });
+  await step('the numbers in the ERP store', async () => { if (!erp) throw new Error('no ERP page'); return erp.evaluate(() => { const db = window.__idmpDb, q = (s, p) => { const r = db.exec(s, p || []); return r.length ? r[0].values : []; }; const pr = q("SELECT c_project_id, name, value, plannedamt FROM c_project WHERE name LIKE '%Cabling%' OR value LIKE '%Cabling%'"); if (!pr.length) return { projects: 0 };
+      const id = pr[0][0]; return { projects: pr.length, name: pr[0][1], planned: pr[0][3], lines: q('SELECT COUNT(*) FROM c_projectline WHERE c_project_id=?', [id])[0][0], priced: q('SELECT COUNT(*) FROM c_projectline WHERE c_project_id=? AND plannedprice<>0', [id])[0][0],
+        phases: q('SELECT h.seqno, h.name, COUNT(l.c_projectline_id), ROUND(SUM(l.plannedqty),1), substr(h.startdate,1,10), substr(h.enddate,1,10) FROM c_projectphase h LEFT JOIN c_projectline l ON l.c_projectphase_id=h.c_projectphase_id WHERE h.c_project_id=? GROUP BY h.c_projectphase_id ORDER BY h.seqno', [id]),
+        head: q('SELECT salesrep_id, m_warehouse_id, c_paymentterm_id, c_bpartner_id FROM c_project WHERE c_project_id=?', [id])[0] }; }); });
+  // the tabs a person would click to see the phases and the lines
+  const tabs = erp ? await erp.evaluate(() => Array.from(document.querySelectorAll('.idmp-dtab')).map((t) => [t.innerText.trim(), t.dataset.tabIdx])).catch(() => []) : [];
+  for (const want of [/phase/i, /line/i]) {
+    const t = tabs.find((x) => want.test(x[0])); if (!t) { note('§REHEARSE_NOTE no tab like ' + want + ' among ' + JSON.stringify(tabs.map((x) => x[0]))); continue; }
+    await step('ERP tab "' + t[0] + '"', async () => { await press(erp, '.idmp-dtab[data-tab-idx="' + t[1] + '"]'); await sleep(6000); await look(erp, 'tab ' + t[0]);
+      return erp.evaluate(() => { const g = Array.from(document.querySelectorAll('.idmp-grid')).filter((x) => x.offsetParent).pop(); const head = g ? Array.from(g.querySelectorAll('thead th')).map((x) => x.innerText.trim()) : [], rows = g ? Array.from(g.querySelectorAll('tbody tr')) : []; const count = (document.body.innerText.match(/\d[\d,]*\s*(\/|of|-)\s*\d[\d,]*( of \d[\d,]*)?|\d[\d,]* (records|rows)/gi) || []).slice(0, 6);
+        return { columns: head, rows_in_sight: rows.length, first: rows.slice(0, 6).map((r) => r.innerText.replace(/\s+/g, ' ').trim().slice(0, 200)), counts_on_screen: count }; }); });
+  }
+}
+
+(async () => {
+  if (!fs.existsSync(FILE)) { note('§REHEARSE verdict=INCONCLUSIVE no ' + FILE); process.exit(2); }
+  note('§REHEARSE start scenes=' + scenes.join(',') + ' fresh_profile=' + fresh + ' load=' + os.loadavg()[0].toFixed(1) + ' site=' + SITE);
+  const env = Object.assign({}, process.env); delete env.DBUS_SESSION_BUS_ADDRESS;
+  ctx = await chromium.launchPersistentContext(PROFILE, { headless: true, env, viewport: { width: 1600, height: 900 }, acceptDownloads: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--js-flags=--max-old-space-size=6144'] });
+  await ctx.addInitScript(NO_DRAW);
+  // the private model must not leave the machine: every request that is not a read from the site is counted
+  ctx.on('request', (r) => { const u = new URL(r.url()); if (u.protocol === 'blob:' || u.protocol === 'data:') return; OUT.hosts[u.host] = (OUT.hosts[u.host] || 0) + 1; if (r.method() !== 'GET' && r.method() !== 'HEAD') { OUT.posts++; note('§REHEARSE_SEND method=' + r.method() + ' host=' + u.host + ' path=' + u.pathname.slice(0, 80) + ' bytes=' + ((r.postData() || '').length)); } });
+  page = ctx.pages()[0] || await ctx.newPage(); ctx.pages().forEach(watch); ctx.on('page', watch); page.setDefaultTimeout(60000);
+  note('§REHEARSE_SITE ' + await (await ctx.request.get(SITE + 'erp/version.json')).text());
+  if (scenes.includes(1)) await scene1();
+  if (scenes.includes(2)) await scene2();
+  if (scenes.includes(3)) await scene3();
+  else if (scenes.includes(4)) { scene = 3; await step('the Viewer again, the saved copy (scene 3 not run)', async () => { await openSaved(); const ch = page.waitForEvent('filechooser', { timeout: 60000 }); await press(page, '#pill-open'); await (await ch).setFiles(SAVED); await page.waitForFunction(() => !!(window.APP && window.APP.db && window.APP.activeBuilding), null, { timeout: 900000, polling: 500 }); await viewerReady(); await sleep(8000); return ''; }); }
+  if (scenes.includes(4)) await scene4();
+  note('§REHEARSE_NET hosts=' + JSON.stringify(OUT.hosts) + ' requests_that_send=' + OUT.posts);
+  note('§REHEARSE verdict=' + (!steps ? 'INCONCLUSIVE' : stopped ? 'STOPPED_STEPS' : 'RAN') + ' steps=' + steps + ' stopped=' + stopped + ' console_errors=' + OUT.errors.length + ' load=' + os.loadavg()[0].toFixed(1) + ' log=' + LOG);
+  await ctx.close(); process.exit(stopped ? 1 : 0);
+})().catch((e) => { note('§REHEARSE verdict=INCONCLUSIVE error ' + e.stack); process.exit(2); });
