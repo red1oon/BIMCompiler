@@ -60,8 +60,8 @@ Rows first, then pages; films of the other lessons only after the rows are revie
 | 1 | Find your way | **11 of 11** | its pictures and page, its film |
 | 2 | **Order goods** | **13 of 13**, film checks 13 of 13, posted | nothing |
 | 3 | Receive what came | **15 of 15**: 3 of 5 received, on hand 50 to 53, 2 still due | its pictures and page, its film |
-| 4 | The supplier's bill | rows being written | |
-| 5 | Sell, ship, invoice | rows being rehearsed | |
+| 4 | The supplier's bill | **15 of 15**: billed from the receipt, 3 × 2.70 = 8.10, matched to the receipt line | its pictures and page, its film |
+| 5 | Sell, ship, invoice | **16 of 16**: one On Credit Order makes shipment and invoice; on hand 50 to 48; 6.00 owed | its pictures and page, its film |
 | 6 to 10 | | stubs | |
 
 **Built (section 4, step 1):** `engine/apps.json` (a row for each app), `engine/names_erp.json` (buttons and places), `engine/erp.js` (the ERP's verbs and checks), `run.js` reads the row. A field is named by the label beside it, so no field stands in a table.
@@ -70,8 +70,10 @@ Rows first, then pages; films of the other lessons only after the rows are revie
 - **Red control:** lesson 2 with 6 expected where 5 was typed: step 8 FAIL, lesson FAIL.
 - **The Modeller's four lessons, before and after, on bim-ootb 19b59130b:** every step line the same (times apart) for 1, 2, 3 and 4.
   Lesson 1 fails the same way on BOTH engines: `§LESSON_STEP error=FAIL Error: nothing to go near: Keep it on this computer` (step 8; the page, not the engine; for the Modeller's session).
-  **One doubt, open:** lesson 3 failed once in its first run on the new engine, at step 2 (`the page never said §PROJECT_BROWSER view=Level 1`), then passed 18 of 18. The click landed 16 px, one row, off: the list moved between the look and the press. That step was then repeated alone, 5 times on each engine, all right; in all: new 6 of 7, old 7 of 7. The verb `choose` was not changed, but the old engine was not seen to do it, so the cause is not proved.
+  Lesson 3's one failure in 7 (a click one row off) is settled: the list held "Level 1  (52)" until the Project Browser had loaded; `choose` now waits for the exact row (be1f59fa1).
   Logs: `~/.cache/film_factory/erp_logs_2027-01-01/`.
+- `row` is judged where the tick is made: the row's own box is ticked and no other of that list. Red control, four cases on two rows: right only for the one asked; refused when another is ticked too, when the press takes the tick away, and when the words stand in a closed list only.
+- **A number that depends on the reader's own earlier work is worded so, once, where it first stands** ("here 800003; yours may have another number"; "goes up by 3, here from 50 to 53"). Holds for every lesson.
 - All engine files read the app's row. `page.py` ends the ERP's address at `.html` (it wrote `.html/`) and refuses a page that holds `.html/` (red control: the old text gives `§PAGE_FAIL`); the Modeller's four pages: the same bytes before and after.
 
 **Next, in order:**
@@ -83,3 +85,6 @@ Rows first, then pages; films of the other lessons only after the rows are revie
 - Home draws five panels that say "Not ported yet": `§DASH-UNPORTED id=50002 name="Views"`, `50004 "Calendar"`, `200018 "KPI1"`, `200019 "KPI2"`, `200002 "Running Jobs"`.
 - Material Receipt ▸ Create lines from: with the cursor in Order, the Tool Tip panel's heading is the whole text of the dialog run together ("…Create lines from Shipment/ReceiptOrder*8000…"). Seen in the picture of lesson 3, step 5; no log line of its own.
 - The status message after Complete lies under the "Ledger: off" pill at the bottom left. Same picture.
+- Purchase Invoice ▸ New: Document No shows `<800004>`, the PURCHASE ORDER's next number, also after AP Invoice is chosen; saved as 10000010, which is the invoice's own. Lesson 4: `§LESSON_STEP 1=PASS … in front: Purchase Invoice and Credit/Debit Note: <800004>` and `§LESSON_STEP 5=PASS … [["DR","10000010"]]`.
+- Purchase Invoice: Save with the mandatory Target Document Type empty is taken, and AP Invoice is filled in without a word: `§LESSON_STEP 4=PASS show Target Document Type | Target Document Type says  |` then `§LESSON_STEP 5=PASS click Save | the bill: [["DR","10000010","N"]]` (the draft of lesson 4, 2027-01-01). Not compared with a running iDempiere.
+- The result box of Create lines from shows both Close and OK, and the class name of the process.
