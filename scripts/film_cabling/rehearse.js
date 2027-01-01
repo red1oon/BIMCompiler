@@ -1,8 +1,9 @@
 // ⚠ DO NOT REMOVE — the Cabling Film, REHEARSAL WITHOUT PICTURES of scenes 1 to 4 on the LIVE site (spec: prompts/datacentre_cabling.md, FILM part; prompts/FILM_NARRATION.md point 15).
 // ISSUE it exposes: a step of the film's story that does not run on the public site, refuses, says something else than the story, is slow, or would lose a first-time viewer.
 // One browser profile through all scenes. Real clicks and keys, headless, software GL with the draw calls switched off (no pictures; no graphics card). Nothing of the app is changed.
+// window.showOpenFilePicker is removed (as the Gap Map take does): a headless browser cancels the native dialog at once, so the page's own <input type=file> is driven instead.
 // PRIVACY: the model is a private client's. Use only the neutral copy, named DataCentre.db. Every output goes under $FILM_DIR (outside any repository). Read the log after every run.
-// usage: NODE_PATH=$HOME/bim-ootb/node_modules ~/.cache/jasad_2027c/one.sh timeout 1800 node scripts/film_cabling/rehearse.js [1] [2] [3] [4]      (no number = all four, on a new profile)
+// usage: NODE_PATH=$HOME/bim-ootb/tests/node_modules ~/.cache/jasad_2027c/one.sh timeout 1800 node scripts/film_cabling/rehearse.js [1] [2] [3] [4]      (no number = all four, on a new profile)
 //   FILM_DIR (default ~/.cache/jasad_2027c/film_cabling) holds DataCentre.db, profile/, saved/, logs/. Scenes run alone go on in the kept profile.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -19,7 +20,7 @@ const SLOG = [], OUT = { posts: 0, hosts: {}, errors: [] };
 let ctx, page, scene = 0, steps = 0, stopped = 0;
 
 // no pictures: the draw calls of WebGL do nothing, in every page of the profile. Scene, camera, clicks and texts work as ever.
-const NO_DRAW = () => { [window.WebGLRenderingContext, window.WebGL2RenderingContext].forEach((C) => { if (!C) return; ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements'].forEach((k) => { if (C.prototype[k]) C.prototype[k] = function () {}; });
+const NO_DRAW = () => { delete window.showOpenFilePicker; [window.WebGLRenderingContext, window.WebGL2RenderingContext].forEach((C) => { if (!C) return; ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements'].forEach((k) => { if (C.prototype[k]) C.prototype[k] = function () {}; });
   const ge = C.prototype.getExtension; C.prototype.getExtension = function (n) { const x = ge.call(this, n); if (x && n === 'WEBGL_multi_draw') return new Proxy(x, { get: () => function () {} }); return x; }; }); };
 
 function watch(p) {
@@ -93,17 +94,22 @@ async function scene2() {
 
 // ── scene 3 and 4: the Viewer ──
 const viewerReady = () => page.waitForFunction(() => { const A = window.APP; return !!(A && A.db && !A.streaming && !(A._bboxPlaceholders || []).length); }, null, { timeout: 900000, polling: 500 });
+/** can a person hit this control now? (it is in sight and nothing lies over its middle) */
+const hittable = (p, sel) => p.evaluate((s) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(), st = getComputedStyle(e); if (r.width < 3 || r.height < 3 || st.visibility === 'hidden' || +st.opacity < 0.05) return false; const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!h && (h === e || e.contains(h)); }, sel);
+/** a button of the side rail: Menu first when the rail is folded away */
+async function pill(sel) { if (!(await hittable(page, sel))) { await press(page, '#mobile-trigger'); await sleep(900); } return press(page, sel); }
 async function openSaved() {
-  await page.goto(SITE + 'viewer/viewer.html', { waitUntil: 'load', timeout: 120000 }); await sleep(5000); await look(page, 'the Viewer as a person comes to it');
-  if (!(await page.evaluate(() => !!(window.APP && typeof window.APP.openModelDb === 'function')))) { await page.goto(SITE + 'viewer/viewer.html?blank=1', { waitUntil: 'load', timeout: 120000 }); note('§REHEARSE_NOTE the bare viewer page has no Open; ?blank=1 used'); }
+  // the address the hub's Viewer tile opens; the bare viewer.html loads the sample house by itself
+  await page.goto(SITE + 'viewer/viewer.html?blank=1', { waitUntil: 'load', timeout: 120000 }); await sleep(5000); await look(page, 'the Viewer as a person comes to it');
   await page.waitForFunction(() => !!(window.APP && typeof window.APP.openModelDb === 'function' && window.APP._SQL), null, { timeout: 120000 }); await sleep(2500);
 }
-const findOpen = async () => { if (await page.locator('#find-axis-toggle').isVisible().catch(() => false)) return; if (await page.locator('#pill-find').isVisible().catch(() => false)) await press(page, '#pill-find'); else { note('§REHEARSE_PRESS name="key F" (no Find button in sight)'); await page.keyboard.press('f'); } await page.waitForSelector('#find-axis-toggle', { state: 'visible', timeout: 120000 }); await sleep(1500); };
+const findOpen = async () => { if (await hittable(page, '#find-axis-toggle')) return; await pill('#pill-navigate'); await sleep(900); await look(page, 'the Navigate drawer');
+  if (await page.locator('#drawer-row-find').isVisible().catch(() => false)) await press(page, '#drawer-row-find'); else { note('§REHEARSE_PRESS name="key F" (no Find row in the Navigate drawer)'); await page.keyboard.press('f'); } await page.waitForSelector('#find-axis-toggle', { state: 'visible', timeout: 120000 }); await sleep(1500); };
 
 async function scene3() {
   scene = 3;
   await step('the Viewer page', async () => { if (!fs.existsSync(SAVED)) throw new Error('no saved copy from scene 2'); await openSaved(); return await textOf(page, '#status'); });
-  await step('Open: the saved copy DataCentre_cabled.db', async () => { if (!(await page.locator('#pill-open').isVisible().catch(() => false))) await press(page, '#mobile-trigger'); const from = SLOG.length, ch = page.waitForEvent('filechooser', { timeout: 60000 }); await press(page, '#pill-open'); await sleep(800); await look(page, 'after Open'); await (await ch).setFiles(SAVED);
+  await step('Open: the saved copy DataCentre_cabled.db', async () => { const from = SLOG.length, ch = page.waitForEvent('filechooser', { timeout: 90000 }); ch.catch(() => {}); await pill('#pill-open'); await (await ch).setFiles(SAVED);
     await page.waitForFunction(() => !!(window.APP && window.APP.db && window.APP.activeBuilding), null, { timeout: 900000, polling: 500 }); await viewerReady(); await sleep(8000); await look(page, 'the saved copy open');
     return { status: await textOf(page, '#status'), building: await page.evaluate(() => window.APP.activeBuilding), elements: await page.evaluate(() => window.APP.dbQuery('SELECT COUNT(*) FROM elements_meta')[0][0]), log: SLOG.slice(from).filter((x) => /§(DUP|STANDIN|STREAM|LOAD)/.test(x)).slice(0, 12) }; });
   await step('Find', async () => { await findOpen(); await look(page, 'Find'); return { axis: await page.locator('#find-axis-toggle').getAttribute('data-axis'), toggle: await textOf(page, '#find-axis-toggle'), rows: await page.evaluate(() => Array.from(document.querySelectorAll('.find-tree-row')).filter((x) => x.offsetParent).slice(0, 20).map((x) => x.innerText.replace(/\s+/g, ' '))) }; });
@@ -111,7 +117,7 @@ async function scene3() {
     return { toggle: await textOf(page, '#find-axis-toggle'), rows: await page.evaluate(() => Array.from(document.querySelectorAll('.find-tree-row')).filter((x) => x.offsetParent).map((x) => x.innerText.replace(/\s+/g, ' ')).slice(0, 20)) }; });
   await step('Find › Discipline › Cabling', async () => { const from = SLOG.length; await press(page, '[data-find-parent="CABLE"] > span:nth-child(2)'); await until(async () => SLOG.slice(from).some((t) => /§FIND_COST scope=.* precision=\d/.test(t)), 60000, 'the cost of the selection').catch((e) => note('§REHEARSE_NOTE ' + e.message));
     let was = null, now = ''; for (let i = 0; i < 40; i++) { now = await textOf(page, '#find-selected'); if (now && now === was) break; was = now; await sleep(700); } await look(page, 'Cabling picked'); return { bar: now, cost: await textOf(page, '#find-selected-cost'), title: await page.evaluate(() => (document.getElementById('find-selected-cost') || {}).title || ''), log: SLOG.slice(from).filter((x) => /§(FIND_COST|ITEM_SELECT|FIND_SELECT|DISC_SELECT)/.test(x)).slice(-6) }; });
-  await step('Settings', async () => { if (!(await page.locator('#pill-settings').isVisible().catch(() => false))) await press(page, '#mobile-trigger'); await press(page, '#pill-settings'); await page.waitForSelector('#settings-panel', { state: 'visible', timeout: 30000 }); await sleep(1500); return (await textOf(page, '#settings-panel')).slice(0, 400); });
+  await step('Settings', async () => { await pill('#pill-settings'); await page.waitForSelector('#settings-panel', { state: 'visible', timeout: 30000 }); await sleep(1500); return (await textOf(page, '#settings-panel')).slice(0, 400); });
   await step('Settings › Edit Project JSON', async () => { await press(page, '#settings-panel >> text=Edit Project JSON'); await sleep(1200); return (await textOf(page, '#settings-panel')).slice(-500); });
   await step('Settings › Edit Project JSON › 5D Rate Pack', async () => { await press(page, '#settings-panel >> text=/^5D Rate Pack \\(/'); await page.waitForSelector('[data-row-id^="materials/"] input', { state: 'attached', timeout: 120000 }); await sleep(2000); await look(page, 'the rate pack editor');
     const rows = await page.evaluate(() => Array.from(document.querySelectorAll('[data-row-id]')).filter((r) => /CABLE|Cabl/i.test(r.getAttribute('data-row-id'))).map((r) => { const i = r.querySelector('input,textarea'), b = r.getBoundingClientRect(); return { id: r.getAttribute('data-row-id'), value: i ? i.value : '', label: r.innerText.trim().replace(/\s+/g, ' ').slice(0, 80), in_sight: b.top >= 0 && b.bottom <= innerHeight && b.height > 0 }; }));
@@ -163,7 +169,7 @@ async function scene4() {
   if (scenes.includes(1)) await scene1();
   if (scenes.includes(2)) await scene2();
   if (scenes.includes(3)) await scene3();
-  else if (scenes.includes(4)) { scene = 3; await step('the Viewer again, the saved copy (scene 3 not run)', async () => { await openSaved(); const ch = page.waitForEvent('filechooser', { timeout: 60000 }); await press(page, '#pill-open'); await (await ch).setFiles(SAVED); await page.waitForFunction(() => !!(window.APP && window.APP.db && window.APP.activeBuilding), null, { timeout: 900000, polling: 500 }); await viewerReady(); await sleep(8000); return ''; }); }
+  else if (scenes.includes(4)) { scene = 3; await step('the Viewer again, the saved copy (scene 3 not run)', async () => { await openSaved(); const ch = page.waitForEvent('filechooser', { timeout: 90000 }); ch.catch(() => {}); await pill('#pill-open'); await (await ch).setFiles(SAVED); await page.waitForFunction(() => !!(window.APP && window.APP.db && window.APP.activeBuilding), null, { timeout: 900000, polling: 500 }); await viewerReady(); await sleep(8000); return ''; }); }
   if (scenes.includes(4)) await scene4();
   note('§REHEARSE_NET hosts=' + JSON.stringify(OUT.hosts) + ' requests_that_send=' + OUT.posts);
   note('§REHEARSE verdict=' + (!steps ? 'INCONCLUSIVE' : stopped ? 'STOPPED_STEPS' : 'RAN') + ' steps=' + steps + ' stopped=' + stopped + ' console_errors=' + OUT.errors.length + ' load=' + os.loadavg()[0].toFixed(1) + ' log=' + LOG);
