@@ -7,8 +7,8 @@
 
 **Pieces 2 and 3 done 2027-01-01, piece 4 nearly** (§B2 RESULT 1 and 2, §B4 RESULT): `common/joint_walk.js`, `common/cable_route.js` and their witnesses, bim-ootb branch `cabling/joint-walk` (pushed, no pull request yet: no page loads them so far).
 **DO FIRST, in this order:**
-1. The 40 m detours (§B4 RESULT, "still more than 10 m off"): where is the crossing the trays do not show? Measure before a rule is added, by chance as in §B2.
-2. §B5, the walker on the screen. Then the film.
+1. §B5, the walker on the screen, with the question of B3 step 3b (confirmed crossings: `walked.joined` takes them as they are, rule `confirmed`). Then the film.
+2. The pull request of `cabling/joint-walk` goes with the first page that loads the two modules (`code-facts review --md` and the `§IMPACT_GATE` line in its text).
 Private runs: `~/.cache/rvt_bridge/runs/tray_links/` (`runs_from_list.py`, `all.js`, `calib.js`, `cuts.js`; ends `dc_full.json` by `gen_full.py`, full precision).
 
 **FILM** (owner, 2027-01-01: *"Get a Sonnet agent to publish a film on the cabling. But first describe what we got or gaps to fix first if any"*): described to him, **no agent started**. My advice to him: pieces 2 to 4 and a small part of 5 first, because nothing on the screen follows a cable yet. Then ONE `model: "sonnet"` agent, form of "The Gap Map" (builder `scripts/film_revit_gap_map/`, branch `film/revit-gap-map`; rules `prompts/FILM_NARRATION.md`): pick a cable, see its route, its length beside the engineer's, it becomes the contractor's order, a last card of what is not done. One strong measured number is ready: 324.71 m along the trays between two points 41.06 m apart (§PULL_LENGTHS).
@@ -27,7 +27,8 @@ Not looked into: `~/Videos/DataCentreExplain.mp4` (70 s, 2026-07-30); no prompt 
 | 1 ✅ | **A0, the oracle first:** DONE 2027-01-01, §A0 RESULT and §A0b below (five corrections to the spec) | the answers stand there, by value |
 | 2 ✅ | **The walker made a tool of ours** (B): the private script's rule in code of the repository, on a PUBLIC model (the Revit 2025 electrical sample: conduits, no trays), the private tray model judged by counts only. Then the open end that runs into the SIDE of a tray | the figures of B again (97 % put back, 99 % right), and with side branches |
 | 3 ✅ 151 of 151 whose panels are in the model | **Runs followed:** the engineer's list against the joined trays, X of N (8 of 119 in July, before the joint walker) | X of N, each miss with its reason: an end not named, an end not in the model, a gap |
-| 4 ◀ NEXT, the 32 runs more than 10 m off | **Lengths** (D): route + slack, against the engineer's own, run by run | the spread, and every run off by more than a tenth named |
+| 4 ✅ measured; the 17 long ones explained, a person must confirm the crossing | **Lengths** (D): route + slack, against the engineer's own, run by run | the spread, and every run off by more than a tenth named |
+| 4b ◀ NEXT | **The walker on the screen** (§B5) | drawn = returned, by value |
 | 5 | **Into the ERP** (A1, A2): project, phases, one line a run and step. Quantity in metres = the engineer's figure; the walker's stands beside it as a check, YELLOW where an inferred joint carries it, never put in its place unasked | sums = the list's sums; read twice adds 0; Generate PO as legacy does |
 | 6 | **The worksheet** (A3, A4), and the run lit in the model from its line | one day's sheet = its order lines; a part receipt moves percent, bar and money |
 **A run the walker cannot follow still goes into the ERP** with the engineer's own length: the list is the truth, the walker is the check and the picture.
@@ -152,6 +153,7 @@ A first figure "largest piece 9,063 parts" (side reach 1 m) was such false joini
 1. **Joints** (B2) walked and shown first: proposals, YELLOW.
 2. **One cable on trial, panel to panel.** From and to come from the engineer's list, so the app OFFERS the cable (NL law: a known code is never typed). Panel, nearest tray, along the trays, panel. Shown: the route, its length, the engineer's beside it, the inferred joints it uses.
 3. **The app asks:** "Is this right?" yes = "Walk all the others with the same settings?" · no = change a setting, the same cable again.
+3b. **Where trays stop and many routes would cross** (§B4 RESULT, the long detours), the app asks once: "Do the cables cross here?" Only a yes makes the crossing.
 4. **All:** X of N followed; every other one listed with its reason (end not named, end not in the model, panel too far from a tray, a gap). A gap is never bridged to make a route.
 **Settings** (one set a building, shown before the trial, kept with the result so a length can be explained):
 | Setting | Start value | From |
@@ -184,7 +186,8 @@ A first figure "largest piece 9,063 parts" (side reach 1 m) was such false joini
 | panel to its tray | **3 m, not 2 m:** at 2 m cables go the long way round (route longer than the engineer's by up to 26 m at the tenth percentile; 11 m at 3 m) |
 | lengths, 150 runs | engineer 7,892 m, route 6,952 m. He is longer by a nearly fixed amount, **7.6 m a run** at the middle, also where two panels stand side by side |
 | how near, with the OTHER half's 7.6 m added | typical miss 3.3 m, 49 % within a tenth, 72 % within a fifth; a square line between the panels without trays: 10.3 m, 29 %, 48 % |
-| still more than 10 m off | 32 runs, 17 of them longer than his. The largest group: panels of one room (two lines of it) whose route goes some 40 m round: a crossing the trays do not show there. **Not looked into yet: next** |
+| still more than 10 m off | 32 runs, 17 of them longer than his. The largest group: panels of one room (two lines of it) whose route goes some 40 m round: a crossing the trays do not show there, see below |
+**The long detours, found the same day (`detour.js`, a diagnosis, no rule):** 17 runs are longer than the engineer's by more than 10 m. Let every open end step to any tray within 2 m, and 14 of the 17 fall back to his length. They all want to cross in ONE area, on both floors: the trays stop there and go on 0.8 to 2 m farther. At that distance a side is met by chance in 6.8 % of cases (§B2), so **it must not become a rule.** It is a question for a person, asked once, where the trays stop: "The trays stop here, 1.5 m apart. Do the cables cross?" yes = a crossing CONFIRMED by that person, kept with the name and the day, its metres shown apart. Three runs stay too long also then (two to one named room's panel, one between two house panels).
 **July's "8 of 119" counted the ONE nearest tray of each panel; this takes any tray within the setting.** So part of the gain is that, part the walker (131 to 151).
 **The 7.6 m is a finding, not a rule of ours** (§SLACK): what he leaves at each panel. It becomes a setting "left at each end", start 0; the app says "his lengths are usually 7.6 m longer, shall I add 3.8 m at each end?" and a person answers.
 **A bracket in an end's name names the thing the cable goes to** ("panel (chiller)"): looked for, never dropped; the July reading dropped it and had 2 wrong ends.
