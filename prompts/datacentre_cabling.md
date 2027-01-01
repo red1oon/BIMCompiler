@@ -194,15 +194,29 @@ A first figure "largest piece 9,063 parts" (side reach 1 m) was such false joini
 **Trap:** each extracted DB has its own origin, table `site_normalization` (world = DB + offset). Panels and trays taken from two files: apply both, or nothing is near anything.
 **Witness** `common/tests/witness_cable_route.js` (W-CABLE-ROUTE) 10 of 10; metres measured again from the points, and searched a second way; `CR_BREAK=bridge`, `face` and metres 5 % short are caught.
 
-### B5 — THE WALKER ON THE SCREEN (spec 2027-01-01, nothing built; the small part of piece 5 the film needs)
+### B5 — THE WALKER ON THE SCREEN (spec 2027-01-01)
 **Issue.** The walker works, and nobody can see it.
-1. **Data.** The Viewer's building file holds no ends: `port_elements`, `port_connections` exist in the schema and are never filled (T1). Fill them from the IFC: end, part, place, and its direction (new columns `dir_x, dir_y, dir_z`); the straight parts' boxes (`port_runs`); the list (`cable_runs`: run, from, to, both guids, the engineer's length). By a tool that writes a COPY of the building file; the extractor and the in-browser import follow after the film.
-2. **Where: the WALKER is in the MODELLER, the RESULT is read in the Viewer** (owner, 2027-01-01: *"Walker supposed to be in the Modeller, not Viewer?"*; yes, and it replaces July's "not the Modeller" for the walking part: a walker settles joints, crossings and settings, which is work on the model, and every walker of a discipline is there).
-   - **Modeller:** Cabling stands in the Outliner's Walk roster beside the other services. Joints, settings, the trial, the questions, "walk all": all there. What a person said yes to is steps in the edit log, so it can be undone. The walking itself stays the two modules in `common/`; nothing of them is written again in `modeller/disc_walker.js`, which places and routes NEW pieces by mined rules, while this follows what is already drawn.
-   - **Viewer:** Find panel, `{Storey | Type | Path}` gets **Cable** (§FIND_PANEL_CABLE), only when walked routes are there. Read only: the route lit, its metres beside the engineer's, on to 4D, 5D and the ERP. It walks nothing and asks nothing. Drawn by `viewer/route_line.js`.
-   - **⛔ one question to the owner:** `modeller/` is the other session's ("resume JASAD"). Who builds the Modeller part, this session or that one? Nothing in `modeller/` is touched before the answer.
-3. **What one sees,** in B3's order: *Walk the joints* plays `steps[]` (touch, straight, bend, overlap, branch; each a spark in YELLOW, a count beside it) · one cable is offered, lit, its metres beside the engineer's · "Is this right?" · "Walk all the others?" · X of N, the rest with reasons.
-4. **Proof:** what is drawn = what the module returned, by value; no data, no button; the words the app says hold no tag it was not given.
+**Where** (owner, 2027-01-01: *"Walker supposed to be in the Modeller, not Viewer?"* · *"I stopped other session so you have free rein. Proceed. You may use Opus agents if you deem fit."*): it WALKS in the Modeller; the Viewer READS the result (Find panel, §FIND_PANEL_CABLE).
+**B5.1 One file.** `tools/cabling/cabling_db.py` makes it from the trays' file, its IFC, the panels' file and the list. Tables, all in the file's own frame:
+| Table | Holds |
+|---|---|
+| `port_elements` (as the extractor declares it, + `dir_x, dir_y, dir_z`) | the ends: place, and the way each points out of its part |
+| `port_connections` | the joints the model states |
+| `port_boxes` `(element_guid, c, u, v, w, hu, hv, hw)` | the straight parts' boxes, `w` along the run |
+| `cable_runs` `(run_id, label_from, label_to, from_guid, to_guid, length_m)` | the list; `length_m` = the engineer's |
+| `cable_routes` `(run_id, metres, tray_m, drops_m, joints_m, inferred, confirmed, why, gap_m, points)` | **the result**, written by the Modeller; `points` = JSON `[[x,y,z],...]`; a run not followed has `why` and no metres |
+| `cable_settings` `(key, value)` | the settings the walk was made with |
+`--neutral` = the film's copy: elements Tray / Tray fitting / Panel n, runs numbered, storeys numbered, no material, no offset. Checked by reading every text column. Made: `DataCentre.db` (neutral), `DataCentre_named.db`, private folder.
+**B5.2 The Modeller opens it.** A `.db` without a wall or a column never got its own editable copy (a fault of its own: the `.ifc` open had the rule, the `.db` open had not), and a file's services were drawn for raw files only. Both: one line each in `str_walker_outliner.js`; a file with `port_boxes` shows its services through `file_services.js`. Measured: 21,009 trays in their real shapes + 124 panels (10.6 million triangles) in 8 s.
+**B5.3 The model part,** `common/cabling_model.js`, pure: `read(db)`, `walk(model, settings, confirmed)`, `follow`, `usual(...)` (what the engineer's lengths add, the middle of them), `crossing(...)` (the next place to ask about), `write(db, result)`.
+**B5.4 The screen,** `modeller/cable_walker.js`, one row "Cabling" in the Walk list when the file has `port_boxes`:
+1. settings (B3) · **Walk the joints**: the largest network lit, each joint found a spark in the colour of its rule, the network growing as it is joined; counts beside it
+2. one cable offered, its trays lit, its metres beside the engineer's · "Is this right?" Yes / No / Another
+3. "Walk all the others with the same settings?" · X of N, the rest by reason
+4. if his lengths are longer by a steady amount: "Add n m at each end?" · where many cables go the long way round and a crossing would bring them to his length: "Do the cables cross here?" (shown, one place at a time)
+5. the result = ONE step in the edit log (anchor rows with `_cable`, as `_evidence` has it), undone by one Undo · **Save for the Viewer** = the opened file + `cable_routes` + `cable_settings`
+**B5.5 The Viewer,** read only: `{Storey | Type | Path | Cable}` when `cable_routes` has rows; the cables by panel; one picked = lit, metres beside the engineer's, what was inferred or confirmed; no rows = no button.
+**Proof:** model part on a made-up file and on the private one; the page driven by real clicks, what is drawn and said = what the module returned, by value; one Undo takes it back; the saved file read by the Viewer gives the same metres; no `port_boxes` = no row. Red controls in each.
 
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
 Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
