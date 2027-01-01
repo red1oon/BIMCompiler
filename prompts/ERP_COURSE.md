@@ -53,9 +53,10 @@ the test (every step judged) · the page `docs/course/erp/<slug>/` with a pictur
 5. The other films, after his word on the pilot, one at a time.
 **Done for gate 8:** the guide generated, its PDF printed and checked, every exercise's answer from a log. **Done for gate 9:** each film's own checks pass on the live version named on its last card. Published only on his word.
 
-## 5. State — ▶ START HERE (closed on the owner's word, 2027-01-01, 15:45; branch `course/erp`, local, never pushed; tree `/tmp/wt-bc-erpcourse`)
+## 5. State — ▶ START HERE (closed on the owner's word, 2027-01-01, 15:30; branch `course/erp`, local, never pushed; tree `/tmp/wt-bc-erpcourse`)
 Owner, 2027-01-01, after the film of lesson 2: *"Film 02 is good.. proceed"*, and later: *"publish only at session end the whole lot of films and guide together"*. Lesson 2 is posted: https://youtu.be/n-XNumY2ULE (in `films.json`).
 App under test: bim-ootb 19b59130b, `/tmp/wt-ootb-guide` (read only). Rows of lessons 1 and 3 were reviewed and accepted; 4 to 11 are NOT reviewed yet.
+**Decided by the coordinator, 2027-01-01:** lesson 9 WAITS for legacy's accounting viewer and report tab (the twin rule: a person from iDempiere must recognise every screen) · the split of lesson 10 into 10 and 11 stands · of the faults below, A, B, C and D come first: small, cause named, and lessons 6, 7 and 11 wait for them.
 **No film may be made before the rows are reviewed.** `W` = `~/.cache/film_factory/erp_<lesson file's name>/`; the log named lies in it. "Right of judged" = steps with a check; a step of words only has none.
 | # | lesson | right of judged | log | page | left |
 |---|---|---|---|---|---|
