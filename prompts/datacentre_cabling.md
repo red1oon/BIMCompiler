@@ -1,12 +1,32 @@
 # ⚠ DO NOT REMOVE — SCOPE: data-centre cabling, from the engineer's cable list to worksheets, and from trays in the model to routes and lengths. The project's files are PRIVATE: counts only here, no names, no lists. Read the log after every run. Honour this block until every part is ✅ or ⛔.
 
-## ▶ START HERE — THE MAIN TASK (owner, 2027-01-01, verbatim: *"Set the Datacenter cabling walker to ERP as main task instead"*; instead of the `.rvt` write-back, which comes after it). "resume cabling"
-**Meaning, my reading of it:** one thread from end to end, the walker's result INTO the ERP: joints → a run followed through the trays → its route and length → a project line → the contractor's worksheet. Not four parts built one after the other to their full width.
-**So the order below (A, B, C, D) is replaced by this one; the specs of A, B and D stand. C (laying new trays) waits.** One piece at a time, each with its proof, before the next begins:
+## ▶ START HERE, state at 2027-01-01 (rewrite this block in place at each close, never stack). "resume cabling"
+**THE MAIN TASK** (owner, 2027-01-01: *"Set the Datacenter cabling walker to ERP as main task instead"*). One thread from end to end, the walker's result INTO the ERP: joints → a run followed through the trays → route and length → a project line → the contractor's worksheet.
+**This session is cabling's own. JASAD runs the rvt and Modeller lanes in another** (owner, same day: *"prepare JASAD to still oversee rvt and Modeller in separate session"*). So here: no edit in `modeller/`, `tools/rvt-*` or those lanes' prompt files; a finding for them = a note on the desk (`lanes.js note`).
+**Done:** piece 1, §A0 RESULT and §A0b (read their five corrections before pieces 5 and 6). Generate PO on a project without its own price list: fixed, live (bim-ootb #4487).
+
+**DO FIRST, piece 2, in this order:**
+1. Read the private script whole: `~/.cache/rvt_bridge/runs/tray_links/joint_walk2.py` and its log; run it once, the figures of B must come out again (it took 3 min 40 s: split the reach values over processes).
+2. **The test model. The spec below named the Revit 2025 electrical sample as a "public tray model": WRONG, counted 2027-01-01: it has 530 conduits, 322 conduit fittings and NO cable tray.** The rule is the same for conduits, so the public witness can stand on it. **For trays:** two other Revit 2025 sample models, dumped beside it, have some: `jpm25.json` (`サンプル設備.rvt`) 47 trays and 35 fittings, `gn25.json` (Golden Nugget, Gebaeudetechnik) 12 and 10. Paths: `~/.cache/rvt_bridge/runs/w8_stretch/dump.sh`. Few, but enough for a picture of a tray run; read their licence note before a film shows one.
+3. Spec, then the code as a pure module in bim-ootb `common/` (ends in, joints out, each with its rule and distance; nothing of the page), by the JASAD rule (`devtools/code-facts/README.md`). Witness with a red control on the public model; the private model judged by counts only, from outside the repository.
+4. Then the open end that runs into the SIDE of a tray.
+5. Where it shows: the Viewer's Find panel, a "Cable" path beside the room path (decided in July, §FIND_PANEL_CABLE). Not the Modeller.
+
+**FILM** (owner, 2027-01-01: *"Get a Sonnet agent to publish a film on the cabling. But first describe what we got or gaps to fix first if any"*): described to him, **no agent started**. My advice to him: pieces 2 to 4 and a small part of 5 first, because nothing on the screen follows a cable yet. Then ONE `model: "sonnet"` agent, form of "The Gap Map" (builder `scripts/film_revit_gap_map/`, branch `film/revit-gap-map`; rules `prompts/FILM_NARRATION.md`): pick a cable, see its route, its length beside the engineer's, it becomes the contractor's order, a last card of what is not done. One strong measured number is ready: 324.71 m along the trays between two points 41.06 m apart (§PULL_LENGTHS).
+**⛔ Two questions put to him, not answered yet; ask again when the film is next, they do not block piece 2:** (a) pieces first, then the film: yes? (b) may the film show the private data-centre model without its name, or a public sample only?
+Not looked into: `~/Videos/DataCentreExplain.mp4` (70 s, 2026-07-30); no prompt or note names it.
+
+**Traps met on 2027-01-01:**
+- The pilot iDempiere is DOWN by default: `docker start postgres`, `~/idempiere-pilot/start.sh`, wait for `:8088/webui/` = 200, then 10 s. Stop both after.
+- A change of `erp/model_*.js` needs the pilot UP: `bump.js` runs the parity tests against it (about 10 min) and blocks without it. `gen_manifest.js --write` refreshes codes WITHOUT that gate: do not take its PASS for the gate's.
+- Parity tests sample the pilot's NEWEST documents. Snapshot before an oracle run, restore after (`scripts/bridge/pilot/snapshot.sh`), or they turn red on our test documents. The pilot stands at snapshot `idempiere_pilot_20270101_022807`; `ws_cabling_genpo.sql` must be applied again before `cabling_genpo_menu_legacy.js`.
+- Open for parity, needed by piece 6: the reversal of a matched vendor invoice is not posted by our side ("MatchInv reversal not ported"; note on the parity desk).
+
+**The pieces. One at a time, each with its proof, before the next begins** (they replace the order A, B, C, D below; the specs of A, B and D stand; C, laying new trays, waits):
 | # | piece | done when |
 |---|---|---|
 | 1 ✅ | **A0, the oracle first:** DONE 2027-01-01, §A0 RESULT and §A0b below (five corrections to the spec) | the answers stand there, by value |
-| 2 ◀ NEXT | **The walker made a tool of ours** (B): the private script's rule in code of the repository, on a PUBLIC tray model (the Revit 2025 electrical sample), the private one judged by counts only. Then the open end that runs into the SIDE of a tray | the figures of B again (97 % put back, 99 % right), and with side branches |
+| 2 ◀ NEXT | **The walker made a tool of ours** (B): the private script's rule in code of the repository, on a PUBLIC model (the Revit 2025 electrical sample: conduits, no trays), the private tray model judged by counts only. Then the open end that runs into the SIDE of a tray | the figures of B again (97 % put back, 99 % right), and with side branches |
 | 3 | **Runs followed:** the engineer's list against the joined trays, X of N (8 of 119 in July, before the joint walker) | X of N, each miss with its reason: an end not named, an end not in the model, a gap |
 | 4 | **Lengths** (D): route + slack, against the engineer's own, run by run | the spread, and every run off by more than a tenth named |
 | 5 | **Into the ERP** (A1, A2): project, phases, one line a run and step. Quantity in metres = the engineer's figure; the walker's stands beside it as a check, YELLOW where an inferred joint carries it, never put in its place unasked | sums = the list's sums; read twice adds 0; Generate PO as legacy does |
