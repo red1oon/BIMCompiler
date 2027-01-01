@@ -313,6 +313,33 @@ An element's `Length` = **length × cables** (all its metres), with `Cables`, `E
 **Until part 5, such a project is NOT sent to the real iDempiere, and the status says so:** the push there finds a line by phase, product and task and would drop the second cable of a step (correction 4).
 **The start-up weight of the Viewer stands at its limit** (4,336,345 of 4,336,441 bytes; `main` itself is at +0.75 %): the next boot code must be lazy, or the baseline is raised with a reason.
 
+#### B7.4 — THE THREE FIELDS GENERATE PO NEEDS (part 4; spec 2027-01-01, written before the code; ⚑ the plan "asked once at the push" is dropped)
+**Issue.** A project we make has no Sales Representative, no Warehouse and no payment term; legacy's Generate PO refuses it (§A0b).
+⚑ **Legacy never asks for them.** In its Project window a New record gets all three by itself: `C_Project` has no default logic for them, so `GridField.getDefault` takes step 5, the login's own context (`GridField.java:990`, `Env.getPreference … "#"+column`): `#SalesRep_ID` = the signed-in user (`RolePanel.java:858`, and for web services `AbstractService.java:141`) · `#M_Warehouse_ID` = the login's warehouse (`Login.java:499`) · `#C_PaymentTerm_ID` = the term marked default (`Login.loadDefault:701-734`). A question the data answers is not asked (NL law 4; TWIN).
+**So, in our store** (`viewer/proj_fold.js`, where `C_Project` is made, both folds): Sales Representative = the fold's user · Warehouse = the organisation's own (`AD_OrgInfo.M_Warehouse_ID`), else the first a login there is offered (`Login.getWarehouses:382`: active, not in transit, by name) · payment term = the default one, most specific first. A caller that knows a login gives its own (`opts.salesRepId`, `warehouseId`, `paymentTermId`). Nothing found = the field stays empty and the fold's notes say which.
+**A project made before this rule** has none of the three: it gets them at its next push. One of them there = a person's hand: none is touched.
+| Claim | Test that can fail |
+|---|---|
+| Generate PO makes the orders with only contractor and price added by hand | W-FOLD-ITEMS G without the three typed in; each of the three emptied again gives legacy's own refusal (§A0b), by its text |
+| the values are legacy's | the same project made in the pilot's Project window context (B7.5) holds the same three |
+| a building without steps | its rows as before but for the three columns, by value |
+
+#### B7.5 — THE PUSH TO THE REAL IDEMPIERE (part 5; spec 2027-01-01, written before the code)
+**Issue.** The push finds a line by phase + product + task: the second cable of a step is taken for the first. And it asks the server 4 times a line: 1,571 lines = some 8,000 calls.
+1. **The tag in the key.** `viewer/erp_push_plan.js` marks a line whose description is its tag; who can tell is the writer of the description: `ProjFold.isTag(description)`, beside the line that writes it. `viewer/erp_rest_push.js` compares the description too, for such a line only (a class line's text holds its count and changes).
+2. **Read once.** The lines of a phase are read in ONE query (`BIMOOTB_Query_C_ProjectLine` by phase; it returns product, task and description) and compared here; units, categories and products are looked up once a push. Only what is missing is created.
+3. **The three fields of B7.4** go as the server's own words: `@#SalesRep_ID`, `@#M_Warehouse_ID`, `@#C_PaymentTerm_ID` (`ModelADServiceImpl.parseVariable:1146`: a value that begins with `@#` is read from the login's context). No id of ours is sent, legacy fills in what its own window would.
+   A site whose plugin does not list these columns refuses the whole project ("input column … not allowed"). So they are sent as SOFT fields: refused = the project is made without them, and it is said (`§ERP_REST_SOFT_FIELD`). The plugin's next pack lists them (`scripts/bridge/pilot/ws_bimootb_project_header.sql`, pilot first).
+4. **The status says how far it is** ("iDempiere: 400 of 1,571 lines"); a push that stops half way goes on where it stopped.
+5. `C_Project.Value` holds 40 characters and legacy cuts a longer one in silence (`PO.java:1078`): then the next push finds nothing and makes a second project. The name of a project of its own is cut by us, the building's part, so that it fits.
+| Claim (W-CABLING-PUSH-LEGACY, pilot; the list is made up) | Red control |
+|---|---|
+| 12 cables × 5 steps = 60 lines on legacy, by value: tag, step, quantity, unit; pushed again = 0 more | the tag left out of the key: 5 lines |
+| a changed length or one cable more: only that line is new | |
+| calls: under 2 a line at the first push, under 30 in all at the second | the old way |
+| the project holds the login's user, warehouse and the default term; Generate PO from its menu then makes one order a contractor with vendor and price added | the soft fields refused: made without them, said |
+| a building without steps: the same calls, rows and amounts as before (W-VIEWER-PUSH-LEGACY) | |
+
 **Not taken:** "Issue to Project" from a receipt as the road to Actual Cost: legacy takes the FIRST line of the same order and product, so with one product for many cables it marks the wrong cable.
 **Seen for the receipt:** "Create lines from" shows neither description nor line number, so 300 pulling lines look the same there. The day sheet (A3) writes the receipt; Line No made visible is the fallback (data only).
 **Decided by the session (details), said here:** cabling is its own project beside the building's, because a push replaces what stood there · one rate a step; a second product (medium / low voltage) is data, added when a contractor quotes it so · no supply of the cable itself until the list says who buys it.
