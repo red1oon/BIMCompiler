@@ -12,6 +12,7 @@
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process'), J = JSON.stringify, W = path.resolve(process.argv[2] || ''), HERE = path.resolve(__dirname, '..'), REPO = path.resolve(HERE, '../..');
 if (!process.argv[2] || fs.existsSync(W)) { console.error('usage: witness_pack_header.js <a folder that does not exist yet>'); process.exit(2); }
 const ad = require(path.join(REPO, 'scripts/bridge/ad_client.js')), SRC = path.join(os.homedir(), 'idempiere-bimplugin/server'), SRV = path.join(W, 'server'), BASE = 'http://localhost:8098', DBS = { upgrade: 'cab_pack_upgrade', clean: 'cab_pack_clean' }, FROM = { upgrade: 'idempiere_bimplugin', clean: 'pilot_snap' };
+const made = [], WANT = ['BIMOOTB_Create_C_Project < C_PaymentTerm_ID', 'BIMOOTB_Create_C_Project < M_Warehouse_ID', 'BIMOOTB_Create_C_Project < Note', 'BIMOOTB_Create_C_Project < SalesRep_ID', 'BIMOOTB_Update_C_Project < Note', 'BIMOOTB_Update_C_ProjectLine < Description', 'BIMOOTB_Update_C_ProjectLine < PlannedPrice', 'BIMOOTB_Update_C_ProjectLine < PlannedQty'];
 let judged = 0, fails = 0; const say = s => console.log(s), ck = (id, ok, d) => { judged++; if (!ok) fails++; say(`§W_PACK_HEADER ${ok ? 'PASS' : 'FAIL'} ${id} ${d}`); };
 const sh = (c, a, o) => cp.execFileSync(c, a, Object.assign({ encoding: 'utf8', maxBuffer: 1 << 28 }, o)), pg = (db, sql) => sh('docker', ['exec', '-i', 'postgres', 'psql', '-U', 'postgres', '-d', db, '-qtA', '-v', 'ON_ERROR_STOP=1'], { input: (db === 'postgres' ? '' : 'set search_path=adempiere;\n') + sql }).trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms)), up = () => / [^ ]*:8098 /.test(sh('ss', ['-ltn'])), NEWV = '13.1.2', VERS = ['13.1.0', '13.1.1', NEWV];
@@ -25,11 +26,11 @@ function packRows(v) {
 const SQLS = ['ws_bimootb_project_note.sql', 'ws_bimootb_project_header.sql'].map(f => fs.readFileSync(path.join(REPO, 'scripts/bridge/pilot', f), 'utf8').replace(/^--.*$/gm, '')).join('\n'), SQLUU = [...new Set(SQLS.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g))];
 
 // what stands in a database, by name: the inputs of the three types, their parameters, who may call them
-const state = db => JSON.parse(pg(db, `select json_build_object(
-  'inputs', (select coalesce(json_agg(t.value||' < '||c.columnname||' '||f.ws_webservicefieldinput_uu order by 1),'[]') from ws_webservicefieldinput f join ws_webservicetype t using(ws_webservicetype_id) join ad_column c using(ad_column_id) where t.value in ('BIMOOTB_Create_C_Project','BIMOOTB_Update_C_Project','BIMOOTB_Update_C_ProjectLine')),
-  'paras', (select coalesce(json_agg(t.value||' '||p.parametername||'='||p.parametertype||':'||coalesce(p.constantvalue,'') order by 1),'[]') from ws_webservice_para p join ws_webservicetype t using(ws_webservicetype_id) where t.value in ('BIMOOTB_Update_C_Project','BIMOOTB_Update_C_ProjectLine')),
-  'access', (select coalesce(json_agg(t.value||' > '||r.name order by 1),'[]') from ws_webservicetypeaccess a join ws_webservicetype t using(ws_webservicetype_id) join ad_role r using(ad_role_id) where t.value in ('BIMOOTB_Update_C_Project','BIMOOTB_Update_C_ProjectLine')),
-  'types', (select count(*) from ws_webservicetype where value like 'BIMOOTB_%'), 'noteOut', (select count(*) from ws_webservicefieldoutput where ws_webservicefieldoutput_uu='88539d03-f1fc-4982-b374-e1bf5a384987'))`));
+const state = db => Object.fromEntries(Object.entries(JSON.parse(pg(db, `select json_build_object(
+  'inputs', (select coalesce(json_agg(t.value||' < '||c.columnname||' '||f.ws_webservicefieldinput_uu),'[]') from ws_webservicefieldinput f join ws_webservicetype t using(ws_webservicetype_id) join ad_column c using(ad_column_id) where t.value in ('BIMOOTB_Create_C_Project','BIMOOTB_Update_C_Project','BIMOOTB_Update_C_ProjectLine')),
+  'paras', (select coalesce(json_agg(t.value||' '||p.parametername||'='||p.parametertype||':'||coalesce(p.constantvalue,'')),'[]') from ws_webservice_para p join ws_webservicetype t using(ws_webservicetype_id) where t.value in ('BIMOOTB_Update_C_Project','BIMOOTB_Update_C_ProjectLine')),
+  'access', (select coalesce(json_agg(t.value||' > '||r.name),'[]') from ws_webservicetypeaccess a join ws_webservicetype t using(ws_webservicetype_id) join ad_role r using(ad_role_id) where t.value in ('BIMOOTB_Update_C_Project','BIMOOTB_Update_C_ProjectLine')),
+  'types', (select count(*) from ws_webservicetype where value like 'BIMOOTB_%'), 'noteOut', (select count(*) from ws_webservicefieldoutput where ws_webservicefieldoutput_uu='88539d03-f1fc-4982-b374-e1bf5a384987'))`))).map(([k, v]) => [k, Array.isArray(v) ? v.sort() : v]));
 const pkgs = db => pg(db, "select coalesce(string_agg(pk_version||':'||pk_status, ', ' order by ad_package_imp_id),'none') from ad_package_imp where name='org.idempiere.bimootb'");
 const BI = path.join(SRV, 'configuration/org.eclipse.equinox.simpleconfigurator/bundles.info');
 function install(vers) {   // the tab bundle as build_bundle_poc.sh makes it (META-INF only, no Java), with the packs of these versions
@@ -94,4 +95,3 @@ async function calls(db, tag) {
   say(`§W_PACK_HEADER_CLEAN databases left=${pg('postgres', "select count(*) from pg_database where datname like 'cab_pack_%'")} work folder=${fs.existsSync(W) ? 'there' : 'gone'} :8098=${up() ? 'LISTENING' : 'free'}`);
   say(`§W_PACK_HEADER_VERDICT ${fails ? 'FAIL' : judged < 11 ? 'INCONCLUSIVE' : 'PASS'} judged=${judged} fails=${fails}`); process.exit(fails || judged < 11 ? 1 : 0);
 });
-const made = [], WANT = ['BIMOOTB_Create_C_Project < C_PaymentTerm_ID', 'BIMOOTB_Create_C_Project < M_Warehouse_ID', 'BIMOOTB_Create_C_Project < Note', 'BIMOOTB_Create_C_Project < SalesRep_ID', 'BIMOOTB_Update_C_Project < Note', 'BIMOOTB_Update_C_ProjectLine < Description', 'BIMOOTB_Update_C_ProjectLine < PlannedPrice', 'BIMOOTB_Update_C_ProjectLine < PlannedQty'];
