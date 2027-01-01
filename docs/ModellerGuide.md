@@ -10,8 +10,8 @@ DAGeVu is a **BIM editor in the browser**. You draw walls, place doors, move, cu
 After that it opens where you chose to work; **? Help → Start again: the three choices** brings them back. To use it with no network: [Keep it on this computer](OFFLINE_INSTALL_GUIDE.md).
 
 **On this page:** [The ribbon](#the-ribbon) · [Start](#getting-started-your-first-five-minutes) · [The list of parts](#outliner-find-focus-and-manage-whats-shown) ·
-[Draw](#assemble-draw) · [Palette](#palette-draw-and-place-with-your-own-models-types) · [Change sizes and types](#change-what-you-placed-dimensions-and-types) ·
-[Move, turn, copy, delete](#transform) · [Fill with services](#generate-walkers-fill-the-arc) · [Upgrade](#upgrade-add-rule-based-detail-lod-400) ·
+[Draw](#assemble-draw) · [Measure](#measure-the-distance-between-two-points) · [Palette](#palette-draw-and-place-with-your-own-models-types) · [Change sizes and types](#change-what-you-placed-dimensions-and-types) ·
+[Move, turn, copy, delete](#transform) · [Fill with services](#generate-walkers-fill-the-arc) · [Cabling](#cabling-follow-the-cables-along-their-trays) · [Upgrade](#upgrade-add-rule-based-detail-lod-400) ·
 [History](#history-the-slider-is-the-timeline) · [Save](#save) · [Cost and ERP](#see-what-your-edit-costs) ·
 [Export](#export-db-ifc-reports-bcf-issue-2d-drawings) · [Team](#collaborate-on-the-design-team-mode) ·
 [**Where every tool stands**](#toolbar-icon-index) · [Troubleshooting](#troubleshooting)
@@ -71,13 +71,24 @@ Without the ribbon the same tools stand in **six round buttons** at the right ed
 
 The rest is the same in both:
 
-- **The list of parts** (left): the [Outliner](#outliner-find-focus-and-manage-whats-shown), or the Project Browser with the ribbon on. Its small arrow folds it away.
+- **The list of parts** (left): the [Outliner](#outliner-find-focus-and-manage-whats-shown), or the Project Browser with the ribbon on. Its small arrow folds the whole left side away.
 - **The building** (centre): click a part to select it. **Shift-drag** selects many.
 - **Properties** (right): the name, type, material and property sets of the part you selected.
 - **History** (bottom): drag the slider back to undo, forward to redo. The line below it says what each step did.
 - **? Help** lists every tool and key. **Esc** leaves any tool.
 
 In this guide a tool's place is written like this: *Ribbon: **Architecture ▸ Wall** · round buttons: **Build ▸ Wall***.
+
+### Hide the list or the properties
+*Ribbon: **DAGeVu box ▸ View ▸ Browser**; **Modify ▸ Properties** · round buttons: **View ▸ Browser**, **View ▸ Properties***
+
+Each panel has its own switch, so you can give the building more room.
+
+- **Browser** hides the list at the left; the same button brings it back. With the ribbon on, the DAGeVu box below the list stays.
+- **Properties** hides the panel at the right, and it stays away when you select the next part. Press again and it shows what is selected now.
+- The button is lit while its panel is shown. Your computer remembers both choices.
+
+The **×** on the Properties panel closes it only until you select something else.
 
 ## The big idea — open a building and edit it
 
@@ -287,7 +298,21 @@ Click two or more points, set the size, click **Sweep-Run**.
 ### Cut — open a wall
 *Ribbon: **Architecture ▸ Opening ▸ Wall** · round buttons: **Change ▸ Cut***
 
-Select a wall, click **Cut**: a window-sized hole is cut in its middle. (Selecting the wall opens the Modify tab; go back to **Architecture** for this command.) For a hole with a door or window in it, use the [Palette](#palette-draw-and-place-with-your-own-models-types).
+Cut an opening of the size you want, where you want it.
+
+1. Select a wall, then click the tool. (Selecting the wall opens the Modify tab; go back to **Architecture** for this command.)
+2. Four boxes open at the bottom left: **Width**, **Height**, **From the end** and **Above its foot**. Type the sizes in metres. The outline on the wall moves as you type, and it is red when it does not fit.
+3. Press **Enter** to cut. **Esc** leaves the wall as it was.
+
+- **From the end** is measured from the end of the wall where the orange line starts.
+- **Above its foot** is the height of the lower edge. Type `0` for a passage.
+- The boxes start with a place that is free: the middle of the wall, or the nearest place beside its doors and windows.
+
+Straight, angled and curved walls that you drew can all be cut. One **Ctrl + Z** closes the hole again.
+
+**Refused, with the reason:** past the end of the wall · higher than the wall · over another opening, a door or a window · a wall of an opened building that stands at an angle.
+
+For a hole with a door or window in it, use the [Palette](#palette-draw-and-place-with-your-own-models-types). A part that is not a wall gets a hole in its middle, with no boxes.
 
 ### Fillet — round a solid's edge
 *Ribbon: **DAGeVu box ▸ Change ▸ Fillet** · round buttons: **Change ▸ Fillet***
@@ -308,6 +333,18 @@ A table of the doors, windows and drawn walls with their types and sizes. Type a
 
 ![The schedule beside the model; the first wall's height edited to 3.4 in its cell](img/modeller/schedule.png)
 
+### Measure — the distance between two points
+*Ribbon: **Modify ▸ Measure ▸ Measure Between Two References** · round buttons: **View ▸ Measure***
+
+1. Click **Measure**.
+2. Click the first point, then the second. Near a corner or an edge the click lands exactly on it, and a pink mark shows where. On the ground it also takes the grid.
+3. Read the length on the line. Its **X**, **Y** and **Z** parts are drawn in red, green and blue, and all four numbers stand at the bottom left, in metres to the millimetre.
+
+You can drag to turn the view between the two clicks, so the second point may be on the other side of the building.
+The measure stays until you take the next one or press **Esc**. A second **Esc** puts the tool away. Nothing in the model changes, and the measure is not saved.
+
+**Limits:** it takes two points only; it does not follow a curve, and it leaves no dimension in the drawing.
+
 ## Change what you placed — dimensions and types
 
 Every change below is one step and **one Ctrl + Z**, however many parts it moves. Doors and windows stay in their holes.
@@ -319,6 +356,18 @@ Every change below is one step and **one Ctrl + Z**, however many parts it moves
 The field beside them takes the rest: `z=0.1` (its base), `j=left`, `j=centre` or `j=right` (which side of its line a drawn wall stands on).
 
 Refused, with the reason: a wall lower than its door, a wall too thin for its door, moving the base of a wall that holds openings (use **Move**).
+
+### Load-bearing — say which parts carry load
+*The tick **Load-bearing**, beside the sizes at the bottom left*
+
+Mark the walls, floors and columns that carry load. The mark goes into the IFC, so the structural engineer finds it there.
+
+- **While you draw:** set the tick while the Wall, Slab or Column tool runs, and what you draw next is marked. On the ribbon, **Wall: Structural**, **Floor: Structural** and **Structural Column** start with the tick on.
+- **Afterwards:** select one or more walls, floors or columns and set or clear the tick. It changes all of them, and one **Ctrl + Z** takes it back.
+
+**Properties** says where the answer comes from: *Yes, marked here*, *Yes, as its file says*, or *not stated*. A part nobody marked stays *not stated*; it never becomes a "no" by itself. Your tick wins over what the opened file says.
+
+The tick does not show when something else, such as a door, is selected too. It is a mark only: nothing is calculated from it.
 
 ### Wall types — edit the type once, every wall follows
 *Ribbon: **Modify ▸ Type Properties** · both: the field marked `type:`*
@@ -338,6 +387,20 @@ Type a new **Width** or **Height** in the boxes. The part changes the way a real
 **Keep the size as a type:** type `new=Wide door` in the type field. After that, `w=1.3` in the type field changes every door of the type.
 
 Refused, with the reason: smaller than the frame · a part whose middle is curved or sloped · a hole past the wall's end, above its top, or into the next door.
+
+### Turn a door over — swap its hinges or its side
+*The buttons **Swap hinges** and **Swap side**, beside the sizes of a selected door*
+
+For a door that opens the wrong way. It works on a door you placed and on a door of an opened building.
+
+1. Select the door.
+2. Click **Swap hinges** to hang it on its other side, or **Swap side** to let it open to the other side of the wall.
+
+The door stays in its hole. Click the same button again, or press **Ctrl + Z**, to turn it back.
+
+**Refused, with the reason:** a plain door that looks the same turned over, when its file does not say which way it opens. There is nothing to turn. Most doors of the library are like this for **Swap hinges**. Where the file does say it, the door is turned, and only the 2D plan and the IFC show it.
+
+**Limit:** **Copy into wall** and the Palette take the door as it was before you turned it.
 
 ### Railings that grow — more balusters, not wider gaps
 
@@ -475,6 +538,36 @@ It adds the missing services one after the other. Structure and roof plates keep
 ### Find a walked type, and see one device up close
 
 After a walk, the list has **Walked Fixtures**, one row for each type. Click a row to see all of them, or click one device to see it close.
+
+### Cabling — follow the cables along their trays
+
+A data centre is full of cables in trays, and its model often does not say which pieces of tray join. The cabling walker finds the joints, follows each cable of your list from panel to panel, and gives its length beside the engineer's. It asks; you answer.
+
+**What the file must hold:** the trays with their ends, the panels, and the cable list. Such a file is a `.db` prepared for this outside the Modeller. An `.ifc` you open yourself does not bring all of it yet, and then the row below is not there.
+
+1. **Open** the building. In the list, under **In the model — walk it**, click **Cabling**. A panel opens at the right.
+2. **The joints.** *Shall I walk the joints?* Click **Yes, walk**. Each joint it finds lights up, in a colour for how the two pieces meet, and you see the network of trays grow. **Show the end** skips the play.
+3. **One cable on trial.** The panel offers one cable and names its two ends. Click **Yes** to follow it, or **Another**. Its way lights up, and two lengths stand side by side: **along the trays** and **the engineer**.
+4. *Is this right?* Click **Yes**. Or click **No**, change a setting, and click **Walk it again**.
+5. **All the others.** *Walk all the others with the same settings?* Click **Yes, all …**. Orange ways use only joints the model states. Yellow ways use a joint that the walker found or you confirmed.
+6. **Its questions.** It may ask one or both of these:
+    - *The engineer's lengths are usually … longer than the way along the trays. Shall I add … at each panel?* This is the cable left over at each end.
+    - *… cables go a long way round. A tray stops here, … from the next. Do the cables cross here?* It shows you the place. On **Yes** all cables are walked again with that crossing. On **No** it does not ask about that place again.
+7. **Keep it.** *Keep these routes in the model?* Click **Yes, keep**. All routes together are one step, and one **Ctrl + Z** takes them back. Before this click nothing in the model has changed.
+8. **Save for the Viewer.** This downloads a copy of the building, with `_cabled` at the end of its name. Open it in the Viewer and choose **Cable** in the Find panel. The file you opened stays as it was.
+
+**The settings** stand at the foot of the panel:
+
+| Setting | Starts at | You can type |
+|---|---|---|
+| **Gap a joint may close** | 1 m | 0 to 3 m |
+| **From a panel to its tray, at most** | 3 m | 0.5 to 10 m |
+| **Cable left at each panel** | 0 m | 0 to 50 m |
+| **Slack for cutting** | 5 % | 0 to 50 %. It is shown apart, never added to the length |
+
+**A cable it cannot follow** is counted under **Not followed**, with the reason: a panel at one of its ends is not in the model, no tray is near that panel, or the trays between the two are not joined. It never guesses a length.
+
+**Limits:** it follows the trays that are there and lays no new ones · it does not check how full a tray is · once the routes are kept the settings are locked; click **Walk again** to start over.
 
 ### Rules — read and edit what the walker uses
 *Ribbon: **DAGeVu box ▸ Fill ▸ Rules** · round buttons: **Fill ▸ Rules***
@@ -697,7 +790,10 @@ On the Duplex every wall, door, window, floor and stair that was drawn comes bac
 
 **Export ▸ IFC** writes every part of the building you opened, and everything you drew, placed or cut. Each part keeps its class; holes travel with their walls; levels, rooms and types go along. A part you did not change keeps its source shape. A part whose shape cannot be found is left out and counted, never replaced by a box.
 
-**Not in the file yet**, for the parts of the building you opened: their property sets, the names of their materials, and the rooms their file declared. [Details and counts](ModellerMeasured.md#ifc).
+- **Doors:** where the opened file says which way a door opens, the IFC says it too, also after you [turned the door over](#turn-a-door-over-swap-its-hinges-or-its-side). The 2D drawings show the same swing. A door of the library, or of a file that does not say it, leaves without it, and its plan shows a default swing.
+- **Load-bearing:** your [mark](#load-bearing-say-which-parts-carry-load) goes along, and so does what the opened file says about it.
+
+**Not in the file yet**, for the parts of the building you opened: their other property sets, the names of their materials, and the rooms their file declared. [Details and counts](ModellerMeasured.md#ifc).
 
 ### BCF — share an issue
 
@@ -766,6 +862,8 @@ Where every tool stands. **DAGeVu box** is our own box at the bottom left when t
 | **Undo · Redo** | small row, top left | | One step back, one forward | `Ctrl+Z` `Ctrl+Y` |
 | **Iso** | small row, top left; Project Browser ▸ Views | View | From the corner, or from the top | |
 | **Section** | small row, top left; Project Browser ▸ Views | View | [Cut the view](#section-cut-the-view) | |
+| **Measure** | Modify ▸ Measure | View | [The distance between two points](#measure-the-distance-between-two-points) | |
+| **Browser · Properties** | DAGeVu box ▸ View; Modify ▸ Properties | View | [Hide or show a panel](#hide-the-list-or-the-properties) | |
 | **Wall** | Architecture ▸ Wall | Build | [Draw walls](#wall-draw-walls-by-line-polyline-rectangle-or-arc) | |
 | **Door · Window · furniture** | Architecture ▸ Door, Window, Component | Build ▸ Palette | [Pick one, click where it goes](#palette-draw-and-place-with-your-own-models-types) | `R` turns |
 | **Column** | Architecture ▸ Column | Build | [Stand a column](#column-and-beam-by-section) | `R` turns |
@@ -775,10 +873,12 @@ Where every tool stands. **DAGeVu box** is our own box at the bottom left when t
 | **Stair** | Architecture ▸ Stair | Build | [One straight flight](#stair-a-straight-flight-between-two-levels) | |
 | **Level** | Architecture ▸ Level | in the drawing tools | [Add, raise, rename](#levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls) | |
 | **Grid** | Architecture ▸ Grid | View | Show the grid lines | |
-| **Cut** | Architecture ▸ Opening ▸ Wall | Change | [A hole in the selected wall](#cut-open-a-wall) | |
+| **Cut** | Architecture ▸ Opening ▸ Wall | Change | [An opening of a typed size in the selected wall](#cut-open-a-wall) | |
 | **Sketch** | Architecture ▸ Component ▸ Model In-Place | Build | [A free shape](#sketch-extrude-a-free-form-solid-placeholder); then *Extrude*, *Axis* | |
 | **Move · Rotate · Scale** | Modify | Change ▸ Move | [Move](#move), [turn](#rotate), [stretch](#scale) | `M` `T` `S` |
 | **Sizes** | in boxes, on selection | in boxes, on selection | [Type a size](#change-a-dimension-after-placing) | |
+| **Load-bearing** | a tick beside the sizes | a tick beside the sizes | [Mark what carries load](#load-bearing-say-which-parts-carry-load) | |
+| **Swap hinges · Swap side** | beside the sizes of a door | beside the sizes of a door | [Turn a door over](#turn-a-door-over-swap-its-hinges-or-its-side) | |
 | **Copy · Paste** | Modify | | [Copy, click where it goes](#copy-paste) | `Ctrl+C` `Ctrl+V` |
 | **Offset · Mirror · Trim · Split** | Modify | | [Drawn walls](#levels-and-corners-draw-on-a-level-raise-a-level-join-two-walls) | `o=` `Shift+M` `J` `Shift+S` |
 | **Delete** | Modify | Change | [Delete](#delete) | `Del` |
@@ -793,6 +893,7 @@ Where every tool stands. **DAGeVu box** is our own box at the bottom left when t
 | **2D** | DAGeVu box ▸ View | View | The 2D Drawings panel, once drawings are open | `D` |
 | **Route** | DAGeVu box ▸ Fill | Fill | [A run along a line](#route-sweep-run-lay-a-run-duct); then *Sweep Run* | |
 | **Upgrade** | DAGeVu box ▸ Fill | Fill | [Rebar, welds, layers, joints](#upgrade-add-rule-based-detail-lod-400) | |
+| **Cabling** | in the list of parts | in the list of parts | [Follow the cables along their trays](#cabling-follow-the-cables-along-their-trays) | |
 | **Rules** | DAGeVu box ▸ Fill | Fill | [The walkers' rules](#rules-read-and-edit-what-the-walker-uses) | |
 | **Export · Language · Guide · Sound** | DAGeVu box ▸ File | File | [Export](#export-db-ifc-reports-bcf-issue-2d-drawings) · 13 languages · a short guide · sounds | |
 | **History · Connect · Team** | DAGeVu box ▸ Share | Share | The shared timeline · the same selection in the Viewer · [work together](#collaborate-on-the-design-team-mode) | |
@@ -812,7 +913,8 @@ Where every tool stands. **DAGeVu box** is our own box at the bottom left when t
 | **I cannot find a tool with the ribbon on** | Look in the **DAGeVu box**, bottom left, or in the [table above](#toolbar-icon-index) |
 | **I cannot find Extrude, Sweep Run, Apply or the shape button** | They show only while their tool runs: in its group, or first in the DAGeVu box |
 | **A size box says no** | The line at the bottom gives the reason, for example a wall lower than its door. Nothing was changed |
-| **Cut is refused** | That part can be cut only approximately, so it is left as it is |
+| **Cut is refused** | The opening does not fit there, or that part can be cut only approximately. The line at the bottom says which, and nothing was changed |
+| **The list or the properties are gone** | Their [switch](#hide-the-list-or-the-properties) is off. Press **Browser** or **Properties** |
 | **Fillet finds no edge** | It works on a solid you sketched, not on a wall of an opened file |
 | **A wall I drew stands far below the building** | Choose the building's level in the **Level** box first. **Ctrl + Z** removes the wall |
 | **A Palette row is grey** | The reason is on the row. Take another type of the same kind |
