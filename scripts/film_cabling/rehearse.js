@@ -1,23 +1,24 @@
-// ⚠ DO NOT REMOVE — the Cabling Film, REHEARSAL WITHOUT PICTURES of scenes 1 to 4 on the LIVE site (spec: prompts/datacentre_cabling.md, FILM part; prompts/FILM_NARRATION.md point 15).
+// ⚠ DO NOT REMOVE — the Cabling Film, REHEARSAL WITHOUT PICTURES of scenes 1 to 6 on the LIVE site (spec: prompts/datacentre_cabling.md, FILM part; prompts/FILM_NARRATION.md point 15).
 // ISSUE it exposes: a step of the film's story that does not run on the public site, refuses, says something else than the story, is slow, or would lose a first-time viewer.
 // One browser profile through all scenes. Real clicks and keys, headless, software GL with the draw calls switched off (no pictures; no graphics card). Nothing of the app is changed.
 // window.showOpenFilePicker is removed (as the Gap Map take does): a headless browser cancels the native dialog at once, so the page's own <input type=file> is driven instead.
 // PRIVACY: the model is a private client's. Use only the neutral copy, named DataCentre.db. Every output goes under $FILM_DIR (outside any repository). Read the log after every run.
-// usage: NODE_PATH=$HOME/bim-ootb/tests/node_modules ~/.cache/jasad_2027c/one.sh timeout 1800 node scripts/film_cabling/rehearse.js [1] [2] [3] [4]      (no number = all four, on a new profile)
+// usage: NODE_PATH=$HOME/bim-ootb/tests/node_modules ~/.cache/jasad_2027c/one.sh timeout 3600 node scripts/film_cabling/rehearse.js [1] .. [6]      (no number = all six, on a new profile)
+// Scene 5 types a contractor and a price of 1.00 that are REHEARSAL VALUES, never the film's: the owner gives the real rates, or the film says "rate not set".
 //   FILM_DIR (default ~/.cache/jasad_2027c/film_cabling) holds DataCentre.db, profile/, saved/, logs/. Scenes run alone go on in the kept profile.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
 const { chromium } = require('playwright');
 const SITE = 'https://red1oon.github.io/bim-ootb/';
 const DIR = process.env.FILM_DIR || path.join(os.homedir(), '.cache/jasad_2027c/film_cabling'), FILE = path.join(DIR, 'DataCentre.db'), SAVED = path.join(DIR, 'saved', 'DataCentre_cabled.db');
-const scenes = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [1, 2, 3, 4], fresh = !process.argv.slice(2).length || process.env.FRESH === '1';
+const scenes = process.argv.slice(2).length ? process.argv.slice(2).map(Number) : [1, 2, 3, 4, 5, 6], fresh = !process.argv.slice(2).length || process.env.FRESH === '1';
 const PROFILE = path.join(DIR, 'profile'), STAMP = new Date().toTimeString().slice(0, 8).replace(/:/g, ''), LOG = path.join(DIR, 'logs', 'rehearse_' + scenes.join('') + '_' + STAMP + '.log');
 fs.mkdirSync(path.dirname(LOG), { recursive: true }); fs.mkdirSync(path.dirname(SAVED), { recursive: true });
 if (fresh) fs.rmSync(PROFILE, { recursive: true, force: true });
 const T0 = Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const note = (m) => { const l = ((Date.now() - T0) / 1000).toFixed(1).padStart(7) + ' ' + m; fs.appendFileSync(LOG, l + '\n'); console.log(l.slice(0, 700)); };
 const SLOG = [], OUT = { posts: 0, hosts: {}, errors: [] };
-let ctx, page, scene = 0, steps = 0, stopped = 0;
+let ctx, page, erp = null, scene = 0, steps = 0, stopped = 0;
 
 // no pictures: the draw calls of WebGL do nothing, in every page of the profile. Scene, camera, clicks and texts work as ever.
 const NO_DRAW = () => { delete window.showOpenFilePicker; [window.WebGLRenderingContext, window.WebGL2RenderingContext].forEach((C) => { if (!C) return; ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements'].forEach((k) => { if (C.prototype[k]) C.prototype[k] = function () {}; });
@@ -152,7 +153,6 @@ async function scene4() {
     await press(page, '#find-erp-btn'); await sleep(1000); note('§REHEARSE_WHILE status="' + await textOf(page, '#status') + '"');
     await until(async () => { const again = page.locator('#find-erp-again-push'); if (await again.isVisible().catch(() => false)) { note('§REHEARSE_ASKED "Push again?"'); await press(page, '#find-erp-again-push'); } return SLOG.slice(from).some((t) => /§PROJ_PUSH_(LINK|DEFER|ERR|DBERR|REFUSED) /.test(t)); }, 900000, 'the end of the push'); await sleep(3000); await look(page, 'after ERP');
     return { status: await textOf(page, '#status'), link: await textOf(page, '#find-erp-open'), href: await page.evaluate(() => (document.getElementById('find-erp-open') || { getAttribute: () => '' }).getAttribute('href')), bar: await textOf(page, '#find-selected'), log: SLOG.slice(from).filter((x) => /§(PROJ_|WORK_STEPS|ERP)/.test(x)).map((x) => x.slice(0, 400)) }; });
-  let erp = null;
   await step('the link to the Project Order', async () => { const pop = ctx.waitForEvent('page', { timeout: 30000 }); await press(page, '#find-erp-open'); erp = await pop; erp.setDefaultTimeout(60000); await erp.waitForLoadState('load', { timeout: 300000 });
     await until(() => erp.evaluate(() => { const l = document.getElementById('idmp-login'); return (l && getComputedStyle(l).display !== 'none' && document.querySelector('.idmp-login-user')) || document.querySelector('.idmp-dtab'); }), 600000, 'the ERP page ready'); await sleep(2000); await look(erp, 'the ERP page as it opens');
     return { url: erp.url().replace(SITE, ''), login: await textOf(erp, '#idmp-login') }; });
@@ -170,12 +170,124 @@ async function scene4() {
     const rows = g ? Array.from(g.querySelectorAll('tbody tr')) : [], bar = document.querySelector('#idmp-detail .dp-toolbar');
     return { tabs: Array.from(document.querySelectorAll('.idmp-dtab')).map((t) => t.innerText.trim() + (t.classList.contains('dis') ? ' (dim)' : '') + (t.classList.contains('sel') ? ' *' : '')), columns: g ? Array.from(g.querySelectorAll('thead th')).map((x) => x.innerText.trim()).filter(Boolean) : [], rows_drawn: rows.length, first: rows.slice(0, 6).map((r) => r.innerText.replace(/\s+/g, ' ').trim().slice(0, 160)), pane_bar: bar ? bar.innerText.replace(/\s+/g, ' ').trim() : '', title: (document.body.innerText.match(/[A-Za-z][A-Za-z ()]*\s*\[ ?[\d,]+\/[\d,]+ ?\]/) || [''])[0] }; });
   const tab = async (re) => { const i = await erp.evaluate((q) => { const t = Array.from(document.querySelectorAll('.idmp-dtab')).find((x) => new RegExp(q).test(x.innerText.trim())); return t ? t.dataset.tabIdx : null; }, re); if (i === null) throw new Error('no tab ' + re); return '.idmp-dtab[data-tab-idx="' + i + '"]'; };
-  await step('the project record, its fields', async () => { if (!erp) throw new Error('no ERP page'); return erp.evaluate(() => Array.from(document.querySelectorAll('input,select,textarea')).filter((e) => e.offsetParent !== null).map((e) => (e.tagName === 'SELECT' ? (e.selectedOptions[0] || {}).text : e.value) || '').map((v) => v.trim()).filter(Boolean).slice(0, 30)); });
+  await step('the project record, its fields', async () => { if (!erp) throw new Error('no ERP page'); return erp.evaluate(() => Array.from(document.querySelectorAll('input,select,textarea')).filter((e) => e.offsetParent !== null).map((e) => (e.tagName === 'SELECT' ? (e.selectedOptions[0] || {}).text : e.value) || '').map((v) => v.trim()).filter(Boolean).slice(0, 30).map((v) => (/^cable_\d+(,cable_\d+)+$/.test(v) ? 'NOTE FIELD: ' + v.split(',').length + ' element ids' : v))); });
+  await step('is the Note (the element ids) in sight', async () => erp.evaluate(() => { const e = Array.from(document.querySelectorAll('input,textarea')).find((x) => /^cable_\d+,/.test(x.value)); if (!e) return { note_field: false }; const r = e.getBoundingClientRect(); return { note_field: true, in_sight: r.height > 0 && r.top < innerHeight && r.bottom > 0, top: Math.round(r.top), height: Math.round(r.height), window: innerHeight, shows: e.value.slice(0, 40) }; }));
   await step('ERP tab "Phase"', async () => { const from = SLOG.length; await press(erp, await tab('^Phase$')); await slog(/§DETAILPANE window=.*selected=Phase/, from, 60000); await sleep(3000); await look(erp, 'the Phase tab'); return { pane: await pane(), log: SLOG.slice(from).filter((x) => /§DETAILPANE/.test(x)).map((x) => x.slice(0, 300)) }; });
   await step('ERP tab "Phase" again (opens the phase)', async () => { const from = SLOG.length; await press(erp, await tab('^Phase$')); await sleep(6000); await look(erp, 'the phase opened'); return { pane: await pane(), log: SLOG.slice(from).filter((x) => /§DETAILPANE|§PANE|§IDEMPIERE-(TAB|DRILL)/.test(x)).map((x) => x.slice(0, 300)) }; });
   // the Project window the link opens has no "Project Line" and no "Phase Line" tab here (Line Level = Task): the lines lie under a phase's task
   await step('ERP tab "Task" again (opens the task)', async () => { const from = SLOG.length; await press(erp, await tab('^Task$')); await sleep(6000); await look(erp, 'the task opened'); return { pane: await pane(), log: SLOG.slice(from).filter((x) => /§DETAILPANE/.test(x)).map((x) => x.slice(0, 300)) }; });
   await step('ERP tab "Task Line"', async () => { const from = SLOG.length, sel = await tab('^Task Line$'); if (!/ sel/.test(await erp.locator(sel).getAttribute('class'))) await press(erp, sel); else note('§REHEARSE_NOTE "Task Line" already shows under the opened task'); await sleep(5000); await look(erp, 'the task lines'); return { pane: await pane(), log: SLOG.slice(from).filter((x) => /§DETAILPANE/.test(x)).map((x) => x.slice(0, 300)) }; });
+}
+
+// ── scene 5 and 6: the ERP page again, then the Dashboard ──
+const VENDOR = 'Tree Farm Inc.', RPRICE = '1.00';   // REHEARSAL VALUES, not the film's
+const PRODUCTS = ['CABLE:Cutting', 'CABLE:Pulling', 'CABLE:Termination', 'CABLE:Testing (internal)', 'CABLE:Testing (IOW)'];
+const DAY = (() => { const d = new Date(Date.now() + 86400000), p = (n) => String(n).padStart(2, '0'); return { iso: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()), us: p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + d.getFullYear() }; })();
+const words = (p) => p.evaluate(() => (document.body.innerText.match(/Record saved|Fill mandatory[^\n]*|ProductNotOnPriceList[^\n]*|Failed[^\n]*|Error:[^\n]*|Read-only[^\n]*/g) || []).filter((v, i, a) => a.indexOf(v) === i).join(' | '));
+const main = (p, n) => p.evaluate((k) => ((document.getElementById('idmp-main') || document.body).innerText || '').replace(/\s+/g, ' ').slice(0, k), n || 500);
+const inSight = (p, sel) => p.locator(sel).first().isVisible().catch(() => false);
+const paneBar = () => erp.evaluate(() => ((document.querySelector('#idmp-detail .dp-toolbar') || {}).innerText || '').replace(/\s+/g, ' ').trim());
+async function erpSignIn(user) {
+  await until(() => erp.evaluate(() => { const l = document.getElementById('idmp-login'); return (l && getComputedStyle(l).display !== 'none' && document.querySelector('.idmp-login-user')) || document.querySelector('#idmp-tree .idmp-row'); }), 600000, 'the ERP page ready'); await sleep(1500);
+  if (await erp.evaluate(() => { const l = document.getElementById('idmp-login'); return !!l && getComputedStyle(l).display !== 'none'; })) { await press(erp, '#idmp-login-users .idmp-login-user:has(.nm:text-is("' + user + '"))'); await sleep(1200); await press(erp, '#idmp-login-ok'); }
+  await erp.waitForSelector('#idmp-tree .idmp-row', { state: 'attached', timeout: 600000 }); await sleep(8000);
+}
+async function needErp() {
+  if (erp && !erp.isClosed()) return;
+  erp = await ctx.newPage(); erp.setDefaultTimeout(60000); await erp.goto(SITE + 'erp/idempiere.html?client=garden', { waitUntil: 'load', timeout: 300000 }); await erpSignIn('SuperUser');
+}
+/** a window or a process out of the menu, by the search box at the top */
+async function menu(id, name) {
+  await press(erp, '#idmp-search'); await erp.keyboard.press('Control+A'); await erp.keyboard.type(name); await sleep(1200); await press(erp, '#idmp-gpop .gs-row[data-menu-id="' + id + '"] .nm'); await sleep(5000);
+}
+/** a field of the form: typed or chosen; the label a person reads is noted with it */
+async function put(col, value, how) {
+  const loc = erp.locator('[data-col="' + col + '"]:not(span)').first(); await loc.waitFor({ state: 'visible', timeout: 30000 });
+  const label = await loc.evaluate((e) => { const f = e.closest('.idmp-fld, .fld, tr'), l = f && f.querySelector('label'); return l ? l.innerText.replace(/\s+/g, ' ').trim() : e.getAttribute('data-col'); });
+  if (how === 'choose') await loc.selectOption({ label: value }); else await loc.fill(value);
+  note('§REHEARSE_TYPED field="' + label + '" value="' + value + '"'); await sleep(400);
+}
+async function detailTab(re) { const t = erp.locator('.idmp-dtab', { hasText: re }).first(); await t.waitFor({ state: 'visible', timeout: 30000 }); if (!/ sel/.test(await t.getAttribute('class'))) { await press(erp, '.idmp-dtab[data-tab-idx="' + (await t.getAttribute('data-tab-idx')) + '"]'); await sleep(2500); } }
+async function findProduct(value) {
+  const box = 'input[data-find-s="Value"]:visible';
+  if (!(await inSight(erp, box))) { if (!(await inSight(erp, 'input[data-col="value"]'))) { await press(erp, '#idmp-toolbar [data-tb="parentrecord"]'); await sleep(2500); } await press(erp, '#idmp-toolbar [data-tb="find"]'); await sleep(1500); }
+  await erp.locator(box).first().fill(value); note('§REHEARSE_TYPED field="Search Key" value="' + value + '"'); await press(erp, '#idmp-find-ov >> role=button[name="OK"]'); await sleep(3500);
+  const got = await erp.evaluate(() => (document.querySelector('input[data-col="value"]') || {}).value); if (got !== value) throw new Error('looked up ' + value + ', stands on ' + got);
+}
+async function priceRow(value, tabRe, fill) {
+  await findProduct(value); await detailTab(tabRe); const before = await paneBar(); await press(erp, '#idmp-detail [data-dp="new"]'); await sleep(2500); await fill(); await erp.keyboard.press('Tab'); await press(erp, '#idmp-toolbar [data-tb="save"]'); await sleep(3500);
+  return { tab_before: before, says: await words(erp) };
+}
+async function generate() {
+  await menu(402, 'Generate PO from Project'); await sleep(1500); const sel = erp.locator('select[data-proc-param="C_Project_ID"]'); await sel.waitFor({ state: 'visible', timeout: 30000 });
+  const name = await sel.evaluate((e) => { const o = Array.from(e.options).find((x) => x.text.includes('Cabling')); return o ? o.value : ''; }); await sel.selectOption(name); await sleep(1500);
+  const asks = await main(erp, 400), from = SLOG.length, t = Date.now(); await press(erp, '[data-proc-run]'); await sleep(3000); note('§REHEARSE_WHILE page="' + (await main(erp, 200)) + '"');
+  const end = await slog(/§PROC-COMMIT proc=225|§PROC-EXCEPTION org\.compiere\.process\.ProjectGenPO/, from, 1800000), secs = ((Date.now() - t) / 1000).toFixed(1); await sleep(6000); await look(erp, 'after Generate PO');
+  return { asks, seconds_to_the_end: secs, says: (await main(erp, 500)), log: [end.slice(0, 200)].concat(SLOG.slice(from).filter((x) => /§PROC_LOGS|§MODEL-SEVERE|§MODEL-PO/.test(x)).slice(0, 5).map((x) => x.slice(0, 200))), orders: await erp.evaluate(() => { let o = null; window.__crud.withTipQuery((q) => { o = q("SELECT o.documentno AS no, o.docstatus AS st, o.grandtotal AS total, (SELECT COUNT(*) FROM c_orderline l WHERE l.c_order_id=o.c_order_id) AS lines FROM c_order o JOIN c_project p ON p.c_project_id=o.c_project_id WHERE p.value LIKE '%Cabling%'"); }); return o; }) };
+}
+async function daySheet() {
+  await menu(990101, 'Work Order Day Sheet'); await erp.waitForSelector('[data-proc-param="C_BPartner_ID"]', { timeout: 30000 });
+  const asks = await main(erp, 300), today = await erp.locator('[data-proc-param="DateStartPlan"]').inputValue();
+  await erp.selectOption('[data-proc-param="C_BPartner_ID"]', { label: VENDOR }); await erp.fill('[data-proc-param="DateStartPlan"]', DAY.iso); note('§REHEARSE_TYPED field="Contractor" value="' + VENDOR + '" field="Day" value="' + DAY.iso + '"'); await press(erp, '[data-proc-run]');
+  await erp.waitForFunction(() => document.getElementById('reportPanel') && document.getElementById('reportPanel').classList.contains('open'), null, { timeout: 120000 }); await sleep(2000);
+  const got = await erp.evaluate(() => { const P = document.getElementById('reportPanel'); return { said: Array.from(P.querySelectorAll('.rpparams [data-para]')).map((x) => x.textContent), heads: Array.from(P.querySelectorAll('th')).map((x) => x.textContent), rows: Array.from(P.querySelectorAll('tbody tr')).map((t) => Array.from(t.children).map((x) => x.textContent)) }; });
+  await look(erp, 'the day sheet'); await erp.evaluate(() => window.__report.close()); await sleep(800); return Object.assign({ asks, day_offered: today }, got);
+}
+
+async function scene5() {
+  scene = 5;
+  await step('ERP: the page', async () => { await needErp(); await erp.bringToFront(); return (await main(erp, 200)); });
+  await step('menu › Product', async () => { await menu(126, 'Product'); return (await main(erp, 250)); });
+  note('§REHEARSE_NOTE REHEARSAL VALUES, NOT THE FILM\'S: vendor ' + VENDOR + ' (shipped GardenWorld data), price ' + RPRICE);
+  for (const v of PRODUCTS) await step('product ' + v + ': Purchasing row (rehearsal vendor and price)', async () => priceRow(v, /^Purchasing$/, async () => { await put('c_bpartner_id', VENDOR, 'choose'); await put('pricepo', RPRICE); }));
+  await step('Generate PO from Project (with the Purchasing rows only)', generate);
+  await step('menu › Product again', async () => { await menu(126, 'Product'); return (await main(erp, 200)); });
+  for (const v of PRODUCTS) await step('product ' + v + ': Price row on "Purchase 2003" (rehearsal price)', async () => priceRow(v, /^Price$/, async () => { await put('m_pricelist_version_id', 'Purchase 2003', 'choose'); for (const c of ['pricelist', 'pricestd', 'pricelimit']) await put(c, RPRICE); }));
+  await step('Generate PO from Project (again)', generate);
+  await step('menu › Purchase Order', async () => { await menu(205, 'Purchase Order'); await sleep(5000); await look(erp, 'the Purchase Order window'); return { document: await erp.evaluate(() => (document.querySelector('[data-col="documentno"]:not(span)') || {}).value || (document.body.innerText.match(/8000\d\d/) || [''])[0]), lines_tab: await paneBar(), page: await main(erp, 300) }; });
+  await step('Purchase Order: tab "PO Line" (opens the lines)', async () => { const t = erp.locator('.idmp-dtab', { hasText: /^PO Line$/ }).first(); await press(erp, '.idmp-dtab[data-tab-idx="' + (await t.getAttribute('data-tab-idx')) + '"]'); await sleep(8000); await look(erp, 'a PO line'); return (await main(erp, 500)); });
+  await step('a PO line › More › Requests › Create New Request', async () => { await press(erp, '#idmp-toolbar [data-tb="showmore"]'); await sleep(900); await press(erp, '#idmp-tb-more [data-tb-more="requests"]'); await sleep(1200); const pop = await textOf(erp, '#idmp-req-pop'); await press(erp, '#idmp-req-pop [data-req="new"]'); await erp.waitForSelector('textarea[data-col="summary"]', { timeout: 30000 }); await sleep(3000); await look(erp, 'the new Request'); return { popup: pop }; });
+  await step('Request: type, summary, Start Plan, User/Contact, save', async () => { await put('r_requesttype_id', 'Site Task', 'choose'); await put('summary', 'Cut cable 1'); await put('datestartplan', DAY.us); await put('ad_user_id', 'Joe Sales', 'choose'); await erp.keyboard.press('Tab'); await press(erp, '#idmp-toolbar [data-tb="save"]'); await sleep(4000); return { says: await words(erp) }; });
+  await step('Request: Sales Representative, save again', async () => { await put('salesrep_id', 'GardenAdmin', 'choose'); await press(erp, '#idmp-toolbar [data-tb="save"]'); await sleep(4000); return { says: await words(erp) }; });
+  await step('menu › Work Order Day Sheet', daySheet);
+}
+
+const tiles = (d) => d.evaluate(() => ({ whose: (document.getElementById('whose') || {}).textContent || '', source: (window.__capex || {}).source, tiles: Array.from(document.querySelectorAll('#view .card')).map((c) => c.innerText.replace(/\s+/g, ' ').trim().slice(0, 130)), values: Array.from(document.querySelectorAll('#view [data-flat^="work_"]')).map((e) => e.getAttribute('data-flat') + '=' + e.getAttribute('data-value')) }));
+async function dashboard(label) {
+  let d = null;
+  await step('Dashboard (' + label + '): the plain address capex/', async () => { d = await ctx.newPage(); d.setDefaultTimeout(60000); const from = SLOG.length; await d.goto(SITE + 'capex/', { waitUntil: 'load', timeout: 300000 }); await d.waitForFunction(() => window.__capex && window.__capex.rendered, null, { timeout: 600000 }); await sleep(4000); await look(d, 'the Dashboard ' + label);
+    const g = await tiles(d); return Object.assign(g, { no_data: g.tiles.filter((t) => /no data|not available/i.test(t)).map((t) => t.slice(0, 60)), log: SLOG.slice(from).filter((x) => /§DASH_(OWN|SOURCE|WHOSE)|§PA_TILES/.test(x)).map((x) => x.slice(0, 250)) }); });
+  await step('Dashboard (' + label + '): the project', async () => { const sel = '#view a[href^="#project/"] >> text=/Cabling/'; if (!(await inSight(d, sel))) { await press(d, '#nav a[data-view="projects"]'); await sleep(2000); } await press(d, sel); await sleep(3000); return { page: (await textOf(d, '#view')).slice(0, 500) }; });
+  for (const t of ['cost', 'schedule']) await step('Dashboard (' + label + '): tab ' + t, async () => { await press(d, 'button.ptab[data-tab="' + t + '"]'); await sleep(2500); await look(d, t);
+    return { page: (await textOf(d, '#view')).slice(0, 900), phases: await d.evaluate(() => Array.from(document.querySelectorAll('tr[data-phase]')).map((r) => r.innerText.replace(/\s+/g, ' ').trim())) }; });
+  if (d) await d.close();
+}
+async function scene6() {
+  scene = 6;
+  await step('ERP: the page', async () => { await needErp(); await erp.bringToFront(); return ''; });
+  await step('menu › Material Receipt › New, Purchase Order, save', async () => { await menu(204, 'Material Receipt'); await press(erp, '#idmp-toolbar [data-tb="new"]'); await sleep(4000); const sel = erp.locator('select[data-col="c_order_id"]'); const label = await sel.evaluate((e) => { const o = Array.from(e.options).filter((x) => /^8000\d\d/.test(x.text)).pop(); const all = Array.from(e.options).map((x) => x.text); return { pick: o ? o.text : '', all }; });
+    await put('c_order_id', label.pick, 'choose'); await sleep(3000); await press(erp, '#idmp-toolbar [data-tb="save"]'); await sleep(5000); return { orders_offered: label.all, says: await words(erp) }; });
+  await step('Material Receipt: "Create lines from", one line, part of it, OK', async () => { await press(erp, '[data-proc-btn="CreateFrom"]'); await erp.waitForSelector('#idmp-createfrom', { timeout: 60000 }); await sleep(2000);
+    if (!(await erp.locator('#idmp-createfrom tr[data-cf-row]').count())) { await erp.evaluate(() => 0); }
+    const dlg = await erp.evaluate(() => { const o = document.getElementById('idmp-createfrom'); return { title: (o.querySelector('[data-cf-title]') || {}).textContent, params: Array.from(o.querySelectorAll('[data-cf-param]')).map((e) => e.getAttribute('data-cf-param') + '=' + (e.selectedOptions ? (e.selectedOptions[0] || {}).text : e.value)), heads: Array.from(o.querySelectorAll('th')).map((x) => x.textContent.trim()), rows: o.querySelectorAll('tr[data-cf-row]').length, first: Array.from(o.querySelectorAll('tr[data-cf-row]')).slice(0, 3).map((r) => r.innerText.replace(/\s+/g, ' ').trim()) }; });
+    note('§REHEARSE_NOTE create-lines-from: ' + JSON.stringify(dlg));
+    await press(erp, '#idmp-createfrom tr[data-cf-row] >> nth=0 >> input[type=checkbox]'); await sleep(1500);
+    const edit = erp.locator('#idmp-createfrom tr[data-cf-row] >> nth=0 >> input:not([type=checkbox])').first(); const was = await edit.inputValue(), part = String(Math.max(1, Math.round(parseFloat(String(was).replace(/,/g, '')) * 0.4))); await edit.fill(part); await edit.press('Tab'); note('§REHEARSE_TYPED field="Quantity" value="' + part + '" was="' + was + '"'); await sleep(1000);
+    const line = await erp.evaluate(() => (document.querySelector('#idmp-createfrom [data-cf-status]') || {}).textContent); const from = SLOG.length; await press(erp, '#idmp-createfrom [data-cf="ok"]'); await slog(/§CREATEFROM saved/, from, 120000); await sleep(3000);
+    return { dialog: dlg, ordered: was, received: part, status_line: line, lines: await paneBar(), says: await words(erp) }; });
+  await step('Material Receipt: "Document Action" › Complete › OK', async () => { await press(erp, '[data-proc-btn="DocAction"]'); await erp.waitForSelector('#idmp-docaction-ov', { timeout: 60000 }); const dlg = await textOf(erp, '#idmp-docaction-ov'); const chosen = await erp.evaluate(() => document.querySelector('#idmp-docaction-ov select').selectedOptions[0].text); const from = SLOG.length; await press(erp, '#idmp-docaction-ov [data-docaction="ok"]'); await sleep(10000);
+    return { dialog: dlg.slice(0, 200), chosen, status: await erp.evaluate(() => { const e = document.querySelector('[data-col="docstatus"]:not(span)'); return e ? (e.selectedOptions ? (e.selectedOptions[0] || {}).text : e.value) : ''; }), says: await words(erp), page: await main(erp, 200), log: SLOG.slice(from).filter((x) => /§DOCACTION|§CRUD-GROUP-PERSIST|§MODEL-SEVERE|§POST/.test(x)).slice(0, 6).map((x) => x.slice(0, 200)) }; });
+  await dashboard('before the plugin');
+  await step('ERP: Log Out', async () => { await erp.bringToFront(); await press(erp, '#idmp-switch-btn'); await sleep(3000); await look(erp, 'after Log Out'); return (await textOf(erp, '#idmp-login')).slice(0, 300); });
+  await step('sign-in page › "Plugins & Releases"', async () => { await press(erp, '#idmp-release-link'); await erp.waitForSelector('#pr-root', { timeout: 60000 }); await sleep(3000); await look(erp, 'Plugins & Releases'); return { page: (await textOf(erp, '#pr-root')).slice(0, 700), can_install: await erp.locator('[data-oc-installtoggle]').count() }; });
+  if (!(await erp.locator('[data-oc-installtoggle]').count().catch(() => 0))) {
+    await step('read-only there: close, sign in as System, and open it again', async () => { await erp.keyboard.press('Escape'); await sleep(800); await press(erp, '#idmp-login-tenants-back'); await sleep(1500); await press(erp, '#idmp-login-clients .idmp-login-user:has(.nm:text-is("System"))'); await sleep(1200); await erpSignIn('System'); await press(erp, '#idmp-switch-btn'); await sleep(3000); await press(erp, '#idmp-release-link'); await erp.waitForSelector('#pr-root', { timeout: 60000 }); await sleep(3000); return { page: (await textOf(erp, '#pr-root')).slice(0, 500), can_install: await erp.locator('[data-oc-installtoggle]').count() }; });
+  }
+  await step('"Install/Update..." › Bundle URL › "Install and start"', async () => { await press(erp, '[data-oc-installtoggle]'); await sleep(800); await erp.fill('[data-oc-url]', '../capex/plugin/capex_dashboard.mjs'); note('§REHEARSE_TYPED field="Bundle URL" value="../capex/plugin/capex_dashboard.mjs"'); const from = SLOG.length; await press(erp, '[data-oc-doinstall]'); await until(async () => SLOG.slice(from).some((t) => /§PLUGIN-(START|INSTALL-FAIL|ERR)|§PLUGIN-ROLE refused/.test(t)), 180000, 'the install'); await sleep(8000); await look(erp, 'after the install');
+    return { rows: await erp.evaluate(() => Array.from(document.querySelectorAll('#pr-root .oc-t tbody tr')).map((r) => r.innerText.replace(/\s+/g, ' ').trim()).filter((t) => /capex|CAPEX/i.test(t))), log: SLOG.slice(from).filter((x) => /§PLUGIN/.test(x)).map((x) => x.slice(0, 200)) }; });
+  await dashboard('with the plugin');
+  await step('ERP: close the console, sign in again', async () => { await erp.bringToFront(); if (await inSight(erp, '#pr-root .pr-x')) await press(erp, '#pr-root .pr-x'); await sleep(800); await erp.goto(SITE + 'erp/idempiere.html?client=garden', { waitUntil: 'load', timeout: 300000 }); await erpSignIn('SuperUser'); return ''; });
+  await step('menu › Work Order Day Sheet (after the receipt)', daySheet);
 }
 
 (async () => {
@@ -193,6 +305,8 @@ async function scene4() {
   if (scenes.includes(3)) await scene3();
   else if (scenes.includes(4)) { scene = 3; await step('the Viewer again, the saved copy (scene 3 not run)', async () => { await openSaved(); const ch = page.waitForEvent('filechooser', { timeout: 90000 }); ch.catch(() => {}); await pill('#pill-open'); await (await ch).setFiles(SAVED); await page.waitForFunction(() => !!(window.APP && window.APP.db && window.APP.activeBuilding), null, { timeout: 900000, polling: 500 }); await viewerReady(); await sleep(8000); return ''; }); }
   if (scenes.includes(4)) await scene4();
+  if (scenes.includes(5)) await scene5();
+  if (scenes.includes(6)) await scene6();
   note('§REHEARSE_NET hosts=' + JSON.stringify(OUT.hosts) + ' requests_that_send=' + OUT.posts);
   note('§REHEARSE verdict=' + (!steps ? 'INCONCLUSIVE' : stopped ? 'STOPPED_STEPS' : 'RAN') + ' steps=' + steps + ' stopped=' + stopped + ' console_errors=' + OUT.errors.length + ' load=' + os.loadavg()[0].toFixed(1) + ' log=' + LOG);
   await ctx.close(); process.exit(stopped ? 1 : 0);
