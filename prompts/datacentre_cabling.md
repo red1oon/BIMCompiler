@@ -2,7 +2,7 @@
 
 ## ▶ START HERE, state at 2027-01-01 (rewrite this block in place at each close, never stack). "resume cabling"
 **THE MAIN TASK** (owner, 2027-01-01: *"Set the Datacenter cabling walker to ERP as main task instead"*). One thread from end to end, the walker's result INTO the ERP: joints → a run followed through the trays → route and length → a project line → the contractor's worksheet.
-**State:** pieces 1 to 4 done (1 = the oracle: §A0 RESULT, §A0b, read their five corrections before pieces 5 and 6); **the walker runs in the Modeller** (§B5.1 to B5.4 built). NOT on main, no pull request: bim-ootb branch `cabling/joint-walk` (`/tmp/wt-ootb-cabling`), this file on `cabling/piece2` (`/tmp/wt-bc-close`), the Viewer's reading part on `cabling/viewer-read` (`/tmp/wt-ootb-cabling-view`, by an Opus agent; its state: §B5.5).
+**State:** pieces 1 to 4 done (1 = the oracle: §A0 RESULT, §A0b, read their five corrections before pieces 5 and 6); **the walker runs in the Modeller** (§B5.1 to B5.4 built). The CODE is not on main, no pull request: bim-ootb branch `cabling/joint-walk` (`/tmp/wt-ootb-cabling`), the Viewer's reading part on `cabling/viewer-read` (`/tmp/wt-ootb-cabling-view`, by an Opus agent; its state: §B5.5).
 | Works, with its witness | |
 |---|---|
 | `common/joint_walk.js`, `cable_route.js`, `cabling_model.js` | W-JOINT-WALK 10/10, W-CABLE-ROUTE 10/10, W-CABLING-MODEL 11/11 |
