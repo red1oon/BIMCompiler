@@ -52,5 +52,31 @@ the test (every step judged) · the page `docs/course/erp/<slug>/` with a pictur
 5. The other films, after his word on the pilot, one at a time.
 **Done for gate 8:** the guide generated, its PDF printed and checked, every exercise's answer from a log. **Done for gate 9:** each film's own checks pass on the live version named on its last card. Published only on his word.
 
-## 5. State
-2027-01-01: planned; the agent starts with 1 to 4 (films: the pilot only).
+## 5. State — ▶ START HERE (closed early on the owner's word, 2027-01-01, 13:10; branch `course/erp`, local, tree `/tmp/wt-bc-erpcourse`)
+| # | lesson | steps passed of N | left |
+|---|---|---|---|
+| 1 | Find your way | not written | Home shows five panels "Not ported yet": close-ups must keep off them (the engine fails a step whose picture holds those words) |
+| 2 | **Order goods** | **13 of 13**, each judged from the page or the tables: order 800003 drafted then `CO`, line 5 × 2.70 = 13.50, the price equal to the price list's own | its page, its film (no take was begun) |
+| 3 | Receive what came | 5 of about 11 (a draft: `"draft"` in the file) | in the lines window: `pick` Order, the blue ReQuery button (name it), `row` Mulch, `cell` Quantity 3, press "Create lines from Shipment/Receipt", OK, Document Action, the tick; then 2 still due on the order line |
+| 4 to 10 | | not written | the selectors that worked stand in `scripts/erp_guide_shots.js` (parts C and D = lessons 7 and 8) |
+
+**Built (section 4, step 1):** `engine/apps.json` (a row for each app), `engine/names_erp.json` (buttons and places), `engine/erp.js` (the ERP's verbs and checks), `run.js` reads the row. A field is named by the label beside it, so no field stands in a table.
+- Verbs: `open` (Alt+G, the name, Enter) · `pick` · `fill` · `tick` · `row` · `cell` · `show` · `click` · `key`. Checks: `data` (SQL on the ERP's own tables, `equals`, `"=price+3"`, `rows`, `as` names a fact) · `field` · `tab` · `front` · `reads` · `shows` · `gone`.
+- `"from": "02"` does lesson 2 first, off stage; `"before"` = steps before the picture starts; `"then"` = where the close-up goes for the result; `{price}` in a text = a fact read in the run. Mode `stills` = one picture a step, for the pages.
+- **Red control:** lesson 2 with 6 expected where 5 was typed: step 8 FAIL, lesson FAIL.
+- **The Modeller's four lessons, before and after, on bim-ootb 19b59130b:** every step line the same (times apart) for 1, 2, 3 and 4.
+  Lesson 1 fails the same way on BOTH engines: `§LESSON_STEP error=FAIL Error: nothing to go near: Keep it on this computer` (step 8; the page, not the engine; for the Modeller's session).
+  **One doubt, open:** lesson 3 failed once in its first run on the new engine, at step 2 (`the page never said §PROJECT_BROWSER view=Level 1`), then passed 18 of 18. The click landed 16 px, one row, off: the list moved between the look and the press. That step was then repeated alone, 5 times on each engine, all right; in all: new 6 of 7, old 7 of 7. The verb `choose` was not changed, but the old engine was not seen to do it, so the cause is not proved.
+  Logs: `~/.cache/film_factory/erp_logs_2027-01-01/`.
+- `page.py`, `index.py`, `cut.py`, `checks.py`, `voice.py`, `build.sh` are NOT changed: they still say "the Modeller" and name the film folder `Modeller_`. So the Modeller's pages are the same bytes, and no ERP page, index, nav line or printed guide exists.
+
+**Next, in order:**
+1. Lesson 2 again: `OO=/tmp/wt-ootb-guide jobq systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 node scripts/film_factory/engine/run.js scripts/film_factory/lessons/erp/02_order_goods.json stills <work folder>` (about a minute; `rehearse` = no pictures).
+2. Finish lesson 3, then write 4 to 10 and 1.
+3. Give the app's row to the other engine files (`apps.json` holds the texts ready: series, guide, thanks, folders). `page.py`: crop to the step's `win`, draw its `box`, fill `{facts}`, read `stills` when there is no `take`. Control: the Modeller's pages byte for byte.
+4. The pilot film, lesson 2. 5. Pages, index, nav. 6. The printed guide: `scripts/jasad_course/gen_course.js` `render()` can take the rows; its picture folder, template, films file and the title of Appendix B are fixed in it and must become arguments (control: `docs/JASADCourse.md` unchanged by `--render`).
+
+**App faults for the parity desk** (no `erp/` code touched):
+- Home draws five panels that say "Not ported yet": `§DASH-UNPORTED id=50002 name="Views"`, `50004 "Calendar"`, `200018 "KPI1"`, `200019 "KPI2"`, `200002 "Running Jobs"`.
+- Material Receipt ▸ Create lines from: with the cursor in Order, the Tool Tip panel's heading is the whole text of the dialog run together ("…Create lines from Shipment/ReceiptOrder*8000…"). Seen in the picture of lesson 3, step 5; no log line of its own.
+- The status message after Complete lies under the "Ledger: off" pill at the bottom left. Same picture.

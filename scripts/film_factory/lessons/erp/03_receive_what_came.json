@@ -1,0 +1,8 @@
+{ "app": "erp", "unit": 3, "slug": "receive-what-came", "title": "Receive what came", "from": "02", "draft": "the first 5 steps of about 11; no words yet for the page or the film", "open": "/erp/idempiere.html?lang=en_US",
+  "steps": [
+    { "do": "open", "window": "Material Receipt", "near": "the whole page" },
+    { "do": "pick", "field": "Organization", "row": "HQ" },
+    { "do": "fill", "field": "Business Partner", "text": "Seed", "says": "Seed Farm Inc." },
+    { "do": "click", "on": "Save", "check": { "is": "data", "what": "the receipt", "sql": "SELECT docstatus, documentno FROM m_inout WHERE m_inout_id<0", "rows": 1 } },
+    { "do": "click", "on": "Create lines from", "check": { "is": "shows", "place": "the lines window" } }
+  ] }
