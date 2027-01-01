@@ -7,7 +7,7 @@
 |---|---|---|
 | `cabling/joint-walk` 31132848e | the walker, the Viewer's reading part, every run an element | whole CI list PASS locally. **Push this one first** |
 | `cabling/work-steps` d61aa1e9a | cables ordered step by step (B7.3), lengths stated (B6.2, B6.3), the fold (B7 part 2), two Viewer filters that hid real trays ("FOUND ON THE REAL FILE") | whole CI list PASS locally |
-| `cabling/push-legacy` (the newest) | B7.4 and B7.5: the project's header by legacy's rule, the push to a real iDempiere | `ci_final/_sum.txt` in the log folder · W-CABLING-PUSH-LEGACY 12 of 12 on the pilot |
+| `cabling/push-legacy` 7b2b3c9fb (the newest) | B7.4 and B7.5: the project's header by legacy's rule, the push to a real iDempiere | whole CI list PASS locally, 26 of 26 (`ci_final/_sum.txt` in the log folder) · W-CABLING-PUSH-LEGACY 12 of 12 on the pilot |
 (`cabling/stated-length` and `cabling/fold-items` are inside `work-steps`.)
 **What runs, by proof:** the real file in the real page, real clicks: Find › Discipline › Cabling (325), "rate not set", › ERP = one Project Order "Data Centre · Cabling", 5 phases, 1,571 lines, sums = the list's · a made-up list of 12 cables on the real iDempiere: 60 lines by value, a longer cable changed there, an ordered line kept, Generate PO from its menu = one order a contractor with nothing typed but contractor and price.
 
