@@ -407,7 +407,7 @@ Our ERP refused to reverse or void any vendor receipt. Ported: `MInOut.reverseMa
 | `?db=…`, `?source=legacy`, or a site whose `CAPEX_CFG` names its own file | not looked at | as today |
 | plain | holds work | this browser's ERP; the demo file stays in the "Data source" list |
 | plain | holds none, or was never opened | the demo file, as today |
-"Holds work" = a project pushed by the Viewer, or a signed entry other than a login (`ad_session`), or a company besides System and GardenWorld.
+"Holds work" = a project pushed by the Viewer, or a signed entry on a table the Dashboard reads, or an installed pack, or a company the shipped file does not hold. Signing in alone writes entries too (the login, preferences, a goal's last run): those are not work.
 **A person sees which one it is:** one line under the heading, on every view: "This browser's own ERP data, as it was when this page opened." · "Demo data that comes with the ERP, not your own." · "The database file <name>." · "A real iDempiere, read on <day>." If the browser's ERP cannot be read, the line says that and that demo data is shown instead.
 **The existing layer, reused; the road is the ERP page's own start, step by step (`erp/idempiere.html` boot):**
 1. the base: the cached books, IndexedDB `erp_cache` under `ERP_SEED_KEY` (`erp/seed_key.js`), else the shipped file;
@@ -418,7 +418,7 @@ Our ERP refused to reverse or void any vendor receipt. Ported: `MInOut.reverseMa
 New code: one function in `capex/adapters.js`, the choice and the line in `capex/dash.js`. Modules are loaded only when this browser holds something of the ERP.
 **Read-only.** All of it happens in memory. An IndexedDB store that is not there is not made (the open is taken back), the ledger is opened only when it has entries, nothing is saved.
 **Red control:** the page with `adapters.js` and `dash.js` as on main must fail the first claim.
-**Limits, said and not solved here:** the page reads once, when it opens · work kept in a ledger folder (the "Ledger" pill) is not read · what a plugin makes by code at its start (the BIM Document table) is not there, those tiles say "not installed" · a pack whose kept rows do not fit a newer base is left out until the ERP page has been opened once.
+**Limits, said and not solved here:** the page reads once, when it opens · work kept in a ledger folder (the "Ledger" pill) is not read · what a plugin makes by code at its start (the BIM Document table, the BIM days of a task) is not there, those tiles say "not installed" · a pack whose kept rows do not fit a newer base is left out until the ERP page has been opened once.
 **To know for the film:** the tiles are definitions that come with the CAPEX Dashboard plugin. A browser whose ERP does not have it says "no CAPEX dashboard definitions", as on a real iDempiere.
 
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
