@@ -4232,7 +4232,7 @@
 </tr>
 <tr>
 <td>Revision</td>
-<td><strong>2026-11-26 (y)</strong></td>
+<td><strong>2027-01-01</strong></td>
 </tr>
 <tr>
 <td>Status</td>
@@ -4263,6 +4263,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>2027-01-01</td>
+<td>C1.1, footnote 3 corrected: Generate PO from Project is run from the menu <strong>Project Management</strong>, not from a button in the Project window; the same in iDempiere and in the Kernel ERP. No step changed</td>
+</tr>
 <tr>
 <td>2026-11-26 (y)</td>
 <td>C1.1: footnote 3 on Generate PO, the purchase orders made from the project itself (how it works; with the vendor <em>Standard</em> on each product it can make them). No step changed</td>
@@ -5927,7 +5931,7 @@
 </tr>
 </tbody>
 </table>
-<p><sup>3</sup> <em>Footnote to C1.1.</em> <strong>Generate PO: the order made from the project itself.</strong> This guide makes each order by hand so that every project can stop at its own stage. iDempiere can also make the purchase orders from the project: in the <strong>Project</strong> window, the <strong>Generate PO</strong> button (process <em>Generate PO from Project</em>) reads the project's lines, for the whole project or one phase or one line. For each line it orders the product's <strong>planned quantity</strong> from the product's vendor, the one on the product's <strong>Purchasing</strong> tab (the current vendor first). It makes <strong>one order per vendor</strong> (with <em>Consolidate Document</em> ticked, the default), each line priced by the order's price list (the vendor's purchase price list, else the project's); if that gives no price, it uses the vendor record's PO price, last PO price or list price. The line then remembers its order (<strong>Purchase Order</strong> field) and is skipped next time. It skips a line and says why: <em>Line has no Product</em>, <em>Product has no PO record</em> (the product has no vendor), <em>Line was ordered previously</em>. In this test the Construction products of A3.6 have no vendor, so Generate PO makes no order and says <em>Product has no PO record</em> for each line. To use it, give each Construction product a <strong>Purchasing</strong> row with the vendor <strong>Standard</strong> (GardenWorld's own partner), then press <strong>Generate PO</strong> on the project. The Kernel ERP's Project window has the same button and does the same. No step of this guide depends on it.</p>
+<p><sup>3</sup> <em>Footnote to C1.1.</em> <strong>Generate PO: the order made from the project itself.</strong> This guide makes each order by hand so that every project can stop at its own stage. iDempiere can also make the purchase orders from the project: open the menu <strong>Project Management &gt; Generate PO from Project</strong> (it is a menu item, not a button of the Project window). It asks for the <strong>Project</strong> and, if you want less than the whole project, a <strong>Project Phase</strong> or a <strong>Project Line</strong>, then reads the project's lines. For each line it orders the product's <strong>planned quantity</strong> from the product's vendor, the one on the product's <strong>Purchasing</strong> tab (the current vendor first). It makes <strong>one order per vendor</strong> (with <em>Consolidate to one Document</em> ticked, the default), each line priced by the order's price list (the vendor's purchase price list, else the project's); if that gives no price, it uses the vendor record's PO price, last PO price or list price. The line then remembers its order (<strong>Purchase Order</strong> field) and is skipped next time. It skips a line and says why: <em>Line has no Product</em>, <em>Product has no PO record</em> (the product has no vendor), <em>Line was ordered previously</em>. In this test the Construction products of A3.6 have no vendor, so Generate PO makes no order and says <em>Product has no PO record</em> for each line. To use it, give each Construction product a <strong>Purchasing</strong> row with the vendor <strong>Standard</strong> (GardenWorld's own partner), then run <strong>Generate PO from Project</strong> from the menu and pick the project. The Kernel ERP has the same menu item and does the same. No step of this guide depends on it.</p>
 <h3 id="c2-material-receipt">C2 · Material receipt<a class="headerlink" href="#c2-material-receipt" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
