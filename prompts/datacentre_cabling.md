@@ -375,6 +375,8 @@ The containment question (a step of each cable, or the trays' own work?) is answ
 | the contractor's order line does the same; an order of no BIM project shows no pill | the order's project not asked |
 | a key nobody has = nothing lit, and it is said | falls through to the class |
 
+**RESULT 2027-01-01 (bim-ootb `cabling/line-to-model`):** W-ZOOM-LINE 8 of 8; its control "the code as it stands on main" fails as the site does. W-CABLE-ERP C7, the whole road by real pages: cables pushed in the Viewer, the ERP opened in the same browser, the project's line and the contractor's order line zoomed, and the Viewer opened by that link lights that one cable and names it; a cable without a shape says so; an order of no BIM project has no pill; without the tag in the key, or without asking the order for its project, the test fails.
+
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
 Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
 **Before it:** the owner's July condition, room paths clean first: check that the straighter router (1.04 / 1.22 times the straight line) is the one that is live.
