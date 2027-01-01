@@ -1,0 +1,33 @@
+§REC start cwd=/tmp/ffbf_home_388traci cursor=(2,0) line='$'
+§REC step files begin
+§REC step files wait for '$ ' -> ok after 2.8 s
+§REC step files done: 2.8 s, frames so far 43
+§REC step dict begin
+§REC step dict wait for '$ ' -> ok after 0.9 s
+§REC step dict wait for '$ ' -> ok after 4.8 s
+§REC step dict done: 5.9 s, frames so far 109
+§REC step tenants begin
+§REC step tenants wait for '$ ' -> ok after 0.9 s
+§REC step tenants wait for '$ ' -> ok after 7.7 s
+§REC step tenants done: 7.7 s, frames so far 160
+§REC step match begin
+§REC step match wait for '$ ' -> ok after 0.9 s
+§REC step match wait for '$ ' -> ok after 14.7 s
+§REC step match done: 14.7 s, frames so far 224
+§REC step period begin
+§REC step period wait for '$ ' -> ok after 0.9 s
+§REC step period wait for '$ ' -> ok after 6.7 s
+§REC step period done: 6.7 s, frames so far 296
+§REC step reqpost begin
+§REC step reqpost wait for '$ ' -> ok after 0.9 s
+§REC step reqpost wait for '$ ' -> ok after 5.9 s
+§REC step reqpost done: 6.5 s, frames so far 346
+§REC step kanban begin
+§REC step kanban wait for '$ ' -> ok after 0.9 s
+§REC step kanban wait for '$ ' -> ok after 30.1 s
+§REC step kanban done: 30.1 s, frames so far 416
+§REC step parity begin
+§REC step parity wait for '$ ' -> ok after 0.9 s
+§REC step parity wait for '$ ' -> ok after 5.2 s
+§REC step parity done: 5.2 s, frames so far 488
+§REC_DONE frames=488 keys=471 returns=8 answers=8

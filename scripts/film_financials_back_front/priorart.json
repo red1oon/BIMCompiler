@@ -1,0 +1,6 @@
+[
+ {"who": "iDempiere MPeriod.java:981", "what": "getC_Calendar_ID(ctx, AD_Org_ID): the org's calendar, else the client's", "took": "the period test follows the company's own calendar", "src": "~/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/model/MPeriod.java", "line": 981, "contains": "getC_Calendar_ID(Properties ctx,int AD_Org_ID)"},
+ {"who": "iDempiere Match.java:372", "what": "the matching list is built through MRole.addAccessSQL", "took": "the Matching form lists only the session company's documents", "src": "~/idempiere-dev-setup/idempiere/org.adempiere.ui/src/org/compiere/apps/form/Match.java", "line": 372, "contains": "addAccessSQL"},
+ {"who": "iDempiere Doc_Requisition.java:130", "what": "facts only when the schema reserves (isCreateReservation)", "took": "a completed requisition is posted, with no facts unless the schema reserves", "src": "~/idempiere-dev-setup/idempiere/org.adempiere.base/src/org/compiere/acct/Doc_Requisition.java", "line": 130, "contains": "isCreateReservation"},
+ {"who": "Ninja MKanbanCard.java:165", "what": "KDB_CompletedCard: a completed card is not moved", "took": "the board refuses a completed document, with legacy's own message", "src": "~/Projects/red1_plugins/org.red1.ninja/src/org/kanbanboard/model/MKanbanCard.java", "line": 165, "contains": "KDB_CompletedCard"}
+]

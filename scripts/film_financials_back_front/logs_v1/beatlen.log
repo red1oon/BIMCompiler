@@ -1,0 +1,13 @@
+§BEATLEN beat=cover voice=6.09 typing=0.00 -> 6.09
+§BEATLEN beat=files voice=9.97 typing=3.67 -> 13.64 (typing 3.67 + gap 0.3 + voice 8.47 + tail 1.2)
+§BEATLEN beat=dict voice=8.51 typing=5.67 -> 14.18 (typing 5.67 + gap 0.3 + voice 7.01 + tail 1.2)
+§BEATLEN beat=tenants voice=6.22 typing=4.42 -> 10.64 (typing 4.42 + gap 0.3 + voice 4.72 + tail 1.2)
+§BEATLEN beat=match voice=10.2 typing=5.75 -> 15.95 (typing 5.75 + gap 0.3 + voice 8.7 + tail 1.2)
+§BEATLEN beat=period voice=7.99 typing=6.17 -> 14.16 (typing 6.17 + gap 0.3 + voice 6.49 + tail 1.2)
+§BEATLEN beat=reqpost voice=5.73 typing=4.33 -> 10.06 (typing 4.33 + gap 0.3 + voice 4.23 + tail 1.2)
+§BEATLEN beat=kanban voice=9.87 typing=6.00 -> 15.87 (typing 6.00 + gap 0.3 + voice 8.37 + tail 1.2)
+§BEATLEN beat=parity voice=7.42 typing=6.17 -> 13.59 (typing 6.17 + gap 0.3 + voice 5.92 + tail 1.2)
+§BEATLEN beat=honest voice=11.2 typing=0.00 -> 11.2
+§BEATLEN beat=invite voice=3.7 typing=0.00 -> 3.7
+§BEATLEN beat=end voice=2.92 typing=0.00 -> 2.92
+§BEATLEN_DONE beats=12 total=132.0s

@@ -1,0 +1,12 @@
+§PERIODSCOPE-SETUP date=2026-06-15 born=17 periodGW=200173 periodBorn=1700014 allTenantPick=200173 dtGW=116 dtBorn=1700435 break=none
+§PERIODSCOPE-P1 gw=C born=O bornAnswer={"open":true,"why":"period=1700014 ARI=O"} gwAnswer={"open":false,"why":"period=200173 ARI=C"} bornOffered={"offered":["CL","RC","RA"],"why":"period=1700014 ARI=O"}
+  §PERIODSCOPE-CHECK P1 OK rule="GW closed, born open → born open, GW closed (each tenant by its own calendar)" got={"born":{"open":true,"why":"period=1700014 ARI=O"},"gw":{"open":false,"why":"period=200173 ARI=C"}}
+  §PERIODSCOPE-CHECK P4a OK rule="a born CO invoice is offered RC while its own period is open" got={"offered":["CL","RC","RA"],"why":"period=1700014 ARI=O"}
+§PERIODSCOPE-P2 gw=O born=C bornAnswer={"open":false,"why":"period=1700014 ARI=C"} gwAnswer={"open":true,"why":"period=200173 ARI=O"} bornOffered={"offered":["CL","RA"],"why":"period=1700014 ARI=C"}
+  §PERIODSCOPE-CHECK P2 OK rule="GW open, born closed → born closed, GW open" got={"born":{"open":false,"why":"period=1700014 ARI=C"},"gw":{"open":true,"why":"period=200173 ARI=O"}}
+  §PERIODSCOPE-CHECK P4b OK rule="a born CO invoice is NOT offered RC while its own period is closed, even with GW open" got={"offered":["CL","RA"],"why":"period=1700014 ARI=C"}
+§PERIODSCOPE-P3 client=12 calendar=none answer={"open":false,"why":"no-period(2026-06-15 client=12 org=0)"}
+  §PERIODSCOPE-CHECK P3 OK rule="a tenant with no calendar → not open, no period (MPeriod.get null)" got={"open":false,"why":"no-period(2026-06-15 client=12 org=0)"}
+§PERIODSCOPE-P5 allTenantPeriodSql idempiere.html=0 ad_modelval.js=0 doc_actions.js=1 (the falsifier branch)
+  §PERIODSCOPE-CHECK P5 OK rule="no all-tenant period SQL in the page or ad_modelval; doc_actions keeps it only in the falsifier branch" got={"page":0,"modelval":0,"docActions":1}
+§PERIODSCOPE-VERDICT PASS judged=6 failed=0 inconclusive=0

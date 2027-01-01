@@ -1,0 +1,18 @@
+§KANBAN-FIELD fixture orderA=1500004 orderB=1500005 lineA=0 image=opimg-49ab404b43fbf6739e2da20f241499b9-pfb4e684b367bbbb1-5e32f076b1ad8ade-1fe597f01809fdbd.db
+§KANBAN-FIELD board0 {"kind":"docstatus","field":null,"cols":["DR","CO","AP","NA","VO","IN","RE","CL","IP","WP","WC"],"labels":["Drafted","Completed","Approved","Not Approved","Voided","Invalid","Reversed","Closed","In Progress","Waiting Payment","Waiting Confirmation"],"cards":[{"key":"C_Order#1500003","id":1500003,"status":"DR"},{"key":"C_Order#1500005","id":1500005,"status":"DR"},{"key":"C_Order#1500004","id":15000
+§KANBAN-FIELD premise A->CO card=CO dom=CO
+§KANBAN-FIELD board-priority sel={"found":true} {"kind":"field","field":"PriorityRule","cols":["3","7","5","9","1"],"labels":["High","Low","Medium","Minor","Urgent"],"cards":[{"key":"C_Order#1500005","id":1500005,"status":"5"},{"key":"C_Order#1500004","id":1500004,"status":"5"}]}
+§KANBAN-FIELD KF1 list=154 want=["3","7","5","9","1"] got=["3","7","5","9","1"] columns 5 of 5 ; cards in their record's value 2 of 2
+  ✅ KF1 Sales Order by Priority: columns == the active list values of its reference (independent SQL, 5 of 5), in the list's order, and each of the 2 cards sits in its record's value (2 of 2)  want=3,7,5,9,1 got=3,7,5,9,1
+§KANBAN-FIELD KF2 from=5 to=3 card=3 dom=3 tip=3 updateOps 0->1 fact_acct 600->600 docstatus DR->DR
+  ✅ KF2 a Drafted order dragged 5 -> 3: card + DOM in the target column, the tip reads 3, one signed CRUD_UPDATE op, books and DocStatus untouched  card=3 dom=3 tip=3 ops 0->1 fact_acct 600->600
+§KANBAN-FIELD KF3 from=5 to=3 card=5 dom=5 tip=5 refusedWithLegacyText=true updateOps 0->0
+  ✅ KF3 a Completed order dragged 5 -> 3: refused with legacy's KDB_CompletedCard text, value unchanged (5), no write op, card back  card=5 tip=5 refused=true ops 0->0
+§KANBAN-FIELD KF5 from=3 to=9 card=3 dom=3 tip=3 refusedWithReason=true rollback=true updateOps 1->1
+  ✅ KF5 a move the model refuses (save rule on Priority 9): card back in 3, the save's reason shown, nothing sealed, the tip keeps 3  card=3 dom=3 tip=3 refused=true rollback=true
+§KANBAN-FIELD KF4 try window=141 table=C_PaymentTerm dictionaryDocActionCols=0 {"kind":"field","field":"AD_Org_ID","cols":2,"cards":5}
+§KANBAN-FIELD KF4 writable boardable fields (dictionary)=["NetDay","PaymentTermUsage"] tried=["NetDay:7c/0k","PaymentTermUsage:3c/5k"]
+§KANBAN-FIELD KF4 table=C_PaymentTerm defaultField=AD_Org_ID movedField=PaymentTermUsage from=B to=P card=P dom=P tip=P updateOps=1 hasDocAction=false-logged=true
+  ✅ KF4 C_PaymentTerm (window 141, no DocAction column) opens by itself as a field board on AD_Org_ID (F4); on writable field PaymentTermUsage a card dragged B -> P is kept: card+DOM moved, the tip reads P, a signed op exists  card=P dom=P tip=P ops=1
+§KANBAN-FIELD pageErrors=0
+§KANBAN-FIELD-VERDICT PASS judged=5 failed=0 inconclusive=0

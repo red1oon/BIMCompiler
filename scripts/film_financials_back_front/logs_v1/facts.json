@@ -1,0 +1,809 @@
+{
+ "made": "2026-12-11T00:56:04.475Z",
+ "ootb": "5038e6d5d",
+ "states": {
+  "login": {
+   "key": "login",
+   "files": [
+    "erp/login.png"
+   ],
+   "px": [
+    [
+     2560,
+     592
+    ]
+   ],
+   "clips": [
+    [
+     0,
+     0,
+     1280,
+     276
+    ]
+   ],
+   "beat": "files",
+   "dom": {
+    "who": "GardenWorld · GardenWorld Admin · *",
+    "activities": true,
+    "hasTree": true
+   },
+   "pageErrors": 0
+  },
+  "tb": {
+   "key": "tb",
+   "files": [
+    "erp/tb.png"
+   ],
+   "px": [
+    [
+     776,
+     424
+    ]
+   ],
+   "clips": [
+    [
+     886,
+     579,
+     380,
+     204
+    ]
+   ],
+   "beat": "tenants",
+   "dom": {
+    "grand": "Σ Dr / Σ Cr 46574.97 / 46574.97",
+    "balanced": "Σ Dr / Σ Cr 46574.97 / 46574.97 | balanced YES (to the cent)",
+    "panel": [
+     886,
+     64,
+     380,
+     780
+    ],
+    "tot": [
+     903,
+     739.25,
+     346,
+     48
+    ],
+    "rows": 21,
+    "row5": 581.25,
+    "title": "▤ Trial Balance"
+   },
+   "pad": 4
+  },
+  "match": {
+   "key": "match",
+   "files": [
+    "erp/match.png"
+   ],
+   "px": [
+    [
+     1400,
+     496
+    ]
+   ],
+   "clips": [
+    [
+     300,
+     195,
+     680,
+     228
+    ]
+   ],
+   "beat": "match",
+   "dom": {
+    "rect": [
+     300,
+     195,
+     680,
+     228
+    ],
+    "text": "Invoice Date BPartner Line Product Qty Matched 0 lines · NOT MATCHED (HAVING qty <> SUM(matched qty)) · 4 completed c_invoice headers in scope, 18 lines scanned Nothing to show for this direction and mode — an empty result, not a missing one (18 lines were scanned against 18 junction keys).",
+    "scope": [
+     "4",
+     "c_invoice",
+     "18"
+    ]
+   }
+  },
+  "so": {
+   "key": "so",
+   "files": [
+    "erp/so_1.png",
+    "erp/so_2.png"
+   ],
+   "px": [
+    [
+     2480,
+     56
+    ],
+    [
+     2480,
+     114
+    ]
+   ],
+   "clips": [
+    [
+     14,
+     179,
+     1240,
+     28
+    ],
+    [
+     14,
+     235,
+     1240,
+     57
+    ]
+   ],
+   "beat": "dict",
+   "layout": "stack",
+   "pad": 0,
+   "dom": {
+    "headRect": [
+     14,
+     178.5,
+     1240,
+     28
+    ],
+    "rowsRect": [
+     14,
+     235,
+     1240,
+     57
+    ],
+    "rec": "Record 1 of 3",
+    "docNos": [
+     "50001",
+     "50000"
+    ],
+    "n": 3
+   },
+   "pageErrors": 0
+  },
+  "inv": {
+   "key": "inv",
+   "files": [
+    "erp/inv.png"
+   ],
+   "px": [
+    [
+     1536,
+     340
+    ]
+   ],
+   "clips": [
+    [
+     14,
+     178,
+     760,
+     162
+    ]
+   ],
+   "beat": "period",
+   "dom": {
+    "chip": "Completed · CO",
+    "buttons": [
+     "Close",
+     "Reverse — Accrual"
+    ],
+    "codes": [
+     "CL",
+     "RA"
+    ],
+    "docNo": "100001",
+    "rect": [
+     14,
+     178,
+     760,
+     162
+    ],
+    "sql": {
+     "docstatus": "CO",
+     "dateacct": "2026-12-11",
+     "period": "Dec-26",
+     "periodstatus": "N"
+    }
+   },
+   "pageErrors": 0,
+   "pad": 4
+  },
+  "req": {
+   "key": "req",
+   "layout": "stack",
+   "files": [
+    "erp/req_1.png",
+    "erp/req_2.png"
+   ],
+   "px": [
+    [
+     1536,
+     96
+    ],
+    [
+     1536,
+     329
+    ]
+   ],
+   "clips": [
+    [
+     14,
+     164,
+     760,
+     44
+    ],
+    [
+     14,
+     802,
+     760,
+     158.25
+    ]
+   ],
+   "beat": "reqpost",
+   "dom": {
+    "chip": "Completed · CO",
+    "buttons": [
+     "Close"
+    ],
+    "docNo": "FILM-REQ-1",
+    "postedClass": "idmp-posted-btn is-posted",
+    "postedText": "Posted",
+    "scrolled": 0,
+    "inFrame": true,
+    "a": [
+     14,
+     164,
+     760,
+     44
+    ],
+    "b": [
+     14,
+     802,
+     760,
+     158.25
+    ],
+    "total": "21.01",
+    "sql": {
+     "docstatus": "CO",
+     "posted": "Y"
+    }
+   },
+   "pageErrors": 0
+  },
+  "kb_move": {
+   "key": "kb_move",
+   "files": [
+    "erp/kb_move.png"
+   ],
+   "px": [
+    [
+     2232,
+     504
+    ]
+   ],
+   "clips": [
+    [
+     0,
+     0,
+     1096,
+     232
+    ]
+   ],
+   "beat": "kanban",
+   "dom": {
+    "cols": [
+     "3",
+     "7",
+     "5",
+     "9",
+     "1"
+    ],
+    "labels": [
+     "High",
+     "Low",
+     "Medium",
+     "Minor",
+     "Urgent"
+    ],
+    "want": [
+     "3",
+     "7",
+     "5",
+     "9",
+     "1"
+    ],
+    "from": "5",
+    "to": "3",
+    "cards": [
+     {
+      "id": 1500005,
+      "status": "3"
+     },
+     {
+      "id": 1500004,
+      "status": "5"
+     }
+    ],
+    "field": "PriorityRule"
+   },
+   "drop": {
+    "card": "3",
+    "dom": "3"
+   },
+   "pageErrors": 0
+  },
+  "kb_refuse": {
+   "key": "kb_refuse",
+   "files": [
+    "erp/kb_refuse.png"
+   ],
+   "px": [
+    [
+     1404,
+     44
+    ]
+   ],
+   "clips": [
+    [
+     338,
+     977,
+     702,
+     22
+    ]
+   ],
+   "beat": "kanban",
+   "pad": 0,
+   "dom": {
+    "text": "This card can't be moved to that status because it was already Completed.",
+    "board": [
+     {
+      "id": 1500005,
+      "status": "3"
+     },
+     {
+      "id": 1500004,
+      "status": "5"
+     }
+    ],
+    "cardA": {
+     "id": 1500004,
+     "status": "5"
+    }
+   },
+   "drop": {
+    "card": "5",
+    "dom": "5",
+    "refusedLog": "§KANBAN-FIELD refused key=C_Order#1500004 action=SET:PriorityRule to=3 engine_to=undefined why=\"This card can't be moved to that status because it was already Completed.\""
+   },
+   "pageErrors": 0
+  },
+  "parity_card": {
+   "key": "parity_card",
+   "files": [],
+   "card": true,
+   "beat": "parity"
+  }
+ },
+ "order": [
+  "login",
+  "so",
+  "tb",
+  "match",
+  "inv",
+  "req",
+  "kb_move",
+  "kb_refuse",
+  "parity_card"
+ ],
+ "typed": {
+  "files": "$ ls -lh erp/idempiere.html erp/ad_seed.db",
+  "dict": "$ sqlite3 -readonly erp/ad_seed.db \"SELECT count(*) FROM ad_table\"",
+  "tenants": "$ node erp/tests/witness_repscope.js | grep VERDICT",
+  "match": "$ node erp/tests/witness_matchscope.js | grep -E 'CHECK|VERDICT'",
+  "period": "$ node erp/tests/witness_periodscope.js | grep -E 'CHECK P[12] |VERDICT'",
+  "reqpost": "$ node erp/tests/witness_reqpost.js | grep VERDICT",
+  "kanban": "$ node erp/tests/witness_kanban_field.js | grep -E 'KF[23] a |VERDICT'",
+  "parity": "$ grep -o '§BUMP_PARITY mode.* known=[^ ]*' evidence/bump_2026-12-11.log"
+ },
+ "files": {
+  "html": "761K",
+  "seed": "26M",
+  "date": "Dec 11"
+ },
+ "dict": {
+  "n": 1004
+ },
+ "tenants": {
+  "verdict": "PASS",
+  "judged": 20,
+  "failed": 0,
+  "list": [
+   "GW",
+   "SEED13",
+   "BORN",
+   "MIG"
+  ],
+  "n": 4
+ },
+ "match": {
+  "I": {
+   "ok": "OK",
+   "got": 4,
+   "want": 4,
+   "all": 8
+  },
+  "O": {
+   "ok": "OK",
+   "got": 4,
+   "want": 4,
+   "all": 8
+  },
+  "S": {
+   "ok": "OK",
+   "got": 5,
+   "want": 5,
+   "all": null
+  },
+  "verdict": [
+   "PASS",
+   "4",
+   "0"
+  ]
+ },
+ "period": {
+  "p1": true,
+  "p2": true,
+  "verdict": [
+   "PASS",
+   "6",
+   "0"
+  ]
+ },
+ "reqpost": {
+  "verdict": [
+   "PASS",
+   "37",
+   "0"
+  ]
+ },
+ "kanban": {
+  "kf2": {
+   "from": "5",
+   "to": "3"
+  },
+  "kf3": {
+   "from": "5",
+   "to": "3"
+  },
+  "verdict": [
+   "PASS",
+   "5",
+   "0"
+  ]
+ },
+ "parity": {
+  "lines": [
+   {
+    "file": "bump_3901b",
+    "verdicts": 2,
+    "new": "[]",
+    "known": "[M3:HARNESS-FAIL]",
+    "witnesses": 2,
+    "verdict": "PASS",
+    "pr": "#3901"
+   },
+   {
+    "file": "bump_3900",
+    "verdicts": 2,
+    "new": "[]",
+    "known": "[M3:HARNESS-FAIL]",
+    "witnesses": 2,
+    "verdict": "PASS",
+    "pr": "#3900"
+   },
+   {
+    "file": "bump_3904",
+    "verdicts": 2,
+    "new": "[]",
+    "known": "[M3:HARNESS-FAIL]",
+    "witnesses": 2,
+    "verdict": "PASS",
+    "pr": "#3904"
+   }
+  ],
+  "shown": 3,
+  "date": "2026-12-11",
+  "bridge": [
+   "§M3_VERDICT HARNESS-FAIL fails=2 inconclusive=1 findings=30 inconclusive_keys=0",
+   "§LF_VERDICT PASS fails=0 inconclusive=0"
+  ]
+ },
+ "demo": {
+  "clients": [
+   "12",
+   "13",
+   "14",
+   "15",
+   "16"
+  ],
+  "n": 5
+ },
+ "s1": {
+  "ad_table": 1004,
+  "distinct": 1004
+ },
+ "proof": [
+  {
+   "name": "REPSCOPE",
+   "verdict": "PASS",
+   "judged": 20,
+   "failed": 0
+  },
+  {
+   "name": "MATCHSCOPE",
+   "verdict": "PASS",
+   "judged": 4,
+   "failed": 0
+  },
+  {
+   "name": "PERIODSCOPE",
+   "verdict": "PASS",
+   "judged": 6,
+   "failed": 0
+  },
+  {
+   "name": "REQPOST",
+   "verdict": "PASS",
+   "judged": 37,
+   "failed": 0
+  },
+  {
+   "name": "KANBAN-FIELD",
+   "verdict": "PASS",
+   "judged": 5,
+   "failed": 0
+  }
+ ],
+ "tbGW": {
+  "accts": 21,
+  "dr": "46574.97",
+  "cr": "46574.97"
+ },
+ "fixture": {
+  "img": "opimg-49ab404b43fbf6739e2da20f241499b9-pfb4e684b367bbbb1-0088366dff44d1f0-9ea1bbc1d00d69cf.db",
+  "imgPath": "/tmp/ffbf_fix_Wa8z6v/snap/opimg-49ab404b43fbf6739e2da20f241499b9-pfb4e684b367bbbb1-0088366dff44d1f0-9ea1bbc1d00d69cf.db",
+  "final": "/tmp/wt-film-fin/scripts/film_financials_back_front/out/fx/fx_final.db",
+  "orderA": 1500004,
+  "orderANo": "50000",
+  "orderB": 1500005,
+  "orderBNo": "50001",
+  "invoice": 1300110,
+  "invoiceNo": "100001",
+  "invoiceStatus": "CO",
+  "invoiceMay": "CL, RA",
+  "req": 101,
+  "reqNo": "FILM-REQ-1",
+  "reqStatus": "CO",
+  "reqPosted": "Y",
+  "reqPostLog": [
+   "§MODEL-POST table=m_requisition id=101 posted=Y facts=0"
+  ],
+  "day": "2026-12-11"
+ },
+ "reqButton": {
+  "before": "Drafted · DR",
+  "after": "Drafted · DR",
+  "log": [
+   "§MODEL-WF table=m_requisition id=101 workflow=115 path=181>176>178 state=CA abort=\"node action C not modeled (named, MWFActivity.performWork)\"",
+   "§MODEL-DOCACTION table=m_requisition id=101 action=CO ok=false status=IP ops=0 tables={}"
+  ]
+ },
+ "kanbanStatus": {
+  "text": "This card can't be moved to that status because it was already Completed.",
+  "top": "DIV.",
+  "covered": true
+ },
+ "s8": {
+  "requests": 4662,
+  "methods": [
+   "GET"
+  ],
+  "hosts": [
+   "localhost"
+  ],
+  "external": 0,
+  "ls": {
+   "html": "761K",
+   "seed": "26M",
+   "date": "Dec 11"
+  }
+ },
+ "zoom": [
+  {
+   "from": "login",
+   "to": "so",
+   "share": 0.5737,
+   "sameSize": true
+  },
+  {
+   "from": "so",
+   "to": "tb",
+   "share": 0.9998,
+   "sameSize": true
+  },
+  {
+   "from": "tb",
+   "to": "match",
+   "share": 0.9999,
+   "sameSize": true
+  },
+  {
+   "from": "match",
+   "to": "inv",
+   "share": 0.9264,
+   "sameSize": true
+  },
+  {
+   "from": "inv",
+   "to": "req",
+   "share": 0.2695,
+   "sameSize": true
+  },
+  {
+   "from": "req",
+   "to": "kb_move",
+   "share": 0.9806,
+   "sameSize": true
+  },
+  {
+   "from": "kb_move",
+   "to": "kb_refuse",
+   "share": 0.9935,
+   "sameSize": true
+  }
+ ],
+ "node": "v18.19.1",
+ "credits": {
+  "licence": "MIT License",
+  "copyright": "Copyright (c) 2026 Redhuan D. Oon"
+ },
+ "costs": {
+  "tenants": 4.3,
+  "match": 8.8,
+  "period": 2.2,
+  "reqpost": 2.2,
+  "kanban": 25.7,
+  "total": 43.2,
+  "node": "v18.19.1"
+ },
+ "prs": {
+  "#3900": "Doc_Requisition posting",
+  "#3901": "period test + Matching form follow the tenant",
+  "#3904": "Kanban board on any list field"
+ },
+ "checks": {
+  "bad": 0,
+  "missing": 0,
+  "list": [
+   {
+    "id": "F1 the 8 typed lines are the spec's lines (spec §3, with the three short filters logged in STATUS)",
+    "ok": "OK",
+    "info": "all"
+   },
+   {
+    "id": "F2 every witness verdict line on screen says PASS with failed=0 (5 witnesses)",
+    "ok": "OK",
+    "info": "[\"PASS\",\"PASS\",\"PASS\",\"PASS\",\"PASS\"]"
+   },
+   {
+    "id": "F3 the counts the voice speaks were printed: dictionary 1004, tenants 4, Matching I>S 4 of 8",
+    "ok": "OK",
+    "info": "ok"
+   },
+   {
+    "id": "F4 the parity grep printed 3 lines = the evidence file's 3 §BUMP_PARITY lines, each new=[] known=[M3:HARNESS-FAIL] verdict=PASS",
+    "ok": "OK",
+    "info": "[\"#3901\",\"#3900\",\"#3904\"]"
+   },
+   {
+    "id": "F5 each typed beat's answer screen is non-empty and ends on the prompt",
+    "ok": "OK",
+    "info": "ok"
+   },
+   {
+    "id": "I isolation: ~/.cache/bim_object is unchanged by the recorded lines (the witnesses use temp op-logs)",
+    "ok": "OK",
+    "info": "same"
+   },
+   {
+    "id": "S1 the dictionary size printed in the film == an independent count (1004)",
+    "ok": "OK",
+    "info": "{\"ad_table\":1004,\"distinct\":1004}"
+   },
+   {
+    "id": "W the five witnesses run unfiltered during this build all PASS",
+    "ok": "OK",
+    "info": "REPSCOPE 20/0 PASS · MATCHSCOPE 4/0 PASS · PERIODSCOPE 6/0 PASS · REQPOST 37/0 PASS · KANBAN-FIELD 5/0 PASS"
+   },
+   {
+    "id": "P1 the page after login names the tenant GardenWorld, with a dashboard (no tree in the crop)",
+    "ok": "OK",
+    "info": "GardenWorld · GardenWorld Admin · *"
+   },
+   {
+    "id": "P2 the Sales Order grid lists the door's two orders 50000, 50001 (Record 1 of 3, 3 rows)",
+    "ok": "OK",
+    "info": "[\"50001\",\"50000\"]"
+   },
+   {
+    "id": "P3 the page's Trial Balance totals row (46574.97 / 46574.97) == the REPSCOPE witness's GW totals 46574.97 / 46574.97 (21 accounts, balanced)",
+    "ok": "OK",
+    "info": "\"Σ Dr / Σ Cr 46574.97 / 46574.97 | balanced YES (to the cent)\""
+   },
+   {
+    "id": "P4 the Matching form (Invoice -> Material Receipt) says \"4 c_invoice 18\", the number M1 I>S printed (4 of 8 in the whole file)",
+    "ok": "OK",
+    "info": "[\"4\",\"c_invoice\",\"18\"]"
+   },
+   {
+    "id": "P5 the completed invoice 100001: chip CO, actions offered [\"Close\",\"Reverse — Accrual\"], no Reverse-Correct, because its period Dec-26 is not open for ARI (C_PeriodControl N, independent SQL)",
+    "ok": "OK",
+    "info": "[\"CL\",\"RA\"]"
+   },
+   {
+    "id": "P6 requisition FILM-REQ-1: chip CO, the Posted button is in its posted state, the db says posted=Y docstatus=CO",
+    "ok": "OK",
+    "info": "idmp-posted-btn is-posted Posted"
+   },
+   {
+    "id": "P7a the Priority board: its columns == the active AD_Ref_List values (independent SQL 3,7,5,9,1), order B moved 5 -> 3 (card + DOM)",
+    "ok": "OK",
+    "info": "{\"card\":\"3\",\"dom\":\"3\"}"
+   },
+   {
+    "id": "P7b the completed order A dragged away is refused: the status line reads the legacy text, the card is back in 5",
+    "ok": "OK",
+    "info": "This card can't be moved to that status because it was already Completed. | card=5 dom=5"
+   },
+   {
+    "id": "S8 in this recording the page asked only for files: 4662 requests, methods [\"GET\"], hosts [\"localhost\"], other hosts 0; the data is the 26M file",
+    "ok": "OK",
+    "info": "ad_seed.db 26M"
+   },
+   {
+    "id": "Z login -> so the lower picture changed (both crops scaled onto one 640x160 canvas)",
+    "ok": "OK",
+    "info": "57.37% of pixels"
+   },
+   {
+    "id": "Z so -> tb the lower picture changed (both crops scaled onto one 640x160 canvas)",
+    "ok": "OK",
+    "info": "99.98% of pixels"
+   },
+   {
+    "id": "Z tb -> match the lower picture changed (both crops scaled onto one 640x160 canvas)",
+    "ok": "OK",
+    "info": "99.99% of pixels"
+   },
+   {
+    "id": "Z match -> inv the lower picture changed (both crops scaled onto one 640x160 canvas)",
+    "ok": "OK",
+    "info": "92.64% of pixels"
+   },
+   {
+    "id": "Z inv -> req the lower picture changed (both crops scaled onto one 640x160 canvas)",
+    "ok": "OK",
+    "info": "26.95% of pixels"
+   },
+   {
+    "id": "Z req -> kb_move the lower picture changed (both crops scaled onto one 640x160 canvas)",
+    "ok": "OK",
+    "info": "98.06% of pixels"
+   },
+   {
+    "id": "Z kb_move -> kb_refuse the lower picture changed (both crops scaled onto one 640x160 canvas)",
+    "ok": "OK",
+    "info": "99.35% of pixels"
+   }
+  ]
+ }
+}

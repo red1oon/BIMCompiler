@@ -1,0 +1,44 @@
+§FACTS back: files={"html":"761K","seed":"26M","date":"Dec 11"} dict=1004 tenants={"verdict":"PASS","judged":20,"failed":0,"list":["GW","SEED13","BORN","MIG"],"n":4} match={"I":{"ok":"OK","got":4,"want":4,"all":8},"O":{"ok":"OK","got":4,"want":4,"all":8},"S":{"ok":"OK","got":5,"want":5,"all":null},"verdict":["PASS","4","0"]} period={"p1":true,"p2":true,"verdict":["PASS","6","0"]} reqpost={"verdict":["PASS","37","0"]} kanban={"kf2":{"from":"5","to":"3"},"kf3":{"from":"5","to":"3"},"verdict":["PASS","5","0"]} parity=["#3901:[]:[M3:HARNESS-FAIL]","#3900:[]:[M3:HARNESS-FAIL]","#3904:[]:[M3:HARNESS-FAIL]"] demo={"clients":["12","13","14","15","16"],"n":5}
+§FACTS OK   F1 the 8 typed lines are the spec's lines (spec §3, with the three short filters logged in STATUS) all
+§FACTS OK   F2 every witness verdict line on screen says PASS with failed=0 (5 witnesses) ["PASS","PASS","PASS","PASS","PASS"]
+§FACTS OK   F3 the counts the voice speaks were printed: dictionary 1004, tenants 4, Matching I>S 4 of 8 ok
+§FACTS OK   F4 the parity grep printed 3 lines = the evidence file's 3 §BUMP_PARITY lines, each new=[] known=[M3:HARNESS-FAIL] verdict=PASS ["#3901","#3900","#3904"]
+§FACTS OK   F5 each typed beat's answer screen is non-empty and ends on the prompt ok
+§FACTS OK   I isolation: ~/.cache/bim_object is unchanged by the recorded lines (the witnesses use temp op-logs) same
+§FACTS OK   S1 the dictionary size printed in the film == an independent count (1004) {"ad_table":1004,"distinct":1004}
+§FACTS witness repscope unfiltered -> §REPSCOPE-VERDICT PASS judged=20 failed=0 (log out/witness_full/repscope.log)
+§FACTS witness matchscope unfiltered -> §MATCHSCOPE-VERDICT PASS judged=4 failed=0 (log out/witness_full/matchscope.log)
+§FACTS witness periodscope unfiltered -> §PERIODSCOPE-VERDICT PASS judged=6 failed=0 (log out/witness_full/periodscope.log)
+§FACTS witness reqpost unfiltered -> §REQPOST-VERDICT PASS judged=37 failed=0 (log out/witness_full/reqpost.log)
+§FACTS witness kanban_field unfiltered -> §KANBAN-FIELD-VERDICT PASS judged=5 failed=0 (log out/witness_full/kanban_field.log)
+§FACTS OK   W the five witnesses run unfiltered during this build all PASS REPSCOPE 20/0 PASS · MATCHSCOPE 4/0 PASS · PERIODSCOPE 6/0 PASS · REQPOST 37/0 PASS · KANBAN-FIELD 5/0 PASS
+§FACTS fixture {"img":"opimg-49ab404b43fbf6739e2da20f241499b9-pfb4e684b367bbbb1-0088366dff44d1f0-9ea1bbc1d00d69cf.db","imgPath":"/tmp/ffbf_fix_Wa8z6v/snap/opimg-49ab404b43fbf6739e2da20f241499b9-pfb4e684b367bbbb1-0088366dff44d1f0-9ea1bbc1d00d69cf.db","final":"/tmp/wt-film-fin/scripts/film_financials_back_front/out/fx/fx_final.db","orderA":1500004,"orderANo":"50000","orderB":1500005,"orderBNo":"50001","in
+§FACTS state login erp/login.png crop(px)=[[2560,592]] {"beat":"files","dom":{"who":"GardenWorld · GardenWorld Admin · *","activities":true,"hasTree":true},"pageErrors":0}
+§FACTS state tb erp/tb.png crop(px)=[[776,424]] {"beat":"tenants","dom":{"grand":"Σ Dr / Σ Cr 46574.97 / 46574.97","balanced":"Σ Dr / Σ Cr 46574.97 / 46574.97 | balanced YES (to the cent)","panel":[886,64,380,780],"tot":[903,739.25,346,48],"rows":21,"row5":581.25,"title":"▤ Trial Balance"},"pad":4}
+§FACTS state match erp/match.png crop(px)=[[1400,496]] {"beat":"match","dom":{"rect":[300,195,680,228],"text":"Invoice Date BPartner Line Product Qty Matched 0 lines · NOT MATCHED (HAVING qty <> SUM(matched qty)) · 4 completed c_invoice headers in scope, 18 lines scanned Nothing to show for this direction and mode — an empty result, not a missing one (18 lines were scanned against 18 junction keys).","scope":["4","c_invoice","18"]}}
+§FACTS state so erp/so_1.png,erp/so_2.png crop(px)=[[2480,56],[2480,114]] {"beat":"dict","layout":"stack","pad":0,"dom":{"headRect":[14,178.5,1240,28],"rowsRect":[14,235,1240,57],"rec":"Record 1 of 3","docNos":["50001","50000"],"n":3},"pageErrors":0}
+§FACTS state inv erp/inv.png crop(px)=[[1536,340]] {"beat":"period","dom":{"chip":"Completed · CO","buttons":["Close","Reverse — Accrual"],"codes":["CL","RA"],"docNo":"100001","rect":[14,178,760,162],"sql":{"docstatus":"CO","dateacct":"2026-12-11","period":"Dec-26","periodstatus":"N"}},"pageErrors":0,"pad":4}
+§FACTS state req [[1536,96],[1536,329]] {"chip":"Completed · CO","buttons":["Close"],"docNo":"FILM-REQ-1","postedClass":"idmp-posted-btn is-posted","postedText":"Posted","scrolled":0,"inFrame":true,"a":[14,164,760,44],"b":[14,802,760,158.25],"total":"21.01","sql":{"docstatus":"CO","posted":"Y"}}
+§FACTS FINDING requisition Complete from the page button: Drafted · DR -> Drafted · DR ["§MODEL-WF table=m_requisition id=101 workflow=115 path=181>176>178 state=CA abort=\"node action C not modeled (named, MWFActivity.performWork)\"","§MODEL-DOCACTION table=m_requisition id=101 action=CO ok=false status=IP ops=0 tables={}"]
+§FACTS kanban premise A->CO card=CO dom=CO
+§FACTS state kb_move erp/kb_move.png crop(px)=[[2232,504]] {"beat":"kanban","dom":{"cols":["3","7","5","9","1"],"labels":["High","Low","Medium","Minor","Urgent"],"want":["3","7","5","9","1"],"from":"5","to":"3","cards":[{"id":1500005,"status":"3"},{"id":1500004,"status":"5"}],"field":"PriorityRule"},"drop":{"card":"3","dom":"3"},"pageErrors":0}
+§FACTS FINDING Kanban refusal text while the board is open: status line reads "This card can't be moved to that status because it was already Completed.", element on top there: DIV., covered=true
+§FACTS state kb_refuse erp/kb_refuse.png crop(px)=[[1404,44]] {"beat":"kanban","pad":0,"dom":{"text":"This card can't be moved to that status because it was already Completed.","board":[{"id":1500005,"status":"3"},{"id":1500004,"status":"5"}],"cardA":{"id":1500004,"status":"5"}},"drop":{"card":"5","dom":"5","refusedLog":"§KANBAN-FIELD refused key=C_Order#1500004 action=SET:PriorityRule to=3 engine_to=undefined why=\"This card can't be moved to that status because it was already Completed.\""},"pageErrors":0}
+§FACTS OK   P1 the page after login names the tenant GardenWorld, with a dashboard (no tree in the crop) GardenWorld · GardenWorld Admin · *
+§FACTS OK   P2 the Sales Order grid lists the door's two orders 50000, 50001 (Record 1 of 3, 3 rows) ["50001","50000"]
+§FACTS OK   P3 the page's Trial Balance totals row (46574.97 / 46574.97) == the REPSCOPE witness's GW totals 46574.97 / 46574.97 (21 accounts, balanced) "Σ Dr / Σ Cr 46574.97 / 46574.97 | balanced YES (to the cent)"
+§FACTS OK   P4 the Matching form (Invoice -> Material Receipt) says "4 c_invoice 18", the number M1 I>S printed (4 of 8 in the whole file) ["4","c_invoice","18"]
+§FACTS OK   P5 the completed invoice 100001: chip CO, actions offered ["Close","Reverse — Accrual"], no Reverse-Correct, because its period Dec-26 is not open for ARI (C_PeriodControl N, independent SQL) ["CL","RA"]
+§FACTS OK   P6 requisition FILM-REQ-1: chip CO, the Posted button is in its posted state, the db says posted=Y docstatus=CO idmp-posted-btn is-posted Posted
+§FACTS OK   P7a the Priority board: its columns == the active AD_Ref_List values (independent SQL 3,7,5,9,1), order B moved 5 -> 3 (card + DOM) {"card":"3","dom":"3"}
+§FACTS OK   P7b the completed order A dragged away is refused: the status line reads the legacy text, the card is back in 5 This card can't be moved to that status because it was already Completed. | card=5 dom=5
+§FACTS OK   S8 in this recording the page asked only for files: 4662 requests, methods ["GET"], hosts ["localhost"], other hosts 0; the data is the 26M file ad_seed.db 26M
+§FACTS OK   Z login -> so the lower picture changed (both crops scaled onto one 640x160 canvas) 57.37% of pixels
+§FACTS OK   Z so -> tb the lower picture changed (both crops scaled onto one 640x160 canvas) 99.98% of pixels
+§FACTS OK   Z tb -> match the lower picture changed (both crops scaled onto one 640x160 canvas) 99.99% of pixels
+§FACTS OK   Z match -> inv the lower picture changed (both crops scaled onto one 640x160 canvas) 92.64% of pixels
+§FACTS OK   Z inv -> req the lower picture changed (both crops scaled onto one 640x160 canvas) 26.95% of pixels
+§FACTS OK   Z req -> kb_move the lower picture changed (both crops scaled onto one 640x160 canvas) 98.06% of pixels
+§FACTS OK   Z kb_move -> kb_refuse the lower picture changed (both crops scaled onto one 640x160 canvas) 99.35% of pixels
+§FACTS costs {"tenants":4.3,"match":8.8,"period":2.2,"reqpost":2.2,"kanban":25.7,"total":43.2,"node":"v18.19.1"}
+§FACTS FACTS_VERDICT PASS checks=24 bad=0 inconclusive=0
