@@ -161,6 +161,19 @@ A first figure "largest piece 9,063 parts" (side reach 1 m) was such false joini
 | a branch into the side of a tray | on, 2 cm | B2 RESULT |
 | which trays carry which cable | not asked: nothing in the model states it yet | later |
 
+### B4 — ONE CABLE FOLLOWED, PANEL TO PANEL (spec 2027-01-01, written before the code; piece 3 and the route half of piece 4)
+**Issue.** In July 8 of 119 runs could be followed, because the trays were in 1,944 pieces. Nobody knows what the joined trays give, nor how long such a route is beside the engineer's figure.
+**The module:** `common/cable_route.js`, pure. `build(model, walked)` makes the net from the model's joints and the walker's; `follow(net, fromBox, toBox, settings)` gives one route; `followAll(net, runs, settings)` gives X of N.
+**The net is in real metres, nothing weighted** (§NEXT_SESSION: the room path printed a weighted cost as metres): along a straight part = its length; through a bend = the arc between its two ends; through a tee = by its middle; over a joint = its own distance; a branch = from the face to the middle of the run, then along the run from that point, not from its end.
+**Panel to tray:** every straight part whose middle line passes within the setting (2 m) of the panel's box may take the cable, at its nearest point; the drop's length is counted and shown apart. Shortest whole route wins.
+**Answer for a run:** `{metres, tray_m, drops_m, joints_m, inferred: n, points, parts}` or why not: `from_not_in_model` · `to_not_in_model` · `no_tray_near_from` / `_to` (with the distance of the nearest) · `gap` (the two pieces, and how near they come to each other).
+**Never:** bridge a gap, or take a panel's place from its name.
+| Claim | Test that can fail |
+|---|---|
+| a length is the length | on a hand-made net each part's contribution is known by arithmetic; on the public model the route between two ends of one piece = the sum of its points' distances, never shorter than the straight line |
+| a route uses only what is joined | every step of a route is one part, one stated joint or one inferred joint; a joint taken out of it makes the answer another route or `gap` |
+| the private model | X of N, the reasons add up to N, and each length beside the engineer's |
+
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
 Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
 **Before it:** the owner's July condition, room paths clean first: check that the straighter router (1.04 / 1.22 times the straight line) is the one that is live.
