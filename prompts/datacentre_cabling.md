@@ -7,7 +7,7 @@
 
 **Pieces 2 and 3 done 2027-01-01, piece 4 nearly** (§B2 RESULT 1 and 2, §B4 RESULT): `common/joint_walk.js`, `common/cable_route.js` and their witnesses, bim-ootb branch `cabling/joint-walk` (pushed, no pull request yet: no page loads them so far).
 **DO FIRST, in this order:**
-1. §B5, the walker on the screen, with the question of B3 step 3b (confirmed crossings: `walked.joined` takes them as they are, rule `confirmed`). Then the film.
+1. §B5, the walker on the screen: walked in the MODELLER, read in the Viewer (owner, 2027-01-01; who builds in `modeller/` is asked there), with the question of B3 step 3b (confirmed crossings: `walked.joined` takes them as they are, rule `confirmed`). Then the film.
 2. The pull request of `cabling/joint-walk` goes with the first page that loads the two modules (`code-facts review --md` and the `§IMPACT_GATE` line in its text).
 Private runs: `~/.cache/rvt_bridge/runs/tray_links/` (`runs_from_list.py`, `all.js`, `calib.js`, `cuts.js`; ends `dc_full.json` by `gen_full.py`, full precision).
 
@@ -28,7 +28,7 @@ Not looked into: `~/Videos/DataCentreExplain.mp4` (70 s, 2026-07-30); no prompt 
 | 2 ✅ | **The walker made a tool of ours** (B): the private script's rule in code of the repository, on a PUBLIC model (the Revit 2025 electrical sample: conduits, no trays), the private tray model judged by counts only. Then the open end that runs into the SIDE of a tray | the figures of B again (97 % put back, 99 % right), and with side branches |
 | 3 ✅ 151 of 151 whose panels are in the model | **Runs followed:** the engineer's list against the joined trays, X of N (8 of 119 in July, before the joint walker) | X of N, each miss with its reason: an end not named, an end not in the model, a gap |
 | 4 ✅ measured; the 17 long ones explained, a person must confirm the crossing | **Lengths** (D): route + slack, against the engineer's own, run by run | the spread, and every run off by more than a tenth named |
-| 4b ◀ NEXT | **The walker on the screen** (§B5) | drawn = returned, by value |
+| 4b ◀ NEXT | **The walker on the screen**, in the Modeller; its result in the Viewer (§B5) | drawn = returned, by value |
 | 5 | **Into the ERP** (A1, A2): project, phases, one line a run and step. Quantity in metres = the engineer's figure; the walker's stands beside it as a check, YELLOW where an inferred joint carries it, never put in its place unasked | sums = the list's sums; read twice adds 0; Generate PO as legacy does |
 | 6 | **The worksheet** (A3, A4), and the run lit in the model from its line | one day's sheet = its order lines; a part receipt moves percent, bar and money |
 **A run the walker cannot follow still goes into the ERP** with the engineer's own length: the list is the truth, the walker is the check and the picture.
@@ -197,7 +197,10 @@ A first figure "largest piece 9,063 parts" (side reach 1 m) was such false joini
 ### B5 — THE WALKER ON THE SCREEN (spec 2027-01-01, nothing built; the small part of piece 5 the film needs)
 **Issue.** The walker works, and nobody can see it.
 1. **Data.** The Viewer's building file holds no ends: `port_elements`, `port_connections` exist in the schema and are never filled (T1). Fill them from the IFC: end, part, place, and its direction (new columns `dir_x, dir_y, dir_z`); the straight parts' boxes (`port_runs`); the list (`cable_runs`: run, from, to, both guids, the engineer's length). By a tool that writes a COPY of the building file; the extractor and the in-browser import follow after the film.
-2. **Where.** Find panel, Room facet, `{Storey | Type | Path}` gets **Cable** (§FIND_PANEL_CABLE), only when the data is there; drawn by `viewer/route_line.js` (`A.drawRoutePoints`), which both path features share already.
+2. **Where: the WALKER is in the MODELLER, the RESULT is read in the Viewer** (owner, 2027-01-01: *"Walker supposed to be in the Modeller, not Viewer?"*; yes, and it replaces July's "not the Modeller" for the walking part: a walker settles joints, crossings and settings, which is work on the model, and every walker of a discipline is there).
+   - **Modeller:** Cabling stands in the Outliner's Walk roster beside the other services. Joints, settings, the trial, the questions, "walk all": all there. What a person said yes to is steps in the edit log, so it can be undone. The walking itself stays the two modules in `common/`; nothing of them is written again in `modeller/disc_walker.js`, which places and routes NEW pieces by mined rules, while this follows what is already drawn.
+   - **Viewer:** Find panel, `{Storey | Type | Path}` gets **Cable** (§FIND_PANEL_CABLE), only when walked routes are there. Read only: the route lit, its metres beside the engineer's, on to 4D, 5D and the ERP. It walks nothing and asks nothing. Drawn by `viewer/route_line.js`.
+   - **⛔ one question to the owner:** `modeller/` is the other session's ("resume JASAD"). Who builds the Modeller part, this session or that one? Nothing in `modeller/` is touched before the answer.
 3. **What one sees,** in B3's order: *Walk the joints* plays `steps[]` (touch, straight, bend, overlap, branch; each a spark in YELLOW, a count beside it) · one cable is offered, lit, its metres beside the engineer's · "Is this right?" · "Walk all the others?" · X of N, the rest with reasons.
 4. **Proof:** what is drawn = what the module returned, by value; no data, no button; the words the app says hold no tag it was not given.
 
@@ -1112,6 +1115,7 @@ attributes if a DWG converter is installed, or positional/layout parsing of the 
 bag-of-tokens. **The direction of the finding is safe; the exact percentage is not yet.**
 
 ## §FIND_PANEL_CABLE — where this surfaces: the Find panel, in the VIEWER (decided 2026-07-30)
+**⚠ 2027-01-01: this holds for READING a walked route. The walker itself is in the Modeller (§B5).**
 **Supersedes §DEFERRED_DECISION.** User: *"putting this in Find Panel room/type/path ← can also switch
 to cable path when such data is present in the DB … Later this can mature to a separate feature in
 Modeller as this is not Modeller but a IFC handoff to BIM5D in Viewer."*
