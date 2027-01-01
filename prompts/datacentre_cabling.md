@@ -1621,3 +1621,72 @@ fragmented for a global feature to look anything but broken).
 
 ### What scenes 5 and 6 still wait for
 Left to the directing session; not rehearsed. One fact met on the way: the site moved to 50d80932f (PR #4495, which names the Work Order Day Sheet) during this job; the day sheet was not tried.
+
+## FILM REHEARSAL 2 (scenes 5 and 6, live site, 2027-01-01)
+**How.** `scripts/film_cabling/rehearse.js`, all six scenes in order in one new browser profile, live sha **9a90e2c3a** (PR #4507), 1600×900, locale en-US, headless, no pictures, draw calls off. The run started on 2027-01-02 after midnight. **81 steps; 3 stopped**, all three the same thing: before the plugin the Dashboard gives no way to a project page. Log `~/.cache/jasad_2027c/film_cabling/logs/rehearse_123456_004934.log` (private folder). Seconds as in rehearsal 1 (they hold the script's settle pauses). Every request of the run was a read (0 requests that send). The scripted steps of 5 and 6 were first tried on a copy of the profile; the run reported here is the one in order.
+
+**REHEARSAL VALUES, NOT THE FILM'S: THE CONTRACTOR "Tree Farm Inc." (A VENDOR OF THE SHIPPED DEMO DATA) AND THE PRICE 1.00 FOR ALL FIVE STEPS. THE OWNER GIVES THE REAL CONTRACTORS AND RATES, OR THE FILM SAYS "rate not set". EVERY MONEY FIGURE BELOW IS MADE OF THAT 1.00.**
+
+**Scenes 1 to 4 again (the lead-in):** all ran; same figures as rehearsal 1 (669 joints, 151 of 325, "rate not set", 5 phases, 1,571 lines). What changed on the site (#4507): Settings now scrolls to "5D Rate Pack", Escape closes Settings and the editor, the menu no longer covers "› ERP", and opening a local file asks the network for nothing. **Rehearsal 1's faults 1, 2, 5 and 6 are mended; 3 and 4 stand.**
+
+| scene | step | pressed | the page said | s | finding |
+|---|---|---|---|---|---|
+| 5 | Product window | search box, "Product" | find window: Search Key, Name, Description; "Records = 202" | 6.9 | |
+| 5 | contractor and price, ×5 products | Lookup Record › Search Key `CABLE:<step>` › OK · tab "Purchasing" · "Save and Create New" (its tooltip) · Business Partner "Tree Farm Inc." · PO Price 1.00 · Save Changes · Parent Record | "Record saved" each time | 14.3 to 16.3 each | a viewer would not follow five of these; nothing says a step's product needs them |
+| 5 | Generate PO | search "Generate PO from Project" · Project "Data Centre · Cabling" · OK | **"Failed · ProductNotOnPriceList"**, no order | 3.1 | a PO price on the Purchasing tab is not enough: the product must also stand on the purchase price list (the iDempiere rule, §B7 point 1). The words say neither which product nor which list |
+| 5 | price list, ×5 | the same product, tab "Price" · new · Price List Version "Purchase 2003" · List, Standard, Limit 1.00 · Save | "Record saved" each time | 16.8 to 17.3 each | the same rehearsal price, given a second time: five more records nobody in the story asked for |
+| 5 | Generate PO again | as above | "OK · Purchase Order:800003" repeated once per line; 500 shown of 1,571 | 88.3 (72.2 to the end) | **one** order for all five steps (one vendor). No line of the result is a link to the order |
+| 5 | the work order | search "Purchase Order" | opens on 800003; the line tab under it: **"1571 Records / 158"** | 14.9 | the first ERP window that shows the count |
+| 5 | a line | tab "PO Line" | "PO Line 1/1571" | 10.5 | |
+| 5 | Request | More › "Check Requests" › "Create New Request" · Request Type "Site Task" · Summary · Start Plan · User/Contact "Joe Sales" · Save | **"Fill mandatory fields: Sales Representative"** | 7.5 + 6.8 | it is not filled in for SuperUser, who is not in its list |
+| 5 | Request again | Sales Representative "GardenAdmin" · Save | "Record saved" | 5.1 | |
+| 5 | day sheet, order a draft | search "Work Order Day Sheet" · Contractor, Day · run | heads only, **no row** | 10.9 | Generate PO leaves the order a draft; the sheet does not say why it is empty |
+| 5 | Document Action | "Document Action" | offers "Complete, Prepare, Void" with **"Prepare" already chosen** | 13.6 | OK on what is offered does not complete it |
+| 5 | complete | "Complete" · OK | "Record saved", status CO | 10.7 | |
+| 5 | day sheet | as above | "BIM: Data Centre · Cabling · 800003 · line 10 · Cable 1 · Cabling Cutting · ordered 504 · done 0 · left 504 m · 0.0 % · Joe Sales · lines without a day 1,570" | 10.7 | **good moment** |
+| 6 | receipt header | search "Material Receipt" · New · Purchase Order "800003" · Save | "Record saved" | 22.9 | |
+| 6 | lines from the order | "Create lines from" · ReQuery | "1571 Rows found", 25 a page of 63; columns Quantity, UOM, Locator, Product, Partner Product Key, Order | 18.1 | **no line number and no description: 300 cutting lines look the same**; the first was taken on trust |
+| 6 | part of one line | tick the first · Quantity 504 → 200 · "Create lines from Shipment/Receipt" · OK | "Created = 1", "1 Records" | 12.0 | |
+| 6 | complete | "Document Action" · "Complete" (already chosen) · OK | "Record saved", status CO | 9.4 | |
+| 6 | Dashboard, before the plugin | `capex/` | **"This browser's own ERP data, as it was when this page opened."** · "This data source has no CAPEX dashboard definitions (PA rows) … Install the CAPEX Dashboard plugin" · "no data" on Total Projects, Active Projects, Approved Budget, Actual Cost, Committed Cost, Work Received, Projects Completed, BIM Documents; "INCONCLUSIVE" on Forecast, Health, Physical vs Spent, Schedule, Budget | 8.6 | the project page is not reached: pressing the "Active Projects" card gives no project to open (the Projects list has no link, seen in a trial), so no Cost or Schedule tab |
+| 6 | as System | "Log Out" · tenant System · user "System" · OK | System's Home | 18.1 | |
+| 6 | the obvious menu | search "Plugin Manager" | "Not available … no renderer is registered … 3 of 53 forms are implemented" | 6.7 | dead end |
+| 6 | Plugins & Releases | "Log Out" · "Plugins & Releases" (on the sign-in page only) | "Install/Update..." stands there | 6.3 | opened without signing in as System first, it is "Read-only: only the System Administrator can install…" (seen in the trials) |
+| 6 | install | "Install/Update..." · Bundle URL `../capex/plugin/capex_dashboard.mjs` · "Install and start" | "CAPEX Dashboard (org.bimootb.capex) 1.1.0 Active" | 9.9 | **a person cannot know that address**: the plugin is not among "Available on this page" |
+| 6 | Dashboard | `capex/` | the same line · Total Projects **4** (three are the shipped demo's) · Approved Budget USD 600.00 and MYR 64,719,479.00 · Committed Cost USD 0.00 ("contract (proposed): USD 182,800.00") · **Work Received USD 200.00, "0% of ordered USD 182,800.00"** · "no data": Forecast, BIM Documents ("not installed"), Actual Overrun | 11.7 | **a viewer is lost:** the large figures are a demo hospital's |
+| 6 | the project | the number on "Active Projects" › "Data Centre · Cabling" | "No data · Delayed · No cost yet" · 5 phases · Approved USD 0.00 · Pulling is overdue and not ticked complete (the days are counted from the list's date) | 5.3 | |
+| 6 | Cost tab | "Cost" | Cutting received 200.00, 0.2 %; the other four 0.00; total 200.00, 0.1 % · "From the project lines **1571 lines** · committed 0.00 · invoiced 0.00" · "Work received USD 200.00 of USD 182,800.00 ordered" | 2.6 | |
+| 6 | Schedule tab | "Schedule" | Pulling "Overdue", four "To come"; "no task dates on this server (5 tasks)" | 2.6 | the list's dates are on screen |
+| 6 | day sheet after the receipt | sign in as "SuperUser" · search "Work Order Day Sheet" · run | "ordered 504 · **done 200 · left 304 m · 39.68 %** · Joe Sales · lines without a day 1,570" | 15.8 + 11.0 | **the clearest end of the story** |
+
+### Numbers the film may say (each from the log of this run; the money is of the REHEARSAL price)
+| number | read from |
+|---|---|
+| one work order, 1,571 lines, total 182,800.00 | `§PROC_LOGS process=Generate PO from Project lines=1571` · `§PROC-COMMIT proc=225 ops=3144` · the order's row in the ERP store |
+| 504 m of cutting for cable 1; 200 received; 304 left; 39.68 % | the day sheet's row · `§CREATEFROM-INOUT … qty=200.000` |
+| 1,570 lines without a day | the day sheet's last column |
+| Work Received USD 200.00 of USD 182,800.00 ordered (0.1 %) | the Dashboard: `work_received=100:200.00`, `work_ordered=100:182800.00`, `work_received_share=100:0.0011` |
+| 4 active projects, one of them ours | `§PA_TILES_PAGE source=sqlite P=4 S=4 active=4` |
+
+### What must be mended before filming (faults of the app)
+1. ERP Project Order: no line count and no "Project Line" tab at Line Level "Task" (rehearsal 1, stands).
+2. ERP Project Order: the Note shows the 325 element ids (rehearsal 1, stands).
+3. Plugins: the CAPEX Dashboard is not offered; its address must be typed.
+4. Plugins: the menu's "Plugin Manager" answers "Not available", and the sign-in page's console is read-only until System has signed in and out again.
+5. Generate PO's result has no link to the order it made (500 lines of the same words).
+6. Day sheet: an order still a draft gives an empty sheet with no reason.
+7. Dashboard: the Projects list does not open a project; a project page is reached only through a tile's number.
+
+Not counted as faults, because iDempiere itself does them (read from the spec above, not checked again here): the refusal "ProductNotOnPriceList"; "Create lines from" without line number or description; Committed 0.00 after a completed order.
+
+### What scenes 5 and 6 still wait for
+- The owner's contractors and rates (five steps), and where they come from on screen: ten records typed by hand were needed before one work order.
+- A person to answer a work order: "Joe Sales" is the demo vendor's only contact.
+- Off camera before the take: the CAPEX Dashboard plugin installed; the order completed or "Complete" shown being chosen.
+- Not tried: the Dashboard's Project filter set to "Data Centre · Cabling" (it offers it), which may keep the demo projects off the tiles; two contractors, so two work orders; a second day on the day sheet.
+
+### The four questions
+1. **Weakest moment for a first-time viewer:** the Dashboard, the story's end: "Work Received USD 200.00, 0% of ordered" under a demo hospital's millions.
+2. **Where the 1,571 lines or their count show:** the Viewer's status after "› ERP" ("1571 lines"), the Purchase Order's line tab ("1571 Records / 158"), "Create lines from" ("1571 Rows found"), the Dashboard project's Cost tab ("1571 lines"). The Project Order window shows none.
+3. **Is the Note on screen in a step a film would show:** yes. On the Project Order record (scene 4) the Note field is in view (431 px down a 900 px window), full of "cable_1,cable_2,…".
+4. **Order to film in:** 1 to 6 as they are, with the set-up (contractors, prices, plugin) done off camera; I would end on the day sheet after the receipt, not on the Dashboard.
