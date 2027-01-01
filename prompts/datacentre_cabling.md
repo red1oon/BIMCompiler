@@ -424,6 +424,69 @@ New code: one function in `capex/adapters.js`, the choice and the line in `capex
 **RESULT 2027-01-01 (bim-ootb `cabling/dash-own-work`, not pushed).** W-DASH-OWN (`capex/tests/witness_dash_own.js`): 9 of 9, 3 of 3 controls; on the code before (`DASH_OWN_BASE=5211c94ee`) 8 of 9 fail. 100 m at 4 ordered and 40 received in the ERP page = Work Received 160.00 of 400.00 on the card and in the phase; all 20 tables the Dashboard reads equal the ERP page's rows; no store changed. Reading the browser's ERP took 1.6 s.
 **Open:** the gate "files one app takes from another" counts 13 more (216 → 229: the modules of the ERP's start, each declared in `capex/questions.json`), so `check --ci` is red on that one step until the rise is accepted with its reason or the modules move to `common/` · the order in the witness is made by the ERP page's model layer, not by clicks, and not by Generate PO · on the live site the tiles of the DEMO file say "no CAPEX dashboard definitions": the shipped file has none (as before).
 
+#### B7.12 — THE DAY SHEET'S ROWS ON A REAL IDEMPIERE (pack 13.1.3; spec 2027-01-01, written before the code)
+**Issue.** The day sheet (B7.8) stands in the browser ERP only. On a real iDempiere the menu item, the report and the "Start Plan" field on the Request are not there, so the two differ (W-LF-SHELL M4).
+**The pack:** `iDempiereOOTB/org.idempiere.bimootb/META-INF/2Pack_13.1.3.zip`, made by iDempiere's own Pack Out (AD_Process 50004) on a throwaway copy of the pilot's database, never by hand.
+**One source of the rows:** `erp/ad_work_sheet_overlay.js` of bim-ootb. `tools/bimootb_daysheet_packout_poc.js` calls its `ensure()` on a recorder in place of a database and takes the statements it would run, with their values. It writes them as SQL for PostgreSQL; no id, UU or text is typed again.
+| Table | Rows | How it travels |
+|---|---|---|
+| AD_Menu | 1 | one line of type "Application or Module"; legacy's menu handler takes all below it along |
+| AD_TreeNodeMM | 1 | as Parent and SeqNo of the menu row (`MenuElementHandler.java`); legacy gives the node a UU of its own, one SQL line sets ours |
+| AD_Process, AD_Process_Para | 1, 2 | below the menu item |
+| AD_ReportView | 1 | below the process |
+| AD_Table, AD_Column, AD_Element | 1, 24, 1 | below the report view; the other 23 elements are stock |
+| AD_PrintFormat, AD_PrintFormatItem | 1, 13 | below the report view |
+| AD_UserDef_Win, _Tab, _Field | 1 each a client | three SQL lines. Pack Out takes rows of the login's own client only (`GenericPOElementHandler.java`) and legacy reads a customization of the login's client only, so a System pack cannot hold them as rows. A client with its own for window 232 keeps it |
+**The view** RV_WorkSheet: two lines of type "SQL Mandatory", DB type Postgres (drop if it is there, create), BEFORE the rows, with the overlay's own text. "Mandatory", because a failed plain "SQL Statement" is ignored by Pack In (`SQLStatementElementHandler.java`) and the rows would come in without their view.
+**Date From** of the Pack Out definition = the rows' own date: without it legacy's print format handler takes the stock AD_PrintPaper 102 along, with the margins of the database the pack is made on, and a site would lose its own (seen in the first pack made).
+**Not in the pack:** AD_Process_Access (Pack In gives every role that is not manual its access itself) · translations · a client made after the pack came in gets no "Start Plan" · Requests, orders, any business row · Oracle · the view as AD_ViewComponent rows.
+**Witness W-PACK-DAYSHEET** (`tools/witness_pack_daysheet.js`), on two copies it makes and drops: the pilot's database as it stands, and an empty site (`pilot_snap`).
+| Claim | Red control |
+|---|---|
+| pack: it holds each row of the overlay, by table and UU, and no other row | |
+| before: no menu item, process, view or customization there | |
+| after Pack In: every row there, same id, same UU; every column the overlay's row has is equal by value to the row our browser ERP boots, but the four audit columns ; a value legacy writes itself is named with its source line (open) and fails too | one value of our side changed: the comparison must name it |
+| every role that is not manual and not of the System level may run it (`MRole.updateAccessRecords`: the report's level is 3) | |
+| the same pack taken in again changes no value and adds no row (rows whose Updated moved are named) | |
+| the report run by legacy's own ReportEngine, for one contractor and one day, gives the headings and the cells our generic report gives for the same orders and Requests (Suppress Repeats taken out on our side: the web service's table, `ReportEngineEx.java`, does not know it) | the day left out on our side: the rows differ |
+| a site WITHOUT the pack: the same call is refused | |
+
+**RESULT 2027-01-01:** the pack holds 45 rows (AD_Menu 1, AD_Process 1, AD_Process_Para 2, AD_ReportView 1, AD_Table 1, AD_Column 24, AD_Element 1, AD_PrintFormat 1, AD_PrintFormatItem 13) and 6 statements (the view 2, the tree node's UU 1, the customizations 3). W-PACK-DAYSHEET verdict=PASS judged=17 fails=0 open=0 (load 17.0); without the pack (`DAYPACK_BREAK=nopack`) verdict=FAIL judged=17 fails=11, as it must (load 17.2).
+On a copy of the pilot and on an empty site all 49 rows (the 45, the tree node, GardenWorld's 3) stand with our ids and UUs. Legacy's ReportEngine and our report give the same 13 headings and the same cells, for two contractors on one day.
+**The 28 values legacy writes itself** (AD_Table.Processing 'N' · AD_Column.IsSyncDatabase 'Y' on all 24 · the column IsActive: IsMandatory 'Y', DefaultValue 'Y' · AD_Process.IsServerProcess empty) are in our overlay now: bim-ootb `cabling/day-sheet-twin-values`. The witness fails when one of them is missing there. A browser whose own database has the older rows already keeps them (the overlay adds, it does not change); the report is the same with both (W-WORK-SHEET 18 of 18 before and after).
+**Found on the way:**
+- Pack In of any pack with a process fills the access of EVERY role that is not manual (`PackInHandler.updateRoleAccess`). On the pilot GardenWorld Admin gets this one process and 154 document actions of newer document types. **Two test roles that had no access of their own, 920100 WsfIncluding and 1200003 BIM Push Test, get 331 windows and 384 processes each**, and then prove nothing any more about included roles. Legacy skips a role marked Manual: the pilot's script marks the two while the pack comes in (rehearsed, below).
+- Our overlay gives the report to System roles too, as legacy does when a process is made in its window (`MProcess.afterSave`); Pack In does not.
+- The report through the web service prints repeated values: its own table maker (`ReportEngineEx.java`) knows no Suppress Repeats; legacy's screen does (`HTMLReportRenderer.java:396`).
+**Not proven:** the day sheet and "Start Plan" on legacy's own screen (only rows and the web service were read) · Suppress Repeats on legacy's screen for this report · Oracle · the pilot itself.
+
+**THE PILOT BLOCK, rehearsed whole on a copy (2027-01-01; nothing of it was run on the pilot).** It is now one script, `tools/packin_pilot_poc.sh`; the rehearsal ran the same lines with `PILOT_HOME`, `PILOT_DB`, `PILOT_PORT` pointing at the copy. In order: guard (the server folder is for that database, the pack is not in yet) · access read · snapshot · stop · the two test roles marked Manual · Pack In · the roles set back, whatever happened · start · access read again · verdict; a FAIL names the snapshot to restore.
+1. The pack on the pilot. In a work folder of this repository that holds the pack, `scripts/bridge/` too (`tree.sh … /iDempiereOOTB/org.idempiere.bimootb/ /scripts/bridge/`):
+```
+D=~/.cache/jasad_2027c/daypack-pilot; mkdir -p $D
+flock ~/.cache/bim_bridge/pilot.lock iDempiereOOTB/org.idempiere.bimootb/tools/packin_pilot_poc.sh iDempiereOOTB/org.idempiere.bimootb/META-INF/2Pack_13.1.3.zip $D      # last line must be §PACKIN_PILOT_VERDICT verdict=PASS
+```
+2. Then legacy's side of W-LF-SHELL recorded again, in a work folder of bim-ootb:
+```
+D=~/.cache/jasad_2027c/daypack-pilot; F=erp/tests/fixtures/legacy_shell.json; export LEGACY_DB=idempiere_pilot LEGACY_URL=http://127.0.0.1:8088/webui/
+LF_OUT=$D/shell.json flock ~/.cache/bim_bridge/pilot.lock node erp/tests/oracle_legacy_shell.js > $D/oracle.log 2>&1; tail -1 $D/oracle.log      # must say: §LEGS wrote fixture
+docker exec postgres psql -U postgres -d $LEGACY_DB -tAc "select json_object_agg(regexp_replace(name,'&','','g'),entitytype) from adempiere.ad_menu where isactive='Y' and entitytype<>'D'" > $D/types.json
+node -e 'const fs=require("fs"),[n,t,f]=process.argv.slice(1),N=JSON.parse(fs.readFileSync(n)),T=JSON.parse(fs.readFileSync(t)),O=JSON.parse(fs.readFileSync(f));N.menuEntityType={};for(const k in T)N.menuEntityType[k.replace(/\s+/g," ").trim()]=T[k];N.panels=O.panels;fs.writeFileSync(f,JSON.stringify(N,null,1));console.log("lost: "+Object.keys(O).filter(k=>!(k in N)))' $D/shell.json $D/types.json $F
+node erp/tests/witness_lf_shell.js > $D/lf_shell.log 2>&1; grep -E '§LFS(_VERDICT)?' $D/lf_shell.log | grep -E 'FAIL| M4 |VERDICT' | cut -c1-300
+```
+3. Only if `scripts/bridge/report_bridge.js` is to ask for this report on the pilot: `scripts/bridge/pilot/ws_reports.sql` once more (it allows the questions of the reports that are there: DateStartPlan is new), then a restart.
+
+**Corrected by the rehearsal:** the first text let the recorder write straight over `legacy_shell.json`. It writes neither `panels` (made by `oracle_legacy_panels.js`; kept) nor `menuEntityType` (read again from AD_Menu; the same 109 entries as in main's file, and the new one): W-LF-SHELL would have stopped at M4. The snapshot, the wait for the port and the two role lines are in the script now.
+**Rehearsal, counts before → after** (each role's windows and processes also by a hash over their ids): `§PACKIN_PILOT_VERDICT verdict=PASS roles=11 not_as_wanted=none import="13.1.3:Completed successfully" up=yes`.
+| Role | Windows | Processes | Document actions |
+|---|---|---|---|
+| 920100 WsfIncluding, 1200003 BIM Push Test | 0 → 0 | 0 → 0 | 14 → 14 |
+| 102 GardenWorld Admin, 200001 Admin Not Advanced | 413 → 413 | 406 → 406 + this one | 728 → 882 |
+| 103 GardenWorld User | 254 → 254 | 356 → 356 + this one | 728 → 882 |
+| 1000000, 1000001 ShopDay Admin, User | 331, 195: same | 383, 334 + this one each | 658 → 658 |
+| 50004, 1200002 (Manual), 0 and 1200001 (System level) | same | same | same |
+**W-LF-SHELL against the copy's recording:** M4 PASS (main's recording: FAIL, one entry too many on our side); the other 33 rows are the same with both: 30 PASS, and F1, F2 (no LF_FIELDS export), G2 (not recorded) INCONCLUSIVE. `§LFS_VERDICT INCONCLUSIVE pass=31 fail=0 inconclusive=3` against main's `FAIL pass=30 fail=1 inconclusive=3`. Recorded from the copy before and after the pack, legacy's frame differs in this one menu entry and in the order of recent use. The witness has no switch for another recording; it was given by a preload (`node -r`), not edited.
+
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
 Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
 **Before it:** the owner's July condition, room paths clean first: check that the straighter router (1.04 / 1.22 times the straight line) is the one that is live.
