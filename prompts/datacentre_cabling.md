@@ -412,6 +412,7 @@ Our ERP refused to reverse or void any vendor receipt. Ported: `MInOut.reverseMa
 | AD_PrintFormat, AD_PrintFormatItem | 1, 13 | below the report view |
 | AD_UserDef_Win, _Tab, _Field | 1 each a client | three SQL lines. Pack Out takes rows of the login's own client only (`GenericPOElementHandler.java`) and legacy reads a customization of the login's client only, so a System pack cannot hold them as rows. A client with its own for window 232 keeps it |
 **The view** RV_WorkSheet: two lines of type "SQL Mandatory", DB type Postgres (drop if it is there, create), BEFORE the rows, with the overlay's own text. "Mandatory", because a failed plain "SQL Statement" is ignored by Pack In (`SQLStatementElementHandler.java`) and the rows would come in without their view.
+**Date From** of the Pack Out definition = the rows' own date: without it legacy's print format handler takes the stock AD_PrintPaper 102 along, with the margins of the database the pack is made on, and a site would lose its own (seen in the first pack made).
 **Not in the pack:** AD_Process_Access (Pack In gives every role that is not manual its access itself) · translations · a client made after the pack came in gets no "Start Plan" · Requests, orders, any business row · Oracle · the view as AD_ViewComponent rows.
 **Witness W-PACK-DAYSHEET** (`tools/witness_pack_daysheet.js`), on two copies it makes and drops: the pilot's database as it stands, and an empty site (`pilot_snap`).
 | Claim | Red control |

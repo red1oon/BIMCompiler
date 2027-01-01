@@ -30,7 +30,7 @@ function parts(file) {
       const m = /^(INSERT INTO \w+ \([^)]*\)) VALUES \((.*)\)$/.exec(bind(s, byClient)), key = byClient(s.p[0]);
       P.custom.push({ table: t, sql: m[1] + ' SELECT ' + m[2] + ' FROM ad_client c WHERE c.ad_client_id > 0 AND ' + (t === 'ad_userdef_win' ? 'NOT EXISTS (SELECT 1 FROM ad_userdef_win w WHERE w.ad_client_id = c.ad_client_id AND w.ad_window_id = 232)'
         : 'EXISTS (SELECT 1 FROM ad_userdef_win w WHERE w.ad_userdef_win_id = ' + key + ' AND w.ad_client_id = c.ad_client_id) AND NOT EXISTS (SELECT 1 FROM ' + t + ' x WHERE x.' + t + '_id = ' + key + ')') });
-    } else if (t !== 'ad_process_access') P.rows.push({ table: t, id: s.p[0], uu: s.p[1], sql: bind(s) });
+    } else if (t !== 'ad_process_access') P.rows.push({ table: t, id: s.p[0], uu: s.p[1], stamp: s.p[2], sql: bind(s) });
   });
   P.custom.forEach(c => { if (c.sql.includes(String(CLIENT).slice(1))) throw new Error('a value that hangs on the client was not seen: ' + c.sql); });
   if (!P.view || P.custom.length !== 3 || !P.rows.length) throw new Error('the overlay is not as expected: view=' + !!P.view + ' rows=' + P.rows.length + ' customizations=' + P.custom.length);
@@ -50,9 +50,10 @@ function sqlText(P) {
   return ['SET search_path=adempiere;', 'BEGIN;', P.view + ';'].concat(P.rows.map(r => r.sql + ';'), [
     'DO $do$', 'DECLARE pid int; n int;', 'BEGIN',
     "  SELECT count(*) INTO n FROM ad_package_exp WHERE ad_client_id=0 AND name='org.idempiere.bimootb' AND pk_version='" + VERSION + "'; IF n > 0 THEN RAISE EXCEPTION 'the definition is there already'; END IF;",
+    // Date From = the rows' own date: without it legacy takes the stock paper of the print format along (PrintFormatElementHandler.create), with the margins of the copy the pack is made on
     '  pid := ' + seq('AD_Package_Exp') + ';',
-    '  INSERT INTO ad_package_exp(ad_package_exp_id,ad_client_id,ad_org_id,isactive,created,createdby,updated,updatedby,name,pk_version,description,instructions,isexportdictionaryentity,isincludeorganizationid,processing,ad_package_exp_uu)',
-    "  VALUES (pid,0,0,'Y',now(),100,now(),100,'org.idempiere.bimootb','" + VERSION + "','BIM OOTB: the report Work Order Day Sheet (Project Management), and Start Plan shown on the Request','Restart, or Cache Reset, after it is taken in.','N','N','N',gen_random_uuid());"],
+    '  INSERT INTO ad_package_exp(ad_package_exp_id,ad_client_id,ad_org_id,isactive,created,createdby,updated,updatedby,datefrom,name,pk_version,description,instructions,isexportdictionaryentity,isincludeorganizationid,processing,ad_package_exp_uu)',
+    "  VALUES (pid,0,0,'Y',now(),100,now(),100," + lit(P.rows[0].stamp) + ",'org.idempiere.bimootb','" + VERSION + "','BIM OOTB: the report Work Order Day Sheet (Project Management), and Start Plan shown on the Request','Restart, or Cache Reset, after it is taken in.','N','N','N',gen_random_uuid());"],
   L.map((l, i) => '  INSERT INTO ad_package_exp_detail(ad_package_exp_detail_id,ad_package_exp_id,ad_client_id,ad_org_id,isactive,created,createdby,updated,updatedby,line,type,ad_menu_id,dbtype,sqlstatement,processing,ad_package_exp_detail_uu)\n' +
     '  VALUES (' + seq('AD_Package_Exp_Detail') + ",pid,0,0,'Y',now(),100,now(),100," + (i + 1) * 10 + ",'" + l[0] + "'," + (l[1] || 'NULL') + ',' + lit(l[2]) + ',' + q(l[3]) + ",'N',gen_random_uuid());"),
   ["  RAISE NOTICE '§DAYSHEET_PACKOUT_SETUP AD_Package_Exp_ID=%', pid;", 'END $do$;', 'COMMIT;']).join('\n') + '\n';
