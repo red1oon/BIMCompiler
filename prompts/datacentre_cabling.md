@@ -42,7 +42,7 @@ Then ONE agent builds it, `model: "sonnet"` (his word for this film), form of "T
 
 **The private files** (`DataCentre.db`, `_named`, `_cabled`): made again 2027-01-01 with `tools/cabling/cabling_db.py`, every table equal to the good copy; the old ones in `~/.cache/cabling/2027-01-01_c/real/old/`. W-CABLE-READ on the real file: 46 of 46.
 **Folders:** this session's logs `~/.cache/jasad_2027c/` (`daypack/`, `daypack-pilot/`, `film_cabling/`, `dash/`, `sheet/`); the cabling session's `~/.cache/cabling/2027-01-01_c/`.
-**⚠ A possible private word in public, found 2027-01-01, NOT changed:** the three-letter code of the private set's folder stands on 27 lines of this file and about 150 lines of ten prompt files on master since July 2026, and in two tracked paths of bim-ootb. A session took it out of four Viewer comments as private. Whether it is to be swept from both public repos is the owner's word (one question, asked at this close).
+**The private set's three-letter folder code in public: DECIDED, it stays** (owner, 2027-01-02, asked whether to sweep it from both public repos, verbatim: *"Leave it"*). It stands on 27 lines of this file and in ten prompt files on master since July 2026, and in two tracked paths of bim-ootb. Not to be raised again. The film's rule is another matter and stands: on screen, in the voice and in the guide the model's ONLY label is "Data Centre".
 
 
 **Traps met on 2027-01-01:**
