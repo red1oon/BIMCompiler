@@ -1,46 +1,49 @@
 # ⚠ DO NOT REMOVE — SCOPE: data-centre cabling, from the engineer's cable list to worksheets, and from trays in the model to routes and lengths. The project's files are PRIVATE: counts only here, no names, no lists. Read the log after every run. Honour this block until every part is ✅ or ⛔.
 
-## ▶ START HERE, state at 2027-01-01 evening (rewrite this block in place at each close, never stack). "resume cabling"
-**WHO:** the owner decided on 2027-01-01 that after this session "resume JASAD" takes cabling and its film too (told to us by the JASAD session; his words there: *"yes, and see to the Cabling Film."*).
+## ▶ START HERE, state at 2027-01-01 night (rewrite this block in place at each close, never stack). "resume cabling" = "resume JASAD"
+**WHO:** the JASAD session has this lane and its film since 2027-01-01 18:50 (owner: *"yes, and see to the Cabling Film."*). There is no cabling session any more.
 **THE MAIN TASK** (owner, 2027-01-01: *"Set the Datacenter cabling walker to ERP as main task instead"*): one thread, joints → a run followed through the trays → route and length → a project line → the contractor's order, his day sheet, his receipt → the Dashboard. **Every piece of it is built.** Section per piece: B2 to B6 (walker, elements), B7.3 to B7.5 (ordering, the push), B7.6 (from a line back to the cable), B7.7 (Dashboard), B7.8 (day sheet), B7.9 (receipt taken back), B7.10 (the plugin's pack).
 
-**bim-ootb, what is where:**
-| Work | State |
+**bim-ootb: every piece is on main AND live** (main 9a90e2c3a, each read back from the site):
+| Work | Pull request |
 |---|---|
-| walker, cables as elements (#4488) · ordering step by step, lengths, the push to iDempiere (#4489) · JASAD's two mends (#4490) | on main AND live (deploy of 16b0c5cbd, files fetched back) |
-| `cabling/line-to-model` (holds `cabling/work-received`): Zoom Across from an ERP line, mends the live fault of 2026-10-16; Work Received on the Dashboard | on main AND live (#4491, 5211c94ee; files fetched back, CI on main green) |
-| `cabling/day-sheet` (holds `cabling/receipt-reversal` and the branch above): the day sheet; a vendor receipt reversed or voided | **NOT on main, no pull request on purpose:** pushed as a branch (56074906d, on top of main 5211c94ee). Its steps are point 1 of DO NEXT |
-A merge by the CI bot starts NO deploy and no CI on main: `gh workflow run deploy-pages.yml --ref main`, then fetch a changed file back. ("Main watch" does it by itself, hours later.)
+| walker, cables as elements · ordering step by step, the push to iDempiere · the panel's two mends · Zoom Across from an ERP line, Work Received | #4488 to #4491 |
+| the Cabling panel never stands over the tool tray (W-CABLE-WALKER W13); W12 green (its red was the test's own click) | #4493 |
+| Work Order Day Sheet; a vendor receipt reversed or voided | #4495 |
+| the Dashboard shows this browser's own ERP and says whose data it is (B7.11, the old point 1b) | #4499 |
+| the day sheet's rows carry legacy's own values; W-LF-SHELL M4 green again (B7.12) | #4505 |
+| Viewer: Settings and the rate editor scroll, a panel no longer covers the menu, Escape closes the panel used last, a local file asks the network for nothing (faults of film rehearsal 1) | #4507 |
+**The real iDempiere (the pilot) holds the day sheet now:** pack 13.1.3, taken in by iDempiere's own Pack In on 2027-01-01 22:58 (`§PACKIN_PILOT_VERDICT verdict=PASS roles=11`, the two test roles kept closed; snapshot before it: `idempiere_pilot_20270101_225719.dump`). The parity gate after it: `new=[]`. The pack and its script are on master with this file (`iDempiereOOTB/org.idempiere.bimootb/`); not released as a plugin version yet.
 
 **DO NEXT, in this order:**
-1. **Send up `cabling/day-sheet`.** Stopped at the close, before a verdict. In this order: (a) master of THIS repository must hold the W-COMMITMENT-PARITY correction (#2283), because `bump.js` reads the witnesses from there; (b) `docker start postgres`, `~/idempiere-pilot/start.sh`, wait for 200; in a work folder of the branch `flock ~/.cache/bim_bridge/pilot.lock node scripts/bump.js --changed --write` (about 10 min; the codes are written already, so it must write nothing and say PASS; before the correction it said `new=[COMMIT:FAIL]`, and that only); (c) `code-facts check --ci`, `impact --changed --gate`, the witnesses it asks for; (d) the pull request, then the deploy by hand. Proven so far on the joined code: W-WORK-SHEET 18 of 18, R6a of W-WORK-RECEIVED; on its own branch W-RECEIPT-REVERSAL 27 of 27, W-VOID-SUMMARY 13 of 13, commitments 462 of 462 from a recording. Expected red: W-LF-SHELL M4 (one menu item more than legacy's recording); `tests/known_red.json` is full (4 of 4), so name it in the pull request. Eight pilot witnesses in `erp/tests` may count another document's rows as W-COMMITMENT-PARITY did (inventory_diff, costing_sweep, post_matchpo_diff, post_invoice_diff, post_matchinv_diff, post_creditmemo_diff, post_movement_diff, order_paysched_diff): not run, not changed.
-1b. **The Dashboard does not see a person's own work.** `capex/dash.js` opens the ERP's shipped demo file, a `?db=` address, or a real iDempiere's snapshot; not the data this browser's ERP holds. Push, order and receive in the browser, and the live Dashboard shows none of it. The owner's story ends there, so this comes before the film. (The same rows also stand as goals for the ERP's own Home; not tried with cabling.)
-2. What the two open rows of the table still need.
-3. Planning many lines for a day at once (B7.8, last point): an Info Window and one class.
-4. The day sheet's rows as a 2Pack on a real iDempiere, then W-LF-SHELL's recording again (its M4 is red by nature until then) · the Viewer's push from a page against a site with pack 13.1.2 (B7.10), then its release.
-5. A closed order leaves Committed and Work Received (Dashboard desk [15d25c5]) · a vendor invoice's reversal (parity desk [0b60ece]).
-6. Small, read in the review: a whole step gone from the list leaves its lines in iDempiere without a word (`viewer/erp_rest_push.js`).
+1. **The film** (below): mend what the two rehearsals met, then the owner's rates, then the script.
+2. Planning many lines for a day at once (B7.8, last point): an Info Window and one class.
+3. The Viewer's push from a page against a site with pack 13.1.2 (B7.10), then the plugin's release with 13.1.2 and 13.1.3.
+4. A closed order leaves Committed and Work Received (Dashboard desk [15d25c5]) · a vendor invoice's reversal (parity desk [0b60ece]).
+5. Small: a whole step gone from the list leaves its lines in iDempiere without a word (`viewer/erp_rest_push.js`) · a browser that already holds the day sheet's first rows keeps them (the overlay only adds) · eight pilot witnesses may count another document's rows as W-COMMITMENT-PARITY did (B7 list of the close before: inventory_diff, costing_sweep, post_matchpo_diff, post_invoice_diff, post_matchinv_diff, post_creditmemo_diff, post_movement_diff, order_paysched_diff).
+6. Part C, laying a conduit or tray (not started). The owner has not tried the walker by hand.
 7. One look on a real graphics card (the owner's word first).
 
-**⚑ The Modeller belongs to JASAD** (owner, 2027-01-01: *"Is Modeller part done? So we can hand it back to JASAD lane to work on."*). Not done there: the owner has not tried the walker by hand · part C, laying a conduit or tray · while the Cabling panel is open it covers Open and Clear (found by JASAD).
+**FILM.** No film is built yet, on purpose. **THE FILM'S STORY** (owner, 2027-01-01, verbatim): *"Probable narrative of film, 'In a data centre, we can plan out the missing joints and then the cabling thru these walkers... they can be checked how much the cost and linked to an ERP to get it's phases in a Project Order and issue work orders to contractors . All work can be monitored thru a Dashboard (based on CapexUAT)'"*. So six scenes: the joints walked · the cables walked · what it costs · the Project Order with its phases · work orders to the contractors · the Dashboard (the one of the CAPEX UAT).
+**Rehearsed on the LIVE site without pictures, in the film's order** (sections FILM REHEARSAL 1 and 2 at the end of this file; script `scripts/film_cabling/rehearse.js`; only the neutral copy of the model, 0 private words in it):
+| Scene | Rehearsal | What it said |
+|---|---|---|
+| 1 joints walked | ran | 669 joints found; the largest network 6,695 of 21,008 trays |
+| 2 cables walked | ran | 151 of 325 cables followed, kept, saved for the Viewer |
+| 3 the cost | ran | "rate not set": no rate is made up |
+| 4 Project Order | ran | 5 phases, 1,571 lines, "contract USD 0" |
+| 5 work orders, the day sheet | ran | Generate PO refuses a product without a purchase list price ("ProductNotOnPriceList", as iDempiere does); with one: ONE order of 1,571 lines, a draft. The day sheet is empty until the order is completed, then 504 m for cable 1 |
+| 6 the Dashboard | ran | 200 of 504 m received; the Dashboard says "This browser's own ERP data, as it was when this page opened.", Work Received 200.00 (of the REHEARSAL price 1.00); the day sheet after it: done 200, left 304, 39.68 % |
+All six in ONE browser profile, in order, on live 9a90e2c3a: 81 steps, 3 stopped (the Dashboard before its plugin was installed). The contractor and the price 1.00 of that run are REHEARSAL VALUES, never the film's.
+**Before the script, in this order:** (a) ✅ the Viewer faults of rehearsal 1 are mended and live (#4507); (b) **the seven app faults of rehearsal 2** (its list "What must be mended before filming"): the Project Order shows no line count and no Project Line tab, and its Note holds 325 element ids (look at legacy's Project window first: the twin rule decides) · the CAPEX Dashboard plugin is not offered and "Plugin Manager" answers "Not available" · Generate PO's result has no link to the order it made · a draft order gives an empty day sheet without a reason · the Dashboard's Projects list opens no project. The film agent's advice, taken: set-up (contractors, prices, the plugin) is off camera; the Dashboard's Project filter is tried first, so that the demo projects' millions do not stand beside the cabling project; the film ENDS on the day sheet (done, left, percent), not on the Dashboard; (c) ⛔ **one question for the owner: the rates of the five steps** (Cutting and Pulling per metre; Termination, Testing internal, Testing IOW each), and the contractor's name for the order, OR his word that the film says "rate not set" and shows no money; (d) decided here, details: the trial cable is one whose list length and walked length agree; the crossing questions are shown being asked, one is answered, and the last card says the crossings were not checked on site; element ids and the list's dates are kept out of frame.
+Then ONE agent builds it, `model: "sonnet"` (his word for this film), form of "The Gap Map" (`scripts/film_revit_gap_map/`, rules `prompts/FILM_NARRATION.md`), every number read from the run, a last card of what is not done. He watches it before it is posted.
+**Answered by the owner, 2027-01-01:** *"fill the gaps first, yes we can show the datacentre model without any specific label other than 'Data Centre'"* and *"If possible make the joints as a walker feature, and then the film can show it in action also"*. So: pieces 2 to 4 and the small part of 5 come first; the film may show the private model, its ONLY label "Data Centre" (no file name, project, panel tag or client on screen, in the voice or in the guide); the joint walker plays on the screen, joint by joint.
 **Owner on the sequence, 2027-01-01, verbatim:** *"The sequence can be to load DC in Modeller first to walk the gaps, then saved as copy DB to open in Viewer to look at the new Cabling discipline and issue Project Order."*
 
-**FILM.** No film agent was started. **THE FILM'S STORY** (owner, 2027-01-01, verbatim): *"Probable narrative of film, 'In a data centre, we can plan out the missing joints and then the cabling thru these walkers... they can be checked how much the cost and linked to an ERP to get it's phases in a Project Order and issue work orders to contractors . All work can be monitored thru a Dashboard (based on CapexUAT)'"*. So six scenes: the joints walked · the cables walked · what it costs · the Project Order with its phases · work orders to the contractors · the Dashboard (the one of the CAPEX UAT). **Each must really run before it is filmed:**
-| Scene | On the live site? | Steps |
-|---|---|---|
-| 1 joints walked | yes | Modeller, Open, the building file with its trays' ends (`DataCentre.db`) · Walk list › Cabling › Walk the joints |
-| 2 cables walked | yes | there: one cable on trial, "Is this right?" yes, all the others, Keep, Save for the Viewer |
-| 3 the cost | yes, once rates are set | Viewer, open the saved copy · Find › Discipline › Cabling: "rate not set" until Settings › Edit Project JSON › 5D Rate Pack holds a rate for each step (never made up: the owner gives them, or the film says "rate not set") |
-| 4 Project Order with its phases | yes | there › ERP, then the ERP page: Project Order "Data Centre · Cabling", 5 phases, 1,571 lines |
-| 5 work orders to contractors | yes: Generate PO from Project (menu, Project Management); each step's product needs a contractor and a purchasing price first · the DAY SHEET: with `cabling/day-sheet`, NOT on the site yet | Purchase Order, a line, Requests › New: Start Plan = the day, User/Contact = who · Project Management › Work Order Day Sheet: Contractor, Day |
-| 6 the Dashboard | the card, columns and bars are live, but they show a person's own work only with point 1b of DO NEXT, or on a real iDempiere (the read job `capex/tools/legacy_snapshot.js`, then `capex/?source=legacy`) | Material Receipt of part of an order line, then the Dashboard: Work Received, the project's Cost and Schedule tabs |
-From a line back to the cable (Zoom Across, the red pill on a project line or an order line): a seventh moment, live since #4491.
-My advice on form: that of "The Gap Map" (builder `scripts/film_revit_gap_map/`, branch `film/revit-gap-map`; rules `prompts/FILM_NARRATION.md`). One measured number is ready: 324.71 m along the trays between two points 41.06 m apart (§PULL_LENGTHS).
-**Answered by the owner, 2027-01-01:** *"fill the gaps first, yes we can show the datacentre model without any specific label other than 'Data Centre'"* and *"If possible make the joints as a walker feature, and then the film can show it in action also"*. So: pieces 2 to 4 and the small part of 5 come first; the film may show the private model, its ONLY label "Data Centre" (no file name, project, panel tag or client on screen, in the voice or in the guide); the joint walker plays on the screen, joint by joint.
-
 **The private files** (`DataCentre.db`, `_named`, `_cabled`): made again 2027-01-01 with `tools/cabling/cabling_db.py`, every table equal to the good copy; the old ones in `~/.cache/cabling/2027-01-01_c/real/old/`. W-CABLE-READ on the real file: 46 of 46.
-**Folders:** logs, specs and results of every builder `~/.cache/cabling/2027-01-01_c/` (`legacy/reversal_rows.json` = the real iDempiere's rows). Work folders `/tmp/wt-cab-*`, `/tmp/wt-bc-cab6`.
-**Reds among the neighbours, each the same on the base:** poc_proj_push, poc_fin_uom, poc_fin_evm, poc_bim_overlay, poc_proj_fold_proxy_disc, witness_zoom_linkback_node, witness_find_cents, witness_prov_totals, witness_boq_charts_real_schedule, poc_zoom_across_hba, poc_zoom_across_live, erp/tests/poc_zoom_scope_live, zoom_tm_route_witness · W-VIEWER-PUSH-LEGACY 3 of 25 · witness_open_progress (the browser runs out of memory) · witness_beta_v1_terminal INCONCLUSIVE (wants a graphics card).
+**Folders:** this session's logs `~/.cache/jasad_2027c/` (`daypack/`, `daypack-pilot/`, `film_cabling/`, `dash/`, `sheet/`); the cabling session's `~/.cache/cabling/2027-01-01_c/`.
+**⚠ A possible private word in public, found 2027-01-01, NOT changed:** the three-letter code of the private set's folder stands on 27 lines of this file and about 150 lines of ten prompt files on master since July 2026, and in two tracked paths of bim-ootb. A session took it out of four Viewer comments as private. Whether it is to be swept from both public repos is the owner's word (one question, asked at this close).
+
 
 **Traps met on 2027-01-01:**
 - `center_*` is the placement ORIGIN. Two Viewer filters took it for the middle and hid real trays; whatever reads a place from it must add `element_box_offset`.
@@ -53,6 +56,10 @@ My advice on form: that of "The Gap Map" (builder `scripts/film_revit_gap_map/`,
 - A page test that reads values needs no pictures: `witness_kit/no_drawing.js`. W-CABLE-READ on the real file: no verdict in 10 minutes, 46 of 46 in 37 s with it.
 - After a squash merge the next branch "conflicts" with main although nothing differs: check that main's tree equals the merged branch's tree, then `git merge -s ours origin/main`.
 - `bump.js` blocks an ERP model change that differs from legacy. It was right on 2027-01-01 (W-COMMITMENT-PARITY). Never `--no-parity` past a figure.
+- **`flock <lock> <command>` hands the lock to every child.** The pack-in script restarted the pilot under the pilot lock: the server kept the lock and every bridge job waited for ever (2027-01-01). `flock -o`, and a script that starts a server closes the lock first (`packin_pilot_poc.sh` does).
+- Pack In of a process fills the access of EVERY role not marked Manual: the two test roles without access are marked Manual for the pack and set back (in the script).
+- `oracle_legacy_shell.js` written straight over `legacy_shell.json` loses `panels` and `menuEntityType`: record to another file and carry both over (the block at the end of B7.12).
+- Generate PO from Project refuses a product with a Purchasing-tab price alone ("ProductNotOnPriceList"): it wants a price on a purchase price list.
 
 ## SPEC of 2026-12-31 (nothing below is built; the study of July follows it unchanged)
 **Owner, 2026-12-31, verbatim:** *"The DC project will want ie a 4D/5D schedule that can assign resources with individual worksheets"* · *"Datacenter cabling can be spec'd first. The worksheets can be along C_Order (isSoTrx='N') 'purchase' work order to contractor, under a Project Order so as to be consistent."*
@@ -397,6 +404,95 @@ Our ERP refused to reverse or void any vendor receipt. Ported: `MInOut.reverseMa
 
 #### B7.10 — THE PLUGIN'S PACK 13.1.2, 2027-01-01
 `iDempiereOOTB/org.idempiere.bimootb/META-INF/2Pack_13.1.2.zip`, made by iDempiere's own Pack Out: 18 rows (2 update types, 6 parameters, 8 header columns, 2 accesses). W-PACK-HEADER 11 of 11 on throwaway copies, a site on 13.1.0 and an empty one; before the pack the same calls are refused. **Not run:** the Viewer's own push from a page against a site with it. Not released.
+
+#### B7.11 — THE DASHBOARD SHOWS THIS BROWSER'S OWN ERP (point 1b; spec 2027-01-01, written before the code; bim-ootb `cabling/dash-own-work`)
+**Issue.** A person pushes the cables, orders and receives in the ERP page; the Dashboard of the same site shows the shipped demo file and none of that work.
+**Claim the witness proves (W-DASH-OWN).** In one browser profile an order on a project is received in part in the ERP page; the Dashboard opened next, by its plain address, shows as Work Received the figure counted by SQL from the ERP page's own rows. A profile without work shows the demo file and says so.
+**Which source, when:**
+| The address | The browser's ERP | Shown |
+|---|---|---|
+| `?db=…`, `?source=legacy`, or a site whose `CAPEX_CFG` names its own file | not looked at | as today |
+| plain | holds work | this browser's ERP; the demo file stays in the "Data source" list |
+| plain | holds none, or was never opened | the demo file, as today |
+"Holds work" = a project pushed by the Viewer, or a signed entry on a table the Dashboard reads, or an installed pack, or a company the shipped file does not hold. Signing in alone writes entries too (the login, preferences, a goal's last run): those are not work.
+**A person sees which one it is:** one line under the heading, on every view: "This browser's own ERP data, as it was when this page opened." · "Demo data that comes with the ERP, not your own." · "The database file <name>." · "A real iDempiere, read on <day>." If the browser's ERP cannot be read, the line says that and that demo data is shown instead.
+**The existing layer, reused; the road is the ERP page's own start, step by step (`erp/idempiere.html` boot):**
+1. the base: the cached books, IndexedDB `erp_cache` under `ERP_SEED_KEY` (`erp/seed_key.js`), else the shipped file;
+2. the patches: `SeedPatch.apply` (`erp/seed_patch.js`) over `BootOverlays.PATCHES`;
+3. the overlays: `BootOverlays.run` (`erp/boot_overlays.js`), with the three that touch a table the Dashboard reads: `ad_bim_link_overlay`, `bim_orders_overlay` (the Viewer's pushed projects), `ad_seed_equal_overlay`. Measured on the seed: no other overlay changes a row of those tables;
+4. the packs a person installed (the CAPEX Dashboard plugin's definitions are one): the kept rows, IndexedDB `fold_plugins` key `packs`, by `PipoPackIn.replay` (`erp/pipo_packin.js`);
+5. the signed work: `LedgerCore.withTipQuery` (`erp/ledger_core.js`), the reader the ERP's Home goals use (`erp/overlay/home.js`) and the Viewer's site progress (`viewer/site_progress_view.js`); inside it the Dashboard's own `fromSqlite` reads as it reads any file.
+New code: one function in `capex/adapters.js`, the choice and the line in `capex/dash.js`. Modules are loaded only when this browser holds something of the ERP.
+**Read-only.** All of it happens in memory. An IndexedDB store that is not there is not made (the open is taken back), the ledger is opened only when it has entries, nothing is saved.
+**Red control:** the page with `adapters.js` and `dash.js` as on main must fail the first claim.
+**Limits, said and not solved here:** the page reads once, when it opens · work kept in a ledger folder (the "Ledger" pill) is not read · what a plugin makes by code at its start (the BIM Document table, the BIM days of a task) is not there, those tiles say "not installed" · a pack whose kept rows do not fit a newer base is left out until the ERP page has been opened once.
+**To know for the film:** the tiles are definitions that come with the CAPEX Dashboard plugin. A browser whose ERP does not have it says "no CAPEX dashboard definitions", as on a real iDempiere.
+
+**RESULT 2027-01-01 (bim-ootb `cabling/dash-own-work`, not pushed).** W-DASH-OWN (`capex/tests/witness_dash_own.js`): 9 of 9, 3 of 3 controls; on the code before (`DASH_OWN_BASE=5211c94ee`) 8 of 9 fail. 100 m at 4 ordered and 40 received in the ERP page = Work Received 160.00 of 400.00 on the card and in the phase; all 20 tables the Dashboard reads equal the ERP page's rows; no store changed. Reading the browser's ERP took 1.6 s.
+**Open:** the gate "files one app takes from another" counts 13 more (216 → 229: the modules of the ERP's start, each declared in `capex/questions.json`), so `check --ci` is red on that one step until the rise is accepted with its reason or the modules move to `common/` · the order in the witness is made by the ERP page's model layer, not by clicks, and not by Generate PO · on the live site the tiles of the DEMO file say "no CAPEX dashboard definitions": the shipped file has none (as before).
+
+#### B7.12 — THE DAY SHEET'S ROWS ON A REAL IDEMPIERE (pack 13.1.3; spec 2027-01-01, written before the code)
+**Issue.** The day sheet (B7.8) stands in the browser ERP only. On a real iDempiere the menu item, the report and the "Start Plan" field on the Request are not there, so the two differ (W-LF-SHELL M4).
+**The pack:** `iDempiereOOTB/org.idempiere.bimootb/META-INF/2Pack_13.1.3.zip`, made by iDempiere's own Pack Out (AD_Process 50004) on a throwaway copy of the pilot's database, never by hand.
+**One source of the rows:** `erp/ad_work_sheet_overlay.js` of bim-ootb. `tools/bimootb_daysheet_packout_poc.js` calls its `ensure()` on a recorder in place of a database and takes the statements it would run, with their values. It writes them as SQL for PostgreSQL; no id, UU or text is typed again.
+| Table | Rows | How it travels |
+|---|---|---|
+| AD_Menu | 1 | one line of type "Application or Module"; legacy's menu handler takes all below it along |
+| AD_TreeNodeMM | 1 | as Parent and SeqNo of the menu row (`MenuElementHandler.java`); legacy gives the node a UU of its own, one SQL line sets ours |
+| AD_Process, AD_Process_Para | 1, 2 | below the menu item |
+| AD_ReportView | 1 | below the process |
+| AD_Table, AD_Column, AD_Element | 1, 24, 1 | below the report view; the other 23 elements are stock |
+| AD_PrintFormat, AD_PrintFormatItem | 1, 13 | below the report view |
+| AD_UserDef_Win, _Tab, _Field | 1 each a client | three SQL lines. Pack Out takes rows of the login's own client only (`GenericPOElementHandler.java`) and legacy reads a customization of the login's client only, so a System pack cannot hold them as rows. A client with its own for window 232 keeps it |
+**The view** RV_WorkSheet: two lines of type "SQL Mandatory", DB type Postgres (drop if it is there, create), BEFORE the rows, with the overlay's own text. "Mandatory", because a failed plain "SQL Statement" is ignored by Pack In (`SQLStatementElementHandler.java`) and the rows would come in without their view.
+**Date From** of the Pack Out definition = the rows' own date: without it legacy's print format handler takes the stock AD_PrintPaper 102 along, with the margins of the database the pack is made on, and a site would lose its own (seen in the first pack made).
+**Not in the pack:** AD_Process_Access (Pack In gives every role that is not manual its access itself) · translations · a client made after the pack came in gets no "Start Plan" · Requests, orders, any business row · Oracle · the view as AD_ViewComponent rows.
+**Witness W-PACK-DAYSHEET** (`tools/witness_pack_daysheet.js`), on two copies it makes and drops: the pilot's database as it stands, and an empty site (`pilot_snap`).
+| Claim | Red control |
+|---|---|
+| pack: it holds each row of the overlay, by table and UU, and no other row | |
+| before: no menu item, process, view or customization there | |
+| after Pack In: every row there, same id, same UU; every column the overlay's row has is equal by value to the row our browser ERP boots, but the four audit columns ; a value legacy writes itself is named with its source line (open) and fails too | one value of our side changed: the comparison must name it |
+| every role that is not manual and not of the System level may run it (`MRole.updateAccessRecords`: the report's level is 3) | |
+| the same pack taken in again changes no value and adds no row (rows whose Updated moved are named) | |
+| the report run by legacy's own ReportEngine, for one contractor and one day, gives the headings and the cells our generic report gives for the same orders and Requests (Suppress Repeats taken out on our side: the web service's table, `ReportEngineEx.java`, does not know it) | the day left out on our side: the rows differ |
+| a site WITHOUT the pack: the same call is refused | |
+
+**RESULT 2027-01-01:** the pack holds 45 rows (AD_Menu 1, AD_Process 1, AD_Process_Para 2, AD_ReportView 1, AD_Table 1, AD_Column 24, AD_Element 1, AD_PrintFormat 1, AD_PrintFormatItem 13) and 6 statements (the view 2, the tree node's UU 1, the customizations 3). W-PACK-DAYSHEET verdict=PASS judged=17 fails=0 open=0 (load 17.0); without the pack (`DAYPACK_BREAK=nopack`) verdict=FAIL judged=17 fails=11, as it must (load 17.2).
+On a copy of the pilot and on an empty site all 49 rows (the 45, the tree node, GardenWorld's 3) stand with our ids and UUs. Legacy's ReportEngine and our report give the same 13 headings and the same cells, for two contractors on one day.
+**The 28 values legacy writes itself** (AD_Table.Processing 'N' · AD_Column.IsSyncDatabase 'Y' on all 24 · the column IsActive: IsMandatory 'Y', DefaultValue 'Y' · AD_Process.IsServerProcess empty) are in our overlay now: bim-ootb `cabling/day-sheet-twin-values`. The witness fails when one of them is missing there. A browser whose own database has the older rows already keeps them (the overlay adds, it does not change); the report is the same with both (W-WORK-SHEET 18 of 18 before and after).
+**Found on the way:**
+- Pack In of any pack with a process fills the access of EVERY role that is not manual (`PackInHandler.updateRoleAccess`). On the pilot GardenWorld Admin gets this one process and 154 document actions of newer document types. **Two test roles that had no access of their own, 920100 WsfIncluding and 1200003 BIM Push Test, get 331 windows and 384 processes each**, and then prove nothing any more about included roles. Legacy skips a role marked Manual: the pilot's script marks the two while the pack comes in (rehearsed, below).
+- Our overlay gives the report to System roles too, as legacy does when a process is made in its window (`MProcess.afterSave`); Pack In does not.
+- The report through the web service prints repeated values: its own table maker (`ReportEngineEx.java`) knows no Suppress Repeats; legacy's screen does (`HTMLReportRenderer.java:396`).
+**Not proven:** the day sheet and "Start Plan" on legacy's own screen (only rows and the web service were read) · Suppress Repeats on legacy's screen for this report · Oracle · the pilot itself.
+
+**THE PILOT BLOCK, rehearsed whole on a copy (2027-01-01; nothing of it was run on the pilot).** It is now one script, `tools/packin_pilot_poc.sh`; the rehearsal ran the same lines with `PILOT_HOME`, `PILOT_DB`, `PILOT_PORT` pointing at the copy. In order: guard (the server folder is for that database, the pack is not in yet) · access read · snapshot · stop · the two test roles marked Manual · Pack In · the roles set back, whatever happened · start · access read again · verdict; a FAIL names the snapshot to restore.
+1. The pack on the pilot. In a work folder of this repository that holds the pack, `scripts/bridge/` too (`tree.sh … /iDempiereOOTB/org.idempiere.bimootb/ /scripts/bridge/`):
+```
+D=~/.cache/jasad_2027c/daypack-pilot; mkdir -p $D
+flock ~/.cache/bim_bridge/pilot.lock iDempiereOOTB/org.idempiere.bimootb/tools/packin_pilot_poc.sh iDempiereOOTB/org.idempiere.bimootb/META-INF/2Pack_13.1.3.zip $D      # last line must be §PACKIN_PILOT_VERDICT verdict=PASS
+```
+2. Then legacy's side of W-LF-SHELL recorded again, in a work folder of bim-ootb:
+```
+D=~/.cache/jasad_2027c/daypack-pilot; F=erp/tests/fixtures/legacy_shell.json; export LEGACY_DB=idempiere_pilot LEGACY_URL=http://127.0.0.1:8088/webui/
+LF_OUT=$D/shell.json flock ~/.cache/bim_bridge/pilot.lock node erp/tests/oracle_legacy_shell.js > $D/oracle.log 2>&1; tail -1 $D/oracle.log      # must say: §LEGS wrote fixture
+docker exec postgres psql -U postgres -d $LEGACY_DB -tAc "select json_object_agg(regexp_replace(name,'&','','g'),entitytype) from adempiere.ad_menu where isactive='Y' and entitytype<>'D'" > $D/types.json
+node -e 'const fs=require("fs"),[n,t,f]=process.argv.slice(1),N=JSON.parse(fs.readFileSync(n)),T=JSON.parse(fs.readFileSync(t)),O=JSON.parse(fs.readFileSync(f));N.menuEntityType={};for(const k in T)N.menuEntityType[k.replace(/\s+/g," ").trim()]=T[k];N.panels=O.panels;fs.writeFileSync(f,JSON.stringify(N,null,1));console.log("lost: "+Object.keys(O).filter(k=>!(k in N)))' $D/shell.json $D/types.json $F
+node erp/tests/witness_lf_shell.js > $D/lf_shell.log 2>&1; grep -E '§LFS(_VERDICT)?' $D/lf_shell.log | grep -E 'FAIL| M4 |VERDICT' | cut -c1-300
+```
+3. Only if `scripts/bridge/report_bridge.js` is to ask for this report on the pilot: `scripts/bridge/pilot/ws_reports.sql` once more (it allows the questions of the reports that are there: DateStartPlan is new), then a restart.
+
+**Corrected by the rehearsal:** the first text let the recorder write straight over `legacy_shell.json`. It writes neither `panels` (made by `oracle_legacy_panels.js`; kept) nor `menuEntityType` (read again from AD_Menu; the same 109 entries as in main's file, and the new one): W-LF-SHELL would have stopped at M4. The snapshot, the wait for the port and the two role lines are in the script now.
+**Rehearsal, counts before → after** (each role's windows and processes also by a hash over their ids): `§PACKIN_PILOT_VERDICT verdict=PASS roles=11 not_as_wanted=none import="13.1.3:Completed successfully" up=yes`.
+| Role | Windows | Processes | Document actions |
+|---|---|---|---|
+| 920100 WsfIncluding, 1200003 BIM Push Test | 0 → 0 | 0 → 0 | 14 → 14 |
+| 102 GardenWorld Admin, 200001 Admin Not Advanced | 413 → 413 | 406 → 406 + this one | 728 → 882 |
+| 103 GardenWorld User | 254 → 254 | 356 → 356 + this one | 728 → 882 |
+| 1000000, 1000001 ShopDay Admin, User | 331, 195: same | 383, 334 + this one each | 658 → 658 |
+| 50004, 1200002 (Manual), 0 and 1200001 (System level) | same | same | same |
+**W-LF-SHELL against the copy's recording:** M4 PASS (main's recording: FAIL, one entry too many on our side); the other 33 rows are the same with both: 30 PASS, and F1, F2 (no LF_FIELDS export), G2 (not recorded) INCONCLUSIVE. `§LFS_VERDICT INCONCLUSIVE pass=31 fail=0 inconclusive=3` against main's `FAIL pass=30 fail=1 inconclusive=3`. Recorded from the copy before and after the pack, legacy's frame differs in this one menu entry and in the order of recent use. The witness has no switch for another recording; it was given by a preload (`node -r`), not edited.
 
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
 Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
@@ -1554,3 +1650,139 @@ verifiable against the engineer's own 324 measured lengths. Not out-engineering 
 structurally cannot ship (§WHAT_REVIT_CANNOT_DO, and the four reasons in the same discussion: it becomes
 a contractual quantity, their schema has no cable object, slack is judgement, and real models are too
 fragmented for a global feature to look anything but broken).
+
+## FILM REHEARSAL 1 (scenes 1 to 4, live site, 2027-01-01)
+**Issue.** Which steps of the film's story run on the public site, what does each say, how long, and where would a first-time viewer be lost. Rehearsal without pictures (`FILM_NARRATION.md` point 15). No film, narration or card made; no app fault mended.
+**How.** `scripts/film_cabling/rehearse.js` against `https://red1oon.github.io/bim-ootb/`, live sha **50d80932f** (v1.99.5, PR #4495), one new browser profile through all four scenes, real clicks, headless, 1600×900, locale en-US. **37 steps, 0 stopped.** Log `~/.cache/jasad_2027c/film_cabling/logs/rehearse_1234_203358.log` (private folder).
+**Read the seconds with this in mind:** WebGL draw calls were off (software GL, no card), and each figure is press → next state read, with the script's own settle pauses of 0.3 to 8 s inside. A film take will not have these times. `window.showOpenFilePicker` was removed (a headless browser cancels the native dialog), as the Gap Map take does.
+**The file is the neutral copy:** all 44 text columns (292,498 distinct values) against 56,305 names and labels of the private sources and 13 words of their paths: 0 hits. Control: the named copy, 22,302 hits. The neutral copy still carries, and the screens show: cable type descriptions, the step names and the list's dates. Every request of the run was a read (0 requests that send).
+
+| scene | step | pressed | the page said | s | finding |
+|---|---|---|---|---|---|
+| 1 | open the Modeller | (address) | `ready — supported=true` | 5.7 | |
+| 1 | Open | the Open button (tooltip "Open a building … (O)"), then "📁 Open local .db / .ifc / .rvt…" | "OPEN A BUILDING": eight residents, two "FROM IFC", the local row | 1.3 | first screen is an empty Outliner |
+| 1 | the neutral file | `DataCentre.db` | Outliner "BOM Tree (21133)"; 21,009 trays drawn; status stays `ready — supported=true` | 11.0 | nothing says the file is open but the tree; the tree shows **element GUIDs** beside each panel, and the building is "DataCentre" from the file name |
+| 1 | the walk row | "▶" beside "Cabling · 325 cables in the list ▶ walk", under "In the model — walk it" | "21,008 trays in 1,944 separate networks. Shall I walk the joints?" | 1.7 | **no control is called "Walk list"**: the voice must say what the screen says |
+| 1 | walk the joints | "Yes, walk" | "669 joints found that the model does not state · largest network 6,695 of 21,008 trays" · 330 stand at one point, 31 face each other, 34 meet at a corner, 71 pushed into each other, 203 branch into a side | 16.8 | plays about 14 s, "Show the end" skips |
+| 2 | one cable | "Yes" to "Shall I walk cable 112, from Panel 60 to Panel 66?" | "59.9 m along the trays · 60.0 m the engineer · 0.1 m shorter than his. 1 joint on this way found by the walker. Slack for cutting, apart: 3.0 m. Is this right?" | 5.5 | |
+| 2 | accept | "Yes", then "Yes, all 325" | "Walk all the others with the same settings?" | 0.3 | |
+| 2 | all, question 1 | "Yes" | "The engineer's lengths are usually 7.7 m longer than the way along the trays. Shall I add 3.8 m at each panel?" | 2.4 + 1.9 | **a viewer is lost:** the cable just shown was 0.1 m shorter than his |
+| 2 | question 2 | "Yes" | "4 cables go a long way round. A tray stops here, 0.71 m from the next. Do the cables cross here?" | 2.3 | "yes" states a fact about the real building that nobody has checked |
+| 2 | question 3 | "Yes" | the same, 3 cables, 0.17 m | 2.3 | |
+| 2 | question 4 | "Yes" | the same, 3 cables, **1.01 m** | 2.3 | three near-equal questions in a row |
+| 2 | Keep | "Yes, keep" | "151 of 325 cables followed. 3 crossings confirmed by you. Not followed: 126 · the panel it starts at is not in the model · 48 · what it goes to is not in the model. Kept. Undo takes it back." | 1.5 | without one sentence in the voice, 174 not followed reads as the walker failing |
+| 2 | save | "Save for the Viewer" | "Saved DataCentre_cabled.db: open it in the Viewer, Find, Cable" (135,532,544 bytes) | 2.9 | 18.7 s in an earlier try on a busier machine |
+| 3 | open the Viewer | (the hub's Viewer tile, `viewer.html?blank=1`) | "Blank scene — press Ctrl+O (Open Building) to load a .db file" | 10.4 | the bare `viewer.html` loads the sample house instead |
+| 3 | the saved copy | Menu › "Open Building" | "DONE — Data Centre 21,235 elements (470 instanced groups). 1 building(s) rendered." | 34.1 | |
+| 3 | Find | Menu › Navigate › "Find / Navigate" | tree by Storey, "Level 01" … | 7.7 | three presses to reach Find (key F does it in one) |
+| 3 | by discipline | "Storey ⇄ Discipline" | "Mechanical & Electrical (21009) · Cabling (325) · Architecture (124)" | 1.3 | |
+| 3 | by cable | "Discipline ⇄ Cable", a panel's ▸, "Panel 1 → Panel 3" | "Route 61.7 m. Engineer 64.0 m. The route is 2.3 m shorter. This run is 3 cables: 192.0 m to order. The route counts 3.8 m left at each end. Slack is apart: 5 % = 3.1 m more." | 7.4 | good moment. Cables are named by their panels only: "cable 112" of the Modeller cannot be looked up by number. Three more presses (Phase, Storey, Discipline) lead back |
+| 3 | the cost | "Cabling (325)" | bar "Cabling · 1 disc — **rate not set**"; its tooltip: 325 elements · 1571 lines · 5 4D tasks · pack rsmeans2024_us | 3.6 | "1 disc" means nothing; nothing on the bar leads to where a rate is set |
+| 3 | Settings | Menu › "Settings" › "Edit Project JSON" | the list with "5D Rate Pack (rsmeans2024_us)" | 2.9 | |
+| 3 | the rate pack | folded "Pill Icons" shut, then "5D Rate Pack (rsmeans2024_us)" | six cable rows first, each `{"rate":null,…}` | 7.4 | **on a 900 px window the row is below the screen and no scroll reaches it** (panel to 1296 px); the editor shows raw JSON |
+| 3 | close | Escape twice | Settings and the editor stay open | 1.4 | Escape does not close them |
+| 4 | Cabling again | Find › "Cabling" | the same bar, "rate not set" | 8.8 | |
+| 4 | to the ERP | Menu (folded), "› ERP" | "Project Order: 1571 lines · contract USD 0 · rate not set for 325 elements (saved)" and the link "Data Centre · Cabling #990001 ↗" | 6.3 | **with the menu open "› ERP" lies under the Share button**; "USD 0" reads as free |
+| 4 | the link | "Data Centre · Cabling #990001 ↗" (new tab) | "Kernel-ERP — Sign In · Offline demo … Select a user · GardenWorld": SuperUser, GardenAdmin, GardenUser, WebService | 10.5 | a viewer cannot know whom to pick |
+| 4 | sign in | "SuperUser", "OK" | "Select Role": tenant GardenWorld, role, org, warehouse | 11.0 | the project sits in the demo company "GardenWorld" |
+| 4 | the Project Order | (opens on it) | "Project [ 1/1 ]", Name "BIM: Data Centre · Cabling", Line Level "Task"; below it the tab "BIM Document (Project)", 0 records | 3.0 | **the Note field is filled with 325 element ids**; the first grid under the project is empty; no line count anywhere |
+| 4 | phases | tab "Phase" | 5 records: 10 Cutting, 20 Pulling, 30 Termination, 40 Testing (internal), 50 Testing (IOW); Planned Amount 0.00 | 3.9 | from the list: Cutting has only an end date, later than Pulling's end; the last three have no dates |
+| 4 | into a phase | "Phase" again | Cutting opens; tab "Task": 1 record "Cutting — Cabling" | 6.6 | that a second press on the same tab opens it is not visible |
+| 4 | into the task | "Task" again | tab "Task Line": **324 records**, 10 drawn, "324 Records / 33"; Description "Cable 1"…, Planned Price 0.00 | 6.6 + 5.0 | **the window has no "Project Line" tab here**: the lines are four levels down, one phase at a time, and no ERP screen met on the way shows 1,571 |
+
+### Numbers the film may say (each from the log of this run)
+| number | read from |
+|---|---|
+| 21,008 trays and fittings in 1,944 separate networks; 325 cables in the list | `§CABLE-WALK open parts=21008 … stated=19142 networks=1944 cables=325` |
+| 669 joints found; networks 1,944 → 1,323; largest 2,134 → 6,695; 3,768 ends left open | `§CABLE-WALK joints open=4903 joined=669 … left=3768 networks=1944>1323 largest=2134>6695 reach_m=1` |
+| the trial: 59.9 m, the engineer 60.0 m, 1 joint found by the walker | `§CABLE-WALK cable run=112 metres=59.85 tray=48.41 drops=11.44 inferred=1 … engineer=60` |
+| 151 of 325 followed; 126 + 48 not (that panel is not in the model) | `§CABLE-WALK all followed=151 of=325 why={"from_not_in_model":126,"to_not_in_model":48}` |
+| his lengths are usually 7.7 m longer; 3.8 m at each panel | `§CABLE-WALK ask=ends runs=150 middle_m=7.66 each_end_m=3.8` |
+| three crossings, answered yes: 0.71, 0.17, 1.01 m; the ways of the 151, the ends not counted, 7,029.8 → 6,495.0 m | `§CABLE-WALK ask=cross … widest_m=…` · `all … metres=7029.8 confirmed=0` · `metres=6495.0 confirmed=3` |
+| 325 cables, 5 steps, 1,571 lines, rate not set | `§FIND_COST scope="DISC_SELECT:Cabling" elements=325 rateNotSet=325 cost=0 … lines=1571 cur=USD pack=rsmeans2024_us` |
+| a Project Order with 5 phases, 5 tasks, 1,571 lines | `§PROJ_PUSH project="Data Centre · Cabling" … phases=+5 tasks=+5 lines=+1571 products=+5 … plannedAmt=0` |
+| by step: Cutting 324 lines / 89,575 m · Pulling 324 / 89,575 m · Termination 317 / 3,044 · Testing (internal) 303 · Testing (IOW) 303 | read from the ERP page's own store (step "the numbers in the ERP store"); Cutting's 324 also `§DETAILPANE … selected=Task Line rows=324` |
+
+**Rates the owner would have to give** (none is set, none was typed): **Cutting** per M, **Pulling** per M, **Termination** per EA, **Testing (internal)** per EA, **Testing (IOW)** per EA, as rows `CABLE:<step>` of the active rate pack. The pack follows the browser's locale (`§RATE_LOCALE_MAP locale=en_US template=rsmeans2024_us`; a Malaysian locale gives `cidb2024_my`), so the take must fix the locale and the rates must go into that pack. The sixth row, `IfcCableSegment` per M, is for a cable without steps: no line of this order uses it.
+
+**For the owner or the directing session to say before filming:** does the film answer "yes" to the three crossings and to the 3.8 m, or show the question and leave it; which trial cable (this one hides the 7.7 m the next question speaks of); may GUIDs and the list's dates be on screen.
+
+### What must be mended before filming (faults of the app)
+1. Viewer Settings panel is taller than a 900 px window and does not scroll: "5D Rate Pack" is out of reach unless "Pill Icons" is folded (it shows at 1080 px).
+2. Viewer Find: the open menu rail covers "› ERP".
+3. ERP: the Project Order opened from the Viewer shows no line count and no way to its lines but Phase → Task → Task Line, one phase at a time (no "Project Line" tab at Line Level "Task").
+4. ERP: the project's Note is filled with the 325 element ids.
+5. Viewer: Escape closes neither Settings nor the JSON editor.
+6. Viewer: opening a local file asks for patches at `import://…` (5 console errors; a person sees nothing).
+
+### What scenes 5 and 6 still wait for
+Left to the directing session; not rehearsed. One fact met on the way: the site moved to 50d80932f (PR #4495, which names the Work Order Day Sheet) during this job; the day sheet was not tried.
+
+## FILM REHEARSAL 2 (scenes 5 and 6, live site, 2027-01-01)
+**How.** `scripts/film_cabling/rehearse.js`, all six scenes in order in one new browser profile, live sha **9a90e2c3a** (PR #4507), 1600×900, locale en-US, headless, no pictures, draw calls off. The run started on 2027-01-02 after midnight. **81 steps; 3 stopped**, all three the same thing: before the plugin the Dashboard gives no way to a project page. Log `~/.cache/jasad_2027c/film_cabling/logs/rehearse_123456_004934.log` (private folder). Seconds as in rehearsal 1 (they hold the script's settle pauses). Every request of the run was a read (0 requests that send). The scripted steps of 5 and 6 were first tried on a copy of the profile; the run reported here is the one in order.
+
+**REHEARSAL VALUES, NOT THE FILM'S: THE CONTRACTOR "Tree Farm Inc." (A VENDOR OF THE SHIPPED DEMO DATA) AND THE PRICE 1.00 FOR ALL FIVE STEPS. THE OWNER GIVES THE REAL CONTRACTORS AND RATES, OR THE FILM SAYS "rate not set". EVERY MONEY FIGURE BELOW IS MADE OF THAT 1.00.**
+
+**Scenes 1 to 4 again (the lead-in):** all ran; same figures as rehearsal 1 (669 joints, 151 of 325, "rate not set", 5 phases, 1,571 lines). What changed on the site (#4507): Settings now scrolls to "5D Rate Pack", Escape closes Settings and the editor, the menu no longer covers "› ERP", and opening a local file asks the network for nothing. **Rehearsal 1's faults 1, 2, 5 and 6 are mended; 3 and 4 stand.**
+
+| scene | step | pressed | the page said | s | finding |
+|---|---|---|---|---|---|
+| 5 | Product window | search box, "Product" | find window: Search Key, Name, Description; "Records = 202" | 6.9 | |
+| 5 | contractor and price, ×5 products | Lookup Record › Search Key `CABLE:<step>` › OK · tab "Purchasing" · "Save and Create New" (its tooltip) · Business Partner "Tree Farm Inc." · PO Price 1.00 · Save Changes · Parent Record | "Record saved" each time | 14.3 to 16.3 each | a viewer would not follow five of these; nothing says a step's product needs them |
+| 5 | Generate PO | search "Generate PO from Project" · Project "Data Centre · Cabling" · OK | **"Failed · ProductNotOnPriceList"**, no order | 3.1 | a PO price on the Purchasing tab is not enough: the product must also stand on the purchase price list (the iDempiere rule, §B7 point 1). The words say neither which product nor which list |
+| 5 | price list, ×5 | the same product, tab "Price" · new · Price List Version "Purchase 2003" · List, Standard, Limit 1.00 · Save | "Record saved" each time | 16.8 to 17.3 each | the same rehearsal price, given a second time: five more records nobody in the story asked for |
+| 5 | Generate PO again | as above | "OK · Purchase Order:800003" repeated once per line; 500 shown of 1,571 | 88.3 (72.2 to the end) | **one** order for all five steps (one vendor). No line of the result is a link to the order |
+| 5 | the work order | search "Purchase Order" | opens on 800003; the line tab under it: **"1571 Records / 158"** | 14.9 | the first ERP window that shows the count |
+| 5 | a line | tab "PO Line" | "PO Line 1/1571" | 10.5 | |
+| 5 | Request | More › "Check Requests" › "Create New Request" · Request Type "Site Task" · Summary · Start Plan · User/Contact "Joe Sales" · Save | **"Fill mandatory fields: Sales Representative"** | 7.5 + 6.8 | it is not filled in for SuperUser, who is not in its list |
+| 5 | Request again | Sales Representative "GardenAdmin" · Save | "Record saved" | 5.1 | |
+| 5 | day sheet, order a draft | search "Work Order Day Sheet" · Contractor, Day · run | heads only, **no row** | 10.9 | Generate PO leaves the order a draft; the sheet does not say why it is empty |
+| 5 | Document Action | "Document Action" | offers "Complete, Prepare, Void" with **"Prepare" already chosen** | 13.6 | OK on what is offered does not complete it |
+| 5 | complete | "Complete" · OK | "Record saved", status CO | 10.7 | |
+| 5 | day sheet | as above | "BIM: Data Centre · Cabling · 800003 · line 10 · Cable 1 · Cabling Cutting · ordered 504 · done 0 · left 504 m · 0.0 % · Joe Sales · lines without a day 1,570" | 10.7 | **good moment** |
+| 6 | receipt header | search "Material Receipt" · New · Purchase Order "800003" · Save | "Record saved" | 22.9 | |
+| 6 | lines from the order | "Create lines from" · ReQuery | "1571 Rows found", 25 a page of 63; columns Quantity, UOM, Locator, Product, Partner Product Key, Order | 18.1 | **no line number and no description: 300 cutting lines look the same**; the first was taken on trust |
+| 6 | part of one line | tick the first · Quantity 504 → 200 · "Create lines from Shipment/Receipt" · OK | "Created = 1", "1 Records" | 12.0 | |
+| 6 | complete | "Document Action" · "Complete" (already chosen) · OK | "Record saved", status CO | 9.4 | |
+| 6 | Dashboard, before the plugin | `capex/` | **"This browser's own ERP data, as it was when this page opened."** · "This data source has no CAPEX dashboard definitions (PA rows) … Install the CAPEX Dashboard plugin" · "no data" on Total Projects, Active Projects, Approved Budget, Actual Cost, Committed Cost, Work Received, Projects Completed, BIM Documents; "INCONCLUSIVE" on Forecast, Health, Physical vs Spent, Schedule, Budget | 8.6 | the project page is not reached: pressing the "Active Projects" card gives no project to open (the Projects list has no link, seen in a trial), so no Cost or Schedule tab |
+| 6 | as System | "Log Out" · tenant System · user "System" · OK | System's Home | 18.1 | |
+| 6 | the obvious menu | search "Plugin Manager" | "Not available … no renderer is registered … 3 of 53 forms are implemented" | 6.7 | dead end |
+| 6 | Plugins & Releases | "Log Out" · "Plugins & Releases" (on the sign-in page only) | "Install/Update..." stands there | 6.3 | opened without signing in as System first, it is "Read-only: only the System Administrator can install…" (seen in the trials) |
+| 6 | install | "Install/Update..." · Bundle URL `../capex/plugin/capex_dashboard.mjs` · "Install and start" | "CAPEX Dashboard (org.bimootb.capex) 1.1.0 Active" | 9.9 | **a person cannot know that address**: the plugin is not among "Available on this page" |
+| 6 | Dashboard | `capex/` | the same line · Total Projects **4** (three are the shipped demo's) · Approved Budget USD 600.00 and MYR 64,719,479.00 · Committed Cost USD 0.00 ("contract (proposed): USD 182,800.00") · **Work Received USD 200.00, "0% of ordered USD 182,800.00"** · "no data": Forecast, BIM Documents ("not installed"), Actual Overrun | 11.7 | **a viewer is lost:** the large figures are a demo hospital's |
+| 6 | the project | the number on "Active Projects" › "Data Centre · Cabling" | "No data · Delayed · No cost yet" · 5 phases · Approved USD 0.00 · Pulling is overdue and not ticked complete (the days are counted from the list's date) | 5.3 | |
+| 6 | Cost tab | "Cost" | Cutting received 200.00, 0.2 %; the other four 0.00; total 200.00, 0.1 % · "From the project lines **1571 lines** · committed 0.00 · invoiced 0.00" · "Work received USD 200.00 of USD 182,800.00 ordered" | 2.6 | |
+| 6 | Schedule tab | "Schedule" | Pulling "Overdue", four "To come"; "no task dates on this server (5 tasks)" | 2.6 | the list's dates are on screen |
+| 6 | day sheet after the receipt | sign in as "SuperUser" · search "Work Order Day Sheet" · run | "ordered 504 · **done 200 · left 304 m · 39.68 %** · Joe Sales · lines without a day 1,570" | 15.8 + 11.0 | **the clearest end of the story** |
+
+### Numbers the film may say (each from the log of this run; the money is of the REHEARSAL price)
+| number | read from |
+|---|---|
+| one work order, 1,571 lines, total 182,800.00 | `§PROC_LOGS process=Generate PO from Project lines=1571` · `§PROC-COMMIT proc=225 ops=3144` · the order's row in the ERP store |
+| 504 m of cutting for cable 1; 200 received; 304 left; 39.68 % | the day sheet's row · `§CREATEFROM-INOUT … qty=200.000` |
+| 1,570 lines without a day | the day sheet's last column |
+| Work Received USD 200.00 of USD 182,800.00 ordered (0.1 %) | the Dashboard: `work_received=100:200.00`, `work_ordered=100:182800.00`, `work_received_share=100:0.0011` |
+| 4 active projects, one of them ours | `§PA_TILES_PAGE source=sqlite P=4 S=4 active=4` |
+
+### What must be mended before filming (faults of the app)
+1. ERP Project Order: no line count and no "Project Line" tab at Line Level "Task" (rehearsal 1, stands).
+2. ERP Project Order: the Note shows the 325 element ids (rehearsal 1, stands).
+3. Plugins: the CAPEX Dashboard is not offered; its address must be typed.
+4. Plugins: the menu's "Plugin Manager" answers "Not available", and the sign-in page's console is read-only until System has signed in and out again.
+5. Generate PO's result has no link to the order it made (500 lines of the same words).
+6. Day sheet: an order still a draft gives an empty sheet with no reason.
+7. Dashboard: the Projects list does not open a project; a project page is reached only through a tile's number.
+
+Not counted as faults, because iDempiere itself does them (read from the spec above, not checked again here): the refusal "ProductNotOnPriceList"; "Create lines from" without line number or description; Committed 0.00 after a completed order.
+
+### What scenes 5 and 6 still wait for
+- The owner's contractors and rates (five steps), and where they come from on screen: ten records typed by hand were needed before one work order.
+- A person to answer a work order: "Joe Sales" is the demo vendor's only contact.
+- Off camera before the take: the CAPEX Dashboard plugin installed; the order completed or "Complete" shown being chosen.
+- Not tried: the Dashboard's Project filter set to "Data Centre · Cabling" (it offers it), which may keep the demo projects off the tiles; two contractors, so two work orders; a second day on the day sheet.
+
+### The four questions
+1. **Weakest moment for a first-time viewer:** the Dashboard, the story's end: "Work Received USD 200.00, 0% of ordered" under a demo hospital's millions.
+2. **Where the 1,571 lines or their count show:** the Viewer's status after "› ERP" ("1571 lines"), the Purchase Order's line tab ("1571 Records / 158"), "Create lines from" ("1571 Rows found"), the Dashboard project's Cost tab ("1571 lines"). The Project Order window shows none.
+3. **Is the Note on screen in a step a film would show:** yes. On the Project Order record (scene 4) the Note field is in view (431 px down a 900 px window), full of "cable_1,cable_2,…".
+4. **Order to film in:** 1 to 6 as they are, with the set-up (contractors, prices, plugin) done off camera; I would end on the day sheet after the receipt, not on the Dashboard.
