@@ -32,7 +32,7 @@ async function press(sel, name) {
   if (!o.hit || o.off) throw new Error('a click on ' + name + ' would ' + (o.off ? 'do nothing: it is off' : 'miss it'));
   await glide(o.p[0], o.p[1], .7); await down(); await shot(); n += 3; await up(); await sleep(120);
 }
-const CAP = { Control: 'Ctrl', Enter: '↵', Escape: 'Esc', ArrowDown: '↓', ArrowUp: '↑' };
+const CAP = { Control: 'Ctrl', Enter: '↵', Escape: 'Esc', ArrowDown: '↓', ArrowUp: '↑', ArrowRight: '→', ArrowLeft: '←' };
 async function key(combo) { const K = combo.split('+'); for (const k of K.slice(0, -1)) { R.events.push({ t: vt(), k: 'key', cap: CAP[k] || k }); await pg.keyboard.down(k); n += 5; } const z = K[K.length - 1]; R.events.push({ t: vt(), k: 'key', cap: CAP[z] || z.toUpperCase(), last: K.length > 1 || z === 'Enter' }); await pg.keyboard.press(z); for (const k of K.slice(0, -1).reverse()) await pg.keyboard.up(k); n += 6; }
 /** {name} in a row's text = a fact read earlier in this run. */
 const fact = t => String(t).replace(/\{(\w+)\}/g, (m, k) => { if (!(k in R.facts)) throw new Error('no fact ' + k); return R.facts[k]; });
