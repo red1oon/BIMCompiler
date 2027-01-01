@@ -27,7 +27,8 @@ trap back EXIT
 P=$(mktemp -d "$D/pack.XXXX"); cp "$ZIP" "$P/$(date +%Y%m%d%H%M)_SYSTEM_bimootb-$V.zip"
 env -u IDEMPIERE_HOME bash "$H/server/utils/RUN_ApplyPackInFromFolder.sh" "$P" > "$D/legacy_packin.log" 2>&1; say "legacy: $(grep -aE ' Error=|Processed=' "$D/legacy_packin.log" | tr -s ' \n' ' ')"
 back
-"$H/start.sh"; T=$(date +%s); UP=no; for i in $(seq 200); do sleep 3; [ "$(curl -s -o /dev/null -m 20 -w '%{http_code}' "http://localhost:$PORT/webui/")" = 200 ] && { UP=yes; break; }; done; say "up=$UP after $(( $(date +%s) - T )) s"; sleep 10
+# the server must not inherit the pilot lock this script runs under (found on the pilot, 2027-01-01: it did, and every bridge job then waited on a lock no job held): every open handle on a *.lock file is closed for the start
+( for f in /proc/self/fd/*; do case "$(readlink "$f" 2>/dev/null)" in *.lock) eval "exec ${f##*/}>&-";; esac; done; "$H/start.sh" ); T=$(date +%s); UP=no; for i in $(seq 200); do sleep 3; [ "$(curl -s -o /dev/null -m 20 -w '%{http_code}' "http://localhost:$PORT/webui/")" = 200 ] && { UP=yes; break; }; done; say "up=$UP after $(( $(date +%s) - T )) s"; sleep 10
 access > "$D/access_after.txt"
 STATUS=$(sql "select pk_version||':'||pk_status from ad_package_imp order by ad_package_imp_id desc limit 1"); say "import $STATUS"
 # judged: an automatic role that is not of the System level gets the pack's process(es) and nothing else; every other role, the test roles too, stays as it was. Document actions are legacy's own fill (newer document types) and only told.
