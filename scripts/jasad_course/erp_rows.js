@@ -38,23 +38,23 @@ function factsOf(x, all, logOf) {
   x.L.steps.forEach((s, i) => checks(s).forEach(c => { if (!c.as || !lines[i + 1]) return; const v = printed(c, lines[i + 1], f); if (v) c.as.forEach((n, k) => { const w = v[c.is === 'reads' ? k + 1 : k]; if (n && w !== undefined) f[n] = w; }); }));
   return f;
 }
-const STATUS = { DR: 'Drafted', IP: 'In Progress', CO: 'Completed' }, cell = v => STATUS[v] || String(v);
+const STATUS = { DR: 'Drafted', IP: 'In Progress', CO: 'Completed' }, cell = v => STATUS[v] || (typeof v === 'number' && !Number.isInteger(v) ? v.toFixed(2) : String(v));
 
 // ---- a lesson -> a unit and its exercise -----------------------------------------------------------------------------------------------------------------
 const cap = s => s[0].toUpperCase() + s.slice(1), dot = s => s.replace(/\.$/, '') + '.';
 /** The checkpoint: what the last judged step leaves on the screen. Its own "see" when it has one, else what its checks read there, as far as the log tells it (a long line is cut in the log); else the judged step before it. */
 function checkpoint(L, lines, facts) {
   for (let i = L.steps.length - 1; i >= 0; i--) {
-    const s = L.steps[i]; if (!checks(s).length) continue; if (s.see) return dot(fill(s.see, facts));
+    const s = L.steps[i]; if (!checks(s).length) continue; const did = s.book ? dot(fill(s.book, facts)) + ' ' : ''; if (s.see) return did + dot(fill(s.see, facts));
     const out = checks(s).map(c => { const v = printed(c, lines[i + 1] || '', facts); return v == null ? null : c.is === 'tab' ? 'The open tab is **' + v + '**' : c.is === 'field' ? '**' + c.field + '** says **' + v + '**' : null; }).filter(Boolean);
-    if (out.length) return out.join('. ') + '.';
+    if (out.length) return did + out.join('. ').replace(/\.\*\*\. /g, '.** ').replace(/\.?\*\*$/, m => m[0] === '.' ? '.**' : '**.');
   }
   throw new Error('no check leaves something to look at');
 }
 function unitOf(x, facts, log, G, pictured, next) {
   const L = x.L, id = String(L.unit), lines = stepLines(log), steps = []; let held = [];
   L.steps.forEach((s, i) => {
-    checks(s).forEach(c => { const v = printed(c, lines[i + 1] || '', facts); if (v == null || (c.is === 'data' && !c.as) || !['data', 'field'].includes(c.is)) return;
+    checks(s).forEach(c => { const v = printed(c, lines[i + 1] || '', facts); if (v == null || v === '' || (c.is === 'data' && !c.as) || !['data', 'field'].includes(c.is)) return;
       held.push({ kind: 'log', label: c.is === 'data' ? c.what : c.field, value: c.is === 'data' ? v.map(cell).join(', ') : v }); });
     if (!s.book) return;
     const see = s.see ? dot(fill(s.see, facts)) : null, cut = see && /^(.*?\.) (If it [^.]*\.)$/.exec(see);   // "If it shows another one, press New" is help for a screen that differs: under the picture
@@ -64,7 +64,7 @@ function unitOf(x, facts, log, G, pictured, next) {
   const ask = G.ask[L.slug]; if (!ask || !ask.length) throw new Error('guide.json asks nothing about it');
   const review = ask.map(r => { if (/\d/.test(r.a.replace(/\{\w+(:\d)?\}/g, ''))) throw new Error('an answer in guide.json holds a typed number: ' + r.a); if (!/\{\w+(:\d)?\}/.test(r.a)) throw new Error('an answer in guide.json takes nothing from the log: ' + r.a); return { q: r.q, a: fill(r.a, facts) }; });
   const can = L.outcome.replace(/^You can /, ''), story = (L.cover || [])[0];
-  return { unit: { id, title: L.title, needs: [L.start], objectives: [dot(can).replace(/\.$/, '')], path_note: (L.from ? 'It goes on from lesson ' + Number(L.from) + '.' : L.unit === 1 ? 'It is the first.' : 'It can be done at any time after lesson 1.'), start_able: L.start, finish_able: dot(can).replace(/\.$/, ''), then: next ? 'Lesson ' + next.L.unit : 'Your own work' },
+  return { unit: { id, title: L.title, needs: [L.start], objectives: [dot(can).replace(/\.$/, '')], path_note: (L.from ? 'It goes on from lesson ' + Number(L.from) + '.' : L.unit === 1 ? 'Start here: every other lesson needs it.' : 'It can be done at any time after lesson 1.'), start_able: L.start, finish_able: dot(can).replace(/\.$/, ''), then: next ? 'Lesson ' + next.L.unit : 'Your own work' },
     exercise: { id, unit: id, slug: L.slug, title: cap(L.sub), need: L.from ? 'what you made in lesson ' + Number(L.from) : 'the ERP open in your browser', outcome: L.outcome, why: story ? story.replace(/^[FM]: /, '') : L.tip, steps, checkpoint: checkpoint(L, lines, facts) + ' **In one line:** ' + L.tip, review } };
 }
 /** Everything render() needs, from the lessons, guide.json and the saved logs. out.left: the lessons left out, and why. out.open: what keeps a lesson that is in from being proven whole. */
@@ -81,7 +81,7 @@ function build() {
   // Appendix B: the windows the lessons open, and the keys they press, in the lessons' own words
   const win = new Map(), keys = new Map(); inn.forEach(x => x.L.steps.forEach(s => { if (s.do === 'open') win.set(s.window, [...new Set([...(win.get(s.window) || []), x.L.unit])]); const m = s.do === 'key' && /^Press \*\*(.+?)\*\* (?:to|for) (.*)$/.exec(s.book || ''); if (m && !keys.has(m[1])) keys.set(m[1], [cap(m[2].replace(/\.$/, '')), x.L.unit]); }));
   const text = ['**The keys.**', '', '| Press | What it does | First used in |', '|---|---|---|', '| Alt+G, the name of a window, Enter | Opens that window | Lesson ' + (inn[0] ? inn[0].L.unit : '') + ' |', ...[...keys].map(([k, v]) => '| ' + k + ' | ' + v[0] + ' | Lesson ' + v[1] + ' |'), '', '**The windows.**', '', '| Window | Used in |', '|---|---|', ...[...win].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([w, l]) => '| ' + w + ' | Lesson ' + l.join(', ') + ' |')].join('\n');
-  const of = inn.map(x => taken[x.L.slug] || {}), J = { meta: { revision: G.revision, revisions: G.revisions, example: G.example, commit: [...new Set(of.map(t => t.version).filter(Boolean))].join(', '), date: of.map(t => t.date || '').sort().pop() || '', words: { unit: 'Lesson', size: 'Steps', start: 'You start here', finish: 'After it you can', why: 'The job' } }, units: inn.map(x => made.get(x.nn).unit), exercises: inn.map(x => made.get(x.nn).exercise), appendix: { text } };
+  const of = inn.map(x => taken[x.L.slug] || {}), J = { meta: { revision: G.revision, revisions: G.revisions, example: G.example, commit: [...new Set(of.map(t => t.version).filter(Boolean))].join(', '), date: of.map(t => t.date || '').sort().pop() || '', words: { unit: 'Lesson', size: 'Length', start: 'You start here', finish: 'After it you can', why: 'The story', need: 'To start', values: 'The values read on the screens and in the data of the ERP while the steps were done:', value: 'What stood there' } }, units: inn.map(x => made.get(x.nn).unit), exercises: inn.map(x => made.get(x.nn).exercise), appendix: { text } };
   return { J, films, left, open, all, inn };
 }
 function page(b) {

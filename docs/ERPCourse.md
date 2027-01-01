@@ -131,7 +131,7 @@ details.lab-ans { margin: 2pt 0 4pt 12pt; }
 
 **The learning path.** Take the lessons in order: most of them use what you made in an earlier one.
 
-| Lesson | You start here | After it you can | Steps | Then go to |
+| Lesson | You start here | After it you can | Length | Then go to |
 |---|---|---|---|---|
 | 1. Find your way | It is a demo: there is no password, and what you type stays in your browser. | sign in, open any window by its name, go from record to record, and see what belongs to a record | 11 steps | Lesson 2 |
 | 2. Order goods | You are signed in as **GardenAdmin**, as in lesson 1. | make a purchase order: choose the supplier, add a product line, and complete it | 12 steps | Lesson 3 |
@@ -176,7 +176,7 @@ Every lesson is a table of single steps. What you do is on the left, and the pic
 
 Tick *Done* when you have finished the lesson, write the date, and tick the last box when you answered the questions without opening the answer key.
 
-| Lesson | Exercise | Steps | Done ☐ | Date | Without the answer key ☐ |
+| Lesson | Exercise | Length | Done ☐ | Date | Without the answer key ☐ |
 |---|---|---|---|---|---|
 | 1 | 1 Sign in, open a window by its name, and look around in it | 11 steps | ☐ | | ☐ |
 | 2 | 2 A purchase order, from an empty form to completed | 12 steps | ☐ | | ☐ |
@@ -189,19 +189,19 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 ## Lesson 1. Find your way {#u1}
 
-<p class="lab-strip"><strong>Steps</strong> 11 steps · <strong>You need</strong> It is a demo: there is no password, and what you type stays in your browser.</p>
+<p class="lab-strip"><strong>Length</strong> 11 steps · <strong>To start</strong> It is a demo: there is no password, and what you type stays in your browser.</p>
 
 **After this lesson you can:**
 
 - sign in, open any window by its name, go from record to record, and see what belongs to a record
 
-**Where this sits on the path.** It is the first.
+**Where this sits on the path.** Start here: every other lesson needs it.
 
 ### Exercise 1 — Sign in, open a window by its name, and look around in it {#ex-1}
 
-<p class="lab-strip"><strong>Steps</strong> 11 steps · <strong>You need</strong> the ERP open in your browser · <strong>Outcome</strong> You can sign in, open any window by its name, go from record to record, and see what belongs to a record.</p>
+<p class="lab-strip"><strong>Length</strong> 11 steps · <strong>To start</strong> the ERP open in your browser · <strong>Outcome</strong> You can sign in, open any window by its name, go from record to record, and see what belongs to a record.</p>
 
-<p class="lab-why"><strong>The job.</strong> A whole ERP, in my browser?</p>
+<p class="lab-why"><strong>The story.</strong> A whole ERP, in my browser?</p>
 
 <table class="lab-steps"><tbody>
 <tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>1.</div><p>Open the address, and click <strong>GardenWorld</strong>.</p><p class="lab-see"><strong>You should see:</strong> The people who may sign in to this company.</p></td><td class="lab-pic"><img src="../course/erp/find-your-way/01.jpg" alt="Step 1 of exercise 1"><p class="lab-cap">Step 1</p></td></tr>
@@ -218,7 +218,7 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 </tbody></table>
 
 <div class="lab-foot">
-<div class="lab-check"><strong>Checkpoint.</strong> The open tab is <strong>Business Partner</strong>. <strong>Name</strong> says <strong>Tree Farm Inc.</strong>. <strong>In one line:</strong> Alt+G and the first letters of a name open any window. Alt+Right and Alt+Left go through its records, Alt+Down and Alt+Up go to the lines and back.</div>
+<div class="lab-check"><strong>Checkpoint.</strong> Press <strong>Alt+Up</strong> to come back. The open tab is <strong>Business Partner</strong>. <strong>Name</strong> says <strong>Tree Farm Inc.</strong> <strong>In one line:</strong> Alt+G and the first letters of a name open any window. Alt+Right and Alt+Left go through its records, Alt+Down and Alt+Up go to the lines and back.</div>
 <p><strong>Review.</strong> Answer on paper first; the answers are in Appendix A.</p><ol>
 <li>How many business partners have <strong>farm</strong> in their name, and where on the screen do you read it?<details class="lab-ans"><summary>Answer</summary>2. It is the second number of the path, on the right above the form.</details></li>
 </ol>
@@ -226,7 +226,7 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 ## Lesson 2. Order goods {#u2}
 
-<p class="lab-strip"><strong>Steps</strong> 12 steps · <strong>You need</strong> You are signed in as <strong>GardenAdmin</strong>, as in lesson 1.</p>
+<p class="lab-strip"><strong>Length</strong> 12 steps · <strong>To start</strong> You are signed in as <strong>GardenAdmin</strong>, as in lesson 1.</p>
 
 <p class="lab-watch"><strong>Watch first:</strong> <a href="https://youtu.be/n-XNumY2ULE">Film 2, Order goods</a> (1:27)</p>
 
@@ -238,9 +238,9 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 ### Exercise 2 — A purchase order, from an empty form to completed {#ex-2}
 
-<p class="lab-strip"><strong>Steps</strong> 12 steps · <strong>You need</strong> the ERP open in your browser · <strong>Outcome</strong> You can make a purchase order: choose the supplier, add a product line, and complete it.</p>
+<p class="lab-strip"><strong>Length</strong> 12 steps · <strong>To start</strong> the ERP open in your browser · <strong>Outcome</strong> You can make a purchase order: choose the supplier, add a product line, and complete it.</p>
 
-<p class="lab-why"><strong>The job.</strong> We are running low on mulch. Time to order more.</p>
+<p class="lab-why"><strong>The story.</strong> We are running low on mulch. Time to order more.</p>
 
 <table class="lab-steps"><tbody>
 <tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>1.</div><p>Press <strong>Alt+G</strong>, type <strong>Purchase Order</strong> and press <strong>Enter</strong>.</p><p class="lab-see"><strong>You should see:</strong> The window opens on a new, empty order.</p></td><td class="lab-pic"><img src="../course/erp/order-goods/01.jpg" alt="Step 1 of exercise 2"><p class="lab-cap">Step 1</p><div class="lab-note"><b>If it goes wrong.</b> If it shows an order you made before, press <strong>New</strong>.</div></td></tr>
@@ -258,7 +258,7 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 </tbody></table>
 
 <div class="lab-foot">
-<div class="lab-check"><strong>Checkpoint.</strong> <strong>Document Status</strong> says <strong>Completed</strong>. <strong>In one line:</strong> Open Purchase Order, choose the supplier, add a line for each product, then press Document Action and the tick.</div>
+<div class="lab-check"><strong>Checkpoint.</strong> Press the tick. <strong>Document Status</strong> says <strong>Completed</strong>. <strong>In one line:</strong> Open Purchase Order, choose the supplier, add a line for each product, then press Document Action and the tick.</div>
 <p><strong>Review.</strong> Answer on paper first; the answers are in Appendix A.</p><ol>
 <li>What does one bag cost, and who typed that price?<details class="lab-ans"><summary>Answer</summary>2.70. Nobody typed it: it comes from the supplier's price list.</details></li>
 <li>What does the whole order come to?<details class="lab-ans"><summary>Answer</summary>13.50, for 5 bags.</details></li>
@@ -267,7 +267,7 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 ## Lesson 3. Receive what came {#u3}
 
-<p class="lab-strip"><strong>Steps</strong> 15 steps · <strong>You need</strong> You need the completed order of 5 bags from lesson 2.</p>
+<p class="lab-strip"><strong>Length</strong> 15 steps · <strong>To start</strong> You need the completed order of 5 bags from lesson 2.</p>
 
 **After this lesson you can:**
 
@@ -277,9 +277,9 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 ### Exercise 3 — Three of five bags arrive, and the order remembers the rest {#ex-3}
 
-<p class="lab-strip"><strong>Steps</strong> 15 steps · <strong>You need</strong> what you made in lesson 2 · <strong>Outcome</strong> You can book what a supplier really delivered, and see what is still due.</p>
+<p class="lab-strip"><strong>Length</strong> 15 steps · <strong>To start</strong> what you made in lesson 2 · <strong>Outcome</strong> You can book what a supplier really delivered, and see what is still due.</p>
 
-<p class="lab-why"><strong>The job.</strong> Our mulch is here. But only part of it!</p>
+<p class="lab-why"><strong>The story.</strong> Our mulch is here. But only part of it!</p>
 
 <table class="lab-steps"><tbody>
 <tr class="lab-words"><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>1.</div><p>Press <strong>Alt+G</strong>, type <strong>Material Receipt</strong> and press <strong>Enter</strong>.</p><p class="lab-see"><strong>You should see:</strong> The window opens on a new, empty receipt.</p></td><td class="lab-pic"><div class="lab-note"><b>If it goes wrong.</b> If it shows another one, press <strong>New</strong>.</div></td></tr>
@@ -300,7 +300,7 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 </tbody></table>
 
 <div class="lab-foot">
-<div class="lab-check"><strong>Checkpoint.</strong> It says <strong>3</strong>. Beside it, <strong>On Order Quantity</strong> says <strong>2</strong>: those are still due, and you receive them the same way when they come. <strong>In one line:</strong> Open Material Receipt, name the supplier, save, press Create lines from, tick what arrived and type how many, then complete it.</div>
+<div class="lab-check"><strong>Checkpoint.</strong> Look at <strong>Delivered Quantity</strong>. It says <strong>3</strong>. Beside it, <strong>On Order Quantity</strong> says <strong>2</strong>: those are still due, and you receive them the same way when they come. <strong>In one line:</strong> Open Material Receipt, name the supplier, save, press Create lines from, tick what arrived and type how many, then complete it.</div>
 <p><strong>Review.</strong> Answer on paper first; the answers are in Appendix A.</p><ol>
 <li>How many bags did you book as received, and how many are still due?<details class="lab-ans"><summary>Answer</summary>3 came, and 2 are still due. The order remembers them.</details></li>
 <li>What happened to your stock of mulch when you completed the receipt?<details class="lab-ans"><summary>Answer</summary>It went up by 3, here from 50 to 53.</details></li>
@@ -309,7 +309,7 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 ## Lesson 4. The supplier's bill {#u4}
 
-<p class="lab-strip"><strong>Steps</strong> 15 steps · <strong>You need</strong> You need the completed receipt of 3 bags from lesson 3.</p>
+<p class="lab-strip"><strong>Length</strong> 15 steps · <strong>To start</strong> You need the completed receipt of 3 bags from lesson 3.</p>
 
 **After this lesson you can:**
 
@@ -319,9 +319,9 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 ### Exercise 4 — A bill made from the receipt, and matched to it {#ex-4}
 
-<p class="lab-strip"><strong>Steps</strong> 15 steps · <strong>You need</strong> what you made in lesson 3 · <strong>Outcome</strong> You can enter a supplier's bill from what you received, and see that the two agree.</p>
+<p class="lab-strip"><strong>Length</strong> 15 steps · <strong>To start</strong> what you made in lesson 3 · <strong>Outcome</strong> You can enter a supplier's bill from what you received, and see that the two agree.</p>
 
-<p class="lab-why"><strong>The job.</strong> Here is the bill for our mulch.</p>
+<p class="lab-why"><strong>The story.</strong> Here is the bill for our mulch.</p>
 
 <table class="lab-steps"><tbody>
 <tr class="lab-words"><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>1.</div><p>Press <strong>Alt+G</strong>, type <strong>Purchase Invoice</strong> and press <strong>Enter</strong>.</p><p class="lab-see"><strong>You should see:</strong> The window <strong>Purchase Invoice and Credit/Debit Note</strong> opens on a new, empty bill.</p></td><td class="lab-pic"><div class="lab-note"><b>If it goes wrong.</b> If it shows another one, press <strong>New</strong>.</div></td></tr>
@@ -342,7 +342,7 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 </tbody></table>
 
 <div class="lab-foot">
-<div class="lab-check"><strong>Checkpoint.</strong> One row: this line of the bill is tied to your receipt, for the 3 bags that came. <strong>In one line:</strong> Open Purchase Invoice, name the supplier, save, press Create lines from, choose the receipt, then complete it.</div>
+<div class="lab-check"><strong>Checkpoint.</strong> Click the tab <strong>Matched Receipts</strong>, below the form. One row: this line of the bill is tied to your receipt, for the 3 bags that came. <strong>In one line:</strong> Open Purchase Invoice, name the supplier, save, press Create lines from, choose the receipt, then complete it.</div>
 <p><strong>Review.</strong> Answer on paper first; the answers are in Appendix A.</p><ol>
 <li>You ordered five bags. How many do you pay for, and how much?<details class="lab-ans"><summary>Answer</summary>3, because that is what came. At 2.70 a bag you pay 8.10.</details></li>
 </ol>
@@ -350,7 +350,7 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 ## Lesson 5. Sell, ship, invoice {#u5}
 
-<p class="lab-strip"><strong>Steps</strong> 16 steps · <strong>You need</strong> You are signed in as <strong>GardenAdmin</strong>, as in lesson 1.</p>
+<p class="lab-strip"><strong>Length</strong> 16 steps · <strong>To start</strong> You are signed in as <strong>GardenAdmin</strong>, as in lesson 1.</p>
 
 **After this lesson you can:**
 
@@ -360,9 +360,9 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 ### Exercise 5 — One order, and the shipment and the invoice come with it {#ex-5}
 
-<p class="lab-strip"><strong>Steps</strong> 16 steps · <strong>You need</strong> the ERP open in your browser · <strong>Outcome</strong> You can take a customer's order, and have its shipment and its invoice made with it.</p>
+<p class="lab-strip"><strong>Length</strong> 16 steps · <strong>To start</strong> the ERP open in your browser · <strong>Outcome</strong> You can take a customer's order, and have its shipment and its invoice made with it.</p>
 
-<p class="lab-why"><strong>The job.</strong> A customer wants two bags of mulch.</p>
+<p class="lab-why"><strong>The story.</strong> A customer wants two bags of mulch.</p>
 
 <table class="lab-steps"><tbody>
 <tr class="lab-words"><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>1.</div><p>Press <strong>Alt+G</strong>, type <strong>Sales Order</strong> and press <strong>Enter</strong>.</p><p class="lab-see"><strong>You should see:</strong> The window opens on an order that is there already.</p></td><td class="lab-pic"></td></tr>
@@ -384,7 +384,7 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 </tbody></table>
 
 <div class="lab-foot">
-<div class="lab-check"><strong>Checkpoint.</strong> <strong>6.00</strong>: what Joe Block owes you. <strong>In one line:</strong> On a sales order choose the document type On Credit Order: completing it makes the shipment and the invoice too.</div>
+<div class="lab-check"><strong>Checkpoint.</strong> Look at <strong>Grand Total</strong>, further down. <strong>6.00</strong>: what Joe Block owes you. <strong>In one line:</strong> On a sales order choose the document type On Credit Order: completing it makes the shipment and the invoice too.</div>
 <p><strong>Review.</strong> Answer on paper first; the answers are in Appendix A.</p><ol>
 <li>You completed one order. Which two other documents were made with it?<details class="lab-ans"><summary>Answer</summary>The shipment, here 600004, and the invoice, here 100001.</details></li>
 <li>How much does the customer owe you?<details class="lab-ans"><summary>Answer</summary>6.00: 2 bags at 3.00.</details></li>
@@ -393,7 +393,7 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 ## Lesson 8. Top up what is low {#u8}
 
-<p class="lab-strip"><strong>Steps</strong> 8 steps · <strong>You need</strong> You are signed in as <strong>GardenAdmin</strong>, as in lesson 1.</p>
+<p class="lab-strip"><strong>Length</strong> 8 steps · <strong>To start</strong> You are signed in as <strong>GardenAdmin</strong>, as in lesson 1.</p>
 
 **After this lesson you can:**
 
@@ -403,9 +403,9 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 ### Exercise 8 — Let the report find what is low and write the orders {#ex-8}
 
-<p class="lab-strip"><strong>Steps</strong> 8 steps · <strong>You need</strong> the ERP open in your browser · <strong>Outcome</strong> You can let the ERP find what has run low in a warehouse, and have it write the purchase orders.</p>
+<p class="lab-strip"><strong>Length</strong> 8 steps · <strong>To start</strong> the ERP open in your browser · <strong>Outcome</strong> You can let the ERP find what has run low in a warehouse, and have it write the purchase orders.</p>
 
-<p class="lab-why"><strong>The job.</strong> Must I look through all my stock, to see what is low?</p>
+<p class="lab-why"><strong>The story.</strong> Must I look through all my stock, to see what is low?</p>
 
 <table class="lab-steps"><tbody>
 <tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>1.</div><p>Press <strong>Alt+G</strong>, type <strong>Replenish Report</strong> and press <strong>Enter</strong>.</p><p class="lab-see"><strong>You should see:</strong> The report asks what it should look at.</p></td><td class="lab-pic"><img src="../course/erp/top-up-what-is-low/01.jpg" alt="Step 1 of exercise 8"><p class="lab-cap">Step 1</p></td></tr>
@@ -419,7 +419,7 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 </tbody></table>
 
 <div class="lab-foot">
-<div class="lab-check"><strong>Checkpoint.</strong> The new orders, one after the other. They are drafts: you may still change them. <strong>In one line:</strong> Replenish Report: choose the warehouse, set Create to Purchase Order, press OK. Complete the drafts before you run it again.</div>
+<div class="lab-check"><strong>Checkpoint.</strong> Open <strong>Purchase Order</strong>. The new orders, one after the other. They are drafts: you may still change them. <strong>In one line:</strong> Replenish Report: choose the warehouse, set Create to Purchase Order, press OK. Complete the drafts before you run it again.</div>
 <p><strong>Review.</strong> Answer on paper first; the answers are in Appendix A.</p><ol>
 <li>How many orders did the report write, and why that many?<details class="lab-ans"><summary>Answer</summary>Here 3: one for each supplier. They are drafts until you complete them.</details></li>
 </ol>
@@ -441,9 +441,9 @@ Write your own answer first, then look here. The answers to the questions come f
 | 5 | How much does the customer owe you? | 6.00: 2 bags at 3.00. |
 | 8 | How many orders did the report write, and why that many? | Here 3: one for each supplier. They are drafts until you complete them. |
 
-The values every step measured:
+The values read on the screens and in the data of the ERP while the steps were done:
 
-| Exercise | Step | What the run measured |
+| Exercise | Step | What stood there |
 |---|---|---|
 | 1 | 6 | Name: Seed Farm Inc. |
 | 1 | 7 | Name: Tree Farm Inc. |
@@ -452,7 +452,7 @@ The values every step measured:
 | 1 | 11 | Name: Tree Farm Inc. |
 | 2 | 3 | Partner Location: Small Village |
 | 2 | 4 | the order: Drafted, 800003 |
-| 2 | 8 | the line: quantity, price, total: 5, 2.7, 13.5 |
+| 2 | 8 | the line: quantity, price, total: 5, 2.70, 13.50 |
 | 2 | 12 | Document Status: Completed |
 | 3 | 1 | on hand before: 50 |
 | 3 | 10 | the receipt's line: 3 |
@@ -463,7 +463,7 @@ The values every step measured:
 | 3 | 15 | On Order Quantity: 2 |
 | 4 | 5 | the bill: Drafted, 10000010 |
 | 4 | 6 | the receipt's number: 10000511 |
-| 4 | 10 | the bill's line: quantity, price, total: 3, 2.7, 8.1 |
+| 4 | 10 | the bill's line: quantity, price, total: 3, 2.70, 8.10 |
 | 4 | 12 | Document Status: Completed |
 | 4 | 13 | Grand Total: 8.10 |
 | 5 | 1 | on hand before: 50 |
@@ -476,7 +476,6 @@ The values every step measured:
 | 5 | 14 | on hand after: 48 |
 | 5 | 15 | Business Partner: Joe Block |
 | 5 | 16 | Grand Total: 6.00 |
-| 8 | 3 | Document Type:  |
 | 8 | 6 | Document Status: Drafted |
 
 ## Appendix B. Windows and keys {#appx-b}

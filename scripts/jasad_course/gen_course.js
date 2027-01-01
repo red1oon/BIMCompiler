@@ -110,7 +110,7 @@ const NEEDS = { dictionary: 'the dictionary built (`cf dict`)', worktree: 'your 
 const needsText = n => n && n.indexOf('building:') === 0 ? 'the dictionary built (`cf dict`) and the ' + n.slice(9) + ' building file (in your main checkout\'s `buildings` folder)' : (NEEDS[n] || '');
 let J_cur = null;
 /** A course's own words, from its rows' meta.words; the JASAD course's are the defaults. */
-const WORDS = { unit: 'Unit', size: 'Time', start: 'You start able to', finish: 'You finish able to', why: 'Why this matters' };
+const WORDS = { unit: 'Unit', size: 'Time', start: 'You start able to', finish: 'You finish able to', why: 'Why this matters', need: 'You need', values: 'The values every step measured:', value: 'What the run measured' };
 const word = k => ((J_cur && J_cur.meta.words) || {})[k] || WORDS[k];
 /** How long an exercise is: its minutes, or its steps when nobody measured minutes. */
 const sizeOf = e => e.minutes != null ? e.minutes + ' min' : e.steps.length + ' steps';
@@ -128,7 +128,7 @@ function stepRow(ex, st, i, example) {
 function exercisePage(ex, J) {
   const L = [], u = J.units.find(x => x.id === ex.unit);
   L.push('### Exercise ' + ex.id + ' — ' + ex.title + ' {#ex-' + ex.id.replace(/\./g, '-') + '}', '');
-  L.push('<p class="lab-strip"><strong>' + word('size') + '</strong> ' + sizeOf(ex) + ' · <strong>You need</strong> ' + md(ex.need || needsText(ex.needs)) + ' · <strong>Outcome</strong> ' + md(ex.outcome) + '</p>', '', ...[watch('shows', ex.id)].filter(Boolean), '');
+  L.push('<p class="lab-strip"><strong>' + word('size') + '</strong> ' + sizeOf(ex) + ' · <strong>' + word('need') + '</strong> ' + md(ex.need || needsText(ex.needs)) + ' · <strong>Outcome</strong> ' + md(ex.outcome) + '</p>', '', ...[watch('shows', ex.id)].filter(Boolean), '');
   L.push('<p class="lab-why"><strong>' + word('why') + '.</strong> ' + md(ex.why) + '</p>', '');
   L.push('<table class="lab-steps"><tbody>', ...ex.steps.map((st, i) => stepRow(ex, st, i)), '</tbody></table>', '');
   const foot = ['<div class="lab-foot">', '<div class="lab-check"><strong>Checkpoint.</strong> ' + md(ex.checkpoint) + '</div>'];
@@ -156,19 +156,19 @@ function render(J, book) {
   const units = [];
   for (const u of J.units) {
     units.push('## ' + U + ' ' + u.id + '. ' + u.title + ' {#u' + u.id + '}', '');
-    units.push('<p class="lab-strip"><strong>' + word('size') + '</strong> ' + sizeU(u) + ' · <strong>You need</strong> ' + md(u.needs.join(', ')) + '</p>', '', ...[watch('shows_units', u.id)].filter(Boolean), '');
+    units.push('<p class="lab-strip"><strong>' + word('size') + '</strong> ' + sizeU(u) + ' · <strong>' + word('need') + '</strong> ' + md(u.needs.join(', ')) + '</p>', '', ...[watch('shows_units', u.id)].filter(Boolean), '');
     units.push('**After this ' + U.toLowerCase() + ' you can:**', '', ...u.objectives.map(o => '- ' + o), '', '**Where this sits on the path.** ' + u.path_note, '');
     for (const e of J.exercises.filter(x => x.unit === u.id)) units.push(...exercisePage(e, J));
     if (u.mistakes) units.push('### ' + U + ' ' + u.id + ' summary {#u' + u.id + '-summary}', '', '**What you can now do.**', '', ...u.did.map(o => '- ' + o), '', '**Three mistakes people make.**', '', ...u.mistakes.map((m, i) => (i + 1) + '. ' + m), '');
   }
   const ak = ['| Exercise | Review question | Answer |', '|---|---|---|'];
   J.exercises.forEach(e => (e.review || []).forEach(r => ak.push('| ' + e.id + ' | ' + r.q.replace(/\|/g, '\\|') + ' | ' + r.a.replace(/\|/g, '\\|') + ' |')));
-  const mv = ['| Exercise | Step | What the run measured |', '|---|---|---|'];
+  const mv = ['| Exercise | Step | ' + word('value') + ' |', '|---|---|---|'];
   J.exercises.forEach(e => e.steps.forEach((st, i) => checksOf(st).forEach(c => {
     if (c.kind === 'none') return;
     const v = c.kind === 'log' ? c.label + ': ' + c.value : c.kind === 'rows' || c.kind === 'count' ? (c.tolerance ? 'about ' : '') + c.value + (c.kind === 'rows' ? ' rows' : '') : c.kind === 'last_row' ? 'last row: ' + c.value.join(' · ') : c.kind === 'exit' ? 'exit code ' + c.value : 'the output holds: ' + [].concat(c.value).join(' · ');
     mv.push('| ' + e.id + ' | ' + (i + 1) + ' | ' + v.replace(/\|/g, '\\|') + ' |'); })));
-  const appxA = [...ak, '', 'The values every step measured:', '', ...mv];
+  const appxA = [...ak, '', word('values'), '', ...mv];
   const ap = J.appendix || {}, appxB = ap.text ? [ap.text] : ['**`cf help`**', '', '<pre class="lab-ref">' + esc(ap.help || '') + '</pre>', '', '**`cf q @`**', '', '<pre class="lab-ref">' + esc(ap.saved || '') + '</pre>'];
   const tr = []; J.exercises.forEach(e => (e.trouble || []).forEach(t => tr.push([t.symptom, t.cause, t.fix, e.id]))); tr.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
   const appxC = ['| You see | Why | Do this | Exercise |', '|---|---|---|---|'].concat(tr.map(t => '| ' + t.map(x => String(x).replace(/\|/g, '\\|')).join(' | ') + ' |'));
