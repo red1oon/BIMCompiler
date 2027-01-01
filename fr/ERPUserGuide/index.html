@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://red1oon.github.io/BIMCompiler/ERPUserGuide/">
       
       
-        <link rel="prev" href="../DXF2BIM_FORMAT/">
+        <link rel="prev" href="../course/erp/">
       
       
-        <link rel="next" href="../EInvoiceMalaysia/">
+        <link rel="next" href="../ERPCourse/">
       
       
         
@@ -1043,6 +1043,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1423,6 +1427,34 @@
     
   
     DXF2BIM — format contract (marks, outputs, registry, codes; generated)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course/erp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The ERP, step by step (short lessons with films)
   
 
     
@@ -1879,6 +1911,67 @@
     <span class="md-ellipsis">
       
         Also in the books: fixed assets and projects
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#walk-throughs-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walk-throughs, step by step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Walk-throughs, step by step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-buy-goods-order-then-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A · Buy goods: order, then receipt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-the-same-with-the-friendly-operations-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B · The same, with the Friendly operations plugin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-move-stock-between-shops-in-transit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C · Move stock between shops, in transit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-top-up-stock-with-the-replenish-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D · Top up stock with the Replenish Report
       
     </span>
   </a>
@@ -2377,6 +2470,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERPCourse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ERP course: workshop guide (the lessons as exercises, with pictures; a PDF to print)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -4775,6 +4896,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#walk-throughs-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walk-throughs, step by step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Walk-throughs, step by step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-buy-goods-order-then-receipt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A · Buy goods: order, then receipt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-the-same-with-the-friendly-operations-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B · The same, with the Friendly operations plugin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-move-stock-between-shops-in-transit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C · Move stock between shops, in transit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#d-top-up-stock-with-the-replenish-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D · Top up stock with the Replenish Report
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#7-pos-point-of-sale" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6227,6 +6409,153 @@ processes runs. An earlier test engine reproduced their postings to the cent on 
 its rules agree with iDempiere on 13 of the 15 cases compared (the other 2 had no answer from iDempiere on
 that run); <code>docs/internal/ERP_COVERAGE_MATRIX.md</code> (B-3, W-POST-B3) has that detail. It is the starting
 material for the plugin. This guide's walkthrough stays with the trade cycle.</p>
+<hr />
+<h2 id="walk-throughs-step-by-step">Walk-throughs, step by step<a class="headerlink" href="#walk-throughs-step-by-step" title="Permanent link">&para;</a></h2>
+<p>Four short jobs on the demo company, in the order a first-timer meets them: buy goods, the same with a shortcut, move
+stock between two shops, and top up what is low. Each was walked on the real page on 1 January 2027, and every number
+under <em>What you should see</em> is read from that run.</p>
+<blockquote>
+<p><strong>Before you start.</strong> Log in as tenant <em>GardenWorld</em>, user <em>GardenAdmin</em>. To open a window, type a few
+letters of its name in the search box at the top (<code>Alt+G</code>) and pick it, or find it under <strong>Menu</strong> (<code>Alt+M</code>). Your
+document numbers may differ from the pictures: they follow what was made before.</p>
+</blockquote>
+<p><strong>Three moves you will use all the time:</strong></p>
+<ul>
+<li><strong>New</strong> (<code>Alt+N</code>) and <strong>Save Changes</strong> (<code>Alt+S</code>) are in the toolbar.</li>
+<li>The lines of a document are in the pane <strong>under the form</strong>. Press <strong>Detail record</strong> (<code>Alt+Down</code>) to open them and
+  <strong>Parent Record</strong> (<code>Alt+Up</code>) to come back.</li>
+<li>To complete a document, press the <strong>Document Action</strong> button near the foot of its form, leave <em>Complete</em> chosen, and
+  press the tick.</li>
+</ul>
+<h3 id="a-buy-goods-order-then-receipt">A · Buy goods: order, then receipt<a class="headerlink" href="#a-buy-goods-order-then-receipt" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Open Purchase Order</strong> (<em>Requisition-to-Invoice (Purchasing)</em>) and press <strong>New</strong>. Choose <strong>Target Document Type</strong>
+   <em>Purchase Order</em>, <strong>Business Partner</strong> <em>Seed Farm Inc.</em> and <strong>Organization</strong> <em>HQ</em>. Press <strong>Save</strong>.</p>
+<p><img alt="A new purchase order: document type, supplier and organization chosen" src="../../figs/erp_pur_po_header.png" /></p>
+</li>
+<li>
+<p><strong>Open the PO Line tab</strong> in the pane under the form.</p>
+<p><img alt="The saved order; its tabs, PO Line first, stand in the pane under the form" src="../../figs/erp_pur_po_tabs.png" /></p>
+</li>
+<li>
+<p><strong>Press New</strong>, choose <strong>Product</strong> <em>Mulch 10#</em>, type <strong>Quantity</strong> <em>5</em>, press <strong>Save</strong>.</p>
+<p><img alt="The order line: Mulch 10#, quantity 5" src="../../figs/erp_pur_po_line.png" /></p>
+</li>
+<li>
+<p><strong>Go back to the order and complete it</strong> with <strong>Document Action</strong>. The supplier now has your order. Nothing has
+   arrived yet.</p>
+<p><img alt="The Document Action dialog, Complete chosen" src="../../figs/erp_pur_po_complete.png" /></p>
+</li>
+<li>
+<p><strong>Open Material Receipt</strong> (same folder), press <strong>New</strong>, choose <strong>Business Partner</strong> <em>Seed Farm Inc.</em> and
+   <strong>Organization</strong> <em>HQ</em>, press <strong>Save</strong>. The <strong>Create lines from</strong> button can now be pressed.</p>
+<p><img alt="A saved material receipt with its Create lines from button" src="../../figs/erp_pur_receipt_button.png" /></p>
+</li>
+<li>
+<p><strong>Press Create lines from.</strong> A window lists what is still to arrive. Choose your order in <strong>Order</strong>, press <strong>ReQuery</strong>,
+   tick the line, and type what <strong>really arrived</strong> in <strong>Quantity</strong>: here <em>3</em> of the 5.</p>
+<p><img alt="Create lines from: the order chosen, its line ticked, quantity 3" src="../../figs/erp_pur_infowin.png" /></p>
+</li>
+<li>
+<p><strong>Press Create lines from Shipment/Receipt</strong> at the foot of that window, then <strong>OK</strong> on the result.</p>
+</li>
+<li><strong>Complete the receipt</strong> with <strong>Document Action</strong>.</li>
+</ol>
+<p><strong>What you should see.</strong> The receipt has one line of 3, tied to the order line. The order still waits for 2, so a second
+receipt can take the rest. Mulch on hand goes from 50 to 53.</p>
+<h3 id="b-the-same-with-the-friendly-operations-plugin">B · The same, with the Friendly operations plugin<a class="headerlink" href="#b-the-same-with-the-friendly-operations-plugin" title="Permanent link">&para;</a></h3>
+<p>The plugin adds <strong>Receive</strong> and <strong>Create Bill</strong> to an order's <strong>Process</strong> menu. It is optional: walk-through A works
+without it.</p>
+<ol>
+<li>
+<p><strong>Switch it on, once.</strong> Only the System Administrator may. Log in as tenant <em>System</em>, user <em>System</em>, open
+   <strong>Plugins &amp; Releases</strong>, find <strong>Friendly operations</strong> under <em>Available on this page</em>, and press <strong>Install and start</strong>.</p>
+<p><img alt="The login page, with the Plugins &amp; Releases link at its foot" src="../../figs/erp_pur_login.png" /></p>
+<p><img alt="Friendly operations, offered with Install and start" src="../../figs/erp_pur_plugin_offer.png" /></p>
+</li>
+<li>
+<p><strong>Log in again as GardenAdmin</strong>, then make and complete a purchase order (steps 1 to 4 of A).</p>
+</li>
+<li>
+<p><strong>Press Process</strong> (the gear in the toolbar, <code>Alt+O</code>) and choose <strong>Receive</strong>. Press <strong>OK</strong> to start it, and <strong>OK</strong> on
+   the result.</p>
+<p><img alt="The gear of a completed purchase order offers Receive" src="../../figs/erp_pur_gear_receive.png" /></p>
+</li>
+<li>
+<p><strong>Press Process again and choose Create Bill.</strong> Press <strong>OK</strong> twice, as before.</p>
+</li>
+</ol>
+<p><strong>What you should see.</strong> A completed receipt for all 5 bags, and a completed supplier invoice of 13.50. Each took 4
+clicks. In A it took 12 clicks, picks and typed fields to get the line onto the receipt. Once the order is received the
+menu no longer offers <em>Receive</em>, and once it is billed it no longer offers <em>Create Bill</em>.</p>
+<h3 id="c-move-stock-between-shops-in-transit">C · Move stock between shops, in transit<a class="headerlink" href="#c-move-stock-between-shops-in-transit" title="Permanent link">&para;</a></h3>
+<p>Use this when goods leave one shop today and are counted in at the other one later.</p>
+<blockquote>
+<p><strong>One thing to set up first.</strong> The move needs a document type with <strong>In Transit</strong> ticked (window <em>Document Type</em>). The
+demo company has none, so for these pictures a copy of its <em>Material Movement</em> type was given that tick.</p>
+</blockquote>
+<ol>
+<li>
+<p><strong>Open Inventory Move</strong> (<em>Material Management and Pricing</em>) and press <strong>New</strong>. Choose the in-transit <strong>Document Type</strong>,
+   <strong>Organization</strong> <em>HQ</em>, <strong>Warehouse</strong> <em>HQ Warehouse</em> and <strong>Warehouse To</strong> <em>Store Central</em>. Press <strong>Save</strong>.</p>
+<p><img alt="An in-transit move from HQ Warehouse to Store Central" src="../../figs/erp_stock_move_header.png" /></p>
+</li>
+<li>
+<p><strong>Open the line tab</strong>, press <strong>New</strong>, choose <strong>Product</strong> <em>Elm Tree</em>, the <strong>Locator</strong> it leaves and the <strong>Locator To</strong> it
+   goes to, type <strong>Quantity</strong> <em>10</em>, press <strong>Save</strong>.</p>
+<p><img alt="The move line: Elm Tree, 10" src="../../figs/erp_stock_move_line.png" /></p>
+</li>
+<li>
+<p><strong>Go back to the move and complete it.</strong> It stops at <em>In Progress</em>, on purpose: the other shop has to confirm.
+   Nothing has moved yet.</p>
+</li>
+<li>
+<p><strong>Open Move Confirmation</strong> (same folder). The system made one for the receiving shop.</p>
+<p><img alt="The Move Confirmation, drafted" src="../../figs/erp_stock_confirm_header.png" /></p>
+</li>
+<li>
+<p><strong>Open its Line tab</strong> and type what the shop counted: <strong>Confirmed Quantity</strong> <em>8</em> and <strong>Scrapped Quantity</strong> <em>1</em>. Press
+   <strong>Save</strong>. <strong>Difference</strong> becomes <em>2</em>, worked out for you.</p>
+<p><img alt="Target 10, confirmed 8, scrapped 1, difference 2" src="../../figs/erp_stock_confirm_line.png" /></p>
+</li>
+<li>
+<p><strong>Go back to the confirmation and complete it.</strong> The move completes with it.</p>
+</li>
+</ol>
+<p><strong>What you should see.</strong> Elm trees at head office go from 15 to 5, at the store from 0 to 7. The 3 missing trees are in
+two small <em>Physical Inventory</em> documents: the 2 that never arrived at head office, the 1 that was scrapped at the store.</p>
+<p><img alt="One of the two inventory documents the confirmation made" src="../../figs/erp_stock_inventory_doc.png" /></p>
+<blockquote>
+<p><strong>While goods are in transit</strong> they still count at the sending shop, and the month of the move must stay open until the
+confirmation is completed. iDempiere does the same.</p>
+</blockquote>
+<h3 id="d-top-up-stock-with-the-replenish-report">D · Top up stock with the Replenish Report<a class="headerlink" href="#d-top-up-stock-with-the-replenish-report" title="Permanent link">&para;</a></h3>
+<p>Each product can have a lowest and a highest stock level for each warehouse. The report compares them with what is on
+the shelf and on order.</p>
+<ol>
+<li><strong>Open Replenish Report</strong> (<em>Material Management and Pricing</em>) and choose <strong>Warehouse</strong> <em>HQ Warehouse</em>.</li>
+<li>
+<p><strong>Set Create to Purchase Order.</strong> A <strong>Document Type</strong> box appears; choose <em>Purchase Order</em>.</p>
+<p><img alt="Replenish Report: once Create is chosen, the Document Type box appears" src="../../figs/erp_repl_params_after.png" /></p>
+</li>
+<li>
+<p><strong>Press OK.</strong> The result names the orders it made.</p>
+<p><img alt="The result: three purchase orders" src="../../figs/erp_repl_result.png" /></p>
+</li>
+<li>
+<p><strong>Open Purchase Order</strong> and look at them. They are <strong>drafts</strong>: nothing is ordered until a person checks and completes
+   them.</p>
+<p><img alt="One of the drafted purchase orders" src="../../figs/erp_repl_draft_po.png" /></p>
+</li>
+</ol>
+<p><strong>What you should see.</strong> Three draft orders, one for each supplier. <em>Azalea Bush</em> has 5 on the shelf and a highest level of
+30, so the report asks for 25. <em>Oak Tree</em> asks for 305: its shelf is full at 20, but customers have 305 on order.</p>
+<blockquote>
+<p><strong>Do not run it twice in a row.</strong> Drafts do not count as "on order", so a second run orders the same goods again.
+Complete the drafts, or void them, first. iDempiere does the same.</p>
+<p><em>Checked by</em> <code>scripts/erp_guide_shots.js</code>, which walks the four jobs and reads the results from the data (24 checks).</p>
+</blockquote>
 <hr />
 <h2 id="7-pos-point-of-sale">7. POS — Point of Sale<a class="headerlink" href="#7-pos-point-of-sale" title="Permanent link">&para;</a></h2>
 <blockquote>

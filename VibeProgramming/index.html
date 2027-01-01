@@ -1041,6 +1041,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1438,6 +1442,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../course/erp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The ERP, step by step (short lessons with films)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ERPUserGuide/" class="md-nav__link">
         
   
@@ -1446,6 +1478,34 @@
     
   
     Kernel-ERP User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERPCourse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ERP course: workshop guide (the lessons as exercises, with pictures; a PDF to print)
   
 
     
@@ -3791,6 +3851,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Giving Back — How We Talk to Upstream (Dec 2026)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-we-contributed-upstream-in-plain-words-as-of-2-jan-2027" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we contributed upstream, in plain words (as of 2 Jan 2027)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#best-practice-we-are-learning-from-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best practice we are learning from them
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -4565,6 +4653,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Giving Back — How We Talk to Upstream (Dec 2026)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-we-contributed-upstream-in-plain-words-as-of-2-jan-2027" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What we contributed upstream, in plain words (as of 2 Jan 2027)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#best-practice-we-are-learning-from-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best practice we are learning from them
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -5724,9 +5840,121 @@ Proven at 126K elements (LTU AHouse).
 <td>First reply 1.2 days after the report. The fault is fixed upstream, so our patch for it was dropped (22 Dec). The maintainer also took our two other reader patches into his own change (#2410, with co-author credit) and asked for our list of refused shapes</td>
 <td>22 Dec: the list sent, his switch run on his build as he asked, the result reported; thread closed. Our door figures were later re-measured against Revit's export of the very same save: the same, digit for digit</td>
 </tr>
+<tr>
+<td><a href="https://github.com/DrunkOnJava/rvt-rs/issues/2547">rvt-rs #2547</a> (25 Dec)</td>
+<td>A report, not a fault: one building as seven Revit 2025 models, the reader's output against Revit's own IFC export, counts only because the files are private, with an offer to run any probe he names</td>
+<td>Same day: <em>"the largest comparison anyone has sent me, and it tells me where to look next"</em>. He found a mistake of his own from it (grid lines given to the wrong one of two levels at the same height). With a second contributor's lead, 20 electrical fixtures that were left out are written again (<a href="https://github.com/DrunkOnJava/rvt-rs/pull/2569">#2569</a>). On 28 Dec he asked to take two more of our reader patches in under the project's licence, with co-author credit</td>
+<td>26 Dec: his fix run on the seven models, all 20 fixtures written, 1,561 → 1,581 elements, nothing else changed. 28 Dec: yes to both patches. 29 Dec: his explanation of three grid lines confirmed with Revit 2025's own export of the same file. Thread still open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/IOExtend/RvtIO/pull/568">RvtIO #568</a> → <a href="https://github.com/IOExtend/RvtIO/pull/571">#571</a> (31 Dec)</td>
+<td>Our first code for RvtIO: when an edit of a wall's height or offsets is refused, the message names the condition that was not met, instead of a bare refusal</td>
+<td>The review found three faults in it: the refusal code changed for a wall in a group, and two messages said more than the check proves. We closed our own pull request. The maintainer moved the change to #571 with our commit kept under our name, fixed the three points in commits of his own, and merged it the same day</td>
+<td>31 Dec, on #571 before and after: 273 edits asked on 91 walls of two public sample files, no refusal code changed, 205 refusals now say why (the reason named most often: the wall bounds a room, 102 of them). His answer on 1 Jan: the evidence the change needed; and next time leave the pull request open, or mark it a draft</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Lesson:</strong> the slow reply on #452 was ours, not theirs. Every thread we open now goes into a watch that reports only what changed: daily while a message of ours is unanswered (the maintainer's usual reply time plus two days), weekly after that, until the thread closes. It only reads; nothing is ever posted by it.</p>
+<p><strong>A second lesson (31 Dec 2026):</strong> we closed #568 ourselves when the review found faults, so as not to take more of the maintainer's time. He did not see it as noise: he finished the change and asked why we had closed it. A pull request with faults stays open, or becomes a draft, and is finished together.</p>
+<h4 id="what-we-contributed-upstream-in-plain-words-as-of-2-jan-2027">What we contributed upstream, in plain words (as of 2 Jan 2027)<a class="headerlink" href="#what-we-contributed-upstream-in-plain-words-as-of-2-jan-2027" title="Permanent link">&para;</a></h4>
+<p>We stand on two outside programs for Revit's own files: <strong>rvt-rs</strong> reads a <code>.rvt</code> without Revit, and <strong>RvtIO</strong> writes changes back into one. So far we have given them one code change of our own that was merged, reader patches that their maintainer took into his own changes, two fault reports that led to fixes, and one large measured comparison.</p>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>What a person met</th>
+<th>What we gave</th>
+<th>Where it stands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RvtIO</td>
+<td>An edit of a simple field such as Comments is refused on most doors, windows and walls of a project that was saved many times</td>
+<td>The fault report with its cause, then their fix tried on our own model and opened in Revit: no repair prompt, the values there, and still there after a Save As</td>
+<td>Fixed by the maintainer (#452, his #453)</td>
+</tr>
+<tr>
+<td>rvt-rs</td>
+<td>Doors are drawn as plain boxes</td>
+<td>The cause (a door's one-way flip grip made the reader drop the door's saved shape) and a patch: boxes 73 → 4</td>
+<td>Fixed upstream; two other reader patches of ours went into his change #2410 with co-author credit (#2373)</td>
+</tr>
+<tr>
+<td>rvt-rs</td>
+<td>What the reader makes of a Revit 2025 building differs from what Revit itself exports</td>
+<td>A comparison on seven models of one building, and every probe he asked for run on them</td>
+<td>Open (#2547). It led to a fix of his own for grid lines, to 20 electrical fixtures written again, and to two more of our patches accepted</td>
+</tr>
+<tr>
+<td>RvtIO</td>
+<td>A wall's new height is refused and the program does not say why</td>
+<td>Code: the refusal names the condition that was not met</td>
+<td>Merged (#571). About a fifth of the merged lines are ours (+73 −26 of +346 −73); the rest is the maintainer's, who corrected three faults of our first version</td>
+</tr>
+</tbody>
+</table>
+<p>Read plainly:</p>
+<ul>
+<li><strong>None of this adds a new ability to their programs.</strong> Each makes an existing one fail less often, or say more truthfully why it failed.</li>
+<li><strong>Our strongest contribution is the checking, not the code.</strong> Their program run on real files and in real Revit, with the numbers before and after, on public files wherever the point can be shown there.</li>
+<li><strong>The credit for the format work is theirs.</strong> We are an ERP developer's project that leans on their readers and writers; what we send back is what that leaning finds.</li>
+<li><strong>Every message was written with AI assistance and says so.</strong> What made a change acceptable was never the tool: it was the measurement, and a person who answers for it.</li>
+</ul>
+<h4 id="best-practice-we-are-learning-from-them">Best practice we are learning from them<a class="headerlink" href="#best-practice-we-are-learning-from-them" title="Permanent link">&para;</a></h4>
+<p>Giving back is also how we are taught. Each line is something their maintainers did, in a thread above, that we now do ourselves or mean to:</p>
+<table>
+<thead>
+<tr>
+<th>What they did</th>
+<th>Where</th>
+<th>What we take from it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claim only what the check establishes.</strong> The maintainer rewrote our refusal messages so that each says no more than the file proves, and marks a reason as unverified where one stored copy could not be read</td>
+<td>RvtIO #571, his commits after ours</td>
+<td>The same rule for our own messages and reports: a sentence follows its evidence, and says what it does not show</td>
+</tr>
+<tr>
+<td><strong>A review that an outsider can pass.</strong> An automated reviewer and the maintainer read our change and named three faults, one of them a case we had not tested (a wall in a group)</td>
+<td>RvtIO #568</td>
+<td>Test the case the description claims, before claiming it. Our own changes already go through a second reader; this showed what it is for</td>
+</tr>
+<tr>
+<td><strong>Keep a contributor's authorship.</strong> He finished our change in a new pull request with our commit under our name and his fixes in commits of their own</td>
+<td>RvtIO #571</td>
+<td>When we take a patch from someone, their commit stays theirs and our corrections are separate</td>
+</tr>
+<tr>
+<td><strong>Unfinished work stays open.</strong> He asked us to leave a faulty pull request open, or mark it a draft, so that it is finished together</td>
+<td>RvtIO #568, his reply of 1 Jan 2027</td>
+<td>We do not close our own work out of politeness. A draft says "not ready" better than a closed thread</td>
+</tr>
+<tr>
+<td><strong>Reproduce first, fix the same day, then ask the reporter to confirm on their own file</strong></td>
+<td>RvtIO #452</td>
+<td>A fault someone reports to us gets its reproduction and its fix before the discussion, and the reporter's own file is the last test</td>
+</tr>
+<tr>
+<td><strong>Say "my mistake" plainly, and explain from the source.</strong> He read Revit's exporter source to explain why grid lines landed on the other level, and named the error as his own</td>
+<td>rvt-rs #2547</td>
+<td>An explanation cites the line it rests on; a mistake is named as ours in the first sentence</td>
+</tr>
+<tr>
+<td><strong>Ask before taking.</strong> He asked in so many words whether two of our patches may go in under the project's licence, and how to credit them</td>
+<td>rvt-rs #2547</td>
+<td>Licence and credit are asked and answered in the thread, never assumed, in both directions</td>
+</tr>
+<tr>
+<td><strong>Thank a comparison, even a large and critical one.</strong> A report that listed where his reader differs from Revit was received as "where to look next"</td>
+<td>rvt-rs #2547</td>
+<td>A report that measures us against a reference is a gift, and is answered with the probes it asks for</td>
+</tr>
+</tbody>
+</table>
+<p>The rules at the top of this section were ours before these threads; the table is what the threads added.</p>
 <h3 id="the-discovery-chain-how-ai-found-what-google-could-not">The Discovery Chain — How AI Found What Google Could Not<a class="headerlink" href="#the-discovery-chain-how-ai-found-what-google-could-not" title="Permanent link">&para;</a></h3>
 <p>The turning point of this entire project was not a line of code. It was a <strong>discovery</strong>: that an obscure npm package called <code>rtree-sql.js</code> — a fork of sql.js with one Makefile flag changed (<code>-DSQLITE_ENABLE_RTREE=1</code>) — could turn a browser tab into a spatial database engine capable of O(n log N) clash detection on 48,000 building elements.</p>
 <p>Consider the chain of people who made this possible, none of whom knew each other or intended what we built:</p>

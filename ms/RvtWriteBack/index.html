@@ -1035,6 +1035,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1432,6 +1436,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../course/erp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The ERP, step by step (short lessons with films)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ERPUserGuide/" class="md-nav__link">
         
   
@@ -1440,6 +1472,34 @@
     
   
     Kernel-ERP User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERPCourse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ERP course: workshop guide (the lessons as exercises, with pictures; a PDF to print)
   
 
     
@@ -3458,10 +3518,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-can-be-saved-back-today-31-december-2026" class="md-nav__link">
+  <a href="#what-can-be-saved-back-today-1-january-2027" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What can be saved back today (31 December 2026)
+        What can be saved back today (1 January 2027)
       
     </span>
   </a>
@@ -3558,7 +3618,7 @@
 
 <h1 id="writing-back-to-a-revit-rvt-file">Writing back to a Revit <code>.rvt</code> file<a class="headerlink" href="#writing-back-to-a-revit-rvt-file" title="Permanent link">&para;</a></h1>
 <p><strong>For developers.</strong> This page records what can be written back into a <code>.rvt</code>, how it works, and how to repeat the proof. In the Modeller it is <strong>Export ▸ Save back to Revit (trial)…</strong> (<a href="../ModellerGuide/">Modeller guide</a>).</p>
-<h2 id="what-can-be-saved-back-today-31-december-2026">What can be saved back today (31 December 2026)<a class="headerlink" href="#what-can-be-saved-back-today-31-december-2026" title="Permanent link">&para;</a></h2>
+<h2 id="what-can-be-saved-back-today-1-january-2027">What can be saved back today (1 January 2027)<a class="headerlink" href="#what-can-be-saved-back-today-1-january-2027" title="Permanent link">&para;</a></h2>
 <p>Always into a <strong>copy</strong>; the file you opened is never changed. An edit is written only if this table allows it; every other edit is listed on screen as not written, with the reason.</p>
 <table>
 <thead>
@@ -3620,6 +3680,16 @@
 <td>2024</td>
 </tr>
 <tr>
+<td>Length</td>
+<td>straight duct</td>
+<td>2025, 2026</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>straight pipe</td>
+<td>2025, 2026</td>
+</tr>
+<tr>
 <td>Change of type</td>
 <td>door</td>
 <td>2024</td>
@@ -3638,9 +3708,9 @@
 </table>
 <ul>
 <li><strong>Proven</strong> here means: written into public sample files, then read back by two independent readers with every other element unchanged. <strong>Revit itself has opened</strong> a file with a new window Mark (2024); the public test of 17 December also covers wall and column moves, a door's change of type and a deleted element (<a href="../ModellerGuide/">Modeller guide</a>). The other rows have not been opened in Revit yet.</li>
-<li><strong>A pipe or duct moves alone:</strong> its fittings stay, and the page says so. Close the joints in Revit.</li>
+<li><strong>A pipe or duct moves alone:</strong> its fittings stay, and the page says so. Close the joints in Revit. One that carries insulation is not written: the insulation would stay behind, and the page names it.</li>
 <li><strong>Not written yet:</strong> a wall's height and offsets, levels, grids, a door's or window's move on its own, fittings, equipment, and anything drawn new in the Modeller.</li>
-<li><strong>Use local instrument 0.5.4 or newer</strong> (<a href="https://github.com/red1oon/bim-ootb/releases">downloads</a>): the rows for pipes, ducts and a door's Mark, and the Marks and Comments added on 31 December, need it. It also writes many moved parts in one go: ten pipes no longer take ten times as long.</li>
+<li><strong>Use local instrument 0.5.5 or newer</strong> for the length of a pipe or duct, 0.5.4 for the rest (<a href="https://github.com/red1oon/bim-ootb/releases">downloads</a>). Many moved parts are written in one go: ten pipes do not take ten times as long.</li>
 </ul>
 <p><em>The table is taken from <code>modeller/rvt_write_capability.json</code> in bim-ootb, the same file the program obeys.</em></p>
 <h2 id="the-goal">The goal<a class="headerlink" href="#the-goal" title="Permanent link">&para;</a></h2>

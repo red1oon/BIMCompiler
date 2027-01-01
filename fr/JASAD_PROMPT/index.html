@@ -1035,6 +1035,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1432,6 +1436,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../course/erp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The ERP, step by step (short lessons with films)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ERPUserGuide/" class="md-nav__link">
         
   
@@ -1440,6 +1472,34 @@
     
   
     Kernel-ERP User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERPCourse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ERP course: workshop guide (the lessons as exercises, with pictures; a PDF to print)
   
 
     
@@ -3470,10 +3530,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#2027-01-01-sixth-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2026-12-31_fifth_closemd" class="md-nav__link">
+  <a href="#2027-01-01-night-tenth-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2027-01-01_ninth_closemd" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ▶ 2027-01-01, sixth close: START HERE (the block before it, word for word: prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2026-12-31_fifth_close.md)
+        ▶ 2027-01-01 night, tenth close: START HERE (the block before it, word for word: prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2027-01-01_ninth_close.md)
       
     </span>
   </a>
@@ -3632,24 +3692,44 @@
 <code>prompts/</code>, <code>docs/</code>, <code>scripts/code_arch/</code>, <code>scripts/film_*</code> are <strong>bim-compiler</strong>.</p>
 <hr />
 <h2 id="resume-here-first">▶▶ RESUME HERE FIRST<a class="headerlink" href="#resume-here-first" title="Permanent link">&para;</a></h2>
-<h3 id="2027-01-01-sixth-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2026-12-31_fifth_closemd">▶ 2027-01-01, sixth close: START HERE   (the block before it, word for word: <code>prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2026-12-31_fifth_close.md</code>)<a class="headerlink" href="#2027-01-01-sixth-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2026-12-31_fifth_closemd" title="Permanent link">&para;</a></h3>
-<p><strong>THE MAIN TASK NOW (owner, 2027-01-01: <em>"Set the Datacenter cabling walker to ERP as main task instead"</em>): <code>prompts/datacentre_cabling.md</code> START HERE, "resume cabling".</strong> After it <code>resume rvt</code>: write-back into the <code>.rvt</code> (<em>"new session to solve write back for rvt"</em>), then the stay in Revit. His words of the night: <em>"we shall be in Revit partition as long as it takes. We shall use 'resume rvt' prepare for it. The other tasks in JASAD oversight wrap up clean so our trip there is smooth and fulfil as much for whatever Modeller needs too. Avoid returning again"</em> ·
-<em>"Important is that every rvt file is snapshot its perspective angles to compare with our canvas depiction to detect gaps right away such as uncut walls thru roofs"</em> · <em>"good catch, reduce trip, resolve as much here then"</em> · on the USB stick: <em>"u may remove files that are not needed and already has a copy in this machine"</em>, then <em>"eject USB for now. Ask when u need it again"</em>.
-<strong>So the rest of this lane is parked clean.</strong> Nothing in the list below is urgent.</p>
-<p><strong>Handed to <code>resume rvt</code></strong> (bim-ootb <code>prompts/RVT_LANE.md</code> §1 item 0; the plan, reviewed, is private: <code>~/rvt_luggage/next_revit_days/PLAN_ALL_GAPS.md</code>, §0a first): the walls through roofs and the other gaps found WITHOUT Revit (<code>RVT_LANE_LOG.md</code> §RVT-GAP-VIEWS), then what must be made before leaving, then the stick (ask him for it).
-<strong>Landed tonight:</strong> bim-ootb #4485: walked fixtures go back into the <code>.rvt</code> again, plumbing stands under Plumbing, the length of a pipe or duct, insulated parts refused (instrument 0.5.5: <code>rvt-vault-v0.5.5</code>, three archives, published 2027-01-01).
-<strong>First here, one short job:</strong> the Modeller's easy gaps, branch <code>modeller/easy-gaps-2</code> (reviewed; SPEC_REVIT_LENS §10.6 says what was mended and how to land it). Its gate tests run on after this close (unit <code>jasad-easy2</code>): read <code>~/.cache/jasad_beta/easy2_unit.log</code>; no <code>end</code> line = start it again, nothing else beside it: <code>systemd-run --user --unit=jasad-easy2 --collect bash ~/.cache/jasad_beta/easy2_unit.sh</code>. All PASS: pull request, CI, merge (a bot's merge starts no deploy: <code>gh workflow run deploy-pages.yml</code>), the live files. <code>docs/RvtWriteBack.md</code> is brought up to 0.5.5 in this commit, published only on his word.
-<strong>RvtIO:</strong> #568 was taken over by its maintainer as #571; our reply with the results of our run of it was posted on his yes (2026-12-31 16:05 UTC). Nothing to do but see it merged.</p>
-<p><strong>Left here, for after the stay, in this order:</strong>
-1. <strong>Beta, 19 of 23.</strong> M5: one run on a quiet machine with <code>CPUQuota=1200%</code>; branch <code>jasad/beta-m5-second</code> holds the test; if it passes, take both freezes out. Then the sheet and the docs are published.
-2. <strong>Separation of concern, S4</strong> (<code>JASAD_ROADMAP.md</code> §SOC): one copy of <code>real_placement_resolver</code> first, <code>kernel_ops</code> last.
-3. <strong>Modeller easy gaps, batch 2</strong> (desk of the Modeller lane): copy, paste, mirror for drawn floors, roofs, stairs; a row of copies; a room from one click; the schedule by category. Revit's own way of the ten missing edits comes home from the stay (plan, M2): build Align, Extend and the stair AFTER it.
-4. <strong>Data-centre cabling</strong> is the main task now (above). Conduit and tray moves are on the Revit plan (§2 row 12).
-5. <strong>The ERP guide's four walk-throughs</strong> from old pull request #238 (each step checked on today's ERP, then #238 closed; it is the red CI the session start names).
-6. <strong>Small:</strong> one log line each time a guard refuses (three hooks) · misspelled links among the dead ones in memory · branch <code>jasad/names-viewer-comments</code> with the next Viewer change · <code>witness_vsc_operational</code> red on main · W-HOST-NOTNULL H3 (parity) · W-RVT-SAVEDB-REOPEN S4 red on main too (rvt desk note 175bade).
-<strong>He asked: "Why is it rather chaotic?"</strong> Because five things ran at once and he saw pieces of all of them. <strong>ONE piece of work at a time to its end; a message to him only when it is finished or needs his word. Never two test queues beside each other:</strong> two guide commands timed out under our own load and passed in four minutes alone.
-<strong>Learned tonight:</strong> a control file must HOLD the case that could go wrong (no public file had a grouped wall, twice) · a class or a name that another program gives is an INTERFACE: when it changes for the better, whoever keys on it breaks in silence (three places: the write table, the discipline by name, the header mark) · a score by count hid a wall of 57 m3 where Revit has 0.9: look by what a person sees as well ·
-an export is not a view: "61 % missing" was a hidden mass · a control that must come out FIRST is blind beside real faults; it must be seen where it was not.</p>
+<h3 id="2027-01-01-night-tenth-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2027-01-01_ninth_closemd">▶ 2027-01-01 night, tenth close: START HERE   (the block before it, word for word: <code>prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2027-01-01_ninth_close.md</code>)<a class="headerlink" href="#2027-01-01-night-tenth-close-start-here-the-block-before-it-word-for-word-promptsarchivecode_architecture_design_state_2027-01-01_ninth_closemd" title="Permanent link">&para;</a></h3>
+<p><strong>This session took the cabling lane and its film</strong> (the cabling session closed at 18:50; its hand-over: <code>prompts/datacentre_cabling.md</code>, START HERE). "resume JASAD" is the one keyword for both now.
+Owner, during it, verbatim: <em>"Relax a bit the cap on agents and memory to speed up."</em> What was done with it: four to five builders at a time (Opus at high effort for new tasks, Sonnet for the film), heavy jobs three at a time at 7 GB through <code>~/.cache/jasad_2027c/one.sh</code>. Four at a time was tried for an hour: load 22 of 20 processors, page tests wait; three is the machine's size. My reading, not his words: it was said for this session; the next one starts at two builders and measures first.</p>
+<p><strong>LIVE, each read back from the site (bim-ootb main d8c971224; main's own CI green on 676220f0d, the later merges healed by <code>main-watch</code>):</strong>
+| What a person gets | Pull request |
+|---|---|
+| Modeller: load-bearing, a typed opening, a door turned over, Measure, list and properties each with its switch; a panel never stands over the tool tray (<code>ToolRail.keepFree</code>, SPEC_REVIT_LENS §10.8) | #4493 |
+| ERP: Work Order Day Sheet; a reversed or voided vendor receipt takes its matches and postings back | #4495 |
+| Modeller: copy, paste and mirror of drawn floors, roofs and stairs; Row | #4497 |
+| Dashboard: this browser's own ERP work is shown, and the page says whose data it is (cabling DO NEXT 1b) | #4499 |
+| Modeller: a schedule for one category; the Schedule panel takes its place from the tray | #4501 |
+| ERP: the four faults that stopped the course (Invoice Info, Locator To, a new company's tax 0, a new Document Type's actions) | #4503 |
+| ERP: the day sheet's rows carry legacy's own values; W-LF-SHELL recorded again from the pilot, M4 green: the twin has no known red from this work | #4505 |
+| Viewer: Settings and the rate editor scroll, a panel no longer covers the menu, Escape closes the panel used last, a local file asks the network for nothing | #4507 |
+| Modeller: the library's doors know how they open; a placed door and a copy carry it (SPEC_REVIT_LENS §12) | #4509 |
+BIMCompiler #2283 (cabling's hand-over) merged first. Two ratchets were accepted with a written reason, each to come down again: <code>cross_app_files</code> 216 to 229 (capex takes the ERP's start-up modules; falls when the shared start moves to <code>common/</code>, roadmap J6-NEXT) and <code>code_dict_dynamic</code> 437 to 438 (one generic maker for 78 legacy views).</p>
+<p><strong>The work, in this order:</strong>
+1. <strong>W-PROPOSER-GUIDE is red on main, two rows, by time</strong> (<code>node modeller/tests/witness_proposer_guide.js --local</code>, rows G5 and G6, the shift of gx39 on the Hospital: <code>Runtime.callFunctionOn timed out</code> after about 450 s under a cap of 5 processors; measured on main 9a90e2c3a and on the door-swing branch with the same times, the six other rows PASS on both; lane desk [3814283]). Nothing was judged in those rows. Run it with more processors, or raise its protocol time limit; then it has a verdict again. Door swing landed on that measurement (#4509).
+2. <strong>The pilot iDempiere holds the day sheet's pack 13.1.3</strong> (taken in 2027-01-01 22:58, snapshot before it <code>idempiere_pilot_20270101_225719.dump</code>; the parity gate after it <code>new=[]</code>). Nothing is owed there. The plugin's release with 13.1.2 and 13.1.3 is cabling's DO NEXT 3.
+3. <strong>The ERP course</strong> (<code>prompts/ERP_COURSE.md</code> section 5 on branch <code>course/erp</code>, pushed, not merged): every lesson but 9 passes on today's text with its page. <strong>Films 1 "Find your way" (72 s), 3 "Receive what came" (79 s) and 5 "Sell, ship, invoice" (89 s) are APPROVED</strong> (owner, 2027-01-02, verbatim: <em>"Three films ok, will send YouTube links in new session."</em>), each 13 of 13 film checks, under <code>~/Videos/_drafts/ERP_0*</code>; lesson 2 is posted. So: when he sends the three links, they go into <code>films.json</code> and the lessons' pages; the other lessons' films (4, 6, 7, 8, 10, 11) are built next in the same form, one builder, one at a time, each sent to his phone. Then ONE publish of films, course pages, printed guide and walk-throughs together (his word, lane desk [cb3e5fd]; closes BIMCompiler #238). Lesson 9 waits for legacy's own accounting viewer and report tab (parity desk [9f16435]).
+4. <strong>The Cabling Film</strong> (<code>prompts/datacentre_cabling.md</code>: FILM in START HERE, and the two FILM REHEARSAL sections at its end). All six scenes ran in order in one browser on the live site. Not started as a film on purpose. Before the script: the seven app faults of rehearsal 2 (rehearsal 1's Viewer faults are live, #4507) · ⛔ the owner's rates for the five steps (or his word that the film says "rate not set") · the look on a real graphics card needs his word. Then ONE agent, <code>model: "sonnet"</code> (his word for this film), form of "The Gap Map".
+5. <strong>Paused, each commit says what is next:</strong> <code>modeller/room-click</code> (the measure only) · <code>rvt/box-wall-angle</code>, <code>rvt/wall-length-once</code>, <code>rvt/wall-height-instrument</code> · <code>docs/modeller-guide-easy-gaps</code> (English only; the batch it describes is live now) · <code>prune/parity-file</code>.
+6. <strong>Then</strong> what the eighth close lists under "Left here, after those".</p>
+<p><strong>Learned this session (each cost time):</strong>
+- <code>internal/APP_SURFACE.md</code> conflicts on EVERY second pull request, because it is generated and every branch regenerates it: six times tonight. Rule until a tool takes it (roadmap AB, to be written): take main's copy, run <code>gen_app_surface.js</code>, commit. Never read the conflict.
+- A branch that joined another branch BEFORE that one was squashed into main conflicts in every file of it. Do not merge main: set the branch's own files on a fresh branch from main (<code>git diff &lt;the joined head&gt; &lt;branch head&gt; | git apply --3way</code>), as was done for the schedule branch.
+- The CI bot merges a green pull request by itself, and a merge by the bot starts no deploy and no CI on main: <code>gh workflow run deploy-pages.yml --ref main</code>, read a changed file back (the site serves it without its comments, so compare by a word in it, not by its hash), then <code>gh workflow run main-watch.yml</code> once main's head is ten minutes old. A pull request opened as a draft is NOT taken by the bot after "ready": merge it by hand.
+- <code>impact --changed --gate</code> judges nothing under <code>capex/</code> (<code>changed_files=0 … NOT-JUDGED</code>): run its witnesses by name.
+- Run records are kept by witness name for the whole machine: the same witness run in another folder turns a PASS here STALE. Ask the gate just before the push.
+- A red at load above 14 was wrong three times of three tonight (W-COLUMN-PAGE, a course lesson, the Modeller control): run it again alone before it is believed, as the rule says.
+- Builders share one scratchpad folder: one overwrote another's helper script. A brief names the builder's own folder for helper scripts.
+- <code>flock &lt;lock&gt; &lt;command&gt;</code> hands the lock to every child: a script that restarted the pilot under the pilot lock left the SERVER holding it, and every bridge job waited for ever. <code>flock -o</code>; a script that starts a server closes the lock first.
+- W-PROPOSER-GUIDE without <code>--local</code> judges the LIVE site, not the branch; <code>code-facts run</code> sets the before-a-merge mode, a bare <code>node</code> does not. It also needs far more than the runner's 20 minutes.
+- A builder's report is its own word: each was checked here against the branch (the files, the verdict lines in the logs) before a pull request. Three were right where they warned (a ratchet, a role side effect of Pack In, a red that was main's).
+- <strong>Open reds seen, not this session's:</strong> <code>viewer/tests/witness_seam_w3_viewercache.js</code> on main (<code>A._erpParams is not a function</code>; lane desk [99a22cf]) · W-SCHEDULE-EDIT E6 red once in nine runs · ERP fault G, save then straight into the lines (parity desk [3a4f0e1]) · a leftover demo order opens first in Sales Order (seen in lesson 5's film).
+- <strong>Upstream RvtIO merged our change</strong> (their #571, 2026-12-31; the repository is <code>IOExtend/RvtIO</code> now; rvt desk [2373af1]): the maintainer asks that a pull request is left open or marked a draft next time, not closed. Nothing was sent from this session.
+- ⛔ <strong>ONE question is with the owner:</strong> the five cabling rates and a contractor's name for the FILM (or: the film shows no money); for a REHEARSAL nothing is asked, his word of 2027-01-02: <em>"Use standard defaults just for rehearsal for everything that is not specified."</em>
+- <strong>Decided by the owner, 2027-01-02, do not ask again:</strong> the private set's three-letter folder code, on master in ten prompt files and two bim-ootb paths since July 2026, STAYS (asked whether to sweep it from the public repos; his answer, verbatim: <em>"Leave it"</em>).</p>
 <h3 id="keywords-rebuild-the-context-from-these-before-thinking-each-names-a-rule-written-elsewhere-none-is-new">KEYWORDS (rebuild the context from these before thinking; each names a rule written elsewhere, none is new)<a class="headerlink" href="#keywords-rebuild-the-context-from-these-before-thinking-each-names-a-rule-written-elsewhere-none-is-new" title="Permanent link">&para;</a></h3>
 <p><strong>THE FRAME: RECOGNITION, NOT LEARNING.</strong> For an iDempiere person this codebase is a PORT of a system already known, the Java class cited at
 each port. An outside read said so unprompted (DeepSeek on the Developer Guide, owner's paste 2026-12-22; each row below checked against the
@@ -3741,7 +3821,7 @@ language; it becomes a compiler the day a declaration generates the access code 
      that session asking its advice. (This replaces "never edit a lane's file while its session is live".)
   3. No live session, and enough rows for a sitting: one Sonnet agent, briefed from that lane's own resume block. "AGENT WORKS HERE since <time>, worktree, branch" goes first on the lane DESK (<code>lanes.js note</code>): "resume <key>" shows it at once, a line in a file on a branch would not.
      Live sessions are checked before it starts AND before it commits. It commits locally; this lane reviews, then merges. Two agents at most at a time.
-  5. <strong>ONE SESSION</strong> (owner, 2026-12-31: <em>"I won't maintain more sessions only yours"</em>; the same day: <em>"I wrapped them up. Their prompt roadmaps are good enough to let them be hands free under your oversight"</em>):
+  5. <strong>ONE SESSION FOR THE MODELLER AND RVT LANES, this one</strong> (cabling has its own, START HERE) (owner, 2026-12-31: <em>"I won't maintain more sessions only yours"</em>; the same day: <em>"I wrapped them up. Their prompt roadmaps are good enough to let them be hands free under your oversight"</em>):
      the Modeller and RVT lanes run by agents from their own resume blocks, one bounded item at a time. He opens a lane himself only to shape something by talking.
   4. Money, shipped behaviour, the laws, "Beta": written down as one question for the owner, never decided by an agent.
   7. <strong>A CAP ON AGENTS near the end</strong> (owner, 2026-12-31: <em>"put a cap to agents as we need to wrap up amicably after context expended"</em>): once much of the session's context is used, no new agent starts; the running ones get a time limit, commit what is proven, mark what is not, and report; the rest goes on the desk for the next session.

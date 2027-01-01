@@ -1035,6 +1035,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1432,6 +1436,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../course/erp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The ERP, step by step (short lessons with films)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ERPUserGuide/" class="md-nav__link">
         
   
@@ -1440,6 +1472,34 @@
     
   
     Kernel-ERP User Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERPCourse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ERP course: workshop guide (the lessons as exercises, with pictures; a PDF to print)
   
 
     
@@ -5456,6 +5516,13 @@ its verdict says why; the message starts with the verdict. **Watch:** once in fo
 **STATUS AB5 + AB6, 2026-12-31:** built. `§MEMORY_W claims=7 failed=0 verdict=PASS` (five planted faults caught, an empty folder not judged) · `§TREE … modules=10 missing=0 … verdict=PASS`, a second folder of the same name REFUSED. First pass: notes 507 to 462, lost 88 to 0.
 - **Left:** run it by itself at a close (a line in the desk's page) · the CLAUDE.md split by lane (a shorter draft goes to the owner first) · AB3 for the lanes' own hand-over blocks.
 
+- **AB7 to AB11, from the tenth close (2027-01-01 night; specs of one line each, nothing built; each is a rule that was broken or paid for more than once, so it becomes a tool):**
+  - **AB7 a generated file never conflicts.** `internal/APP_SURFACE.md` conflicted on every second pull request of one evening (six times), because every branch regenerates it. A merge driver for the generated files (`APP_SURFACE.md`, the help indexes, `revit_lens.json`, `ratchets.json` by measuring): take the base's copy, run the generator, stage. Witness: two branches that each change a Viewer line merge without a hand.
+  - **AB8 a branch that joined a branch that was squashed.** Tell it before the merge: `tree.sh`'s sister for bim-ootb that, given a branch and the head it had joined, sets the branch's own files on a fresh branch from main (`git diff <joined head> <branch head> | git apply --3way`) and lists what is left to regenerate. Done by hand for `modeller/schedule-category` (25 conflicted files became 1).
+  - **AB9 the landing in one verb.** Open the pull request, wait for the bot's merge, start the deploy the bot's merge does not start, read a changed file back by a word in it (the site serves files without their comments, so a hash never matches), start `main-watch` when main's head is ten minutes old. A draft pull request is not taken by the bot after "ready". Done by hand seven times in one evening.
+  - **AB10 the gate says what it cannot judge.** `impact --changed --gate` answered `changed_files=0 … NOT-JUDGED` for a change under `capex/`: the folders the dictionary does not read are named, with the witnesses that name the changed files. And run records are kept by witness name for the whole machine: a run in another folder turns a PASS here STALE; key them by tree as well.
+  - **AB11 one door for heavy jobs, with a queue that is fair.** Each session made its own `one.sh`; with five builders and the directing session a job waited up to 12 minutes for a door while another builder held two. One tool, a slot per job, a limit per builder, the wait told in its log. Also: `flock <lock> <command>` hands the lock to every child (a server started under the pilot lock held it for ever): the door and the pilot scripts use `flock -o`.
+  - **From the cabling lane's note [3697812]:** `scripts/split_verify.js` did not see a move-only split put an OLDER function back, because the file was changed outside the split's own list: it must compare every function of the moved files with main's at the split's base, not only the listed ones · `witness_kit/no_drawing.js` (a page test that reads values switches the drawing off: 10 minutes without a verdict became 37 s) is to be the default of the Modeller's page tests that judge no picture.
 **Order:** AB1, AB2, AB5, AB6, AB3, AB4. **Does not do:** start sessions, decide for a lane, or replace `AGENT_QUEUE.md` / `INDEX.md` before their open rows have moved in.
 
 ## AC — PAGE MARKS: an old page says so itself, and names what to read (owner 2026-12-31)
