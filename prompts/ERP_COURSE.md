@@ -43,6 +43,8 @@ the test (every step judged) · the page `docs/course/erp/<slug>/` with a pictur
 - **New verbs only where a row cannot say it:** signing in, choosing from a list, and a check read from the data (a query with its expected value).
 - **The look:** the real page, three bands, F the user and M the colleague, real key sounds, the hand strip with exact input only, the closer, the two BIM engineers' thanks. "SQLite" is spoken S Q Lite.
 - **The printed guide** has the JASAD course's form (cover, contents, progress sheet, unit opener, step table, checkpoint, answers). It is generated from the same rows; nobody types a result by hand.
+- **Its generator** is the JASAD course's, `scripts/jasad_course/gen_course.js`. What was fixed in it is an argument, and the JASAD course's value is the default: `--pics` (where a step's picture lies, a pattern of `{id}`, `{slug}`, `{nn}`), `--template`, `--films`; the appendix titles in the Contents are read from the template's own headings, so the title of Appendix B has one home. Control: `--render` leaves `docs/JASADCourse.md` byte for byte the same.
+- **Its rows** come from `scripts/jasad_course/erp_rows.js`: one unit a lesson. A number in an answer is read from the lesson's log, never typed; a lesson with a `draft` field, or named under `held` in `erp/guide.json`, or without a log that passes, is left out and named in the run's output only. Witness: `scripts/tests/witness_erp_guide.js` (W-ERP-GUIDE).
 - **The guide's walk-throughs** (`ERPUserGuide.md`) stay until the lesson pages are published, then shrink to a table of links, so no step is told in two places.
 
 ## 4. Order of work
