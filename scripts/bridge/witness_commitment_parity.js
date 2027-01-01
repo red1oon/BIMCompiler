@@ -94,7 +94,7 @@ const short = k => k.split(' ').filter(x => !/=-$/.test(x)).join(' ').replace(/c
       const trx = new K.ML.Trx(k.q, k.env(K.S)), doc = trx.get(t, w.id); if (!doc) return { status: 'ABSENT', rows: [] };
       let why = ''; console.log = () => {}; try { P.post(trx, t, doc, { repost: true }); } catch (e) { return { status: 'EXC ' + e.message, rows: [] }; } finally { console.log = real; }
       why = trx.log.filter(l => /posted=[^Y]|UNPORTED/.test(l)).join(' | ').slice(0, 260);
-      return { status: String((trx.get(t, w.id) || {}).posted), why, rows: trx.groupOps().filter(o => o && o.table === 'fact_acct' && o.op_type === 'CRUD_CREATE').map(o => o.fields) };
+      return { status: String((trx.get(t, w.id) || {}).posted), why, rows: trx.groupOps().filter(o => o && o.table === 'fact_acct' && o.op_type === 'CRUD_CREATE' && String(o.fields.record_id) === String(w.id) && Number(o.fields.ad_table_id) === Number(q('SELECT ad_table_id AS i FROM ad_table WHERE lower(tablename)=?', [t])[0].i)).map(o => o.fields) };   // this document's own rows, as Oracle.java reads them (AD_Table_ID + Record_ID): a posting may post later documents again (DocManager.startBackDateProcess)
     } finally { k.db.run('ROLLBACK TO g5'); k.db.run('RELEASE g5'); }
   }
   async function legacy(w, ct) {
