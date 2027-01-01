@@ -55,10 +55,27 @@ the test (every step judged) · the page `docs/course/erp/<slug>/` with a pictur
 5. The other films, after his word on the pilot, one at a time.
 **Done for gate 8:** the guide generated, its PDF printed and checked, every exercise's answer from a log. **Done for gate 9:** each film's own checks pass on the live version named on its last card. Published only on his word.
 
-## 5. State — ▶ START HERE (2027-01-01, 22:10; branch `course/erp`, local, never pushed; tree `/tmp/wt-bc-erpcourse`)
-Owner, 2027-01-01, after the film of lesson 2: *"Film 02 is good.. proceed"*, and later: *"publish only at session end the whole lot of films and guide together"*. Lesson 2 is posted: https://youtu.be/n-XNumY2ULE (in `films.json`).
-**Ten of the eleven lessons pass and have their pages; lesson 9 waits. Films made: lesson 2 (posted), 1, 3 and 5 (for the owner to watch). The next film, 4, waits for the coordinator's go. Nothing else is published.**
-App under test: bim-ootb main 676220f0d, where faults A to D are mended and live (#4503); tree `/tmp/wt-jf-courseapp`, read only. Lesson 8 ran on it; 4, 6, 7 and 11 ran on the branch it was merged from (51d722710, the same six page files); 1, 3 and 5 ran on it in their films' takes; 2, 9 and 10 passed on 19b59130b and run on it when their film is taken. The rows of all lessons but 9 are reviewed.
+## 5. State — ▶ START HERE (2027-01-02, 05:40; branches `course/erp` and `course/erp-guide`, the second holds the first; trees `/tmp/wt-bc-erpcourse`, `/tmp/wt-bc-erpguide`)
+Owner, 2027-01-02, with the six last links: *"You may publish the whole list doc"*. Before it, 2027-01-01: *"Film 02 is good.. proceed"* and *"publish only at session end the whole lot of films and guide together"*.
+**All ten lessons that are in have their film, posted by the owner, and their page with the link; the printed guide is made from the films' own runs. Lesson 9 waits (held, below).**
+| # | film checks | seconds | taken on | posted (in `films.json`; title, channel and length read back from YouTube) |
+|---|---|---|---|---|
+| 1 | 13 of 13 | 72.0 | 676220f0d | https://youtu.be/zp2sx6d-ad4 |
+| 2 | 13 of 13 | | 19b59130b | https://youtu.be/n-XNumY2ULE |
+| 3 | 13 of 13 | 79.0 | 676220f0d | https://youtu.be/uY0mVGf0oNE |
+| 4 | 13 of 13 | 84.6 | d8c971224 | https://youtu.be/Rb1Gse0oTJg |
+| 5 | 13 of 13 | 89.4 | 676220f0d | https://youtu.be/gIX80gkEwxc |
+| 6 | 13 of 13 | 70.6 | d8c971224 | https://youtu.be/ZvVSiHCQCPw |
+| 7 | 13 of 13 (cut v3) | 132.4 | d8c971224 | https://youtu.be/PjFfev9cAWo |
+| 8 | 13 of 13 (cut v2) | 69.1 | d8c971224 | https://youtu.be/1WS7IQGtIlQ |
+| 10 | v3: 13 of 13, 107.3 s. **The one posted is v2 (106 s): one check red, 11 s without a word (75.3 to 86.5).** v3 was sent to the owner; the link changes only if he posts it | | d8c971224 | https://youtu.be/L9mPMKK98i8 |
+| 11 | 13 of 13 (cut v2) | 91.5 | d8c971224 | https://youtu.be/8UQXXFt27U4 |
+
+- **Pages:** `docs/course/erp/<slug>/` (page.py from each lesson's newest run, its film link from `films.json`), `docs/course/erp/index.md` (`index.py erp`: lessons=10 films=10), both in the docs menu. **Printed guide:** `docs/ERPCourse.md`, W-ERP-GUIDE `exercises=10 answers=14 values=28 judged=12 fails=0 open=[] verdict=PASS`, PDF 74 pages (the PDF itself is made at each publish). To make all of it again: `~/.cache/jasad_2027d/publish/assemble.sh`, then the witness.
+- **What the six films taught:** a sparse tree for the films needs `/scripts/film_author_on_the_fly/` (the key sounds: without it the cut stops after a take that passed) and `/scripts/film_closer/` · the listener mishears a short order that ends in "it" or in a field's name alone ("Complete it." as "Completed.", "Tick Customer." as "Take customer.", "Press Backup." as "Press back up."): say "Complete it, like the others.", "Now tick the box Customer.", "Now press the Backup button." · a stretch of more than 9 s without a word fails: a short line on a step inside it · a spoken line plays BEFORE its step's action, so each added line makes the film longer by its whole length; lesson 7 has 2.5 s left under its 120 · a number word in a company's name is a number said ("Garden Two"): say the line without it.
+- **Left:** lesson 9 (held) · the walk-throughs of `docs/ERPUserGuide.md` shrink to a table of links to the lessons, now that the pages are published (section 3, last point) · the engine cuts a log line at 500 letters (`engine/run.js` line 16), so a named value printed after a long screen text is lost from the log; the guide's generator reads such a value from a later check of the same log (lesson 4's total) · the printed guide's cover names the app versions the lessons ran on (three now).
+
+**The lessons as they stood on 2027-01-01** (their runs for the pages; the films of 4, 6, 7, 8, 10, 11 are made since, see the table above). App under test then: bim-ootb main 676220f0d.
 **Decided by the coordinator, 2027-01-01:** lesson 9 WAITS for legacy's accounting viewer and report tab (the twin rule: a person from iDempiere must recognise every screen) · the split of lesson 10 into 10 and 11 stands.
 **No film is made from a lesson whose last verdict below is not PASS on today's text.** `W` = `~/.cache/film_factory/erp_<lesson file's name>/`; the log named lies in it. A log counts the opening of the page as one more judged step than the table does.
 | # | lesson | right of judged | log | page | left |
@@ -96,7 +113,7 @@ App under test: bim-ootb main 676220f0d, where faults A to D are mended and live
 - **A number that depends on the reader's own earlier work is worded so, once, where it first stands** ("here 800003; yours may have another number"; "goes up by 3, here from 50 to 53"). Holds for every lesson.
 - All engine files read the app's row. `page.py` ends the ERP's address at `.html` (it wrote `.html/`) and refuses a page that holds `.html/` (red control: the old text gives `§PAGE_FAIL`); the Modeller's four pages: the same bytes before and after.
 
-**Exact next commands, one at a time** (each heavy one through the session's door, `one.sh`; `chain.sh` runs several in one turn of the door):
+**The commands as they were used (2027-01-01 and 2027-01-02; points 1 to 3 are done)** (each heavy one through the session's door, `one.sh`; `chain.sh` runs several in one turn of the door):
 1. The films, ONE at a time, the owner watches each before the next: `~/.cache/jasad_2027c/one.sh ~/.cache/film_factory/erp_wip_2027-01-01/film.sh <nn> v1` (all of `build.sh erp/<nn> all v1` inside the door's one cap, `CAPPED=1`), lessons 4, 6, 7, 8, 10, 11. The take is itself a run of the lesson, so it also shows 1, 3, 5 and 10 on the mended app.
 2. Then the pages to `docs/course/erp/`, `index.py erp`, nav. All published together at the end, on the owner's word. A lesson whose text changes: stills again (`OO=<tree> bash $R/r2.sh <nn> stills`), then `python3 scripts/film_factory/engine/page.py scripts/film_factory/lessons/erp/<file>.json ~/.cache/film_factory/erp_<file>`, then one look at `python3 $R/page_sheet.py ~/.cache/film_factory/erp_<file> /tmp/sheet.jpg`.
 3. The printed guide (branch `course/erp-guide`), after the films: `nice -n 19 node scripts/jasad_course/erp_rows.js --collect --write` takes each lesson's newest passing log and its pictures from the work folders and writes `docs/ERPCourse.md`; read every `§ERP_GUIDE` line, a lesson left out is named there. Then `~/.cache/jasad_2027c/one.sh nice -n 19 node scripts/tests/witness_erp_guide.js --pdf <file>`.
