@@ -17,7 +17,8 @@ Owner, at this close, verbatim: *"wrap up so that new session can assume Modelle
 |---|---|---|
 | **the new one: "resume Modeller" or "resume JASAD", one and the same** | **the Modeller lane, free again**; then the ERP course, rvt, docs, Beta, the lane desk | `datacentre_cabling.md`, cabling's Viewer and ERP files |
 | **"resume cabling"** | its own file and branches | `modeller/`, beyond what it has committed |
-**PUSHES WAIT.** Owner, 2027-01-01, in the cabling session: *"CI broke. Can we delay pushing until solved here?"* bim-ootb main is green; the two red runs are cabling's branches. Nothing of this session was pushed, no page published. Read cabling's newest desk note, then ask him once.
+**PUSHES WAIT.** Owner, 2027-01-01, in the cabling session: *"CI broke. Can we delay pushing until solved here?"* bim-ootb main is green; the two red runs are cabling's branches. Nothing of this session was pushed, no page published.
+**When: at the END of the next session, decided, do not ask again.** Owner at this close, asked whether to push the hand-over now: *"can we push later and close here and resume new session. Can do it then at the end?"* So: work from the local branches; at that close push once, this hand-over branch with the rest; bim-ootb only when cabling's CI is green. The ERP course's pages still go out together with its films.
 **Where the unpushed work lies** (second copies: git bundles in `/data/git_private_branches/close_2027-01-01_eighth/`):
 | repo | branch | holds |
 |---|---|---|
