@@ -18,7 +18,12 @@ sq = lambda s: re.sub(r'[il1|]', 'l', re.sub(r'[^a-z0-9|]', '', s.lower()))   # 
 def left(im, u):   # what the band says beyond the record of the 3 s before
     if np.asarray(im.crop((195, 4, 1920, 92)).convert('L')).max() < 45: return ''   # nothing is drawn there: the reader makes letters out of plain dark
     z = im.crop((195, 4, 1920, 92)).resize((3450, 176)); E = [e for e in T['events'] if u - 3 <= e['t'] <= u + .05]; s = rest(sq(ocr(z)), E)
-    return s if len(s) <= 2 else min(s, rest(sq(ocr(z.convert('L'))), E), key=len)   # read again in grey before it is believed: the reader took the caps Ctrl and A, just pressed, for 'cert Pa' (lesson 3); a caption that is there is read both times
+    return s if len(s) <= 2 else min(s, rest(sq(boxes(im)), E), key=len)   # read again, box by box, before it is believed
+def boxes(im):   # the same band, each key's box read by its inside: read as one line, the frames of Ctrl and A came out as letters ('cert Pa', lessons 3 and 5). What stands in no box is read as it is, so a caption is found both times
+    b = np.asarray(im.crop((195, 8, 1920, 88)).convert('L')).astype(float); c = np.where((b > 45).any(0))[0]; out = []
+    for g in np.split(c, np.where(np.diff(c) > 9)[0] + 1) if len(c) else []:
+        x = b[:, g[0]:g[-1] + 1]; x = x[14:66, 7:-7] if x.shape[1] > 50 and (x[14:66, 1] > 45).all() and (x[14:66, -2] > 45).all() else x; x = x if np.median(x) > 90 else 255 - x; x = np.pad((x - x.min()) / max(1, x.max() - x.min()) * 255, 24, constant_values=255).astype(np.uint8); q = Image.fromarray(x); out.append(ocr(q.resize((q.width * 2, q.height * 2), Image.LANCZOS)))
+    return ' '.join(out)
 def rest(s, E):
     for w in [sq(x) for x in ('press and pull', 'let go', 'click')] if any(e['k'] != 'key' for e in E) else []: s = s.replace(w, '', 1)
     for c in [''.join(sq(e['cap']) for e in E if e['k'] == 'key')] + [sq(e['cap']) for e in E if e['k'] == 'key']: s = s.replace(c, '', 1) if c else s
