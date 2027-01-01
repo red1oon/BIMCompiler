@@ -1,46 +1,58 @@
 # ⚠ DO NOT REMOVE — SCOPE: data-centre cabling, from the engineer's cable list to worksheets, and from trays in the model to routes and lengths. The project's files are PRIVATE: counts only here, no names, no lists. Read the log after every run. Honour this block until every part is ✅ or ⛔.
 
-## ▶ START HERE, state at 2027-01-01 (rewrite this block in place at each close, never stack). "resume cabling"
-**THE MAIN TASK** (owner, 2027-01-01: *"Set the Datacenter cabling walker to ERP as main task instead"*). One thread from end to end, the walker's result INTO the ERP: joints → a run followed through the trays → route and length → a project line → the contractor's worksheet.
-**State:** pieces 1 to 4 done (1 = the oracle: §A0 RESULT, §A0b, read their five corrections before pieces 5 and 6); **the walker runs in the Modeller** (§B5.1 to B5.4 built). The CODE is not on main, no pull request: bim-ootb branch `cabling/joint-walk` (`/tmp/wt-ootb-cabling`), the Viewer's reading part on `cabling/viewer-read` (`/tmp/wt-ootb-cabling-view`, by an Opus agent; its state: §B5.5).
-| Works, with its witness | |
-|---|---|
-| `common/joint_walk.js`, `cable_route.js`, `cabling_model.js` | W-JOINT-WALK 10/10, W-CABLE-ROUTE 10/10, W-CABLING-MODEL 11/11 |
-| `modeller/cable_walker.js`, row "Cabling" in the Walk list | W-CABLE-WALKER 11/11 by real clicks, 3 breakages caught |
-| `tools/cabling/cabling_db.py` | makes the one file; `DataCentre.db` (no names, for the film), `DataCentre_named.db`, `DataCentre_cabled.db` (walked, no crossing confirmed) in the private folder |
-On the Data Centre: opens in 8 s (21,009 trays, 124 panels), 669 joints, 151 of 151 cables whose panels are in the model; the three questions it asks by itself (gaps 0.71, 0.17, 1.01 m), answered yes, bring the too-long cables from 17 to 3 and the typical miss against the engineer from 3.3 to 2.4 m.
-**Owner on the sequence, 2027-01-01, verbatim:** *"The sequence can be to load DC in Modeller first to walk the gaps, then saved as copy DB to open in Viewer to look at the new Cabling discipline and issue Project Order. But if u are confortable with doing it from Modeller (i haven't really tested manually in Modeller) u may show from there."* Taken: the Modeller walks and saves, **the Viewer shows Cabling and issues the Project Order** (its button is proven, he knows it).
-**DO NEXT, in this order:**
-1. **Prove and merge the Viewer part** (`cabling/viewer-read`, committed as work in progress; the agent was stopped at its last checks, its code read by this session: read only, clean). `viewer/tests/witness_cable_read.js` has **no PASS on record**: last run alone = INCONCLUSIVE, "the page was not ready in 90000 ms" (the machine was full: run it when `jobq --status` is quiet), and the agent's own last log had its red run `noend` stopping one step early ("pick cable 1", not "the words"). The real file (`CABLE_DB=`) was not ready in 420 s headless: use the light copy. Its choice without rooms: the Room axis stands under the name "Cable". Its `impact --changed` witnesses: not reported, run them. Then merge into `cabling/joint-walk`; W-CABLE-WALKER again.
-2. **§B6, cables as elements:** Find's "› ERP → Project Order" works on elements (`viewer/find_erp_push.js`; real-page witness to copy: `viewer/tests/witness_civil_find_erp_push.js`).
-3. One look on a real graphics card (not done: headless drawing is too slow for 10.6 million triangles; tests use `light_db.py`, panels as boxes). Then the pull request: `gen_manifest.js --check` says `DEPS_REVIEW_STALE` for the modeller (re-read the order list, set `depsReview`), `code-facts review --md`, `impact --changed --gate`, `check --ci`.
-4. Pieces 5 and 6 (cost, Project Order with phases, work orders, Dashboard), then the film.
-**The other session** ("resume JASAD", rvt write-back) leaves `modeller/` to this lane; tell it when this is on main: its branch `modeller/easy-gaps-2` waits for that.
-Private runs: `~/.cache/rvt_bridge/runs/tray_links/` (`runs_from_list.py`, `all.js`, `calib.js`, `detour.js`; the real page driven: `drive.js`).
+## ▶ START HERE, state at 2027-01-01 evening (rewrite this block in place at each close, never stack). "resume cabling"
+**WHO:** the owner decided on 2027-01-01 that after this session "resume JASAD" takes cabling and its film too (told to us by the JASAD session; his words there: *"yes, and see to the Cabling Film."*).
+**THE MAIN TASK** (owner, 2027-01-01: *"Set the Datacenter cabling walker to ERP as main task instead"*): one thread, joints → a run followed through the trays → route and length → a project line → the contractor's order, his day sheet, his receipt → the Dashboard. **Every piece of it is built.** Section per piece: B2 to B6 (walker, elements), B7.3 to B7.5 (ordering, the push), B7.6 (from a line back to the cable), B7.7 (Dashboard), B7.8 (day sheet), B7.9 (receipt taken back), B7.10 (the plugin's pack).
 
-**FILM** (owner, 2027-01-01: *"Get a Sonnet agent to publish a film on the cabling. But first describe what we got or gaps to fix first if any"*): described to him, **no agent started**. My advice to him: pieces 2 to 4 and a small part of 5 first, because nothing on the screen follows a cable yet. Then ONE `model: "sonnet"` agent, form of "The Gap Map" (builder `scripts/film_revit_gap_map/`, branch `film/revit-gap-map`; rules `prompts/FILM_NARRATION.md`): pick a cable, see its route, its length beside the engineer's, it becomes the contractor's order, a last card of what is not done. One strong measured number is ready: 324.71 m along the trays between two points 41.06 m apart (§PULL_LENGTHS).
-**THE FILM'S STORY** (owner, 2027-01-01, verbatim): *"Probable narrative of film, 'In a data centre, we can plan out the missing joints and then the cabling thru these walkers... they can be checked how much the cost and linked to an ERP to get it's phases in a Project Order and issue work orders to contractors . All work can be monitored thru a Dashboard (based on CapexUAT)'"*. So six scenes: the joints walked · the cables walked · what it costs · the Project Order with its phases · work orders to the contractors · the Dashboard (the one of the CAPEX UAT). **Each must really run before it is filmed:** the first two = §B5; cost and Project Order = piece 5; work orders = Generate PO (piece 1's oracle); the Dashboard = the CAPEX lane's, fed by these orders and receipts (piece 6).
+**bim-ootb, what is where:**
+| Work | State |
+|---|---|
+| walker, cables as elements (#4488) · ordering step by step, lengths, the push to iDempiere (#4489) · JASAD's two mends (#4490) | on main AND live (deploy of 16b0c5cbd, files fetched back) |
+| `cabling/line-to-model` (holds `cabling/work-received`): Zoom Across from an ERP line, mends the live fault of 2026-10-16; Work Received on the Dashboard | on main AND live (#4491, 5211c94ee; files fetched back, CI on main green) |
+| `cabling/day-sheet` (holds `cabling/receipt-reversal` and the branch above): the day sheet; a vendor receipt reversed or voided | **NOT on main, no pull request on purpose:** pushed as a branch (56074906d, on top of main 5211c94ee). Its steps are point 1 of DO NEXT |
+A merge by the CI bot starts NO deploy and no CI on main: `gh workflow run deploy-pages.yml --ref main`, then fetch a changed file back. ("Main watch" does it by itself, hours later.)
+
+**DO NEXT, in this order:**
+1. **Send up `cabling/day-sheet`.** Stopped at the close, before a verdict. In this order: (a) master of THIS repository must hold the W-COMMITMENT-PARITY correction (#2283), because `bump.js` reads the witnesses from there; (b) `docker start postgres`, `~/idempiere-pilot/start.sh`, wait for 200; in a work folder of the branch `flock ~/.cache/bim_bridge/pilot.lock node scripts/bump.js --changed --write` (about 10 min; the codes are written already, so it must write nothing and say PASS; before the correction it said `new=[COMMIT:FAIL]`, and that only); (c) `code-facts check --ci`, `impact --changed --gate`, the witnesses it asks for; (d) the pull request, then the deploy by hand. Proven so far on the joined code: W-WORK-SHEET 18 of 18, R6a of W-WORK-RECEIVED; on its own branch W-RECEIPT-REVERSAL 27 of 27, W-VOID-SUMMARY 13 of 13, commitments 462 of 462 from a recording. Expected red: W-LF-SHELL M4 (one menu item more than legacy's recording); `tests/known_red.json` is full (4 of 4), so name it in the pull request. Eight pilot witnesses in `erp/tests` may count another document's rows as W-COMMITMENT-PARITY did (inventory_diff, costing_sweep, post_matchpo_diff, post_invoice_diff, post_matchinv_diff, post_creditmemo_diff, post_movement_diff, order_paysched_diff): not run, not changed.
+1b. **The Dashboard does not see a person's own work.** `capex/dash.js` opens the ERP's shipped demo file, a `?db=` address, or a real iDempiere's snapshot; not the data this browser's ERP holds. Push, order and receive in the browser, and the live Dashboard shows none of it. The owner's story ends there, so this comes before the film. (The same rows also stand as goals for the ERP's own Home; not tried with cabling.)
+2. What the two open rows of the table still need.
+3. Planning many lines for a day at once (B7.8, last point): an Info Window and one class.
+4. The day sheet's rows as a 2Pack on a real iDempiere, then W-LF-SHELL's recording again (its M4 is red by nature until then) · the Viewer's push from a page against a site with pack 13.1.2 (B7.10), then its release.
+5. A closed order leaves Committed and Work Received (Dashboard desk [15d25c5]) · a vendor invoice's reversal (parity desk [0b60ece]).
+6. Small, read in the review: a whole step gone from the list leaves its lines in iDempiere without a word (`viewer/erp_rest_push.js`).
+7. One look on a real graphics card (the owner's word first).
+
+**⚑ The Modeller belongs to JASAD** (owner, 2027-01-01: *"Is Modeller part done? So we can hand it back to JASAD lane to work on."*). Not done there: the owner has not tried the walker by hand · part C, laying a conduit or tray · while the Cabling panel is open it covers Open and Clear (found by JASAD).
+**Owner on the sequence, 2027-01-01, verbatim:** *"The sequence can be to load DC in Modeller first to walk the gaps, then saved as copy DB to open in Viewer to look at the new Cabling discipline and issue Project Order."*
+
+**FILM.** No film agent was started. **THE FILM'S STORY** (owner, 2027-01-01, verbatim): *"Probable narrative of film, 'In a data centre, we can plan out the missing joints and then the cabling thru these walkers... they can be checked how much the cost and linked to an ERP to get it's phases in a Project Order and issue work orders to contractors . All work can be monitored thru a Dashboard (based on CapexUAT)'"*. So six scenes: the joints walked · the cables walked · what it costs · the Project Order with its phases · work orders to the contractors · the Dashboard (the one of the CAPEX UAT). **Each must really run before it is filmed:**
+| Scene | On the live site? | Steps |
+|---|---|---|
+| 1 joints walked | yes | Modeller, Open, the building file with its trays' ends (`DataCentre.db`) · Walk list › Cabling › Walk the joints |
+| 2 cables walked | yes | there: one cable on trial, "Is this right?" yes, all the others, Keep, Save for the Viewer |
+| 3 the cost | yes, once rates are set | Viewer, open the saved copy · Find › Discipline › Cabling: "rate not set" until Settings › Edit Project JSON › 5D Rate Pack holds a rate for each step (never made up: the owner gives them, or the film says "rate not set") |
+| 4 Project Order with its phases | yes | there › ERP, then the ERP page: Project Order "Data Centre · Cabling", 5 phases, 1,571 lines |
+| 5 work orders to contractors | yes: Generate PO from Project (menu, Project Management); each step's product needs a contractor and a purchasing price first · the DAY SHEET: with `cabling/day-sheet`, NOT on the site yet | Purchase Order, a line, Requests › New: Start Plan = the day, User/Contact = who · Project Management › Work Order Day Sheet: Contractor, Day |
+| 6 the Dashboard | the card, columns and bars are live, but they show a person's own work only with point 1b of DO NEXT, or on a real iDempiere (the read job `capex/tools/legacy_snapshot.js`, then `capex/?source=legacy`) | Material Receipt of part of an order line, then the Dashboard: Work Received, the project's Cost and Schedule tabs |
+From a line back to the cable (Zoom Across, the red pill on a project line or an order line): a seventh moment, live since #4491.
+My advice on form: that of "The Gap Map" (builder `scripts/film_revit_gap_map/`, branch `film/revit-gap-map`; rules `prompts/FILM_NARRATION.md`). One measured number is ready: 324.71 m along the trays between two points 41.06 m apart (§PULL_LENGTHS).
 **Answered by the owner, 2027-01-01:** *"fill the gaps first, yes we can show the datacentre model without any specific label other than 'Data Centre'"* and *"If possible make the joints as a walker feature, and then the film can show it in action also"*. So: pieces 2 to 4 and the small part of 5 come first; the film may show the private model, its ONLY label "Data Centre" (no file name, project, panel tag or client on screen, in the voice or in the guide); the joint walker plays on the screen, joint by joint.
-Not looked into: `~/Videos/DataCentreExplain.mp4` (70 s, 2026-07-30); no prompt or note names it.
+
+**The private files** (`DataCentre.db`, `_named`, `_cabled`): made again 2027-01-01 with `tools/cabling/cabling_db.py`, every table equal to the good copy; the old ones in `~/.cache/cabling/2027-01-01_c/real/old/`. W-CABLE-READ on the real file: 46 of 46.
+**Folders:** logs, specs and results of every builder `~/.cache/cabling/2027-01-01_c/` (`legacy/reversal_rows.json` = the real iDempiere's rows). Work folders `/tmp/wt-cab-*`, `/tmp/wt-bc-cab6`.
+**Reds among the neighbours, each the same on the base:** poc_proj_push, poc_fin_uom, poc_fin_evm, poc_bim_overlay, poc_proj_fold_proxy_disc, witness_zoom_linkback_node, witness_find_cents, witness_prov_totals, witness_boq_charts_real_schedule, poc_zoom_across_hba, poc_zoom_across_live, erp/tests/poc_zoom_scope_live, zoom_tm_route_witness · W-VIEWER-PUSH-LEGACY 3 of 25 · witness_open_progress (the browser runs out of memory) · witness_beta_v1_terminal INCONCLUSIVE (wants a graphics card).
 
 **Traps met on 2027-01-01:**
+- `center_*` is the placement ORIGIN. Two Viewer filters took it for the middle and hid real trays; whatever reads a place from it must add `element_box_offset`.
+- A browser test under a tight CPU cap (250 %) fails on time, not on truth: "arrived=false" in W-CABLE-READ; 700 % = 93 of 93.
+- The dictionary's gate counts a wrapper called with a query written inside the call as a new database handle: give the text a name first.
+- Editing `viewer/` moves lines: `node scripts/gen_app_surface.js` before the CI list, or its appdef step fails.
 - The pilot iDempiere is DOWN by default: `docker start postgres`, `~/idempiere-pilot/start.sh`, wait for `:8088/webui/` = 200, then 10 s. Stop both after.
 - A change of `erp/model_*.js` needs the pilot UP: `bump.js` runs the parity tests against it (about 10 min) and blocks without it. `gen_manifest.js --write` refreshes codes WITHOUT that gate: do not take its PASS for the gate's.
-- Parity tests sample the pilot's NEWEST documents. Snapshot before an oracle run, restore after (`scripts/bridge/pilot/snapshot.sh`), or they turn red on our test documents. The pilot stands at snapshot `idempiere_pilot_20270101_022807`; `ws_cabling_genpo.sql` must be applied again before `cabling_genpo_menu_legacy.js`.
-- Open for parity, needed by piece 6: the reversal of a matched vendor invoice is not posted by our side ("MatchInv reversal not ported"; note on the parity desk).
-
-**The pieces. One at a time, each with its proof, before the next begins** (they replace the order A, B, C, D below; the specs of A, B and D stand; C, laying new trays, waits):
-| # | piece | done when |
-|---|---|---|
-| 1 ✅ | **A0, the oracle first:** DONE 2027-01-01, §A0 RESULT and §A0b below (five corrections to the spec) | the answers stand there, by value |
-| 2 ✅ | **The walker made a tool of ours** (B): the private script's rule in code of the repository, on a PUBLIC model (the Revit 2025 electrical sample: conduits, no trays), the private tray model judged by counts only. Then the open end that runs into the SIDE of a tray | the figures of B again (97 % put back, 99 % right), and with side branches |
-| 3 ✅ 151 of 151 whose panels are in the model | **Runs followed:** the engineer's list against the joined trays, X of N (8 of 119 in July, before the joint walker) | X of N, each miss with its reason: an end not named, an end not in the model, a gap |
-| 4 ✅ measured; the 17 long ones explained, a person must confirm the crossing | **Lengths** (D): route + slack, against the engineer's own, run by run | the spread, and every run off by more than a tenth named |
-| 4b ✅ Modeller; the Viewer part on its branch | **The walker on the screen** (§B5) | drawn = returned, by value |
-| 4c ◀ NEXT | **Cables as elements** in the saved copy (§B6) | Find › ERP makes a Project Order of them, its lines = the cables' metres |
-| 5 | **Into the ERP** (A1, A2): project, phases, one line a run and step. Quantity in metres = the engineer's figure; the walker's stands beside it as a check, YELLOW where an inferred joint carries it, never put in its place unasked | sums = the list's sums; read twice adds 0; Generate PO as legacy does |
-| 6 | **The worksheet** (A3, A4), and the run lit in the model from its line | one day's sheet = its order lines; a part receipt moves percent, bar and money |
-**A run the walker cannot follow still goes into the ERP** with the engineer's own length: the list is the truth, the walker is the check and the picture.
+- Parity tests sample the pilot's NEWEST documents. Snapshot before an oracle run, restore after (`scripts/bridge/pilot/snapshot.sh`), or they turn red on our test documents. The pilot stands at snapshot `idempiere_pilot_20270101_151751`; before `cabling_push_legacy.js` apply `ws_bimootb_project_header.sql` and `ws_cabling_genpo.sql` and restart it (web-service types are cached).
+- A page test that reads values needs no pictures: `witness_kit/no_drawing.js`. W-CABLE-READ on the real file: no verdict in 10 minutes, 46 of 46 in 37 s with it.
+- After a squash merge the next branch "conflicts" with main although nothing differs: check that main's tree equals the merged branch's tree, then `git merge -s ours origin/main`.
+- `bump.js` blocks an ERP model change that differs from legacy. It was right on 2027-01-01 (W-COMMITMENT-PARITY). Never `--no-parity` past a figure.
 
 ## SPEC of 2026-12-31 (nothing below is built; the study of July follows it unchanged)
 **Owner, 2026-12-31, verbatim:** *"The DC project will want ie a 4D/5D schedule that can assign resources with individual worksheets"* · *"Datacenter cabling can be spec'd first. The worksheets can be along C_Order (isSoTrx='N') 'purchase' work order to contractor, under a Project Order so as to be consistent."*
@@ -228,10 +240,163 @@ A first figure "largest piece 9,063 parts" (side reach 1 m) was such false joini
 **B5.5 The Viewer,** read only: `{Storey | Type | Path | Cable}` when `cable_routes` has rows; the cables by panel; one picked = lit, metres beside the engineer's, what was inferred or confirmed; no rows = no button.
 **Proof:** model part on a made-up file and on the private one; the page driven by real clicks, what is drawn and said = what the module returned, by value; one Undo takes it back; the saved file read by the Viewer gives the same metres; no `port_boxes` = no row. Red controls in each.
 
-### B6 — CABLES AS ELEMENTS, SO THAT FIND CAN ORDER THEM (spec 2027-01-01, nothing built)
+### B6 — CABLES AS ELEMENTS, SO THAT FIND CAN ORDER THEM (spec 2027-01-01, rewritten the same day before the code; the first plan is corrected in two points, marked ⚑)
 **Issue.** The Viewer orders what it can select: elements of a discipline, class or storey. A walked cable is a row of `cable_routes`, no element, so it cannot be ordered.
-**Plan:** `write()` of `cabling_model.js` adds, per followed cable, one `elements_meta` row (`IfcCableSegment`, a discipline of its own, name = the run, storey = its starting panel's) with transform, instance and shape: a pipe along `points`. **The cable's thickness is not in the walk:** the engineer's list states an outer diameter for some; where it is not stated the shape has a drawing width, marked so, never a size. Quantity = metres (`told()`: the way + what is left at the panels), slack apart. Cost = the class's rate a metre, as Find prices any element; no rate = YELLOW, never filled in.
-**To read before the code:** how `find_erp_push.js` takes an element's quantity and unit (length, not count); how a new discipline gets its name and colour in Find. **Proof:** the saved file opened in the Viewer, Cabling picked, › ERP: lines and metres = `cable_routes`, by value; walked and saved again adds nothing twice.
+**Read first (bim-ootb at `cabling/joint-walk`):** Find prices a selection with `_selectionPriced` (`viewer/nf_highlight_cost.js:455`) and folds it with `ProjFold.foldProjectOrder` (`viewer/proj_fold.js:214`), a line per class and 4D task.
+⚑ **A length is taken as the longest side of the element's box** (`MAX(bbox_x,bbox_y,bbox_z)`, 7 readers). For a cable that turns corners that is not its length. So an element must be able to STATE its length.
+⚑ **Every run of the list becomes an element, not only the followed ones.** 174 of 325 have no route; the list is the truth and they are ordered too (rule under the pieces' table). A run not followed = an element without a shape, as many elements are today (Duplex: 1,193 named, 1,140 drawn).
+**B6.1 What `write()` of `common/cabling_model.js` adds to the saved copy, per run of the list** (written again = replaced, nothing twice):
+| Row | Holds |
+|---|---|
+| `elements_meta` | guid `cable_` + the run id, url-encoded (no blank, no comma: the project's Note is a comma list of guids) · `IfcCableSegment` · discipline `CABLE` · name `Cable <run>` · storey = its first panel's, else its last panel's, else none |
+| `element_pset_common` (the table as the extractors declare it) | `Qto_CableSegmentBaseQuantities` / `Length`, IFC's own name for it: **the engineer's figure where he gave one, else the walked metres** (`told()`: way + what is left at the panels, slack apart); `source` = `list` or `walked`. Neither = no row, and the cable is named as without a length |
+| same table, pset `BIMOOTB_Cable` | `Walked` (metres), `Inferred`, `Confirmed`, `Why` (not followed), `Width` = `drawing` |
+| `element_transforms`, `element_instances`, the file's own geometry table | followed runs only: a pipe along `points`, box = the pipe's. **Its thickness is a drawing width**, no size: the walk does not know the diameter |
+**B6.2 One owner of "the length of an element":** `common/provisional_totals.js`'s neighbour `common/stated_length.js`: with no `Qto_CableSegmentBaseQuantities` / `Length` row in the file it gives back the very text used today, so every other building's SQL and totals stay as they are, to the byte. All readers of a length go through it: `nf_highlight_cost.js`, `proj_order_state.js`, `edit_delta.js`, `analysis_sidecar.js`, `boq_charts.html`, `main.js`, `schedule_author.js`, `mep_report.html`, `capex/tools/fold_inputs.js` (`mep_qto_populate.js`: an offline tool, listed, left). A stated element without a box is counted too.
+**B6.3 The discipline:** code `CABLE`, shown "Cabling", a colour of its own. `IfcCableSegment` is billed per M. **No rate pack states a price for a cable: rate not set**, said as such (the civil precedent: `civilPricing`, rate null = `unpriced`), never 0 in silence, never filled in by us.
+| Claim | Test that can fail |
+|---|---|
+| W-CABLING-MODEL | the saved file's elements = the list's runs, lengths by value with their source; written twice = the same rows; shape only where followed, its box round its points |
+| W-STATED-LENGTH | a file without the rows: each reader's SQL text and totals unchanged (Duplex, before = after); with them: metres by class = the sum of the rows, in every reader; an L-shaped cable gives its length, not its box's side (red control: the old expression) |
+| W-CABLE-ERP (real page, real clicks) | Cabling in Find's disciplines with its count, picked, › ERP: one Project Order, metres on its lines = the sum of the stated lengths, "rate not set" said; pushed again adds 0 |
+
+**RESULT so far, 2027-01-01 (B6.1, `common/cabling_model.js`):** W-CABLING-MODEL 15 of 15, six breakages caught; W-CABLE-WALKER 11 of 11. On the Data Centre: 325 cables as elements, 324 with the engineer's length (23,418 m), 1 with the walked one; 151 shapes, 95,520 triangles. **The followed ones by the old reading (longest side of the box): 3,686 m; stated: 7,978 m.** So without B6.2 less than half would be ordered.
+**A fault found on the way:** the saved way held only its part along the trays. Two panels at one tray had none: 32 of the 151 cables were saved without any line, so neither the Viewer nor the Modeller's picture of all showed them. The way now runs from panel to panel (`wayOf`).
+
+**B6.1b A RUN IS SEVERAL CABLES, AND THE LIST STATES ITS STEPS (found 2027-01-01 by reading all columns of the list; counts only).** The list gives for each run the number of cables (2 in 168 runs, 5 in 87, up to 36) and a total length; **total = length × number in 296 of 296 rows that state one.** Our reader took the single length: 23,418 m, where the list asks for **88,715 m** (MV 3,156, LV 85,559). It also states, per run: metres cut, cables pulled, terminations (2 a cable in 308 of 317), terminations done, tests done, pulling dates, outer diameter (all but none of 325), kind of cable (27 kinds). "Containment" is a STATUS there (Ready / Ongoing), no work with a quantity: **the trays are their own work, the question to the owner falls away.**
+Added to the contract of B5.1: `cable_runs` + `cables`, `od_mm`, `spec` · `cable_steps (run_id, step, seq, qty, unit, done_qty, start, finish)`, one row a step the list states:
+| step | planned | done |
+|---|---|---|
+| Cutting, M | length × cables | metres cut × cables, where stated |
+| Pulling, M | length × cables | cables pulled × length; its dates |
+| Termination, EA | the list's number | the list's number done |
+| Testing (internal) · Testing (IOW), EA | 1 a run (LV only; MV has no such column) | 1 where "Done" |
+An element's `Length` = **length × cables** (all its metres), with `Cables`, `Each`, `Diameter_mm`, `Spec` beside it in `BIMOOTB_Cable`; the number not stated (6 runs) = taken as one and named so. Its steps go into `element_steps (guid, step, seq, qty, unit, done_qty, start, finish)`: a table for any element, nothing in it says cable.
+
+**FOUND ON THE REAL FILE, 2027-01-01: the Viewer hid 8,315 of its 21,284 parts as duplicates; 45 are.** `viewer/dup_shell.js` put every mesh in the middle of `center_*`; that is the placement ORIGIN (§SUBSTRATE_LANDMINE), and 5,615 trays of this file share one. It now judges a mesh where it is drawn (W-DUP-SHELL U10, U11). The fault is on `main` today; nine public files measured (Clinic, Duplex, HHS, LTU, Terminal): not one part was wrongly hidden there, and nothing changes for them.
+**And this is why the page stood still for 400 s:** it logged a line for each of 86,671 pairs, and `common/history_tap.js` read the whole log again at every line. It reads on from where it stopped (W-DRAIN-COST: 3,000 lines, 4,501,500 reads before, 3,000 now). After both the page answers and streams.
+**And Find could not list the file:** its tree reads `elements_meta.building`, which our file did not have. `tools/cabling/cabling_db.py` writes it now (`--building`, default "Data Centre"), a cable carries the name of its file's building (W-CABLING-MODEL M14), and the Project Order is called after it: "Data Centre · Cabling". The three private files need one remake with it; a copy made so stands in `~/.cache/cabling/2027-01-01_b/dc/`. Gap left in the Viewer: Find fails on ANY file without that column (`A._hasBuildingCol` is asked in one of its parts only).
+**And a second filter hid 9,649 trays,** `viewer/standin_box.js` ("a box that holds a tenth of the building stands in for a lost shape"): again the shared origin taken for the middle. The code already has one owner for that fact, the table `element_box_offset` (`viewer/schedule_gate.js` §ELEMENT_BOX, read by the 4D); our file never stated it. `cabling_db.py` writes it now from the true boxes, and the filter reads it (W-RVT-STANDIN-BOXES C4; the IFC library and the Jebel scene as before). **Drawn: 11,590 of 21,284 parts before, 21,239 now.** Left: the grey boxes shown before a mesh arrives still stand at the origin.
+**B6.2 / B6.3 reviewed, merged:** no cost in time on the real file (the whole model in chunks: 125 ms before, 113 ms now); 325 cables counted where the box counted 151.
+
+### B7 — THE PROJECT ORDER WITH ITS PHASES, THE WORK ORDERS, THE DASHBOARD (pieces 5 and 6; studied 2027-01-01 by running fold, Generate PO and receipt in memory on our seed)
+**Issue.** B6 gives one line a class: metres of cable. The owner's story needs the phases, a line a run, and orders to contractors who can be told apart and measured.
+**What the study corrected in this file:**
+1. A price on the vendor's purchasing tab alone is not enough: a product on **no** price list makes Generate PO refuse the whole run ("ProductNotOnPriceList", `MOrderLine.java:846`). On the list at 0 = the purchasing price is taken. (§A0b point 5 holds only for that case.)
+2. The fold makes its products as stocked items; a receipt of 40 m of "pulling" then lies in stock as an asset. A contractor's step is a **Service, not stocked**: booked to Product Expense, as §A0 measured.
+3. **A second push with another selection or a changed length replaces the whole project** (`proj_fold.js:248-262`), although the dialog says it "adds only what is not there yet" (`find_erp_push.js:149`). An ordered line comes back without its `C_OrderPO_ID` and would be ordered twice. A fault of today, for every building.
+4. The push to the real iDempiere finds a line by phase + product + task (`erp_rest_push.js:272`): **the second cable of one step is taken for the first and dropped without a word.**
+**The design, in build order; each part stands alone:**
+| Part | What | Test that can fail |
+|---|---|---|
+| **1 Steps as data** | ⚑ changed the same day: the list states each run's steps and quantities, so the building file carries them (`element_steps`, B6.1b). No Project Type, no standard quantities, no row to keep equal on three sides | W-CABLING-MODEL: steps by value from the made-up list; a step the list does not state is not there |
+| **2 The fold** | two optional fields on a priced row: `product` {value, name, type, stocked} and `item` (the tag): in the line's key, its lookup, its description and the version tag, **only when present**. A task without dates stays without dates (today it would get the start date). No replacement while a line is ordered (point 3) | 12 made-up cables × 5 steps = 60 lines, sums = the list's, again = 0 more; tags and lines of 3 public models unchanged; red: `item` out of the lookup |
+| **3 The producer** | `common/work_steps.js`: a selection whose elements have `element_steps` gives one priced row an element and step (product = the step, a service; item = the element's name; phase = the step; dates where stated), an element without steps is priced as today. No class named in code. The rate is the rate pack's for the step; none = not set | real page: the bar = what is posted; no rate = "rate not set"; phases = the steps in their order, sums by phase = the file's own |
+| **4 Asked once at the push** | Sales Representative, Warehouse, payment term (without them Generate PO refuses); the dialog's wrong sentence | push, then Generate PO works with only vendor and price added; each field blanked gives legacy's own refusal |
+| **5 The push to iDempiere** | the three fields; Description in the line's key; ids read once, not 4 reads a line (325 × 5 lines = some 8,000 calls today) | pilot: 2 cables, 1 product = 2 lines; again = 0 more |
+| **6 The Dashboard** | order lines as an entity; measures "Work received" (delivered × price) and its share of ordered, by phase through the project line. Committed and supply chain show right today; Actual, Physical and per-phase stay 0 after a part receipt | 40 of 100 at 4 = 160 and 40 %, the same on legacy; the reversal takes it back to 0 |
+#### B7.3 — THE PRODUCER (part 3; spec 2027-01-01, written before the code)
+**Issue.** A cable in Find is priced as one thing per metre. Its five steps, each with its own quantity, stand in `element_steps` and reach no order.
+**One owner:** `common/work_steps.js`, pure (a database handle in, no page, no clock). `WorkSteps.split(db, guids)` gives `{steps, rest}`; `WorkSteps.priced(db, guids, rates)` gives rows and a programme:
+- a row = one element and step: `cls`, `disc`, `storey` of the element · `count` 1 · `unit`, `qty` = the step's own, by value · `product` {value `<discipline>:<step>`, name = the step, type S} · `item` = the element's name · `taskId` = the step. Two elements of one name = the guid is added to the tag, so no line is lost.
+- the rate = `RATES['<discipline>:<step>']`, a row of the rate pack like any other. No row, no rate or another unit = not set (`unpriced`), cost 0, said. Never made up.
+- the programme = one task a step: phase = the step, in the list's order (`seq`), its days from the earliest stated start to the latest stated finish; nothing stated = no dates.
+- a file without `element_steps`, or a selection without such an element: `null`, and the caller does what it did, to the byte.
+**Its place:** `_pushBasis` of `viewer/find_erp_push.js`, the one place the bar and the push both read. The step's class and the word cable are named nowhere in the code.
+**Its own project:** a selection in which EVERY element states steps makes the project `<building> · <discipline's label>`, beside the building's, because a push replaces what stood there. In a mixed selection the elements with steps are left out of the building's project and named on the status line ("325 Cabling items have their own Project Order: pick Cabling"), so nothing is ordered twice.
+**The rate editor** (Settings > Edit Project JSON > 5D Rate Pack) lists the steps of the open file whose rate is not set, as it lists the cable's.
+| Claim (W-WORK-STEPS) | Red control |
+|---|---|
+| lines = the list's steps, by value: quantity, unit, tag, phase; a step not stated is not there | one step dropped |
+| phases in the list's order, sums by phase = the file's own, dates only where stated | `seq` ignored |
+| bar = what is posted; rate not set is said; a rate a person sets is used | the class's rate taken |
+| pushed again = 0 more; the building's own project untouched, by bytes of its rows | the building's key used |
+| mixed selection: the rest as without steps, the left-out ones counted and said | said nothing |
+| a building without steps (Duplex): rows and version tag as before | |
+
+**RESULT 2027-01-01 (bim-ootb `cabling/work-steps`):** W-WORK-STEPS 23 of 23, eight breakages caught. The real list, folded in memory: 325 cables, 5 phases, **1,571 lines, the sums of every phase = the list's** (Cutting 89,575 m, Pulling 89,575 m, Termination 3,044, Testing 303 and 303), 1.4 s; again = 0 more.
+**Until part 5, such a project is NOT sent to the real iDempiere, and the status says so:** the push there finds a line by phase, product and task and would drop the second cable of a step (correction 4).
+**The start-up weight of the Viewer stood at its limit here** (4,336,345 of 4,336,441 bytes; `main` itself is at +0.75 %); B7.5 made room.
+
+#### B7.4 — THE THREE FIELDS GENERATE PO NEEDS (part 4; spec 2027-01-01, written before the code; ⚑ the plan "asked once at the push" is dropped)
+**Issue.** A project we make has no Sales Representative, no Warehouse and no payment term; legacy's Generate PO refuses it (§A0b).
+⚑ **Legacy never asks for them.** In its Project window a New record gets all three by itself: `C_Project` has no default logic for them, so `GridField.getDefault` takes step 5, the login's own context (`GridField.java:990`, `Env.getPreference … "#"+column`): `#SalesRep_ID` = the signed-in user (`RolePanel.java:858`, and for web services `AbstractService.java:141`) · `#M_Warehouse_ID` = the login's warehouse (`Login.java:499`) · `#C_PaymentTerm_ID` = the term marked default (`Login.loadDefault:701-734`). A question the data answers is not asked (NL law 4; TWIN).
+**So, in our store** (`viewer/proj_fold.js`, where `C_Project` is made, both folds): Sales Representative = the fold's user · Warehouse = the organisation's own (`AD_OrgInfo.M_Warehouse_ID`), else the first a login there is offered (`Login.getWarehouses:382`: active, not in transit, by name) · payment term = the default one, most specific first. A caller that knows a login gives its own (`opts.salesRepId`, `warehouseId`, `paymentTermId`). Nothing found = the field stays empty and the fold's notes say which.
+**A project made before this rule** has none of the three: it gets them at its next push. One of them there = a person's hand: none is touched.
+| Claim | Test that can fail |
+|---|---|
+| Generate PO makes the orders with only contractor and price added by hand | W-FOLD-ITEMS G without the three typed in; each of the three emptied again gives legacy's own refusal (§A0b), by its text |
+| the values are legacy's | the same project made in the pilot's Project window context (B7.5) holds the same three |
+| a building without steps | its rows as before but for the three columns, by value |
+
+**RESULT 2027-01-01:** as specified. W-FOLD-ITEMS H1 to H4, G0 to G5, two breakages more caught (17 of 17). Generate PO without the payment term is refused too, by its own text.
+
+#### B7.5 — THE PUSH TO THE REAL IDEMPIERE (part 5; spec 2027-01-01, written before the code)
+**Issue.** The push finds a line by phase + product + task: the second cable of a step is taken for the first. And it asks the server 4 times a line: 1,571 lines = some 8,000 calls.
+1. **The tag in the key.** `viewer/erp_push_plan.js` marks a line whose description is its tag; who can tell is the writer of the description: `ProjFold.isTag(description)`, beside the line that writes it. `viewer/erp_rest_push.js` compares the description too, for such a line only (a class line's text holds its count and changes).
+2. **Read once.** The lines of a phase are read in ONE query (`BIMOOTB_Query_C_ProjectLine` by phase; it returns product, task and description) and compared here; units, categories and products are looked up once a push. Only what is missing is created.
+3. **The three fields of B7.4** go as the server's own words: `@#SalesRep_ID`, `@#M_Warehouse_ID`, `@#C_PaymentTerm_ID` (`ModelADServiceImpl.parseVariable:1146`: a value that begins with `@#` is read from the login's context). No id of ours is sent, legacy fills in what its own window would.
+   A site whose plugin does not list these columns refuses the whole project ("input column … not allowed"). So they are sent as SOFT fields: refused = the project is made without them, and it is said (`§ERP_REST_SOFT_FIELD`). The plugin's next pack lists them (`scripts/bridge/pilot/ws_bimootb_project_header.sql`, pilot first).
+3b. **⚑ Found while specifying: a line that stands there with ANOTHER quantity or price was left as it was, and the push reported success** (a fault of today for every building: our side replaces the lines, legacy keeps the old metres; an engineer's list changes every week). Now each line read is compared: another quantity = changed there (`BIMOOTB_Update_C_ProjectLine`: PlannedQty and, for a class line, its text) · a price is written only where none is set there; one that is there may be a person's: it stays, counted and said · ordered there already (`C_OrderPO_ID` or `C_Order_ID`) = not touched, counted and said · a site without that type = counted and said. Lines there that the selection no longer has are never deleted, but counted and said.
+4. **The status says how far it is** ("iDempiere: 400 of 1,571 lines"); a push that stops half way goes on where it stopped.
+5. `C_Project.Value` holds 40 characters and legacy cuts a longer one in silence (`PO.java:1078`): then the next push finds nothing and makes a second project. The name of a project of its own is cut by us, the building's part, so that it fits.
+| Claim (W-CABLING-PUSH-LEGACY, pilot; the list is made up) | Red control |
+|---|---|
+| 12 cables × 5 steps = 60 lines on legacy, by value: tag, step, quantity, unit; pushed again = 0 more | the tag left out of the key: 5 lines |
+| one cable more and one length changed: 5 lines new, the changed lines hold the new metres there; one of them ordered there: kept, and said; a cable gone from the list: its lines stay, and it is said | the comparison taken out: the old metres stay and nobody is told |
+| calls: under 2 a line at the first push, under 30 in all at the second | the old way |
+| the project holds the login's user, warehouse and the default term; Generate PO from its menu then makes one order a contractor with vendor and price added | the soft fields refused: made without them, said |
+| a building without steps: the same calls, rows and amounts as before (W-VIEWER-PUSH-LEGACY) | |
+
+**RESULT 2027-01-01, on the real iDempiere (pilot, `scripts/bridge/cabling_push_legacy.js`): 12 of 12.** 12 cables × 5 steps = 60 lines by value, among them names with `&`, `<`, `'`, `%`, `_`, `\\` and É; 92 calls, 8 s; again = 0 made, 24 calls. The header held user 101, warehouse 103, term 105, filled in by the server. Generate PO from its menu: one order for the phase Pull, then two orders, 65 lines, each ordered once.
+With today's plugin (the pilot before the SQL): the same 60 lines, the project without the three fields, and the status names them. An ordinary building (50 lines): every figure as on our side, 146 calls where it took 318.
+**Found on the way:** the reader of the server's answers left `&amp;` as it came: a building or product with `&` in its name was not found again and would have been made twice. `viewer/erp_rest_push.js` left the start-up files (only Find uses it): the Viewer starts 18 KB lighter and stands 18 KB under its limit, where it stood 16 bytes under it.
+
+**Not taken:** "Issue to Project" from a receipt as the road to Actual Cost: legacy takes the FIRST line of the same order and product, so with one product for many cables it marks the wrong cable.
+**Seen for the receipt:** "Create lines from" shows neither description nor line number, so 300 pulling lines look the same there. The day sheet (A3) writes the receipt; Line No made visible is the fallback (data only).
+**Decided by the session (details), said here:** cabling is its own project beside the building's, because a push replaces what stood there · one rate a step; a second product (medium / low voltage) is data, added when a contractor quotes it so · no supply of the cable itself until the list says who buys it.
+The containment question (a step of each cable, or the trays' own work?) is answered by the list: a status there, see B6.1b.
+
+#### B7.6 — THE RUN LIT IN THE MODEL FROM ITS LINE (piece 6, its last part; spec 2027-01-01, written before the code)
+**Issue, three faults on one road (ERP line › Zoom Across › Viewer):**
+1. **On the live site a project line lights every element of its class, not the ones that were ordered; several ticked lines light nothing.** #1933 had it right (owner, 2026-10-07: *"it does not go back to the same item"*, *"call back the selected lines"*). Nine days later the "move-only" split #1914 put an older copy of `applyFindScope` back (`viewer/nf_panel_search.js`, 23 lines lost; checked: nothing else outside the split's own files). The ERP still sends `within=` and `;`-joined keys, the Viewer no longer reads them. No witness stood on it, so nobody saw.
+2. A cable's line has the product `CABLE:Pulling`: no IFC class. The Viewer takes the text for an element's id and lights nothing.
+3. The line of the contractor's purchase order, the paper he works from, has no way to the model at all.
+**Shape.**
+- A line's key has one writer, `ProjFold.lineKey` (`viewer/proj_fold.js`): the product, and the tag between U+001F where the line names one element. Its reading side stands beside it: `ProjFold.elementsOf(db, keys, within)` = the elements those keys stand for. A class key (with its discipline, if it has one) means the elements of that class among `within`, the ones the project was made of (`C_Project.Note`). A key with a tag means the element of that name, or of that name and guid where two share it (`common/work_steps.js` writes it so). Pure, no page.
+- `applyFindScope(scope, {within})` has ONE way for lines (it had two copies of the same query): class keys joined by `;` as before, or a JSON list of keys when a line names one element. Nothing found = said on the status line, nothing lit, never the whole class instead. One class = its cost box as before.
+- ERP (`erp/idempiere.html _zoomScope`): a project line or an ORDER line; an order line names no project itself (§A0b), its order does. The pill still shows only for a BIM project's record.
+- One element lit = its own name in the bar, not "1 item"; an element without a drawn shape (a cable that could not be followed) says so.
+| Claim (W-ZOOM-LINE, real pages) | Red control |
+|---|---|
+| a line `IfcX` of a project that holds 2 of the N in the model lights exactly those 2; two ticked lines light both lines' elements | the code as it stands on main |
+| a cable's line lights that one cable; two cables of one name are told apart; a cable without a shape is said | the tag left out of the key |
+| the whole road by real pages: cables pushed from the Viewer, the ERP opened, the line zoomed, the Viewer opened by that link: that cable is lit | |
+| the contractor's order line does the same; an order of no BIM project shows no pill | the order's project not asked |
+| a key nobody has = nothing lit, and it is said | falls through to the class |
+
+**RESULT 2027-01-01 (bim-ootb `cabling/line-to-model`):** W-ZOOM-LINE 8 of 8; its control "the code as it stands on main" fails as the site does. W-CABLE-ERP C7, the whole road by real pages: cables pushed in the Viewer, the ERP opened in the same browser, the project's line and the contractor's order line zoomed, and the Viewer opened by that link lights that one cable and names it; a cable without a shape says so; an order of no BIM project has no pill; without the tag in the key, or without asking the order for its project, the test fails.
+
+#### B7.7 — WORK RECEIVED ON THE DASHBOARD (part 6), RESULT 2027-01-01 (bim-ootb `cabling/work-received`; spec and details: bim-ootb `prompts/CAPEX_DASHBOARD.md` §WORK-RECEIVED)
+Received = SUM(QtyDelivered × PriceActual) of the project's completed purchase orders, ordered = SUM(LineNetAmt) of the same lines (`MOrderLine.java:365-372`), share = the one by the other; by phase through the project line (order + product + description). Seven `PA_MeasureCalc` rows at System, no formula in code; order lines = an optional entity ("not available", never 0). On the page: the card, two columns in Cost by phase, a strip in each phase's bar. W-WORK-RECEIVED: 31 judged, 0 fail, 4 of 4 controls; with the receipt reversal joined, R6a passes too.
+**The real iDempiere agrees** (`scripts/bridge/cabling_received_legacy.js`, 47 of 47): 100 at 4, 40 received = 160 of 400; reversed = 0; the seven statements on PostgreSQL, a count from the raw rows and the page's own computation on the web-service read give one figure.
+**Open, on the Dashboard's desk [15d25c5]:** a CLOSED order leaves Committed and so Work Received. Closing sets QtyOrdered to what was delivered, keeps LineNetAmt, and writes "Close (100)" behind the description, which breaks the road to the phase (legacy strips it: `MOrderLine.java:1101-1111`).
+
+#### B7.8 — THE DAY SHEET (A3), RESULT 2027-01-01 (bim-ootb `cabling/day-sheet`, `erp/ad_work_sheet_overlay.js`)
+**What a person does:** Purchase Order, a line, Requests › New: Start Plan = the day, User/Contact = who. Project Management › Work Order Day Sheet: Contractor, Day; print, CSV, Excel. After a Material Receipt the same sheet shows done, left, percent.
+**Shape:** the day of a line = an `R_Request` on the order line (law JOB = REQUEST, `DateStartPlan`); the sheet = a report out of dictionary rows (view `RV_WorkSheet`, report view, print format, process with two questions, menu), no window code. "Start Plan" is hidden in legacy's Request windows: shown by legacy's own Window Customization, one a client (a client that has its own for window 232 keeps it and must tick the field).
+**Ported on the way, for every report:** Suppress Repeats · a list question keeps to its reference's restriction · the heading shows the chosen name, not its id.
+W-WORK-SHEET 18 of 18 with the reversal joined, 5 of 5 controls; W-WORK-SHEET-LIVE 6 of 6 on the real page. The view's text gives the same rows on an empty PostgreSQL.
+**Open:** never run inside a real iDempiere (the rows need a 2Pack; fixed UUs, type U) · W-LF-SHELL M4 is red by nature until then: one menu item more than legacy's recording · a Search question is a bare number box in our process dialog (parity) · **many lines planned at once:** legacy has no ready way; it takes an Info Window over the order lines, its process button with Day and Person, and one class that makes the Requests (Java for legacy, a port for us).
+
+#### B7.9 — A CONTRACTOR'S RECEIPT TAKEN BACK, RESULT 2027-01-01 (bim-ootb `cabling/receipt-reversal`)
+Our ERP refused to reverse or void any vendor receipt. Ported: `MInOut.reverseMatching`, `MMatchPO.reverse`, `MMatchInv.reverse`, their posting, and `DocManager.startBackDateProcess`, which runs after EVERY posting. The judge: the real iDempiere's own rows after each step (`scripts/bridge/cabling_reversal_rows_legacy.js`, 81 of 81). W-RECEIPT-REVERSAL 27 of 27, e.g. 3,601 of 3,601 values of the item's last step.
+**Mended because legacy's rows asked for it:** a cost detail changed twice in one transaction lost the second change · a vendor invoice was booked without its project and phase, and a service line was not posted.
+**Not obvious, and legacy's answer:** a receipt taken back does not bring cost prices back whole (Fifo 2.975 → 3.5606); quantities and accounts do come back.
+**Open:** a vendor INVOICE's reversal, an order's void with matches, reactivation, return to vendor: still refused by name · a receipt reversed while its invoice stands was never recorded on legacy · later period, Standard costing, lots, landed cost: ported, not judged.
+
+#### B7.10 — THE PLUGIN'S PACK 13.1.2, 2027-01-01
+`iDempiereOOTB/org.idempiere.bimootb/META-INF/2Pack_13.1.2.zip`, made by iDempiere's own Pack Out: 18 rows (2 update types, 6 parameters, 8 header columns, 2 accesses). W-PACK-HEADER 11 of 11 on throwaway copies, a site on 13.1.0 and an empty one; before the pack the same calls are refused. **Not run:** the Viewer's own push from a page against a site with it. Not released.
 
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
 Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
