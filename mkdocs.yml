@@ -132,7 +132,9 @@ nav:
       - "DXF2BIM — the yellow list (what you fill in, defaults used)": DXF2BIM_Yellow_List.md
       - "DXF2BIM — prior art (what is new, what we learned, cost of using others)": DXF2BIM_Prior_Art.md
       - "DXF2BIM — format contract (marks, outputs, registry, codes; generated)": DXF2BIM_FORMAT.md
+      - "The ERP, step by step (short lessons with films)": course/erp/index.md
       - "Kernel-ERP User Guide": ERPUserGuide.md
+      - "ERP course: workshop guide (the lessons as exercises, with pictures; a PDF to print)": ERPCourse.md
       - "e-Invoice Malaysia (MyInvois)": EInvoiceMalaysia.md
       - "uniCenta-style Till & Kitchen Screen": TillUserGuide.md
       - "BIM → ERP and CAPEX Dashboard — for iDempiere users": CapexDashboardGuide.md
