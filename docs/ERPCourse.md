@@ -82,7 +82,7 @@ details.lab-ans { margin: 2pt 0 4pt 12pt; }
 | Revision | **2027-01-01 (a)** |
 | How it was checked | Every step was done on the real screens, and every number in the answers was read from the record of that work |
 | Prepared and issued by | Redhuan D. Oon |
-| Checked on | The ERP, version `676220f0d, 19b59130b, d8c971224, 51d722710` (2027-01-02) |
+| Checked on | The ERP, version `676220f0d, 19b59130b, d8c971224` (2027-01-02) |
 | The latest copy | Page: [red1oon.github.io/BIMCompiler/ERPCourse](https://red1oon.github.io/BIMCompiler/ERPCourse/) · PDF: [ERPCourse.pdf](https://red1oon.github.io/BIMCompiler/ERPCourse.pdf) |
 
 </div>
@@ -165,7 +165,13 @@ Where a lesson has a film, the lesson says **Watch first**. You do not need the 
 | Film 1 | [Find your way](https://youtu.be/zp2sx6d-ad4) | Sign in, open a window by its name, and look around in it | 1:12 | lesson 1 |
 | Film 2 | [Order goods](https://youtu.be/n-XNumY2ULE) | A purchase order, from an empty form to completed | 1:27 | lesson 2 |
 | Film 3 | [Receive what came](https://youtu.be/uY0mVGf0oNE) | Three of five bags arrive, and the order remembers the rest | 1:19 | lesson 3 |
+| Film 4 | [The supplier's bill](https://youtu.be/Rb1Gse0oTJg) | A bill made from the receipt, and matched to it | 1:25 | lesson 4 |
 | Film 5 | [Sell, ship, invoice](https://youtu.be/gIX80gkEwxc) | One order, and the shipment and the invoice come with it | 1:29 | lesson 5 |
+| Film 6 | [Get paid](https://youtu.be/ZvVSiHCQCPw) | Take a customer's payment, and see the invoice settled | 1:11 | lesson 6 |
+| Film 7 | [Move stock between shops](https://youtu.be/PjFfev9cAWo) | Ten bags leave head office, nine arrive at the store, and the books know it | 2:12 | lesson 7 |
+| Film 8 | [Top up what is low](https://youtu.be/1WS7IQGtIlQ) | Let the report find what is low and write the orders | 1:09 | lesson 8 |
+| Film 10 | [Your own company](https://youtu.be/L9mPMKK98i8) | A new company with its own books, and its first customer | 1:47 | lesson 10 |
+| Film 11 | [Your first sale](https://youtu.be/8UQXXFt27U4) | An order in your own company, and a backup of it all | 1:31 | lesson 11 |
 
 </div>
 
@@ -334,6 +340,8 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 <p class="lab-strip"><strong>Length</strong> 15 steps · <strong>To start</strong> You need the completed receipt of 3 bags from lesson 3.</p>
 
+<p class="lab-watch"><strong>Watch first:</strong> <a href="https://youtu.be/Rb1Gse0oTJg">Film 4, The supplier's bill</a> (1:25)</p>
+
 **After this lesson you can:**
 
 - enter a supplier's bill from what you received, and see that the two agree
@@ -420,6 +428,8 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 <p class="lab-strip"><strong>Length</strong> 12 steps · <strong>To start</strong> You need the invoice to Joe Block from lesson 5.</p>
 
+<p class="lab-watch"><strong>Watch first:</strong> <a href="https://youtu.be/ZvVSiHCQCPw">Film 6, Get paid</a> (1:11)</p>
+
 **After this lesson you can:**
 
 - take a customer's payment for an invoice, and see that the invoice is paid
@@ -457,6 +467,8 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 ## Lesson 7. Move stock between shops {#u7}
 
 <p class="lab-strip"><strong>Length</strong> 32 steps · <strong>To start</strong> You are signed in as <strong>GardenAdmin</strong>, as in lesson 1.</p>
+
+<p class="lab-watch"><strong>Watch first:</strong> <a href="https://youtu.be/PjFfev9cAWo">Film 7, Move stock between shops</a> (2:12)</p>
 
 **After this lesson you can:**
 
@@ -517,6 +529,8 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 
 <p class="lab-strip"><strong>Length</strong> 8 steps · <strong>To start</strong> You are signed in as <strong>GardenAdmin</strong>, as in lesson 1.</p>
 
+<p class="lab-watch"><strong>Watch first:</strong> <a href="https://youtu.be/1WS7IQGtIlQ">Film 8, Top up what is low</a> (1:09)</p>
+
 **After this lesson you can:**
 
 - let the ERP find what has run low in a warehouse, and have it write the purchase orders
@@ -550,6 +564,8 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 ## Lesson 10. Your own company {#u10}
 
 <p class="lab-strip"><strong>Length</strong> 24 steps · <strong>To start</strong> You start at the sign-in page. To leave GardenWorld, click <strong>Log Out</strong> at the top right.</p>
+
+<p class="lab-watch"><strong>Watch first:</strong> <a href="https://youtu.be/L9mPMKK98i8">Film 10, Your own company</a> (1:47)</p>
 
 **After this lesson you can:**
 
@@ -600,6 +616,8 @@ Tick *Done* when you have finished the lesson, write the date, and tick the last
 ## Lesson 11. Your first sale {#u11}
 
 <p class="lab-strip"><strong>Length</strong> 20 steps · <strong>To start</strong> You need the company and the customer from lesson 10.</p>
+
+<p class="lab-watch"><strong>Watch first:</strong> <a href="https://youtu.be/8UQXXFt27U4">Film 11, Your first sale</a> (1:31)</p>
 
 **After this lesson you can:**
 
