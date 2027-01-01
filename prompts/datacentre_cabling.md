@@ -13,7 +13,7 @@
 5. Where it shows: the Viewer's Find panel, a "Cable" path beside the room path (decided in July, §FIND_PANEL_CABLE). Not the Modeller.
 
 **FILM** (owner, 2027-01-01: *"Get a Sonnet agent to publish a film on the cabling. But first describe what we got or gaps to fix first if any"*): described to him, **no agent started**. My advice to him: pieces 2 to 4 and a small part of 5 first, because nothing on the screen follows a cable yet. Then ONE `model: "sonnet"` agent, form of "The Gap Map" (builder `scripts/film_revit_gap_map/`, branch `film/revit-gap-map`; rules `prompts/FILM_NARRATION.md`): pick a cable, see its route, its length beside the engineer's, it becomes the contractor's order, a last card of what is not done. One strong measured number is ready: 324.71 m along the trays between two points 41.06 m apart (§PULL_LENGTHS).
-**⛔ Two questions put to him, not answered yet; ask again when the film is next, they do not block piece 2:** (a) pieces first, then the film: yes? (b) may the film show the private data-centre model without its name, or a public sample only?
+**Answered by the owner, 2027-01-01:** *"fill the gaps first, yes we can show the datacentre model without any specific label other than 'Data Centre'"* and *"If possible make the joints as a walker feature, and then the film can show it in action also"*. So: pieces 2 to 4 and the small part of 5 come first; the film may show the private model, its ONLY label "Data Centre" (no file name, project, panel tag or client on screen, in the voice or in the guide); the joint walker plays on the screen, joint by joint.
 Not looked into: `~/Videos/DataCentreExplain.mp4` (70 s, 2026-07-30); no prompt or note names it.
 
 **Traps met on 2027-01-01:**
@@ -118,6 +118,48 @@ At every step `C_Project` and `C_ProjectPhase` `CommittedAmt`, `InvoicedAmt` are
 **Not solved by it:** some 4,100 ends stay open. Next: an end that runs into the SIDE of a tray (a branch); then the July gate again (runs that can be followed, 8 of 119).
 **Law:** an inferred joint is a proposal, YELLOW, with its rule and distance; a cable length that uses one says so. Never bridge further to make the number look better.
 **In a `.rvt`:** our reader already states what a conduit or tray joins (a public Revit 2025 sample: 415 of 530 conduits, 58 joints to panels).
+
+### B2 — THE JOINT WALKER AS A TOOL OF OURS (spec 2027-01-01, written before the code)
+**Issue.** The rule of B lives in a private script nobody else can run, it does not see a tray that runs into the SIDE of another, and nothing shows it working.
+**Prior art looked for:** our own (`common/room_graph.js` unions, `modeller/cross_edges.js` face touch: boxes, which §AUTHORED_VS_DERIVED showed wrong for trays; `viewer/routewalker.js`: lays routes, joins nothing). `code-facts about cable tray` / `port joint`: nothing.
+**The module:** `common/joint_walk.js`, pure (no page, no database, no clock). `JointWalk.walk({ends, joints, sides}, {reach_m})`:
+- `ends` `{id, part, p:[x,y,z] metres, o:[dx,dy,dz] unit, pointing out of the part}` · `joints` `[idA, idB]` as the model states them · `sides` the straight parts' boxes `{part, c, ax:[3 unit axes, the third along the run], h:[3 half sizes]}`.
+- It visits each open end once and says what it did: `steps[]` = `{end, rule, to, part, distance_m, at}`; rule = `touch`, `straight`, `bend` (B's three, figures unchanged), `side` (new), or `none` / `tie` / `not_mutual`. **The steps are what the screen plays**, so picture and result cannot differ.
+- `side`: only an end that got none of the three AND is not in a tie. Its line, going forward, enters the long face of one straight part (never its end face) within its OWN reach (2 cm, measured below), across it (not along it); the nearest face wins, a second within a fifth = a tie, refused.
+- Result: `joined[]` (each `inferred: true`), `left[]` with the reason, pieces before and after. Nothing is written.
+**Proof, `common/tests/witness_joint_walk.js`** (public model, numbers only as fixture) and the same script outside the repository on the private one, counts only:
+| Claim | Test that can fail |
+|---|---|
+| the three rules are B's | the private model gives B's table again: 1,138 of 1,177 put back, 12 wrong, 396 joined at reach 1 m |
+| `side` finds a branch | take real tees OUT, close the straight way through as one straight part: is the branch's end put back on that part? |
+| `side` does not invent | the ends of the parts taken out (their true partner is another END): how many go to a side instead = wrong |
+| it can say nothing was judged | no open end: `INCONCLUSIVE`, never PASS |
+Red control: an end axis turned round must make the figures fall.
+
+**RESULT 2027-01-01, private model (counts only; `jw_test.js`, `test_dc.log`, `chance_fine.log` in the private folder):**
+| Question | Answer |
+|---|---|
+| is it B's rule | yes, all six rows of B's table equal to the figure, on the same 1,500 parts: reach 1 m 1,138 of 1,177 put back, 12 wrong, 396 joined |
+| does `side` find a branch | 600 real tees taken out: 97 to 99 % of the branches put back on the right part, none on another part |
+| does `side` take an end that belongs elsewhere | 7 of 3,000 at 1 m |
+| **how far may `side` reach** | **2 cm, not 1 m.** Asked of the 38,284 ends whose true partner is stated, a side is met by mere chance within 1 m in 6.8 %, within 2 cm in 0.04 % (16). Of the open ends 4.2 % (206) meet one within 2 cm: about 2 of them chance. From 2 cm to 1 m the open ends gain 3.1 points, chance alone 6.8: nothing found there can be trusted |
+A first figure "largest piece 9,063 parts" (side reach 1 m) was such false joining: never quote it.
+**Traps:** ends rounded to 0.01 mm give 394 joins instead of 396: full precision for a judgement. In newer Revit exports (`Ifc4_Revit_MEP`) the end's own axis does NOT point out of its part (50 %): the reader prints `axis_out`, and below 99 % the walk may not be used on that file as it stands.
+
+### B3 — THE CABLING WALKER: one route on trial, then all (owner, 2027-01-01)
+**Owner, verbatim:** *"will the cabling be from starting panel to ending panel? How should it be managed? As a walker too i presume for cabling discipline, where there maybe settings the user need to put to the properties of such cabling layout."* · *"Or it is a trial for a route, and then user confirms to more or all routes?"* Answer given him, and the spec unless he corrects it: yes to all three.
+1. **Joints** (B2) walked and shown first: proposals, YELLOW.
+2. **One cable on trial, panel to panel.** From and to come from the engineer's list, so the app OFFERS the cable (NL law: a known code is never typed). Panel, nearest tray, along the trays, panel. Shown: the route, its length, the engineer's beside it, the inferred joints it uses.
+3. **The app asks:** "Is this right?" yes = "Walk all the others with the same settings?" · no = change a setting, the same cable again.
+4. **All:** X of N followed; every other one listed with its reason (end not named, end not in the model, panel too far from a tray, a gap). A gap is never bridged to make a route.
+**Settings** (one set a building, shown before the trial, kept with the result so a length can be explained):
+| Setting | Start value | From |
+|---|---|---|
+| gap a joint may close | 1 m | B: 97 % put back, 99 % right |
+| panel to its tray | 2 m | §RUN_READY: 87 % of panels within it |
+| slack | 5 %, always shown apart | §SLACK |
+| a branch into the side of a tray | on, 2 cm | B2 RESULT |
+| which trays carry which cable | not asked: nothing in the model states it yet | later |
 
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
 Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
