@@ -316,7 +316,7 @@ An element's `Length` = **length × cables** (all its metres), with `Cables`, `E
 
 **RESULT 2027-01-01 (bim-ootb `cabling/work-steps`):** W-WORK-STEPS 23 of 23, eight breakages caught. The real list, folded in memory: 325 cables, 5 phases, **1,571 lines, the sums of every phase = the list's** (Cutting 89,575 m, Pulling 89,575 m, Termination 3,044, Testing 303 and 303), 1.4 s; again = 0 more.
 **Until part 5, such a project is NOT sent to the real iDempiere, and the status says so:** the push there finds a line by phase, product and task and would drop the second cable of a step (correction 4).
-**The start-up weight of the Viewer stands at its limit** (4,336,345 of 4,336,441 bytes; `main` itself is at +0.75 %): the next boot code must be lazy, or the baseline is raised with a reason.
+**The start-up weight of the Viewer stood at its limit here** (4,336,345 of 4,336,441 bytes; `main` itself is at +0.75 %); B7.5 made room.
 
 #### B7.4 — THE THREE FIELDS GENERATE PO NEEDS (part 4; spec 2027-01-01, written before the code; ⚑ the plan "asked once at the push" is dropped)
 **Issue.** A project we make has no Sales Representative, no Warehouse and no payment term; legacy's Generate PO refuses it (§A0b).
@@ -350,7 +350,7 @@ An element's `Length` = **length × cables** (all its metres), with `Cables`, `E
 
 **RESULT 2027-01-01, on the real iDempiere (pilot, `scripts/bridge/cabling_push_legacy.js`): 12 of 12.** 12 cables × 5 steps = 60 lines by value, among them names with `&`, `<`, `'`, `%`, `_`, `\\` and É; 92 calls, 8 s; again = 0 made, 24 calls. The header held user 101, warehouse 103, term 105, filled in by the server. Generate PO from its menu: one order for the phase Pull, then two orders, 65 lines, each ordered once.
 With today's plugin (the pilot before the SQL): the same 60 lines, the project without the three fields, and the status names them. An ordinary building (50 lines): every figure as on our side, 146 calls where it took 318.
-**Found on the way:** the reader of the server's answers left `&amp;` as it came: a building or product with `&` in its name was not found again and would have been made twice. `viewer/erp_rest_push.js` left the start-up files (only Find uses it): the Viewer starts 21 KB lighter and stands 18 KB under its limit.
+**Found on the way:** the reader of the server's answers left `&amp;` as it came: a building or product with `&` in its name was not found again and would have been made twice. `viewer/erp_rest_push.js` left the start-up files (only Find uses it): the Viewer starts 18 KB lighter and stands 18 KB under its limit, where it stood 16 bytes under it.
 
 **Not taken:** "Issue to Project" from a receipt as the road to Actual Cost: legacy takes the FIRST line of the same order and product, so with one product for many cables it marks the wrong cable.
 **Seen for the receipt:** "Create lines from" shows neither description nor line number, so 300 pulling lines look the same there. The day sheet (A3) writes the receipt; Line No made visible is the fallback (data only).
