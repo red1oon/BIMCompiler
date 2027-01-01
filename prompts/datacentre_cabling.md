@@ -7,7 +7,7 @@
 |---|---|---|
 | `cabling/joint-walk` 31132848e | the walker, the Viewer's reading part, every run an element | whole CI list PASS locally. **Push this one first** |
 | `cabling/work-steps` d61aa1e9a | cables ordered step by step (B7.3), lengths stated (B6.2, B6.3), the fold (B7 part 2), two Viewer filters that hid real trays ("FOUND ON THE REAL FILE") | whole CI list PASS locally |
-| `cabling/push-legacy` 7b2b3c9fb (the newest) | B7.4 and B7.5: the project's header by legacy's rule, the push to a real iDempiere | whole CI list PASS locally, 26 of 26 (`ci_final/_sum.txt` in the log folder) · W-CABLING-PUSH-LEGACY 12 of 12 on the pilot |
+| `cabling/push-legacy` 439849b28 (the newest; after 7b2b3c9fb one test file only) | B7.4 and B7.5: the project's header by legacy's rule, the push to a real iDempiere | whole CI list PASS locally, 26 of 26 (`ci_final/_sum.txt` in the log folder) · W-CABLING-PUSH-LEGACY 12 of 12 on the pilot |
 (`cabling/stated-length` and `cabling/fold-items` are inside `work-steps`.)
 **What runs, by proof:** the real file in the real page, real clicks: Find › Discipline › Cabling (325), "rate not set", › ERP = one Project Order "Data Centre · Cabling", 5 phases, 1,571 lines, sums = the list's · a made-up list of 12 cables on the real iDempiere: 60 lines by value, a longer cable changed there, an ordered line kept, Generate PO from its menu = one order a contractor with nothing typed but contractor and price.
 
@@ -18,7 +18,7 @@
 2. **Remake the three private files** with `tools/cabling/cabling_db.py` (it now writes the building's name and every part's true middle; without them Find cannot list the file and trays are hidden), then `walk_and_save.js`. Until then the good copy is `dc2/` in the log folder.
 3. **B7 part 6, the Dashboard:** order lines as an entity, "Work received" (delivered × price) and its share of what is ordered, by phase. Read the CAPEX lane's file first; open there: the reversal of a matched vendor invoice is not posted by our side.
 4. **The worksheet** (A3, A4): one contractor, one day, his order lines; a part receipt moves percent, bar and money.
-5. W-CABLE-READ on the real file (`CABLE_DB=`, `CABLE_EARLY=1`): never judged yet, each time a click timed out; it now waits 240 s a click. `order_real.js` in the log folder walked the same page through.
+5. **Run W-CABLE-READ on the real file** (owner, at the close: *"leave testing to next session"*): never judged yet, clicks timed out. Relaxed in 439849b28: 240 s a click, and the tree's rows are opened all at once. Started once, stopped by the close before any verdict. Command: `CABLE_EARLY=1 CABLE_PICKS=2 CABLE_DB=~/.cache/cabling/2027-01-01_b/dc2/DataCentre_cabled.db LOAD_MS=300000`, CPU cap 1600 %, in the background.
 6. **The plugin's next pack** (13.1.2): `scripts/bridge/pilot/ws_bimootb_project_note.sql` and `ws_bimootb_project_header.sql` on a pilot, then iDempiere's own Pack Out (`BIM_OOTB_LEGACY_IDEMPIERE_INTEGRATION.md` §8.10). Until a site has it, the push still works: the project is made without the three fields and the person is told which to fill in.
 7. One look on a real graphics card (the owner's word first); then the film.
 
