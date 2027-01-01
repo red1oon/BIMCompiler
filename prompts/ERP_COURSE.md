@@ -75,6 +75,8 @@ App under test: bim-ootb 19b59130b, `/tmp/wt-ootb-guide` (read only). Rows of le
 **Built (section 4, step 1):** `engine/apps.json` (a row for each app), `engine/names_erp.json` (buttons and places), `engine/erp.js` (the ERP's verbs and checks), `run.js` reads the row. A field is named by the label beside it, so no field stands in a table.
 - Verbs: `open` (Alt+G, the name, Enter) · `pick` · `fill` · `tick` · `row` · `cell` · `show` · `click` · `key`. Checks: `data` (SQL on the ERP's own tables, `equals`, `"=price+3"`, `rows`, `as` names a fact) · `field` · `tab` · `front` · `reads` · `shows` · `gone`.
 - `button` presses the small button at the end of a field (its own window opens). `fill` and `pick` take `"starts": true` for a text that goes on with a date or a sum.
+- A step that says `"saves": true` keeps what the page gives to download; the check `file` asks for its name and for words that must stand in it. Claim: lesson 11's backup is a real file that holds the company and its customer.
+- A link broken over two lines is pressed on its longest line (its middle is empty). Only tried where the middle misses, so no other step changes.
 - A button must carry the name the lesson gives it, or the step fails (found: lesson 6 called Document Action by its dictionary name, Process Payment).
 - `"from": "02"` does lesson 2 first, off stage; `"before"` = steps before the picture starts; `"then"` = where the close-up goes for the result; `{price}` in a text = a fact read in the run. Mode `stills` = one picture a step, for the pages.
 - **Red control:** lesson 2 with 6 expected where 5 was typed: step 8 FAIL, lesson FAIL.

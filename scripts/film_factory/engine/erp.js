@@ -2,6 +2,7 @@
 // A field is named by the label beside it on the screen, a button by its row in names_erp.json. Real mouse and keys only: nothing here calls the page's own functions, save to READ.
 // Every verb says what it then reads on the page; a check "data" asks the ERP's own tables (the signed op-log folded over the demo data, as its windows read them).
 'use strict';
+const fs = require('fs'), os = require('os'), path = require('path');
 module.exports = ({ page, press, glide, key, type, until, sleep, shot, hold, pause, down, up, R, J, NM, log, offstage, fact }) => {
   const q = f => (...a) => page().evaluate(f, ...a), settle = ms => sleep(ms || 350);
   // ── what stands on the screen ──
@@ -35,8 +36,9 @@ module.exports = ({ page, press, glide, key, type, until, sleep, shot, hold, pau
     for (const t of [...document.querySelectorAll('#idmp-infowin table, #idmp-content table, #idmp-detail table')].filter(seen)) { const R = [...t.querySelectorAll('tbody tr')].filter(r => seen(r) && r.querySelector('input[type=checkbox]')), m = R.find(r => say(r).includes(text)); if (!m) continue; const on = R.filter(r => r.querySelector('input[type=checkbox]').checked); return { n: R.length, on: on.map(r => say(r).slice(0, 90)), mine: on.includes(m) }; } return { n: 0, on: [], mine: false }; });
   const mend = async text => { await type(text); pause(1.1); };   // the hand rests before the key that ends the word, so the strip shows the word first
 
+  let saved = null;   // where the page's downloads go in this run
   const V = {
-    async click(s) { const sel = NM.buttons[s.on]; if (sel && !s.in) await click(s.on, sel); else { const w = await until(() => words(NM.places[s.in] || s.in || null, s.on), 12000); if (!w) throw new Error('nothing says "' + s.on + '"' + (s.in ? ' in ' + s.in : '')); await into(FIELD); await press(FIELD, s.on); await settle(); R.box = null; } if (s.wait) await settle(s.wait * 1000); },
+    async click(s) { if (s.saves) { saved = fs.mkdtempSync(path.join(os.tmpdir(), 'erp_saved_')); await (await page().createCDPSession()).send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: saved }); } const sel = NM.buttons[s.on]; if (sel && !s.in) await click(s.on, sel); else { const w = await until(() => words(NM.places[s.in] || s.in || null, s.on), 12000); if (!w) throw new Error('nothing says "' + s.on + '"' + (s.in ? ' in ' + s.in : '')); await into(FIELD); await press(FIELD, s.on); await settle(); R.box = null; } if (s.wait) await settle(s.wait * 1000); },
     /** Open a window, a report or a process by its name: Alt+G, the name, Enter. */
     async open(s) {
       await key('Alt+g'); await settle(250); await shot(); if (await page().evaluate(() => document.querySelector('#idmp-search').value)) await key('Control+a'); await mend(s.type || s.window); await until(() => box('#idmp-gpop .gs-row'), 5000); await shot(); await key('Enter');
@@ -77,6 +79,8 @@ module.exports = ({ page, press, glide, key, type, until, sleep, shot, hold, pau
     /** The page's own words in a place; the groups of `match` become facts. */
     async reads(c) { const sel = NM.places[c.place] || NM.buttons[c.place] || c.place, get = () => page().evaluate(s => [...document.querySelectorAll(s)].filter(e => e.getBoundingClientRect().width > 1).map(e => (e.innerText || e.value || '').replace(/\s+/g, ' ')).join(' ¦ '), sel); let m = null; const re = new RegExp(fact(c.match)), ok = await until(async () => (m = re.exec(await get())), c.wait ? c.wait * 1000 : 15000); if (ok && c.as) c.as.forEach((n, i) => { R.facts[n] = m[i + 1]; }); return [!!ok, c.place + ': ' + (ok ? m[0] : 'says "' + (await get()).slice(0, 200) + '", asked ' + c.match)]; },
     async shows(c) { const b = await until(() => box(NM.places[c.place] || NM.buttons[c.place]), 12000); return [!!b, c.place + (b ? ' is on the page' : ' is not on the page')]; },
+    /** The file the page gave (a step that says "saves": true): its name, and the words it must hold. as: names the file. */
+    async file(c) { const re = new RegExp(c.name), f = await until(async () => saved && fs.readdirSync(saved).find(f => re.test(f)), 20000); if (!f) return [false, 'no file named like ' + c.name + ' was saved; there: ' + J(saved ? fs.readdirSync(saved) : null)]; const t = fs.readFileSync(path.join(saved, f), 'utf8'), no = c.holds.filter(w => !t.includes(fact(w))); if (c.as) R.facts[c.as] = f; return [!no.length, f + ', ' + t.length + ' letters, holds ' + J(c.holds.filter(w => !no.includes(w))) + (no.length ? ', lacks ' + J(no) : '')]; },
     async gone(c) { const g = await until(async () => !(await box(NM.places[c.place] || NM.buttons[c.place])), 8000); return [!!g, c.place + (g ? ' is gone' : ' still stands')]; }
   };
   return {
