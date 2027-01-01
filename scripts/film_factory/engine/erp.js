@@ -10,7 +10,7 @@ module.exports = ({ page, press, glide, key, type, until, sleep, shot, hold, pau
     document.querySelectorAll('[data-ff], [data-ff-row]').forEach(e => { e.removeAttribute('data-ff'); e.removeAttribute('data-ff-row'); }); const seen = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1; }, clean = t => t.replace(/[*:\u00a0]/g, ' ').replace(/\s+/g, ' ').trim();
     const over = ['#idmp-docaction-ov .idmp-docaction', '#idmp-procdlg > *', '#idmp-infowin .idmp-dlg', '#idmp-find-ov', '.idmp-dlg', '#idmp-content'].map(s => [...document.querySelectorAll(s)].filter(seen).pop()).find(Boolean) || document;
     for (const r of [...over.querySelectorAll('.cfrow, .fld, .iwcrit > label')].filter(seen)) {
-      const l = r.querySelector('.cfl, label') || r, e = [...(r.matches('.iwcrit > label') ? r.nextElementSibling : r).querySelectorAll('input[data-box-txt], select, textarea, input:not([type=hidden])')].find(seen); if (!e || clean(l.textContent) !== name) continue;
+      const l = r.querySelector('.cfl, label') || r, e = [...(r.matches('.iwcrit > label') && r.nextElementSibling || r).querySelectorAll('input[data-box-txt], select, textarea, input:not([type=hidden])')].find(seen); if (!e || clean(l.textContent) !== name) continue;
       e.setAttribute('data-ff', 'field'); r.setAttribute('data-ff-row', '1'); const kind = e.getAttribute('data-box-txt') ? 'search' : e.tagName === 'SELECT' ? 'list' : e.type === 'checkbox' ? 'tick' : 'text';
       return { kind, off: e.disabled || e.readOnly, text: kind === 'list' ? (e.selectedOptions[0] ? e.selectedOptions[0].text.trim() : '') : kind === 'tick' ? (e.checked ? 'Y' : 'N') : e.value };
     } return null;
@@ -48,10 +48,10 @@ module.exports = ({ page, press, glide, key, type, until, sleep, shot, hold, pau
       if (!is(f.text)) { await press(FIELD, s.field); await settle(250); await mend(fact(s.type || row)); await key('Enter'); await settle(500); } else if (!s.stands) { await press(FIELD, s.field); await settle(200); await key('Enter'); }
       const t = await until(async () => { const t = await reads(s.field); return is(t) ? t : null; }, 5000); if (!t) throw new Error('"' + s.field + '" says "' + await reads(s.field) + '" and not "' + row + '"'); return s.field + ' says ' + t;
     },
-    /** Type into a field; what stood there is marked first and replaced. Tab ends it. */
+    /** Type into a field; what stood there is marked first and replaced. Tab ends it. "starts": the field goes on with a date or a sum. */
     async fill(s) {
       const f = await field(s.field, true), text = fact(s.text); await press(FIELD, s.field); if (f.text) await key('Control+a'); await mend(text); await key('Tab'); await settle(500);
-      const want = s.says == null ? text : fact(s.says), t = await until(async () => { const t = await reads(s.field); return same(t, want) ? String(t) : null; }, 8000); if (t == null) throw new Error('"' + s.field + '" says "' + await reads(s.field) + '" and not "' + want + '"'); return s.field + ' says ' + t;
+      const want = s.says == null ? text : fact(s.says), t = await until(async () => { const t = await reads(s.field); return same(t, want) || s.starts && String(t || '').trim().startsWith(want) ? String(t) : null; }, 8000); if (t == null) throw new Error('"' + s.field + '" says "' + await reads(s.field) + '" and not "' + want + '"'); return s.field + ' says ' + t;
     },
     async tick(s) { const f = await field(s.field, true), want = s.off ? 'N' : 'Y'; if (f.text !== want) await press(FIELD, s.field); await settle(); const t = await reads(s.field); if (t !== want) throw new Error('"' + s.field + '" is ' + t); return s.field + ' is ' + (want === 'Y' ? 'ticked' : 'clear'); },
     /** In a list with boxes: tick the row that says so. Judged there: its own box is ticked, and no other box of that list. */

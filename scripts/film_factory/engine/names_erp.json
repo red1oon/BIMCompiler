@@ -5,7 +5,7 @@
   "ReQuery": "#idmp-toolbar [data-tb=refresh]", "Grid Toggle": "#idmp-toolbar [data-tb=toggle]", "Process": "#idmp-toolbar [data-tb=process]", "Zoom Across": "#idmp-toolbar [data-tb=zoomacross]",
   "Parent Record": "#idmp-toolbar [data-tb=parentrecord]", "Detail record": "#idmp-toolbar [data-tb=detailrecord]",
   "First record": "#idmp-breadcrumb [data-bc=first]", "Previous record": "#idmp-breadcrumb [data-bc=previous]", "Next record": "#idmp-breadcrumb [data-bc=next]", "Last record": "#idmp-breadcrumb [data-bc=last]",
-  "Document Action": "#idmp-content [data-proc-btn=\"DocAction\"]", "the tick": "#idmp-docaction-ov [data-docaction=ok]",
+  "Document Action": "#idmp-content [data-proc-btn=\"DocAction\"]", "Process Payment": "#idmp-content [data-proc-btn=\"DocAction\"]", "the tick": "#idmp-docaction-ov [data-docaction=ok]",
   "Create lines from": "#idmp-content [data-proc-btn=\"CreateLinesFrom\"], #idmp-content [data-proc-btn=\"CreateFrom\"]",
   "Posted": "#idmp-content [data-proc-btn=\"Posted\"]", "Create tenant": "#idmp-content [data-genesis-create]", "Enter Garden Two": "#idmp-content [data-genesis-enter]",
   "OK": "#idmp-login-ok, #idmp-procdlg [data-procdlg-ok], #idmp-content [data-proc-run]", "Look up": "#idmp-infowin [data-act=refresh]", "Create lines from Shipment/Receipt": "#idmp-infowin [data-infoproc]", "Create lines from Invoice": "#idmp-infowin [data-infoproc]", "Find it": "#idmp-find-ov [data-find-ok]"
