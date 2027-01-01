@@ -1,4 +1,4 @@
-{ "app": "erp", "unit": 6, "slug": "get-paid", "title": "Get paid", "sub": "take a customer's payment, and see the invoice settled",
+{ "app": "erp", "draft": "the rows were reviewed and changed after the last run; to be rehearsed on bim-ootb branch jasad/erp-course-faults; prompts/ERP_COURSE.md section 5", "unit": 6, "slug": "get-paid", "title": "Get paid", "sub": "take a customer's payment, and see the invoice settled",
   "tip": "Open Payment and Receipt, choose the bank account, name the invoice, and complete it.",
   "outcome": "You can take a customer's payment for an invoice, and see that the invoice is paid.",
   "open": "/erp/idempiere.html?lang=en_US", "from": "05",

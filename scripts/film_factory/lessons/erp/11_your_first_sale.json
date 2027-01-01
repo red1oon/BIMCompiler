@@ -1,4 +1,4 @@
-{ "app": "erp", "unit": 11, "slug": "your-first-sale", "title": "Your first sale", "sub": "an order in your own company, and a backup of it all",
+{ "app": "erp", "draft": "the steps of the backup, 16 to 20, have their checks and were not run with them; to be rehearsed on bim-ootb branch jasad/erp-course-faults; prompts/ERP_COURSE.md section 5", "unit": 11, "slug": "your-first-sale", "title": "Your first sale", "sub": "an order in your own company, and a backup of it all",
   "tip": "Make the price list a sales price list once, then sell as you did in GardenWorld. Backup keeps all your work in one file.",
   "outcome": "You can sell in your own company, and keep a backup of your work.",
   "open": "/erp/idempiere.html?lang=en_US", "from": "10",
