@@ -27,19 +27,19 @@ const quiet = async () => { if (D) return D.settle(); await pg.evaluate(() => wi
 async function glide(x, y, s) { const [x0, y0] = at, N = Math.max(3, Math.round((s || .6) * FPS)); for (let i = 1; i <= N; i++) { const e = ease(i / N); at = [x0 + (x - x0) * e, y0 + (y - y0) * e]; R.mouse.push([vt(), at[0], at[1]]); n++; if (i === N || i % 6 === 0) await pg.mouse.move(at[0], at[1]); } await sleep(60); await shot(); }
 const down = async () => { R.events.push({ t: vt(), k: 'down', at: at.slice() }); await pg.mouse.down(); await sleep(60); }, up = async k => { await pg.mouse.up(); R.events.push({ t: vt(), k: k || 'up', at: at.slice() }); };
 async function press(sel, name) {
-  const o = await pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const h = e.closest('#bar') && e.classList.contains('folded') ? e.dataset.group : null; const r = e.getBoundingClientRect(), p = [r.x + r.width / 2, r.y + r.height / 2], q = document.elementFromPoint(p[0], p[1]); return { h, p, hit: q === e || e.contains(q), off: e.disabled }; }, sel);
+  const o = await pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const h = e.closest('#bar') && e.classList.contains('folded') ? e.dataset.group : null; let r = e.getBoundingClientRect(), p, q; const aim = () => { p = [r.x + r.width / 2, r.y + r.height / 2]; q = document.elementFromPoint(p[0], p[1]); return q === e || e.contains(q); }; let hit = aim(); const L = e.getClientRects(); if (!hit && L.length > 1) { r = [...L].sort((a, b) => b.width - a.width)[0]; hit = aim(); } return { h, p, hit, off: e.disabled }; }, sel);   // a link broken over two lines: its middle is empty, so the hand goes to its longest line
   if (!o) throw new Error(name + ' is not on the page'); if (o.h) { await press('#bar [data-head="' + o.h + '"]', o.h); await sleep(450); await shot(); return press(sel, name); }
   if (!o.hit || o.off) throw new Error('a click on ' + name + ' would ' + (o.off ? 'do nothing: it is off' : 'miss it'));
   await glide(o.p[0], o.p[1], .7); await down(); await shot(); n += 3; await up(); await sleep(120);
 }
-const CAP = { Control: 'Ctrl', Enter: '↵', Escape: 'Esc', ArrowDown: '↓', ArrowUp: '↑' };
+const CAP = { Control: 'Ctrl', Enter: '↵', Escape: 'Esc', ArrowDown: '↓', ArrowUp: '↑', ArrowRight: '→', ArrowLeft: '←' };
 async function key(combo) { const K = combo.split('+'); for (const k of K.slice(0, -1)) { R.events.push({ t: vt(), k: 'key', cap: CAP[k] || k }); await pg.keyboard.down(k); n += 5; } const z = K[K.length - 1]; R.events.push({ t: vt(), k: 'key', cap: CAP[z] || z.toUpperCase(), last: K.length > 1 || z === 'Enter' }); await pg.keyboard.press(z); for (const k of K.slice(0, -1).reverse()) await pg.keyboard.up(k); n += 6; }
 /** {name} in a row's text = a fact read earlier in this run. */
 const fact = t => String(t).replace(/\{(\w+)\}/g, (m, k) => { if (!(k in R.facts)) throw new Error('no fact ' + k); return R.facts[k]; });
 async function type(text) { for (const c of text) { R.events.push({ t: vt(), k: 'key', cap: c, typed: true }); await pg.keyboard.type(c); await shot(); n += 3; } }
 
-// ── the voice: a line starts here; the next thing waits for it ──
-const line = s => { const [who, text] = [s[0], s.slice(2).trim()]; if (vt() < busy) n += Math.round((busy - vt()) * FPS); R.say.push({ t: vt(), who, text, dur: durOf(s) }); busy = vt() + durOf(s) + .28; };
+// ── the voice: a line starts here; the next thing waits for it. Off stage (the lessons this one stands on) nothing is said ──
+const line = s => { if (off) return; const [who, text] = [s[0], s.slice(2).trim()]; if (vt() < busy) n += Math.round((busy - vt()) * FPS); R.say.push({ t: vt(), who, text, dur: durOf(s) }); busy = vt() + durOf(s) + .28; };
 const said = async extra => { await shot(); if (vt() < busy) n += Math.round((busy + (extra || 0) - vt()) * FPS); };
 
 // ── the model: a part by the number its row shows ──

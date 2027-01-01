@@ -17,7 +17,14 @@ def ocr(im, psm=7): b = io.BytesIO(); im.save(b, 'png'); return ' '.join(subproc
 sq = lambda s: re.sub(r'[il1|]', 'l', re.sub(r'[^a-z0-9|]', '', s.lower()))   # the reader takes i, l and 1 for each other
 def left(im, u):   # what the band says beyond the record of the 3 s before
     if np.asarray(im.crop((195, 4, 1920, 92)).convert('L')).max() < 45: return ''   # nothing is drawn there: the reader makes letters out of plain dark
-    s = sq(ocr(im.crop((195, 4, 1920, 92)).resize((3450, 176)))); E = [e for e in T['events'] if u - 3 <= e['t'] <= u + .05]
+    z = im.crop((195, 4, 1920, 92)).resize((3450, 176)); E = [e for e in T['events'] if u - 3 <= e['t'] <= u + .05]; s = rest(sq(ocr(z)), E)
+    return s if len(s) <= 2 else min(s, rest(sq(boxes(im)), E), key=len)   # read again, box by box, before it is believed
+def boxes(im):   # the same band, each key's box read by its inside: read as one line, the frames of Ctrl and A came out as letters ('cert Pa', lessons 3 and 5). What stands in no box is read as it is, so a caption is found both times
+    b = np.asarray(im.crop((195, 8, 1920, 88)).convert('L')).astype(float); c = np.where((b > 45).any(0))[0]; out = []
+    for g in np.split(c, np.where(np.diff(c) > 9)[0] + 1) if len(c) else []:
+        x = b[:, g[0]:g[-1] + 1]; x = x[14:66, 7:-7] if x.shape[1] > 50 and (x[14:66, 1] > 45).all() and (x[14:66, -2] > 45).all() else x; x = x if np.median(x) > 90 else 255 - x; x = np.pad((x - x.min()) / max(1, x.max() - x.min()) * 255, 24, constant_values=255).astype(np.uint8); q = Image.fromarray(x); out.append(ocr(q.resize((q.width * 2, q.height * 2), Image.LANCZOS)))
+    return ' '.join(out)
+def rest(s, E):
     for w in [sq(x) for x in ('press and pull', 'let go', 'click')] if any(e['k'] != 'key' for e in E) else []: s = s.replace(w, '', 1)
     for c in [''.join(sq(e['cap']) for e in E if e['k'] == 'key')] + [sq(e['cap']) for e in E if e['k'] == 'key']: s = s.replace(c, '', 1) if c else s
     return s
@@ -36,10 +43,11 @@ e = run(['ffmpeg', '-v', 'error', '-i', FIN, '-f', 'null', '-']).stderr; v('DECO
 l = re.findall(r'I:\s+(-?[\d.]+) LUFS', run(['ffmpeg', '-i', B, '-af', 'ebur128', '-vn', '-f', 'null', '-']).stderr); v('LOUD', abs(float(l[-1]) + 16) <= 1.5, f'I={l[-1]} LUFS')
 S = [(x[0], x[0] + x[4]) for x in P['voice']]; gaps = [(round(a[1], 1), round(b[0], 1)) for a, b in zip(S, S[1:]) if b[0] - a[1] > 9]; v('SILENCE', not gaps, f'over 9 s without a word={gaps}')
 from faster_whisper import WhisperModel
-A = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', W + '/voice_only.mp4', '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768; M = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=4); low = []; VI = {x['wav']: s for s, x in json.load(open(W + '/voice/index.json')).items()}
+A = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', W + '/voice_only.mp4', '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768; M = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=4); low = []; VJ = json.load(open(W + '/voice/index.json')); VI = {x['wav']: s for s, x in VJ.items()}
 FIG = {w: str(i + 1) for i, w in enumerate(W_[:20])}; FIG.update(thirty='30', forty='40', fifty='50', sixty='60', centimetres='cm', centimetre='cm', metres='m', metre='m')   # the listener writes figures and units: '10 cm' is 'ten centimetres'
 wd = lambda s: {FIG.get(w, w) for w in re.sub(r"[^a-z0-9 ]", '', re.sub(r'(\d)([a-z])', r'\1 \2', s.lower().replace('-', ' '))).split()}
+# a name that voice.py speaks in parts (GardenAdmin = Garden Admin) counts as heard when its letters stand in what was heard, in one word or more; 'Guard and Admin' does not
 for t, wav, _, _, du in P['voice']:
-    w = wd(VI[wav][2:]); h = ' '.join(s.text for s in M.transcribe(A[int(max(0, t - .1) * 16000):int((t + du + .15) * 16000)], beam_size=5, condition_on_previous_text=False)[0]); q = len(w & wd(h)) / len(w); low += [(VI[wav][:40], round(q, 2), h.strip()[:60])] if q < .7 else []
+    w = wd(VI[wav][2:]); h = ' '.join(s.text for s in M.transcribe(A[int(max(0, t - .1) * 16000):int((t + du + .15) * 16000)], beam_size=5, condition_on_previous_text=False)[0]); g = {a.lower() for a in VJ[VI[wav]].get('names', [])}; z = re.sub('[^a-z0-9]', '', h.lower()); q = len(w & (wd(h) | {a for a in g if a in z})) / len(w); low += [(VI[wav][:40], round(q, 2), h.strip()[:60])] if q < .7 else []
 v('ASR', not low, f'lines={len(P["voice"])} heard under 0.70={low}')
 print(f'§FILM_CHECKS judged={judged} fails={fails} verdict={"PASS" if not fails and judged >= 13 else "FAIL"}')
