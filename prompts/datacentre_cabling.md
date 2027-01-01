@@ -2,18 +2,25 @@
 
 ## ▶ START HERE, state at 2027-01-01 (rewrite this block in place at each close, never stack). "resume cabling"
 **THE MAIN TASK** (owner, 2027-01-01: *"Set the Datacenter cabling walker to ERP as main task instead"*). One thread from end to end, the walker's result INTO the ERP: joints → a run followed through the trays → route and length → a project line → the contractor's worksheet.
-**This session is cabling's own. JASAD runs the rvt and Modeller lanes in another** (owner, same day: *"prepare JASAD to still oversee rvt and Modeller in separate session"*). So here: no edit in `modeller/`, `tools/rvt-*` or those lanes' prompt files; a finding for them = a note on the desk (`lanes.js note`).
-**Done:** piece 1, §A0 RESULT and §A0b (read their five corrections before pieces 5 and 6). Generate PO on a project without its own price list: fixed, live (bim-ootb #4487).
-
-**DO FIRST, piece 2, in this order:**
-1. Read the private script whole: `~/.cache/rvt_bridge/runs/tray_links/joint_walk2.py` and its log; run it once, the figures of B must come out again (it took 3 min 40 s: split the reach values over processes).
-2. **The test model. The spec below named the Revit 2025 electrical sample as a "public tray model": WRONG, counted 2027-01-01: it has 530 conduits, 322 conduit fittings and NO cable tray.** The rule is the same for conduits, so the public witness can stand on it. **For trays:** two other Revit 2025 sample models, dumped beside it, have some: `jpm25.json` (`サンプル設備.rvt`) 47 trays and 35 fittings, `gn25.json` (Golden Nugget, Gebaeudetechnik) 12 and 10. Paths: `~/.cache/rvt_bridge/runs/w8_stretch/dump.sh`. Few, but enough for a picture of a tray run; read their licence note before a film shows one.
-3. Spec, then the code as a pure module in bim-ootb `common/` (ends in, joints out, each with its rule and distance; nothing of the page), by the JASAD rule (`devtools/code-facts/README.md`). Witness with a red control on the public model; the private model judged by counts only, from outside the repository.
-4. Then the open end that runs into the SIDE of a tray.
-5. Where it shows: the Viewer's Find panel, a "Cable" path beside the room path (decided in July, §FIND_PANEL_CABLE). Not the Modeller.
+**State:** pieces 1 to 4 done (1 = the oracle: §A0 RESULT, §A0b, read their five corrections before pieces 5 and 6); **the walker runs in the Modeller** (§B5.1 to B5.4 built). The CODE is not on main, no pull request: bim-ootb branch `cabling/joint-walk` (`/tmp/wt-ootb-cabling`), the Viewer's reading part on `cabling/viewer-read` (`/tmp/wt-ootb-cabling-view`, by an Opus agent; its state: §B5.5).
+| Works, with its witness | |
+|---|---|
+| `common/joint_walk.js`, `cable_route.js`, `cabling_model.js` | W-JOINT-WALK 10/10, W-CABLE-ROUTE 10/10, W-CABLING-MODEL 11/11 |
+| `modeller/cable_walker.js`, row "Cabling" in the Walk list | W-CABLE-WALKER 11/11 by real clicks, 3 breakages caught |
+| `tools/cabling/cabling_db.py` | makes the one file; `DataCentre.db` (no names, for the film), `DataCentre_named.db`, `DataCentre_cabled.db` (walked, no crossing confirmed) in the private folder |
+On the Data Centre: opens in 8 s (21,009 trays, 124 panels), 669 joints, 151 of 151 cables whose panels are in the model; the three questions it asks by itself (gaps 0.71, 0.17, 1.01 m), answered yes, bring the too-long cables from 17 to 3 and the typical miss against the engineer from 3.3 to 2.4 m.
+**Owner on the sequence, 2027-01-01, verbatim:** *"The sequence can be to load DC in Modeller first to walk the gaps, then saved as copy DB to open in Viewer to look at the new Cabling discipline and issue Project Order. But if u are confortable with doing it from Modeller (i haven't really tested manually in Modeller) u may show from there."* Taken: the Modeller walks and saves, **the Viewer shows Cabling and issues the Project Order** (its button is proven, he knows it).
+**DO NEXT, in this order:**
+1. **Prove and merge the Viewer part** (`cabling/viewer-read`, committed as work in progress; the agent was stopped at its last checks, its code read by this session: read only, clean). `viewer/tests/witness_cable_read.js` has **no PASS on record**: last run alone = INCONCLUSIVE, "the page was not ready in 90000 ms" (the machine was full: run it when `jobq --status` is quiet), and the agent's own last log had its red run `noend` stopping one step early ("pick cable 1", not "the words"). The real file (`CABLE_DB=`) was not ready in 420 s headless: use the light copy. Its choice without rooms: the Room axis stands under the name "Cable". Its `impact --changed` witnesses: not reported, run them. Then merge into `cabling/joint-walk`; W-CABLE-WALKER again.
+2. **§B6, cables as elements:** Find's "› ERP → Project Order" works on elements (`viewer/find_erp_push.js`; real-page witness to copy: `viewer/tests/witness_civil_find_erp_push.js`).
+3. One look on a real graphics card (not done: headless drawing is too slow for 10.6 million triangles; tests use `light_db.py`, panels as boxes). Then the pull request: `gen_manifest.js --check` says `DEPS_REVIEW_STALE` for the modeller (re-read the order list, set `depsReview`), `code-facts review --md`, `impact --changed --gate`, `check --ci`.
+4. Pieces 5 and 6 (cost, Project Order with phases, work orders, Dashboard), then the film.
+**The other session** ("resume JASAD", rvt write-back) leaves `modeller/` to this lane; tell it when this is on main: its branch `modeller/easy-gaps-2` waits for that.
+Private runs: `~/.cache/rvt_bridge/runs/tray_links/` (`runs_from_list.py`, `all.js`, `calib.js`, `detour.js`; the real page driven: `drive.js`).
 
 **FILM** (owner, 2027-01-01: *"Get a Sonnet agent to publish a film on the cabling. But first describe what we got or gaps to fix first if any"*): described to him, **no agent started**. My advice to him: pieces 2 to 4 and a small part of 5 first, because nothing on the screen follows a cable yet. Then ONE `model: "sonnet"` agent, form of "The Gap Map" (builder `scripts/film_revit_gap_map/`, branch `film/revit-gap-map`; rules `prompts/FILM_NARRATION.md`): pick a cable, see its route, its length beside the engineer's, it becomes the contractor's order, a last card of what is not done. One strong measured number is ready: 324.71 m along the trays between two points 41.06 m apart (§PULL_LENGTHS).
-**⛔ Two questions put to him, not answered yet; ask again when the film is next, they do not block piece 2:** (a) pieces first, then the film: yes? (b) may the film show the private data-centre model without its name, or a public sample only?
+**THE FILM'S STORY** (owner, 2027-01-01, verbatim): *"Probable narrative of film, 'In a data centre, we can plan out the missing joints and then the cabling thru these walkers... they can be checked how much the cost and linked to an ERP to get it's phases in a Project Order and issue work orders to contractors . All work can be monitored thru a Dashboard (based on CapexUAT)'"*. So six scenes: the joints walked · the cables walked · what it costs · the Project Order with its phases · work orders to the contractors · the Dashboard (the one of the CAPEX UAT). **Each must really run before it is filmed:** the first two = §B5; cost and Project Order = piece 5; work orders = Generate PO (piece 1's oracle); the Dashboard = the CAPEX lane's, fed by these orders and receipts (piece 6).
+**Answered by the owner, 2027-01-01:** *"fill the gaps first, yes we can show the datacentre model without any specific label other than 'Data Centre'"* and *"If possible make the joints as a walker feature, and then the film can show it in action also"*. So: pieces 2 to 4 and the small part of 5 come first; the film may show the private model, its ONLY label "Data Centre" (no file name, project, panel tag or client on screen, in the voice or in the guide); the joint walker plays on the screen, joint by joint.
 Not looked into: `~/Videos/DataCentreExplain.mp4` (70 s, 2026-07-30); no prompt or note names it.
 
 **Traps met on 2027-01-01:**
@@ -26,9 +33,11 @@ Not looked into: `~/Videos/DataCentreExplain.mp4` (70 s, 2026-07-30); no prompt 
 | # | piece | done when |
 |---|---|---|
 | 1 ✅ | **A0, the oracle first:** DONE 2027-01-01, §A0 RESULT and §A0b below (five corrections to the spec) | the answers stand there, by value |
-| 2 ◀ NEXT | **The walker made a tool of ours** (B): the private script's rule in code of the repository, on a PUBLIC model (the Revit 2025 electrical sample: conduits, no trays), the private tray model judged by counts only. Then the open end that runs into the SIDE of a tray | the figures of B again (97 % put back, 99 % right), and with side branches |
-| 3 | **Runs followed:** the engineer's list against the joined trays, X of N (8 of 119 in July, before the joint walker) | X of N, each miss with its reason: an end not named, an end not in the model, a gap |
-| 4 | **Lengths** (D): route + slack, against the engineer's own, run by run | the spread, and every run off by more than a tenth named |
+| 2 ✅ | **The walker made a tool of ours** (B): the private script's rule in code of the repository, on a PUBLIC model (the Revit 2025 electrical sample: conduits, no trays), the private tray model judged by counts only. Then the open end that runs into the SIDE of a tray | the figures of B again (97 % put back, 99 % right), and with side branches |
+| 3 ✅ 151 of 151 whose panels are in the model | **Runs followed:** the engineer's list against the joined trays, X of N (8 of 119 in July, before the joint walker) | X of N, each miss with its reason: an end not named, an end not in the model, a gap |
+| 4 ✅ measured; the 17 long ones explained, a person must confirm the crossing | **Lengths** (D): route + slack, against the engineer's own, run by run | the spread, and every run off by more than a tenth named |
+| 4b ✅ Modeller; the Viewer part on its branch | **The walker on the screen** (§B5) | drawn = returned, by value |
+| 4c ◀ NEXT | **Cables as elements** in the saved copy (§B6) | Find › ERP makes a Project Order of them, its lines = the cables' metres |
 | 5 | **Into the ERP** (A1, A2): project, phases, one line a run and step. Quantity in metres = the engineer's figure; the walker's stands beside it as a check, YELLOW where an inferred joint carries it, never put in its place unasked | sums = the list's sums; read twice adds 0; Generate PO as legacy does |
 | 6 | **The worksheet** (A3, A4), and the run lit in the model from its line | one day's sheet = its order lines; a part receipt moves percent, bar and money |
 **A run the walker cannot follow still goes into the ERP** with the engineer's own length: the list is the truth, the walker is the check and the picture.
@@ -118,6 +127,111 @@ At every step `C_Project` and `C_ProjectPhase` `CommittedAmt`, `InvoicedAmt` are
 **Not solved by it:** some 4,100 ends stay open. Next: an end that runs into the SIDE of a tray (a branch); then the July gate again (runs that can be followed, 8 of 119).
 **Law:** an inferred joint is a proposal, YELLOW, with its rule and distance; a cable length that uses one says so. Never bridge further to make the number look better.
 **In a `.rvt`:** our reader already states what a conduit or tray joins (a public Revit 2025 sample: 415 of 530 conduits, 58 joints to panels).
+
+### B2 — THE JOINT WALKER AS A TOOL OF OURS (spec 2027-01-01, written before the code)
+**Issue.** The rule of B lives in a private script nobody else can run, it does not see a tray that runs into the SIDE of another, and nothing shows it working.
+**Prior art looked for:** our own (`common/room_graph.js` unions, `modeller/cross_edges.js` face touch: boxes, which §AUTHORED_VS_DERIVED showed wrong for trays; `viewer/routewalker.js`: lays routes, joins nothing). `code-facts about cable tray` / `port joint`: nothing.
+**The module:** `common/joint_walk.js`, pure (no page, no database, no clock). `JointWalk.walk({ends, joints, sides}, {reach_m})`:
+- `ends` `{id, part, p:[x,y,z] metres, o:[dx,dy,dz] unit, pointing out of the part}` · `joints` `[idA, idB]` as the model states them · `sides` the straight parts' boxes `{part, c, ax:[3 unit axes, the third along the run], h:[3 half sizes]}`.
+- It visits each open end once and says what it did: `steps[]` = `{end, rule, to, part, distance_m, at}`; rule = `touch`, `straight`, `bend` (B's three, figures unchanged), `side` (new), or `none` / `tie` / `not_mutual`. **The steps are what the screen plays**, so picture and result cannot differ.
+- `side`: only an end that got none of the three AND is not in a tie. Its line, going forward, enters the long face of one straight part (never its end face) within its OWN reach (2 cm, measured below), across it (not along it); the nearest face wins, a second within a fifth = a tie, refused.
+- Result: `joined[]` (each `inferred: true`), `left[]` with the reason, pieces before and after. Nothing is written.
+**Proof, `common/tests/witness_joint_walk.js`** (public model, numbers only as fixture) and the same script outside the repository on the private one, counts only:
+| Claim | Test that can fail |
+|---|---|
+| the three rules are B's | the private model gives B's table again: 1,138 of 1,177 put back, 12 wrong, 396 joined at reach 1 m |
+| `side` finds a branch | take real tees OUT, close the straight way through as one straight part: is the branch's end put back on that part? |
+| `side` does not invent | the ends of the parts taken out (their true partner is another END): how many go to a side instead = wrong |
+| it can say nothing was judged | no open end: `INCONCLUSIVE`, never PASS |
+Red control: an end axis turned round must make the figures fall.
+
+**RESULT 2027-01-01, private model (counts only; `jw_test.js`, `test_dc.log`, `chance_fine.log` in the private folder):**
+| Question | Answer |
+|---|---|
+| is it B's rule | yes, all six rows of B's table equal to the figure, on the same 1,500 parts: reach 1 m 1,138 of 1,177 put back, 12 wrong, 396 joined |
+| does `side` find a branch | 600 real tees taken out: 97 to 99 % of the branches put back on the right part, none on another part |
+| does `side` take an end that belongs elsewhere | 7 of 3,000 at 1 m |
+| **how far may `side` reach** | **2 cm, not 1 m.** Asked of the 38,284 ends whose true partner is stated, a side is met by mere chance within 1 m in 6.8 %, within 2 cm in 0.04 % (16). Of the open ends 4.2 % (206) meet one within 2 cm: about 2 of them chance. From 2 cm to 1 m the open ends gain 3.1 points, chance alone 6.8: nothing found there can be trusted |
+A first figure "largest piece 9,063 parts" (side reach 1 m) was such false joining: never quote it.
+**RESULT 2, the cuts that were left, same day.** With the rules above 21 of 153 runs still stopped, at six places; in most the two parts faced each other on one line but were **pushed into each other** by 4 to 59 mm, so neither was in front of the other. New rule `overlap`, up to 20 cm: 3.65 % of the open ends have such a partner, 0.06 % by chance. And a `bend` may have one end standing on the corner itself. Parts put back unchanged (97.0 %, 6 wrong). Now: 669 ends joined, pieces 1,944 to 1,323, largest 2,134 to 6,695 parts.
+**Witness** `common/tests/witness_joint_walk.js` (W-JOINT-WALK) 10 of 10 on the public fixture (3,566 sprinkler parts of the Hospital), 10 of 10 on the private model; `JW_BREAK=notie`, `sidefar` and ends turned round are caught. On the public one 1 part in 5 within reach is not put back: both its neighbours point the same way (a turn back on itself).
+**Traps:** ends rounded to 0.01 mm give 394 joins instead of 396: full precision for a judgement. In newer Revit exports (`Ifc4_Revit_MEP`) the end's own axis does NOT point out of its part (50 %): the reader prints `axis_out`, and below 99 % the walk may not be used on that file as it stands.
+
+### B3 — THE CABLING WALKER: one route on trial, then all (owner, 2027-01-01)
+**Owner, verbatim:** *"will the cabling be from starting panel to ending panel? How should it be managed? As a walker too i presume for cabling discipline, where there maybe settings the user need to put to the properties of such cabling layout."* · *"Or it is a trial for a route, and then user confirms to more or all routes?"* Answer given him, and the spec unless he corrects it: yes to all three.
+1. **Joints** (B2) walked and shown first: proposals, YELLOW.
+2. **One cable on trial, panel to panel.** From and to come from the engineer's list, so the app OFFERS the cable (NL law: a known code is never typed). Panel, nearest tray, along the trays, panel. Shown: the route, its length, the engineer's beside it, the inferred joints it uses.
+3. **The app asks:** "Is this right?" yes = "Walk all the others with the same settings?" · no = change a setting, the same cable again.
+3b. **Where trays stop and many routes would cross** (§B4 RESULT, the long detours), the app asks once: "Do the cables cross here?" Only a yes makes the crossing.
+4. **All:** X of N followed; every other one listed with its reason (end not named, end not in the model, panel too far from a tray, a gap). A gap is never bridged to make a route.
+**Settings** (one set a building, shown before the trial, kept with the result so a length can be explained):
+| Setting | Start value | From |
+|---|---|---|
+| gap a joint may close | 1 m | B: 97 % put back, 99 % right |
+| panel to its tray | 2 m | §RUN_READY: 87 % of panels within it |
+| slack | 5 %, always shown apart | §SLACK |
+| a branch into the side of a tray | on, 2 cm | B2 RESULT |
+| which trays carry which cable | not asked: nothing in the model states it yet | later |
+
+### B4 — ONE CABLE FOLLOWED, PANEL TO PANEL (spec 2027-01-01, written before the code; piece 3 and the route half of piece 4)
+**Issue.** In July 8 of 119 runs could be followed, because the trays were in 1,944 pieces. Nobody knows what the joined trays give, nor how long such a route is beside the engineer's figure.
+**The module:** `common/cable_route.js`, pure. `build(model, walked)` makes the net from the model's joints and the walker's; `follow(net, fromBox, toBox, settings)` gives one route; `followAll(net, runs, settings)` gives X of N.
+**The net is in real metres, nothing weighted** (§NEXT_SESSION: the room path printed a weighted cost as metres): along a straight part = its length; through a bend = the arc between its two ends; through a tee = by its middle; over a joint = its own distance; a branch = from the face to the middle of the run, then along the run from that point, not from its end.
+**Panel to tray:** every straight part whose middle line passes within the setting (2 m) of the panel's box may take the cable, at its nearest point; the drop's length is counted and shown apart. Shortest whole route wins.
+**Answer for a run:** `{metres, tray_m, drops_m, joints_m, inferred: n, points, parts}` or why not: `from_not_in_model` · `to_not_in_model` · `no_tray_near_from` / `_to` (with the distance of the nearest) · `gap` (the two pieces, and how near they come to each other).
+**Never:** bridge a gap, or take a panel's place from its name.
+| Claim | Test that can fail |
+|---|---|
+| a length is the length | on a hand-made net each part's contribution is known by arithmetic; on the public model the route between two ends of one piece = the sum of its points' distances, never shorter than the straight line |
+| a route uses only what is joined | every step of a route is one part, one stated joint or one inferred joint; a joint taken out of it makes the answer another route or `gap` |
+| the private model | X of N, the reasons add up to N, and each length beside the engineer's |
+
+**RESULT, the engineer's list against the joined trays, 2027-01-01 (counts only; `all.js`, `all.log`, `calib.js` in the private folder):**
+| | |
+|---|---|
+| rows that are runs | 325 (11 more refused: an end blank or a number) |
+| both panels in the model | 151; 126 lack the first, 48 the second (the plant that is not modelled, §CS_JOIN_MEASURED) |
+| **followed** | **151 of 151 with the walker, 60 of them over an inferred joint; 131 of 151 with the stated joints alone** |
+| panel to its tray | **3 m, not 2 m:** at 2 m cables go the long way round (route longer than the engineer's by up to 26 m at the tenth percentile; 11 m at 3 m) |
+| lengths, 150 runs | engineer 7,892 m, route 6,952 m. He is longer by a nearly fixed amount, **7.6 m a run** at the middle, also where two panels stand side by side |
+| how near, with the OTHER half's 7.6 m added | typical miss 3.3 m, 49 % within a tenth, 72 % within a fifth; a square line between the panels without trays: 10.3 m, 29 %, 48 % |
+| still more than 10 m off | 32 runs, 17 of them longer than his. The largest group: panels of one room (two lines of it) whose route goes some 40 m round: a crossing the trays do not show there, see below |
+**The long detours, found the same day (`detour.js`, a diagnosis, no rule):** 17 runs are longer than the engineer's by more than 10 m. Let every open end step to any tray within 2 m, and 14 of the 17 fall back to his length. They all want to cross in ONE area, on both floors: the trays stop there and go on 0.8 to 2 m farther. At that distance a side is met by chance in 6.8 % of cases (§B2), so **it must not become a rule.** It is a question for a person, asked once, where the trays stop: "The trays stop here, 1.5 m apart. Do the cables cross?" yes = a crossing CONFIRMED by that person, kept with the name and the day, its metres shown apart. Three runs stay too long also then (two to one named room's panel, one between two house panels).
+**July's "8 of 119" counted the ONE nearest tray of each panel; this takes any tray within the setting.** So part of the gain is that, part the walker (131 to 151).
+**The 7.6 m is a finding, not a rule of ours** (§SLACK): what he leaves at each panel. It becomes a setting "left at each end", start 0; the app says "his lengths are usually 7.6 m longer, shall I add 3.8 m at each end?" and a person answers.
+**A bracket in an end's name names the thing the cable goes to** ("panel (chiller)"): looked for, never dropped; the July reading dropped it and had 2 wrong ends.
+**Trap:** each extracted DB has its own origin, table `site_normalization` (world = DB + offset). Panels and trays taken from two files: apply both, or nothing is near anything.
+**Witness** `common/tests/witness_cable_route.js` (W-CABLE-ROUTE) 10 of 10; metres measured again from the points, and searched a second way; `CR_BREAK=bridge`, `face` and metres 5 % short are caught.
+
+### B5 — THE WALKER ON THE SCREEN (spec 2027-01-01)
+**Issue.** The walker works, and nobody can see it.
+**Where** (owner, 2027-01-01: *"Walker supposed to be in the Modeller, not Viewer?"* · *"I stopped other session so you have free rein. Proceed. You may use Opus agents if you deem fit."*): it WALKS in the Modeller; the Viewer READS the result (Find panel, §FIND_PANEL_CABLE).
+**B5.1 One file.** `tools/cabling/cabling_db.py` makes it from the trays' file, its IFC, the panels' file and the list. Tables, all in the file's own frame:
+| Table | Holds |
+|---|---|
+| `port_elements` (as the extractor declares it, + `dir_x, dir_y, dir_z`) | the ends: place, and the way each points out of its part |
+| `port_connections` | the joints the model states |
+| `port_boxes` `(element_guid, c, u, v, w, hu, hv, hw)` | the straight parts' boxes, `w` along the run |
+| `cable_runs` `(run_id, label_from, label_to, from_guid, to_guid, length_m)` | the list; `length_m` = the engineer's |
+| `cable_panels` `(element_guid, minX .. maxZ)` | the panels' boxes, a plain table (the page never asks its sqlite for an rtree) |
+| `cable_routes` `(run_id, metres, tray_m, drops_m, joints_m, inferred, confirmed, why, gap_m, points)` | **the result**, written by the Modeller; `points` = JSON `[[x,y,z],...]`; a run not followed has `why` and no metres |
+| `cable_settings` `(key, value)` | the settings the walk was made with |
+`--neutral` = the film's copy: elements Tray / Tray fitting / Panel n, runs numbered, storeys numbered, no material, no offset. Checked by reading every text column. Made: `DataCentre.db` (neutral), `DataCentre_named.db`, private folder.
+**B5.2 The Modeller opens it.** A `.db` without a wall or a column never got its own editable copy (a fault of its own: the `.ifc` open had the rule, the `.db` open had not), and a file's services were drawn for raw files only. Both: one line each in `str_walker_outliner.js`; a file with `port_boxes` shows its services through `file_services.js`. Measured: 21,009 trays in their real shapes + 124 panels (10.6 million triangles) in 8 s.
+**B5.3 The model part,** `common/cabling_model.js`, pure: `read(db)`, `walk(model, settings, confirmed)`, `follow`, `usual(...)` (what the engineer's lengths add, the middle of them), `crossing(...)` (the next place to ask about), `write(db, result)`.
+**B5.4 The screen,** `modeller/cable_walker.js`, one row "Cabling" in the Walk list when the file has `port_boxes`:
+1. settings (B3) · **Walk the joints**: the largest network lit, each joint found a spark in the colour of its rule, the network growing as it is joined; counts beside it
+2. one cable offered, its trays lit, its metres beside the engineer's · "Is this right?" Yes / No / Another
+3. "Walk all the others with the same settings?" · X of N, the rest by reason
+4. if his lengths are longer by a steady amount: "Add n m at each end?" · where many cables go the long way round and a crossing would bring them to his length: "Do the cables cross here?" (shown, one place at a time)
+5. the result = ONE step in the edit log (anchor rows with `_cable`, as `_evidence` has it), undone by one Undo · **Save for the Viewer** = the opened file + `cable_routes` + `cable_settings`
+**B5.5 The Viewer,** read only: `{Storey | Type | Path | Cable}` when `cable_routes` has rows; the cables by panel; one picked = lit, metres beside the engineer's, what was inferred or confirmed; no rows = no button.
+**Proof:** model part on a made-up file and on the private one; the page driven by real clicks, what is drawn and said = what the module returned, by value; one Undo takes it back; the saved file read by the Viewer gives the same metres; no `port_boxes` = no row. Red controls in each.
+
+### B6 — CABLES AS ELEMENTS, SO THAT FIND CAN ORDER THEM (spec 2027-01-01, nothing built)
+**Issue.** The Viewer orders what it can select: elements of a discipline, class or storey. A walked cable is a row of `cable_routes`, no element, so it cannot be ordered.
+**Plan:** `write()` of `cabling_model.js` adds, per followed cable, one `elements_meta` row (`IfcCableSegment`, a discipline of its own, name = the run, storey = its starting panel's) with transform, instance and shape: a pipe along `points`. **The cable's thickness is not in the walk:** the engineer's list states an outer diameter for some; where it is not stated the shape has a drawing width, marked so, never a size. Quantity = metres (`told()`: the way + what is left at the panels), slack apart. Cost = the class's rate a metre, as Find prices any element; no rate = YELLOW, never filled in.
+**To read before the code:** how `find_erp_push.js` takes an element's quantity and unit (length, not count); how a new discipline gets its name and colour in Find. **Proof:** the saved file opened in the Viewer, Cabling picked, › ERP: lines and metres = `cable_routes`, by value; walked and saved again adds nothing twice.
 
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
 Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
@@ -1030,6 +1144,7 @@ attributes if a DWG converter is installed, or positional/layout parsing of the 
 bag-of-tokens. **The direction of the finding is safe; the exact percentage is not yet.**
 
 ## §FIND_PANEL_CABLE — where this surfaces: the Find panel, in the VIEWER (decided 2026-07-30)
+**⚠ 2027-01-01: this holds for READING a walked route. The walker itself is in the Modeller (§B5).**
 **Supersedes §DEFERRED_DECISION.** User: *"putting this in Find Panel room/type/path ← can also switch
 to cable path when such data is present in the DB … Later this can mature to a separate feature in
 Modeller as this is not Modeller but a IFC handoff to BIM5D in Viewer."*
