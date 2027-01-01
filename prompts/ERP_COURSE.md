@@ -62,10 +62,16 @@ Rows first, then pages; films of the other lessons only after the rows are revie
 | 3 | Receive what came | **15 of 15**: 3 of 5 received, on hand 50 to 53, 2 still due | its pictures and page, its film |
 | 4 | The supplier's bill | **15 of 15**: billed from the receipt, 3 × 2.70 = 8.10, matched to the receipt line | its pictures and page, its film |
 | 5 | Sell, ship, invoice | **16 of 16**: one On Credit Order makes shipment and invoice; on hand 50 to 48; 6.00 owed | its pictures and page, its film |
-| 6 to 10 | | stubs | |
+| 6 | Get paid | **set aside: 4 of 12**, step 5 fails on a fault of the app (Invoice Info, below). In a scratch tree with that one mended: 12 of 12 (5.88 paid, 0.12 discount, the invoice paid) | the app's fix, one rehearsal |
+| 7 | Move stock between shops | **set aside: 20 of 35**, step 21 fails on a fault of the app, and a second one waits at step 26 (both below). In a scratch tree with the two mended: 34 steps and the closing words, every one right (10 sent, 9 arrived, 1 written off; 50 and 0 become 40 and 9) | the app's two fixes, one rehearsal; the film would be 133 s, over the 120 allowed: shorten its words |
+| 8 | Top up what is low | draft | |
+| 9 | See it in the books | **10 of 10** by number: the journal 6.00 = 6.00, the Trial Balance and Aging equal to sums over the tables. **Held:** the journal (Posted) and the report page do not look like legacy's (below), and the twin rule asks that they do | a decision: wait for the desk, or film as it is |
+| 10 | Your own company | stub | |
 
 **Built (section 4, step 1):** `engine/apps.json` (a row for each app), `engine/names_erp.json` (buttons and places), `engine/erp.js` (the ERP's verbs and checks), `run.js` reads the row. A field is named by the label beside it, so no field stands in a table.
 - Verbs: `open` (Alt+G, the name, Enter) · `pick` · `fill` · `tick` · `row` · `cell` · `show` · `click` · `key`. Checks: `data` (SQL on the ERP's own tables, `equals`, `"=price+3"`, `rows`, `as` names a fact) · `field` · `tab` · `front` · `reads` · `shows` · `gone`.
+- `button` presses the small button at the end of a field (its own window opens). `fill` and `pick` take `"starts": true` for a text that goes on with a date or a sum.
+- A button must carry the name the lesson gives it, or the step fails (found: lesson 6 called Document Action by its dictionary name, Process Payment).
 - `"from": "02"` does lesson 2 first, off stage; `"before"` = steps before the picture starts; `"then"` = where the close-up goes for the result; `{price}` in a text = a fact read in the run. Mode `stills` = one picture a step, for the pages.
 - **Red control:** lesson 2 with 6 expected where 5 was typed: step 8 FAIL, lesson FAIL.
 - **The Modeller's four lessons, before and after, on bim-ootb 19b59130b:** every step line the same (times apart) for 1, 2, 3 and 4.
@@ -93,3 +99,10 @@ Rows first, then pages; films of the other lessons only after the rows are revie
 - Payment and Receipt ▸ New: Document No shows 10000007 and the payment is saved as 400001 (the AR Receipt's own number): `§LESSON_STEP 1=PASS … in front: Payment and Receipt: 10000007`, `§LESSON_STEP 7=PASS … [["DR",5.88,"400001"]]`.
 - Payment and Receipt: the How To panel prints the mark `<br>` as text. Seen in the picture of lesson 6, step 1.
 - A new record opens with the form scrolled down, so its first fields are out of sight (Purchase Invoice, Material Receipt, Payment). Seen in the pictures of step 1 of lessons 3, 4 and 6.
+- **Inventory Move ▸ Move Line ▸ Locator To offers the places of the warehouse the goods LEAVE (stops lesson 7, step 21).** `§FDLG locator rows=1 warehouse=103` for both buttons, Warehouse To = Store Central (104); `§LESSON_STEP error=FAIL Error: "Locator" says "Default HQ Locator" and not "Default Store Locator"`. Cause: `erp/ad_field_dialogs.js` `locator(o)` reads M_Warehouse_ID for every column; legacy reads M_WarehouseTo_ID for Locator To (`WLocatorEditor.java:461-470`, IDEMPIERE-4882).
+- **A new Document Type gets no document actions (stops lesson 7 next, step 26).** Copy Record on Material Movement, Save, a move of that type: Document Action opens nothing and says nothing. `§DOCACTION_ACCESS table=M_Movement rec=-30 role=102 doctype=-27 offered=[CO,PR,VO] -> []`. Legacy's `MDocType.afterSave` writes AD_Document_Action_Access for every role of the tenant that is not manual; here nothing does.
+- **The Posted button opens a page of our own, not legacy's (lesson 9).** Dark, over the whole screen, "Accts Posted", with Share and Verify: `idempiere.html` `_showPosted`. Legacy opens the accounting viewer in a tab. The numbers are right (6.00 = 6.00).
+- **A report opens in a dark box over the window, not in legacy's report tab (lesson 9).** `#reportPanel`, titled "Trial Balance Report - Copy Record"; it stays over the next window until closed; the tab of the window opened before stays the lit one. The numbers are right.
+- Trial Balance ▸ parameters: the Product box runs out of the form to the right (picture of lesson 9, step 5).
+- Document Type: as GardenAdmin, the Name of a record of the System tenant (`** New **`, the first of 53) takes typing. Not tried: whether Save takes it.
+

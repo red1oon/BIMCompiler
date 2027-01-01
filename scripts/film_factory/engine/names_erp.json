@@ -5,14 +5,14 @@
   "ReQuery": "#idmp-toolbar [data-tb=refresh]", "Grid Toggle": "#idmp-toolbar [data-tb=toggle]", "Process": "#idmp-toolbar [data-tb=process]", "Zoom Across": "#idmp-toolbar [data-tb=zoomacross]",
   "Parent Record": "#idmp-toolbar [data-tb=parentrecord]", "Detail record": "#idmp-toolbar [data-tb=detailrecord]",
   "First record": "#idmp-breadcrumb [data-bc=first]", "Previous record": "#idmp-breadcrumb [data-bc=previous]", "Next record": "#idmp-breadcrumb [data-bc=next]", "Last record": "#idmp-breadcrumb [data-bc=last]",
-  "Document Action": "#idmp-content [data-proc-btn=\"DocAction\"]", "Process Payment": "#idmp-content [data-proc-btn=\"DocAction\"]", "the tick": "#idmp-docaction-ov [data-docaction=ok]",
+  "Document Action": "#idmp-content [data-proc-btn=\"DocAction\"]", "the tick": "#idmp-docaction-ov [data-docaction=ok]",
   "Create lines from": "#idmp-content [data-proc-btn=\"CreateLinesFrom\"], #idmp-content [data-proc-btn=\"CreateFrom\"]",
-  "Posted": "#idmp-content [data-proc-btn=\"Posted\"]", "Create tenant": "#idmp-content [data-genesis-create]", "Enter Garden Two": "#idmp-content [data-genesis-enter]",
+  "Close the journal": "#posted-overlay .posted-ov-x", "Close the report": "#reportPanel .rpx", "Posted": "#idmp-content [data-proc-btn=\"Posted\"]", "Create tenant": "#idmp-content [data-genesis-create]", "Enter Garden Two": "#idmp-content [data-genesis-enter]",
   "OK": "#idmp-login-ok, #idmp-procdlg [data-procdlg-ok], #idmp-content [data-proc-run]", "Look up": "#idmp-infowin [data-act=refresh]", "Create lines from Shipment/Receipt": "#idmp-infowin [data-infoproc]", "Create lines from Invoice": "#idmp-infowin [data-infoproc]", "Find it": "#idmp-find-ov [data-find-ok]"
  },
  "places": {
   "the whole page": null, "the sign-in card": ".idmp-login-card", "the users": "#idmp-login-users", "the role card": "#idmp-login-step2", "the user line": "#idmp-ctx", "the search box": "#idmp-gsearch", "the search list": "#idmp-gpop", "the toolbar": "#idmp-toolbar", "the form": "#idmp-content", "the window": "#idmp-main", "the path": "#idmp-breadcrumb", "the message": "#idmp-status",
-  "the lines": "#idmp-detail", "the action box": "#idmp-docaction-ov .idmp-docaction", "the report": "#idmp-content .idmp-procpane", "the list": "#idmp-content table", "the lines window": "#idmp-infowin .idmp-dlg", "the result": "#idmp-procdlg > *"
+  "the lines": "#idmp-detail", "the action box": "#idmp-docaction-ov .idmp-docaction", "the report": "#idmp-content .idmp-procpane", "the list": "#idmp-content table", "the lines window": "#idmp-infowin .idmp-dlg", "the locator window": "#idmp-locator .idmp-dlg", "the journal": "#posted-overlay", "the report page": "#reportPanel", "the result": "#idmp-procdlg > *"
  },
  "names_with_digits": ["Mulch 10#"],
  "refused_words": ["not yet", "cannot", "can't", "missing", "coming soon", "later version", "workaround"]
