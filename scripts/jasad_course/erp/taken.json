@@ -1,0 +1,37 @@
+{
+ "find-your-way": {
+  "log": "erp_01_find_your_way/stills.log",
+  "date": "2027-01-01",
+  "pictures_of": "ddf25194bedb",
+  "version": "19b59130b"
+ },
+ "order-goods": {
+  "log": "erp_02_order_goods/take.log",
+  "date": "2027-01-01",
+  "film": "1:27",
+  "pictures_of": "34e884ef499e",
+  "version": "19b59130b"
+ },
+ "receive-what-came": {
+  "log": "erp_03_receive_what_came/rehearse.log",
+  "date": "2027-01-01"
+ },
+ "the-suppliers-bill": {
+  "log": "erp_04_the_suppliers_bill/stills.log",
+  "date": "2027-01-01"
+ },
+ "sell-ship-invoice": {
+  "log": "erp_05_sell_ship_invoice/rehearse.log",
+  "date": "2027-01-01"
+ },
+ "top-up-what-is-low": {
+  "log": "erp_08_top_up/stills.log",
+  "date": "2027-01-01",
+  "pictures_of": "6d40104a4047",
+  "version": "19b59130b"
+ },
+ "your-own-company": {
+  "log": "erp_10_your_own_company/rehearse.log",
+  "date": "2027-01-01"
+ }
+}
