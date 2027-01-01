@@ -398,6 +398,29 @@ Our ERP refused to reverse or void any vendor receipt. Ported: `MInOut.reverseMa
 #### B7.10 — THE PLUGIN'S PACK 13.1.2, 2027-01-01
 `iDempiereOOTB/org.idempiere.bimootb/META-INF/2Pack_13.1.2.zip`, made by iDempiere's own Pack Out: 18 rows (2 update types, 6 parameters, 8 header columns, 2 accesses). W-PACK-HEADER 11 of 11 on throwaway copies, a site on 13.1.0 and an empty one; before the pack the same calls are refused. **Not run:** the Viewer's own push from a page against a site with it. Not released.
 
+#### B7.11 — THE DASHBOARD SHOWS THIS BROWSER'S OWN ERP (point 1b; spec 2027-01-01, written before the code; bim-ootb `cabling/dash-own-work`)
+**Issue.** A person pushes the cables, orders and receives in the ERP page; the Dashboard of the same site shows the shipped demo file and none of that work.
+**Claim the witness proves (W-DASH-OWN).** In one browser profile an order on a project is received in part in the ERP page; the Dashboard opened next, by its plain address, shows as Work Received the figure counted by SQL from the ERP page's own rows. A profile without work shows the demo file and says so.
+**Which source, when:**
+| The address | The browser's ERP | Shown |
+|---|---|---|
+| `?db=…`, `?source=legacy`, or a site whose `CAPEX_CFG` names its own file | not looked at | as today |
+| plain | holds work | this browser's ERP; the demo file stays in the "Data source" list |
+| plain | holds none, or was never opened | the demo file, as today |
+"Holds work" = a project pushed by the Viewer, or a signed entry other than a login (`ad_session`), or a company besides System and GardenWorld.
+**A person sees which one it is:** one line under the heading, on every view: "This browser's own ERP data, as it was when this page opened." · "Demo data that comes with the ERP, not your own." · "The database file <name>." · "A real iDempiere, read on <day>." If the browser's ERP cannot be read, the line says that and that demo data is shown instead.
+**The existing layer, reused; the road is the ERP page's own start, step by step (`erp/idempiere.html` boot):**
+1. the base: the cached books, IndexedDB `erp_cache` under `ERP_SEED_KEY` (`erp/seed_key.js`), else the shipped file;
+2. the patches: `SeedPatch.apply` (`erp/seed_patch.js`) over `BootOverlays.PATCHES`;
+3. the overlays: `BootOverlays.run` (`erp/boot_overlays.js`), with the three that touch a table the Dashboard reads: `ad_bim_link_overlay`, `bim_orders_overlay` (the Viewer's pushed projects), `ad_seed_equal_overlay`. Measured on the seed: no other overlay changes a row of those tables;
+4. the packs a person installed (the CAPEX Dashboard plugin's definitions are one): the kept rows, IndexedDB `fold_plugins` key `packs`, by `PipoPackIn.replay` (`erp/pipo_packin.js`);
+5. the signed work: `LedgerCore.withTipQuery` (`erp/ledger_core.js`), the reader the ERP's Home goals use (`erp/overlay/home.js`) and the Viewer's site progress (`viewer/site_progress_view.js`); inside it the Dashboard's own `fromSqlite` reads as it reads any file.
+New code: one function in `capex/adapters.js`, the choice and the line in `capex/dash.js`. Modules are loaded only when this browser holds something of the ERP.
+**Read-only.** All of it happens in memory. An IndexedDB store that is not there is not made (the open is taken back), the ledger is opened only when it has entries, nothing is saved.
+**Red control:** the page with `adapters.js` and `dash.js` as on main must fail the first claim.
+**Limits, said and not solved here:** the page reads once, when it opens · work kept in a ledger folder (the "Ledger" pill) is not read · what a plugin makes by code at its start (the BIM Document table) is not there, those tiles say "not installed" · a pack whose kept rows do not fit a newer base is left out until the ERP page has been opened once.
+**To know for the film:** the tiles are definitions that come with the CAPEX Dashboard plugin. A browser whose ERP does not have it says "no CAPEX dashboard definitions", as on a real iDempiere.
+
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
 Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
 **Before it:** the owner's July condition, room paths clean first: check that the straighter router (1.04 / 1.22 times the straight line) is the one that is live.
