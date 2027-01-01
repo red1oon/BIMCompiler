@@ -94,7 +94,7 @@ for i in range(N):
         if q: d.text((960, 1000), q[-1][3], font=F(42), fill=FC if q[-1][2] == 'F' else MC, anchor='mm')
     else:
         x0, y0, w = window(u); src = frame(u); sig = (id(src), round(x0, 2), round(y0, 2), round(w, 2))
-        if keep[0] != sig: z = T['dsf']; keep = (sig, src.resize((VW, PH), Image.LANCZOS, box=(x0 * z, y0 * z, (x0 + w) * z, (y0 + w * PH / VW) * z)))
+        if keep[0] != sig: z = T['dsf']; keep = (sig, src.resize((VW, PH), Image.LANCZOS, box=(max(0, x0 * z), max(0, y0 * z), min(src.width, (x0 + w) * z), min(src.height, (y0 + w * PH / VW) * z))))   # a camera on its way along the edge came out a hair over it (lesson 5)
         im = Image.new('RGB', (VW, VH), BG); im.paste(keep[1], (0, TOP)); d = ImageDraw.Draw(im); m = T['mouse'][max(0, bisect.bisect_right(mt, u) - 1)]; s = VW / w; E = [e for e in EV if e['k'] != 'key' and e['t'] <= u + 1e-6]
         px, py = (m[1] - x0) * s, (m[2] - y0) * s + TOP
         if 0 <= px <= VW and TOP <= py <= TOP + PH: pointer(d, px, py, bool(E) and (E[-1]['k'] == 'down' or u - E[-1]['t'] < .2))
