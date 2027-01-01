@@ -1,0 +1,18 @@
+{
+ "what": "The one table of names an ERP lesson may use, and where each stands on the page. A field is not listed: a lesson names it by the label beside it, and the engine looks that label up on the screen. Read by engine/run.js and engine/erp.js.",
+ "buttons": {
+  "Find": "#idmp-toolbar [data-tb=find]", "New": "#idmp-toolbar [data-tb=new]", "Copy Record": "#idmp-toolbar [data-tb=copy]", "Save": "#idmp-toolbar [data-tb=save]", "Undo": "#idmp-toolbar [data-tb=ignore]",
+  "ReQuery": "#idmp-toolbar [data-tb=refresh]", "Grid Toggle": "#idmp-toolbar [data-tb=toggle]", "Process": "#idmp-toolbar [data-tb=process]", "Zoom Across": "#idmp-toolbar [data-tb=zoomacross]",
+  "Parent Record": "#idmp-toolbar [data-tb=parentrecord]", "Detail record": "#idmp-toolbar [data-tb=detailrecord]",
+  "First record": "#idmp-breadcrumb [data-bc=first]", "Previous record": "#idmp-breadcrumb [data-bc=previous]", "Next record": "#idmp-breadcrumb [data-bc=next]", "Last record": "#idmp-breadcrumb [data-bc=last]",
+  "Document Action": "#idmp-content [data-proc-btn=\"DocAction\"]", "the tick": "#idmp-docaction-ov [data-docaction=ok]",
+  "Create lines from": "#idmp-content [data-proc-btn=\"CreateLinesFrom\"], #idmp-content [data-proc-btn=\"CreateFrom\"]",
+  "OK": "#idmp-login-ok, #idmp-procdlg [data-procdlg-ok], #idmp-content [data-proc-run]", "Find it": "#idmp-find-ov [data-find-ok]"
+ },
+ "places": {
+  "the whole page": null, "the sign-in card": ".idmp-login-card", "the search box": "#idmp-gsearch", "the search list": "#idmp-gpop", "the toolbar": "#idmp-toolbar", "the form": "#idmp-content", "the window": "#idmp-main", "the path": "#idmp-breadcrumb", "the message": "#idmp-status",
+  "the lines": "#idmp-detail", "the action box": "#idmp-docaction-ov .idmp-docaction", "the lines window": "#idmp-infowin .idmp-dlg", "the result": "#idmp-procdlg > *"
+ },
+ "names_with_digits": ["Mulch 10#"],
+ "refused_words": ["not yet", "cannot", "can't", "missing", "coming soon", "later version", "workaround"]
+}
