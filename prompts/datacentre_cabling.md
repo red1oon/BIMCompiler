@@ -357,6 +357,24 @@ With today's plugin (the pilot before the SQL): the same 60 lines, the project w
 **Decided by the session (details), said here:** cabling is its own project beside the building's, because a push replaces what stood there · one rate a step; a second product (medium / low voltage) is data, added when a contractor quotes it so · no supply of the cable itself until the list says who buys it.
 The containment question (a step of each cable, or the trays' own work?) is answered by the list: a status there, see B6.1b.
 
+#### B7.6 — THE RUN LIT IN THE MODEL FROM ITS LINE (piece 6, its last part; spec 2027-01-01, written before the code)
+**Issue, three faults on one road (ERP line › Zoom Across › Viewer):**
+1. **On the live site a project line lights every element of its class, not the ones that were ordered; several ticked lines light nothing.** #1933 had it right (owner, 2026-10-07: *"it does not go back to the same item"*, *"call back the selected lines"*). Nine days later the "move-only" split #1914 put an older copy of `applyFindScope` back (`viewer/nf_panel_search.js`, 23 lines lost; checked: nothing else outside the split's own files). The ERP still sends `within=` and `;`-joined keys, the Viewer no longer reads them. No witness stood on it, so nobody saw.
+2. A cable's line has the product `CABLE:Pulling`: no IFC class. The Viewer takes the text for an element's id and lights nothing.
+3. The line of the contractor's purchase order, the paper he works from, has no way to the model at all.
+**Shape.**
+- A line's key has one writer, `ProjFold.lineKey` (`viewer/proj_fold.js`): the product, and the tag between U+001F where the line names one element. Its reading side stands beside it: `ProjFold.elementsOf(db, keys, within)` = the elements those keys stand for. A class key (with its discipline, if it has one) means the elements of that class among `within`, the ones the project was made of (`C_Project.Note`). A key with a tag means the element of that name, or of that name and guid where two share it (`common/work_steps.js` writes it so). Pure, no page.
+- `applyFindScope(scope, {within})` has ONE way for lines (it had two copies of the same query): class keys joined by `;` as before, or a JSON list of keys when a line names one element. Nothing found = said on the status line, nothing lit, never the whole class instead. One class = its cost box as before.
+- ERP (`erp/idempiere.html _zoomScope`): a project line or an ORDER line; an order line names no project itself (§A0b), its order does. The pill still shows only for a BIM project's record.
+- One element lit = its own name in the bar, not "1 item"; an element without a drawn shape (a cable that could not be followed) says so.
+| Claim (W-ZOOM-LINE, real pages) | Red control |
+|---|---|
+| a line `IfcX` of a project that holds 2 of the N in the model lights exactly those 2; two ticked lines light both lines' elements | the code as it stands on main |
+| a cable's line lights that one cable; two cables of one name are told apart; a cable without a shape is said | the tag left out of the key |
+| the whole road by real pages: cables pushed from the Viewer, the ERP opened, the line zoomed, the Viewer opened by that link: that cable is lit | |
+| the contractor's order line does the same; an order of no BIM project shows no pill | the order's project not asked |
+| a key nobody has = nothing lit, and it is said | falls through to the class |
+
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
 Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
 **Before it:** the owner's July condition, room paths clean first: check that the straighter router (1.04 / 1.22 times the straight line) is the one that is live.
