@@ -13,7 +13,7 @@
    { "q": "How many bags did you book as received, and how many are still due?", "a": "{came} came, and {due} are still due. The order remembers them." },
    { "q": "What happened to your stock of mulch when you completed the receipt?", "a": "It went up by {came}, here from {before} to {after}." }],
   "the-suppliers-bill": [
-   { "q": "You ordered five bags. How many do you pay for, and how much?", "a": "{billed}, because that is what came. At {price:2} a bag you pay {topay:2}." }],
+   { "q": "You ordered five bags. How many do you pay for, and how much?", "a": "{came}, because that is what came. At {price:2} a bag you pay {topay:2}." }],
   "sell-ship-invoice": [
    { "q": "You completed one order. Which two other documents were made with it?", "a": "The shipment, here {shipment}, and the invoice, here {invoice}." },
    { "q": "How much does the customer owe you?", "a": "{owed:2}: {sold} bags at {price:2}." }],

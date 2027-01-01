@@ -1,0 +1,17 @@
+start load 6.85 after 0 s
+§LESSON_STEP 0=PASS opened /erp/idempiere.html?lang=en_US in 29.3 s
+§LESSON_BEFORE steps=22 judged=18 right=18 72 s
+§LESSON_STEP 1=PASS open Payment and Receipt | in front: Payment and Receipt: 10000007 | the invoice before: paid or not, its number, its total: [["N","100001",6]] asked ["N",100001,6] rows=1 asked 1 | 4.3 s
+§LESSON_STEP 2=PASS pick Organization | Organization says HQ | 2.2 s
+§LESSON_STEP 3=PASS pick Bank Account | Bank Account says 1234_MoneyBank_123456789 | the bank of account 1234: [["MoneyBank"]] asked ["MoneyBank"] rows=1 asked 1 | 1.2 s
+§LESSON_STEP 4=PASS show Document Type | Document Type says AR Receipt | Document Type says "AR Receipt" | 0.6 s
+§LESSON_STEP 5=PASS fill Invoice | Invoice says 100001_01/01/2027_6 | Business Partner says "Joe Block" | 3.8 s
+§LESSON_STEP 6=PASS show Payment amount | Payment amount says 5.88 | the invoice's total, and what its payment term gives off for paying early: [[6,0.12,5.88,2,10]] rows=1 asked 1 | Payment amount says "5.88" | Discount Amount says "0.12" | 0.9 s
+§LESSON_STEP 7=PASS click Save | the payment: status, amount: [["DR",5.88,"400001"]] asked ["DR",5.88,"400001"] rows=1 asked 1 | 2.2 s
+§LESSON_STEP 8=PASS click Document Action | the action box is on the page | 1.7 s
+§LESSON_STEP 9=PASS click the tick | the payment's status: [["CO"]] asked ["CO"] | Document Status says "Completed" | the invoice settled: money and discount: [[5.88,0.12]] asked [5.88,0.12] | 2.1 s
+§LESSON_STEP 10=PASS open Sales Invoice and Credit/Debit Note | in front: Sales Invoice and Credit/Debit Note: 100001 | in front: Sales Invoice and Credit/Debit Note: 100001 | Business Partner says "Joe Block" | 3.3 s
+§LESSON_STEP 11=PASS click ReQuery | the invoice: paid: [["Y"]] asked ["Y"] | 2.5 s
+§LESSON_STEP 12=PASS show Paid | Paid says Y | Paid says "Y" | 0.8 s
+§LESSON 06_get_paid.json mode=stills judged=13 pass=13 fail=0 film_s=64.4 pictures=12 moving=0/150 page_errors=[] app=9b06ceef73be lesson=568a2daf03ed took_s=98 verdict=PASS
+end load 10.40 2027-01-01 21:35:14

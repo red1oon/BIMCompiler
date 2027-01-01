@@ -1,0 +1,12 @@
+start load 10.69 after 10 s
+§LESSON_STEP 0=PASS opened /erp/idempiere.html?lang=en_US in 10.1 s
+§LESSON_BEFORE steps=6 judged=2 right=2 21 s
+§LESSON_STEP 1=PASS open Replenish Report | in front: Replenish Report | 2.6 s
+§LESSON_STEP 2=PASS pick Warehouse | Warehouse says HQ Warehouse | 1.7 s
+§LESSON_STEP 3=PASS pick Create | Create says Purchase Order | Document Type says "" | 1.7 s
+§LESSON_STEP 4=PASS pick Document Type | Document Type says Purchase Order | 1.7 s
+§LESSON_STEP 5=PASS click OK | the report: #3 - 800003 | draft purchase orders, and their suppliers: [[3,3]] asked [3,3] | products ordered; those of them whose order does not bring them to their highest level, counting what is promised to customers and what is on its way: [[1,0]] asked [1,0] | 1.2 s
+§LESSON_STEP 6=PASS open Purchase Order | in front: Purchase Order: 800003 | Document Status says "Drafted" | the path: 1/3 | 9.9 s
+§LESSON_STEP 7=PASS click Grid Toggle | the list: 800003 Inventory Replenishment Purchase Order 01/01/2027 01/01/2027 Tree Farm Inc. Tree Farm Inc. Anywhere Anywhere Joe Sales Joe Sales HQ Warehouse N Pickup Medium Standard USD GardenAdmin N On Credit 2%10 Net 30 Drafted ** New ** 19,570.00 19,570.00 N Prepare HQ 800004 Inventory Replenishment Purchase Order 01/01/2027 01/01/2027 Seed Farm Inc. Seed Farm Inc. Small Village Small Village Henry Seed Henry Seed HQ Warehouse N Pickup Medium Purchase USD GardenAdmin N C
+§LESSON 08_top_up.json mode=stills judged=8 pass=8 fail=0 film_s=55.3 pictures=8 moving=0/150 page_errors=[] app=9b06ceef73be lesson=96c4812a1dc7 took_s=44 verdict=PASS
+end load 8.15 2027-01-01 22:12:52

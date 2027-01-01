@@ -36,6 +36,8 @@ function factsOf(x, all, logOf) {
   const from = x.L.from && all.find(y => y.nn === x.L.from), f = from ? factsOf(from, all, logOf) : {}, log = logOf(x); if (!log) return f;
   const lines = stepLines(log);
   x.L.steps.forEach((s, i) => checks(s).forEach(c => { if (!c.as || !lines[i + 1]) return; const v = printed(c, lines[i + 1], f); if (v) c.as.forEach((n, k) => { const w = v[c.is === 'reads' ? k + 1 : k]; if (n && w !== undefined) f[n] = w; }); }));
+  // the engine cuts a step's line at 500 letters: a value lost there is read where a later check that passed compared it by name ("=topay") and printed what it found
+  x.L.steps.forEach((s, i) => checks(s).forEach(c => { if (c.is !== 'data' || !lines[i + 1]) return; [].concat(c.equals === undefined ? [] : c.equals).forEach((e, k) => { const n = (/^=(\w*[a-z]\w*)$/i.exec(e) || [])[1]; if (!n || n in f) return; const v = printed(c, lines[i + 1], f); if (v && v[k] !== undefined) f[n] = v[k]; }); }));
   return f;
 }
 const STATUS = { DR: 'Drafted', IP: 'In Progress', CO: 'Completed' }, cell = v => STATUS[v] || (typeof v === 'number' && !Number.isInteger(v) ? v.toFixed(2) : String(v));

@@ -8,8 +8,8 @@
 // INDEPENDENT SIDE: it reads the PAGE as plain text and the saved logs (scripts/jasad_course/erp/logs/<nn>.log) with its own reader; it takes nothing from erp_rows.js but the page to compare in E7.
 // CLAIMS: E1 every exercise has a question, each with an answer, the same beside the exercise and in Appendix A · E2 each value in an answer equals the value in the lesson's log · E3 each log passes, and is of today's text
 //   (else INCONCLUSIVE for that lesson) · E4 every step's picture is there and is at least 600 points wide (a step without one: INCONCLUSIVE for that lesson) · E5 every link inside the page has its place, every picture its file ·
-//   E6 nothing unfilled, no path of this machine, no refused word, no lesson that is left out · E7 the page is what the rows give · E8 the PDF passes W-GUIDE-PRINT (scripts/guide/print_check.js), its pages counted.
-// RED CONTROLS: every answer in turn changed by one digit (E2 must see each) · an answer emptied (E1) · a picture's name changed (E4).
+//   E6 nothing unfilled, no path of this machine, no refused word, no lesson that is left out · E7 the page is what the rows give · E8 the PDF passes W-GUIDE-PRINT (scripts/guide/print_check.js), its pages counted · E9 no checkpoint is cut: in the PDF each one stands on one page with the review questions under it (print_check.js does not look at it).
+// RED CONTROLS: every answer in turn changed by one digit (E2 must see each) · an answer emptied (E1) · a picture's name changed (E4). For E9: --page with the template's .lab-foot rule taken out (three were cut so, 2027-01-02).
 // RUN:   nice -n 19 node scripts/tests/witness_erp_guide.js [--page <file>] [--skip-print] [--pdf <file>]
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process'), crypto = require('crypto');
@@ -37,6 +37,9 @@ function value(row, name) {
     const line = (logOf(row.nn).match(new RegExp('^§LESSON_STEP ' + (i + 1) + '=PASS .*$', 'm')) || [''])[0]; let at = line.indexOf((c.what || c.place) + ': '); if (at < 0) return; at += (c.what || c.place).length + 2;
     if (c.is === 'data') { const end = line.indexOf(']]', at); if (line.slice(at, at + 2) === '[[' && end > 0) v = JSON.parse(line.slice(at, end + 2))[0][k]; }
     else { const m = new RegExp(c.match).exec(line.slice(at)); if (m) v = m[k + 1]; } }));
+  // a step's line is cut at 500 letters: a value lost there stands again where a later check that passed compared it by name ("=topay")
+  if (v === undefined) row.L.steps.forEach((s, i) => [].concat(s.check || []).forEach(c => { const k = [].concat(c.equals === undefined ? [] : c.equals).indexOf('=' + name); if (c.is !== 'data' || k < 0 || v !== undefined) return;
+    const line = (logOf(row.nn).match(new RegExp('^§LESSON_STEP ' + (i + 1) + '=PASS .*$', 'm')) || [''])[0], at = line.indexOf(c.what + ': [['), end = line.indexOf(']]', at); if (at >= 0 && end > 0) v = JSON.parse(line.slice(at + c.what.length + 2, end + 2))[0][k]; }));
   if (v === undefined && row.L.from) return value(rows.find(r => r.nn === row.L.from), name); return v;
 }
 /** What is wrong with the answers of a page: [] when each value in each answer is the log's. */
@@ -76,7 +79,11 @@ const w = wrong(b); ck('E2 each answer equals its log', !w.bad.length && w.value
 if (argv.includes('--skip-print')) unsure('the PDF', 'not printed (--skip-print)');
 else { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'erp-guide-')), pdf = path.resolve(opt('--pdf') || path.join(tmp, 'ERPCourse.pdf')), site = require(path.join(REPO, 'scripts', 'jasad_course', 'mini_site.js')).build(path.join(tmp, 'site'), PAGE, { name: 'ERPCourse', folders: ['course/erp'], pages: [] });
   const r = cp.spawnSync('node', [path.join(REPO, 'scripts', 'guide', 'print_check.js'), '--site', site, '--page', 'ERPCourse', '--out', pdf], { encoding: 'utf8', maxBuffer: 1 << 26 }), v = (/§PRINT_VERDICT .*/.exec(r.stdout || '') || ['none'])[0], pages = (/clean_pages=(\d+)/.exec(r.stdout || '') || [])[1];
-  (r.stdout || '').split('\n').filter(l => / FAIL | INCONCLUSIVE/.test(l)).forEach(l => say('  ' + l.slice(0, 400))); if (/INCONCLUSIVE|none/.test(v)) unsure('the PDF', v); else ck('E8 the PDF is whole', /VERDICT PASS/.test(v), 'pages=' + pages + ' ' + v.replace(/ pdf=.*/, '')); fs.rmSync(tmp, { recursive: true, force: true }); }
+  (r.stdout || '').split('\n').filter(l => / FAIL | INCONCLUSIVE/.test(l)).forEach(l => say('  ' + l.slice(0, 400))); if (/INCONCLUSIVE|none/.test(v)) unsure('the PDF', v); else ck('E8 the PDF is whole', /VERDICT PASS/.test(v), 'pages=' + pages + ' ' + v.replace(/ pdf=.*/, ''));
+  if (pages) { const flat = s => s.replace(/\s+/g, ''), P = Array.from({ length: +pages }, (_, i) => flat(cp.execFileSync('pdftotext', ['-f', String(i + 1), '-l', String(i + 1), pdf, '-'], { encoding: 'utf8' })));
+    const cut = b.ex.filter(e => { const first = flat('Checkpoint. ' + e.check).slice(0, 40), end = flat(e.check).slice(-25), q = flat(e.review[e.review.length - 1].q).slice(0, 40); return !P.some(t => t.includes(first) && t.includes(end) && t.includes(q)); }).map(e => e.id);
+    ck('E9 no checkpoint is cut', !cut.length, 'judged=' + b.ex.length + ' cut=' + JSON.stringify(cut)); }
+  fs.rmSync(tmp, { recursive: true, force: true }); }
 for (const [nn, why] of open) say('§ERP_GUIDE_W_OPEN ' + nn + ' INCONCLUSIVE ' + why.join(', '));
 say('§ERP_GUIDE_W exercises=' + b.ex.length + ' answers=' + nAns + ' values=' + w.values + ' judged=' + judged + ' fails=' + fails + ' open=' + JSON.stringify([...open.keys()]) + ' verdict=' + (fails ? 'FAIL' : open.size ? 'INCONCLUSIVE' : 'PASS'));
 process.exit(fails ? 1 : open.size ? 2 : 0);

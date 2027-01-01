@@ -69,7 +69,7 @@ details.lab-ans { margin: 2pt 0 4pt 12pt; }
 @media print { .md-typeset table.lab-steps td { height: 62mm; } .lab-why { break-after: avoid; page-break-after: avoid; } details.lab-ans { display: none; } .md-typeset table.lab-steps tr { break-inside: avoid; page-break-inside: avoid; } .md-typeset { font-size: 10.5pt; } .lab-pic img { max-height: 60mm; } .lab-unit-open li { margin: 3pt 0; } }
 </style>
 <style>.uat-cover { border: 1px solid #888; border-radius: 4px; padding: .4em 1em .8em; margin: 1em 0 1.6em; } .uat-cover table:not([class]) { width: 100%; }</style>
-<style>.md-typeset table.lab-steps tr.lab-words td { height: auto; }</style>
+<style>.md-typeset table.lab-steps tr.lab-words td { height: auto; } @media print { .lab-foot { break-inside: avoid; page-break-inside: avoid; } }</style>
 
 <div class="uat-cover" markdown="1">
 
