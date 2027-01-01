@@ -14,7 +14,8 @@ Worktrees: `/tmp/wt-ootb-cabling` (joint-walk), `-len`, `-steps`, `-fold`, `-bas
 Private files remade with the steps: `DataCentre.db`, `_named`, `_cabled` (shapes now in `component_geometries`); walk and save without a page: `walk_and_save.js`, the list's steps: `runs_steps.py`, both in `tray_links/`.
 **Owner on the sequence, 2027-01-01, verbatim:** *"The sequence can be to load DC in Modeller first to walk the gaps, then saved as copy DB to open in Viewer to look at the new Cabling discipline and issue Project Order. But if u are confortable with doing it from Modeller (i haven't really tested manually in Modeller) u may show from there."* Taken: the Modeller walks and saves, **the Viewer shows Cabling and issues the Project Order** (its button is proven, he knows it).
 **DO NEXT, in this order:**
-1. The owner's word on the push; then push `cabling/joint-walk` once, watch GitHub to the end, merge; then `cabling/work-steps` (it holds the two others). Before that second one: the whole CI list on it (`check --ci --only NAME`, three at a time; boot weight, proof map, cross-app, no-undef, syntax, tags, core-pure pass already), `code-facts dict`, `review --md`, `impact --changed --gate`.
+1. The owner's word on the push; then push `cabling/joint-walk` once, watch GitHub to the end, merge; then `cabling/work-steps` (it holds the two others; its CI list stands in `ci_steps5/_sum.txt` of the log folder). Before the second pull request: `review --md`, `impact --changed --gate`.
+   Remake the three private files with `cabling_db.py` (building name, true middles); until then the copy in `dc2/` of the log folder is the good one.
 2. B7 part 4: Sales Representative, Warehouse, payment term asked once at the push (without them Generate PO refuses). Then parts 5 and 6.
 3. One look on a real graphics card (the owner's word first); then the film.
 **The other session** ("resume JASAD", rvt write-back) leaves `modeller/` to this lane; tell it when this is on main: its branch `modeller/easy-gaps-2` waits for that.
@@ -26,6 +27,10 @@ Private runs: `~/.cache/rvt_bridge/runs/tray_links/` (`runs_from_list.py`, `all.
 Not looked into: `~/Videos/DataCentreExplain.mp4` (70 s, 2026-07-30); no prompt or note names it.
 
 **Traps met on 2027-01-01:**
+- `center_*` is the placement ORIGIN. Two Viewer filters took it for the middle and hid real trays; whatever reads a place from it must add `element_box_offset`.
+- A browser test under a tight CPU cap (250 %) fails on time, not on truth: "arrived=false" in W-CABLE-READ; 700 % = 93 of 93.
+- The dictionary's gate counts a wrapper called with a query written inside the call as a new database handle: give the text a name first.
+- Editing `viewer/` moves lines: `node scripts/gen_app_surface.js` before the CI list, or its appdef step fails.
 - The pilot iDempiere is DOWN by default: `docker start postgres`, `~/idempiere-pilot/start.sh`, wait for `:8088/webui/` = 200, then 10 s. Stop both after.
 - A change of `erp/model_*.js` needs the pilot UP: `bump.js` runs the parity tests against it (about 10 min) and blocks without it. `gen_manifest.js --write` refreshes codes WITHOUT that gate: do not take its PASS for the gate's.
 - Parity tests sample the pilot's NEWEST documents. Snapshot before an oracle run, restore after (`scripts/bridge/pilot/snapshot.sh`), or they turn red on our test documents. The pilot stands at snapshot `idempiere_pilot_20270101_022807`; `ws_cabling_genpo.sql` must be applied again before `cabling_genpo_menu_legacy.js`.
