@@ -544,8 +544,47 @@ Pinning someone's library means their bugs become ours, and so do our fixes. The
 |---|---|---|---|
 | [RvtIO #452](https://github.com/IOExtend/RvtIO/issues/452) (16 Dec) | The parameter writer refuses elements whose record is stored in several save increments: most windows, doors and walls of a project saved many times | Same day: reproduced, fixed in draft [PR #453](https://github.com/IOExtend/RvtIO/pull/453), tested in Revit 2022, asked us to run their steps on our Revit 2025 model | 21 Dec (5 days late, because nothing was watching the thread): 18 edits refused before the fix, 18 of 18 accepted with it; every check passes (theirs, the one-change diff, the source checksum and our own page check) |
 | [rvt-rs #2373](https://github.com/DrunkOnJava/rvt-rs/issues/2373) (20 Dec) | A door's one-way flip grip (`GFlipControl`) makes the reader throw away the door's whole saved shape, so it draws as a box. Skipping it like its two-way twin: doors drawn as boxes 73 → 4, and 76 of 80 doors within 5 cm of Revit's own export | First reply 1.2 days after the report. The fault is fixed upstream, so our patch for it was dropped (22 Dec). The maintainer also took our two other reader patches into his own change (#2410, with co-author credit) and asked for our list of refused shapes | 22 Dec: the list sent, his switch run on his build as he asked, the result reported; thread closed. Our door figures were later re-measured against Revit's export of the very same save: the same, digit for digit |
+| [rvt-rs #2547](https://github.com/DrunkOnJava/rvt-rs/issues/2547) (25 Dec) | A report, not a fault: one building as seven Revit 2025 models, the reader's output against Revit's own IFC export, counts only because the files are private, with an offer to run any probe he names | Same day: *"the largest comparison anyone has sent me, and it tells me where to look next"*. He found a mistake of his own from it (grid lines given to the wrong one of two levels at the same height). With a second contributor's lead, 20 electrical fixtures that were left out are written again ([#2569](https://github.com/DrunkOnJava/rvt-rs/pull/2569)). On 28 Dec he asked to take two more of our reader patches in under the project's licence, with co-author credit | 26 Dec: his fix run on the seven models, all 20 fixtures written, 1,561 → 1,581 elements, nothing else changed. 28 Dec: yes to both patches. 29 Dec: his explanation of three grid lines confirmed with Revit 2025's own export of the same file. Thread still open |
+| [RvtIO #568](https://github.com/IOExtend/RvtIO/pull/568) → [#571](https://github.com/IOExtend/RvtIO/pull/571) (31 Dec) | Our first code for RvtIO: when an edit of a wall's height or offsets is refused, the message names the condition that was not met, instead of a bare refusal | The review found three faults in it: the refusal code changed for a wall in a group, and two messages said more than the check proves. We closed our own pull request. The maintainer moved the change to #571 with our commit kept under our name, fixed the three points in commits of his own, and merged it the same day | 31 Dec, on #571 before and after: 273 edits asked on 91 walls of two public sample files, no refusal code changed, 205 refusals now say why (the reason named most often: the wall bounds a room, 102 of them). His answer on 1 Jan: the evidence the change needed; and next time leave the pull request open, or mark it a draft |
 
 **Lesson:** the slow reply on #452 was ours, not theirs. Every thread we open now goes into a watch that reports only what changed: daily while a message of ours is unanswered (the maintainer's usual reply time plus two days), weekly after that, until the thread closes. It only reads; nothing is ever posted by it.
+
+**A second lesson (31 Dec 2026):** we closed #568 ourselves when the review found faults, so as not to take more of the maintainer's time. He did not see it as noise: he finished the change and asked why we had closed it. A pull request with faults stays open, or becomes a draft, and is finished together.
+
+#### What we contributed upstream, in plain words (as of 2 Jan 2027)
+
+We stand on two outside programs for Revit's own files: **rvt-rs** reads a `.rvt` without Revit, and **RvtIO** writes changes back into one. So far we have given them one code change of our own that was merged, reader patches that their maintainer took into his own changes, two fault reports that led to fixes, and one large measured comparison.
+
+| Program | What a person met | What we gave | Where it stands |
+|---|---|---|---|
+| RvtIO | An edit of a simple field such as Comments is refused on most doors, windows and walls of a project that was saved many times | The fault report with its cause, then their fix tried on our own model and opened in Revit: no repair prompt, the values there, and still there after a Save As | Fixed by the maintainer (#452, his #453) |
+| rvt-rs | Doors are drawn as plain boxes | The cause (a door's one-way flip grip made the reader drop the door's saved shape) and a patch: boxes 73 → 4 | Fixed upstream; two other reader patches of ours went into his change #2410 with co-author credit (#2373) |
+| rvt-rs | What the reader makes of a Revit 2025 building differs from what Revit itself exports | A comparison on seven models of one building, and every probe he asked for run on them | Open (#2547). It led to a fix of his own for grid lines, to 20 electrical fixtures written again, and to two more of our patches accepted |
+| RvtIO | A wall's new height is refused and the program does not say why | Code: the refusal names the condition that was not met | Merged (#571). About a fifth of the merged lines are ours (+73 −26 of +346 −73); the rest is the maintainer's, who corrected three faults of our first version |
+
+Read plainly:
+
+- **None of this adds a new ability to their programs.** Each makes an existing one fail less often, or say more truthfully why it failed.
+- **Our strongest contribution is the checking, not the code.** Their program run on real files and in real Revit, with the numbers before and after, on public files wherever the point can be shown there.
+- **The credit for the format work is theirs.** We are an ERP developer's project that leans on their readers and writers; what we send back is what that leaning finds.
+- **Every message was written with AI assistance and says so.** What made a change acceptable was never the tool: it was the measurement, and a person who answers for it.
+
+#### Best practice we are learning from them
+
+Giving back is also how we are taught. Each line is something their maintainers did, in a thread above, that we now do ourselves or mean to:
+
+| What they did | Where | What we take from it |
+|---|---|---|
+| **Claim only what the check establishes.** The maintainer rewrote our refusal messages so that each says no more than the file proves, and marks a reason as unverified where one stored copy could not be read | RvtIO #571, his commits after ours | The same rule for our own messages and reports: a sentence follows its evidence, and says what it does not show |
+| **A review that an outsider can pass.** An automated reviewer and the maintainer read our change and named three faults, one of them a case we had not tested (a wall in a group) | RvtIO #568 | Test the case the description claims, before claiming it. Our own changes already go through a second reader; this showed what it is for |
+| **Keep a contributor's authorship.** He finished our change in a new pull request with our commit under our name and his fixes in commits of their own | RvtIO #571 | When we take a patch from someone, their commit stays theirs and our corrections are separate |
+| **Unfinished work stays open.** He asked us to leave a faulty pull request open, or mark it a draft, so that it is finished together | RvtIO #568, his reply of 1 Jan 2027 | We do not close our own work out of politeness. A draft says "not ready" better than a closed thread |
+| **Reproduce first, fix the same day, then ask the reporter to confirm on their own file** | RvtIO #452 | A fault someone reports to us gets its reproduction and its fix before the discussion, and the reporter's own file is the last test |
+| **Say "my mistake" plainly, and explain from the source.** He read Revit's exporter source to explain why grid lines landed on the other level, and named the error as his own | rvt-rs #2547 | An explanation cites the line it rests on; a mistake is named as ours in the first sentence |
+| **Ask before taking.** He asked in so many words whether two of our patches may go in under the project's licence, and how to credit them | rvt-rs #2547 | Licence and credit are asked and answered in the thread, never assumed, in both directions |
+| **Thank a comparison, even a large and critical one.** A report that listed where his reader differs from Revit was received as "where to look next" | rvt-rs #2547 | A report that measures us against a reference is a gift, and is answered with the probes it asks for |
+
+The rules at the top of this section were ours before these threads; the table is what the threads added.
 
 ### The Discovery Chain — How AI Found What Google Could Not
 
