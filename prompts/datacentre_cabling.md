@@ -2,19 +2,22 @@
 
 ## ▶ START HERE, state at 2027-01-01 (rewrite this block in place at each close, never stack). "resume cabling"
 **THE MAIN TASK** (owner, 2027-01-01: *"Set the Datacenter cabling walker to ERP as main task instead"*). One thread from end to end, the walker's result INTO the ERP: joints → a run followed through the trays → route and length → a project line → the contractor's worksheet.
-**State:** pieces 1 to 4 done (1 = the oracle: §A0 RESULT, §A0b, read their five corrections before pieces 5 and 6); **the walker runs in the Modeller** (§B5.1 to B5.4 built). The CODE is not on main, no pull request: bim-ootb branch `cabling/joint-walk` (`/tmp/wt-ootb-cabling`), the Viewer's reading part on `cabling/viewer-read` (`/tmp/wt-ootb-cabling-view`, by an Opus agent; its state: §B5.5).
-| Works, with its witness | |
-|---|---|
-| `common/joint_walk.js`, `cable_route.js`, `cabling_model.js` | W-JOINT-WALK 10/10, W-CABLE-ROUTE 10/10, W-CABLING-MODEL 11/11 |
-| `modeller/cable_walker.js`, row "Cabling" in the Walk list | W-CABLE-WALKER 11/11 by real clicks, 3 breakages caught |
-| `tools/cabling/cabling_db.py` | makes the one file; `DataCentre.db` (no names, for the film), `DataCentre_named.db`, `DataCentre_cabled.db` (walked, no crossing confirmed) in the private folder |
-On the Data Centre: opens in 8 s (21,009 trays, 124 panels), 669 joints, 151 of 151 cables whose panels are in the model; the three questions it asks by itself (gaps 0.71, 0.17, 1.01 m), answered yes, bring the too-long cables from 17 to 3 and the typical miss against the engineer from 3.3 to 2.4 m.
+**State at the pause, 2027-01-01 14:00** (the owner asked both sessions to pause, loud fans; then a restart, which empties `/tmp`: **make the worktrees again from the branches**, `git worktree prune` first). Everything below is committed on this machine in bim-ootb; **nothing pushed: the owner holds pushes until CI is solved** (*"CI broke. Can we delay pushing until solved here?"*).
+| bim-ootb branch | Holds | Proven |
+|---|---|---|
+| `cabling/joint-walk` 31132848e | walker, Viewer's reading part (merged in), every run an element with length and steps (B6.1, B6.1b), the fix of the red CI | W-JOINT-WALK 10, W-CABLE-ROUTE 10, W-CABLING-MODEL 16 of 16 (7 breakages), W-CABLE-WALKER 11 of 11, W-CABLE-READ 92 of 92 (K1 and two red runs again after its last change) |
+| `cabling/stated-length` 9728159d1 | B6.2, B6.3, by an Opus agent | W-CABLE-ERP says PASS in its log; **not reviewed, neighbours not finished** |
+| `cabling/fold-items` 8dc303030 | B7 part 2, by an Opus agent | its own W-FOLD-ITEMS; **not reviewed; reds among the neighbours not all explained** (it said two, the proxy and the find-cents one, are the same at ec8dc234b; to compare there: poc_proj_push, poc_fin_uom, poc_fin_currency, witness_civil_find_erp_push, witness_cost_one_basis, witness_dict_save, witness_s9_pure) |
+Both agents started at ec8dc234b: merge `cabling/joint-walk` into each, expect `viewer/proj_fold.js`, `find_erp_push.js`, `modules.json` in both. Logs and run scripts of the day: `~/.cache/cabling/2027-01-01_pause/`.
+**The red CI was ours** (the two cabling branches; `main` green): `cable_routes` / `cable_settings` had no declared writer, and `modeller/modules.json` `depsReview` was stale. Fixed on `cabling/joint-walk`; the four jobs pass locally; of the whole list steps 04 to 27 pass, **28 to 30 were cut off by the pause** (28 and 30 had passed by themselves before; 29, W-CROSS-APP, not run).
+Private files remade with the steps: `DataCentre.db`, `_named`, `_cabled` (shapes now in `component_geometries`); walk and save without a page: `walk_and_save.js`, the list's steps: `runs_steps.py`, both in `tray_links/`.
 **Owner on the sequence, 2027-01-01, verbatim:** *"The sequence can be to load DC in Modeller first to walk the gaps, then saved as copy DB to open in Viewer to look at the new Cabling discipline and issue Project Order. But if u are confortable with doing it from Modeller (i haven't really tested manually in Modeller) u may show from there."* Taken: the Modeller walks and saves, **the Viewer shows Cabling and issues the Project Order** (its button is proven, he knows it).
-**DO NEXT, in this order:**
-1. **Prove and merge the Viewer part** (`cabling/viewer-read`, committed as work in progress; the agent was stopped at its last checks, its code read by this session: read only, clean). `viewer/tests/witness_cable_read.js` has **no PASS on record**: last run alone = INCONCLUSIVE, "the page was not ready in 90000 ms" (the machine was full: run it when `jobq --status` is quiet), and the agent's own last log had its red run `noend` stopping one step early ("pick cable 1", not "the words"). The real file (`CABLE_DB=`) was not ready in 420 s headless: use the light copy. Its choice without rooms: the Room axis stands under the name "Cable". Its `impact --changed` witnesses: not reported, run them. Then merge into `cabling/joint-walk`; W-CABLE-WALKER again.
-2. **§B6, cables as elements:** Find's "› ERP → Project Order" works on elements (`viewer/find_erp_push.js`; real-page witness to copy: `viewer/tests/witness_civil_find_erp_push.js`).
-3. One look on a real graphics card (not done: headless drawing is too slow for 10.6 million triangles; tests use `light_db.py`, panels as boxes). Then the pull request: `gen_manifest.js --check` says `DEPS_REVIEW_STALE` for the modeller (re-read the order list, set `depsReview`), `code-facts review --md`, `impact --changed --gate`, `check --ci`.
-4. Pieces 5 and 6 (cost, Project Order with phases, work orders, Dashboard), then the film.
+**DO NEXT, in this order (one heavy job at a time, browsers under `systemd-run -p CPUQuota=400%`):**
+1. `check --ci --only W-TABLE-CONTRACT`, `W-CROSS-APP`, `W-MANIFEST-ROUNDTRIP` on `cabling/joint-walk` (`--only` takes a NAME; a number judges nothing). All pass: push it once, watch GitHub to the end. Never edit the tree while they run.
+2. Review and merge `cabling/stated-length`, then `cabling/fold-items` (the double ordering of B7 correction 3 is a fault of today for every building). Explain every red against ec8dc234b.
+3. The Viewer on the real file: W-CABLE-READ with `CABLE_DB=` was INCONCLUSIVE, the page was not ready in 400 s and its main thread did not answer, also with the light copy. Find where it stands.
+4. B7 part 3 (the producer, from `element_steps`), then 4, 5, 6; then the film.
+5. Before the pull request: one look on a real graphics card (the owner's word first), `code-facts dict`, `review --md`, `impact --changed --gate`.
 **The other session** ("resume JASAD", rvt write-back) leaves `modeller/` to this lane; tell it when this is on main: its branch `modeller/easy-gaps-2` waits for that.
 Private runs: `~/.cache/rvt_bridge/runs/tray_links/` (`runs_from_list.py`, `all.js`, `calib.js`, `detour.js`; the real page driven: `drive.js`).
 
@@ -37,7 +40,7 @@ Not looked into: `~/Videos/DataCentreExplain.mp4` (70 s, 2026-07-30); no prompt 
 | 3 ✅ 151 of 151 whose panels are in the model | **Runs followed:** the engineer's list against the joined trays, X of N (8 of 119 in July, before the joint walker) | X of N, each miss with its reason: an end not named, an end not in the model, a gap |
 | 4 ✅ measured; the 17 long ones explained, a person must confirm the crossing | **Lengths** (D): route + slack, against the engineer's own, run by run | the spread, and every run off by more than a tenth named |
 | 4b ✅ Modeller; the Viewer part on its branch | **The walker on the screen** (§B5) | drawn = returned, by value |
-| 4c ◀ NEXT | **Cables as elements** in the saved copy (§B6) | Find › ERP makes a Project Order of them, its lines = the cables' metres |
+| 4c ◀ in work | **Cables as elements** in the saved copy (§B6): saved ✅, ordered from Find on two branches not yet merged | Find › ERP makes a Project Order of them, its lines = the cables' metres |
 | 5 | **Into the ERP** (A1, A2): project, phases, one line a run and step. Quantity in metres = the engineer's figure; the walker's stands beside it as a check, YELLOW where an inferred joint carries it, never put in its place unasked | sums = the list's sums; read twice adds 0; Generate PO as legacy does |
 | 6 | **The worksheet** (A3, A4), and the run lit in the model from its line | one day's sheet = its order lines; a part receipt moves percent, bar and money |
 **A run the walker cannot follow still goes into the ERP** with the engineer's own length: the list is the truth, the walker is the check and the picture.
