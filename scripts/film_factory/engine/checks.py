@@ -7,7 +7,7 @@ import os; os.environ['HF_HUB_OFFLINE'] = '1'
 import sys, re, json, subprocess, io
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-LF, W, FIN = sys.argv[1:4]; H = os.path.dirname(os.path.abspath(__file__)); L = json.load(open(LF)); T = json.load(open(W + '/take/take.json')); P = json.load(open(W + '/compose_plan.json')); B = W + '/body.mp4'; C0, TOT = P['cover'], P['total']; fails = judged = 0
+LF, W, FIN = sys.argv[1:4]; H = os.path.dirname(os.path.abspath(__file__)); L = json.load(open(LF)); T = json.load(open(W + '/take/take.json')); P = json.load(open(W + '/compose_plan.json')); NM = json.load(open(H + '/' + json.load(open(H + '/apps.json'))[L.get('app', 'modeller')]['names'])); B = W + '/body.mp4'; C0, TOT = P['cover'], P['total']; fails = judged = 0
 def v(n, ok, d):
     global fails, judged; judged += 1; s = 'INCONCLUSIVE' if ok is None else 'PASS' if ok else 'FAIL'; fails += s != 'PASS'; print(f'§CHK_{n}_VERDICT {s} {d}', flush=True)
 run = lambda a: subprocess.run(a, capture_output=True, text=True); lg = open(W + '/take.log').read()
@@ -26,9 +26,9 @@ im = grab(C0 + 1); ImageDraw.Draw(im).text((300, 30), 'Your turn: try this', fon
 k = run([sys.executable, H + '/../../film_author_on_the_fly/k2.py', W, W + '/voice_only.mp4', B]).stdout; v('K2', 'K2_VERDICT PASS' in k if k.strip() else None, k.strip().split('\n')[-1][:120] or 'it printed nothing')
 a, b, c = (np.asarray(grab(t), float) for t in (C0 + .1, C0 + .5, .6)); v('OPENING', a.std() > 8 and c.std() > 8 and np.abs(a - c).mean() > 5, f'cover contrast={c.std():.1f} first page contrast={a.std():.1f} differ={np.abs(a - c).mean():.1f}')
 W_ = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty hundred thousand'.split(); said = [s[2:].strip() for s in L.get('cover', []) + [x for s in L['steps'] for x in s.get('say', [])]]; src = L.get('numbers', {})
-NWD = json.load(open(H + '/names.json'))['names_with_digits']   # names that stand on the screen, not sizes
+NWD = NM['names_with_digits']   # names that stand on the screen, not sizes
 num = [(w, s) for s in said for w in re.findall(r"[a-z]+|\d[\d.,]*", re.sub('|'.join(map(re.escape, NWD)), ' ', s).lower()) if (w in W_ or w[0].isdigit())]; bad = [x for x in num if not (x[0] in src and (src[x[0]] == 'plain' or str(T['facts'].get(src[x[0]])) in (x[0], str(W_.index(x[0]) + 1) if x[0] in W_ else '')))]; v('NUMBERS', not bad, f'numbers said={[n[0] for n in num]} without a source={bad}')
-ref = json.load(open(H + '/names.json'))['refused_words']; page = open(W + '/page/index.md').read().lower() if os.path.exists(W + '/page/index.md') else ''; hit = [w for w in ref if w in json.dumps(L).lower() or w in page]; v('REFUSED', not hit and bool(page), f'found={hit} page_read={bool(page)}')
+ref = NM['refused_words']; page = open(W + '/page/index.md').read().lower() if os.path.exists(W + '/page/index.md') else ''; hit = [w for w in ref if w in json.dumps(L).lower() or w in page]; v('REFUSED', not hit and bool(page), f'found={hit} page_read={bool(page)}')
 v('LENGTH', 45 <= TOT <= 120, f'{TOT:.1f} s before the closer')
 d = [float(run(['ffprobe', '-v', 'error', '-select_streams', s, '-show_entries', 'stream=duration', '-of', 'csv=p=0', FIN]).stdout.strip().strip(',')) for s in 'va']; v('STREAMS', abs(d[0] - d[1]) < .1, f'video={d[0]:.2f} audio={d[1]:.2f}')
 z = ocr(grab(d[0] - 1.5, FIN), 6); v('LASTCARD', 'Adithya' in z and 'Syafiee' in z and 'BIM ENGINEERS' in z.upper(), z[:110])

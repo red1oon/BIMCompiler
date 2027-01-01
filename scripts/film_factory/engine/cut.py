@@ -5,7 +5,7 @@
 import json, os, sys, subprocess, wave, bisect
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-L, W = json.load(open(sys.argv[1])), sys.argv[2]; H = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(W + '/take/take.json')); VI = json.load(open(W + '/voice/index.json')); FPS, SR = 24, 48000
+L, W = json.load(open(sys.argv[1])), sys.argv[2]; H = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(W + '/take/take.json')); VI = json.load(open(W + '/voice/index.json')); FPS, SR = 24, 48000; A = json.load(open(H + '/apps.json'))[L.get('app', 'modeller')]
 VW, VH = 1920, 1080; TOP, PH = 96, 840; BG, CORAL, OFFW, GREY, BLUE, LINE, FC, MC = (11, 15, 23), (255, 107, 120), (243, 238, 232), (138, 148, 166), (143, 211, 255), (52, 60, 78), (255, 240, 180), (180, 230, 255)
 _f, bad = {}, []
 def F(n, b=0):
@@ -25,20 +25,20 @@ def track(d, y, t, f, fill, sp=7):
     x = VW / 2 - (sum(d.textlength(c, font=f) for c in t) + sp * (len(t) - 1)) / 2
     for c in t: d.text((x, y), c, font=f, fill=fill); x += d.textlength(c, font=f) + sp
 def cover():
-    im = Image.new('RGB', (VW, VH), BG); d = ImageDraw.Draw(im); track(d, 250, 'THE MODELLER, STEP BY STEP  ·  %d' % L['unit'], F(34, 1), CORAL); n = 150
+    im = Image.new('RGB', (VW, VH), BG); d = ImageDraw.Draw(im); track(d, 250, '%s  ·  %d' % (A['series'].upper(), L['unit']), F(34, 1), CORAL); n = 150
     while d.textlength(L['title'], font=F(n, 1)) > 1700: n -= 6
     text(d, (960, 340), L['title'], F(n, 1), OFFW, 'ma'); text(d, (960, 570), wrap(d, L['sub'], F(42), 1500), F(42), GREY, 'ma')
-    if L.get('address'): w = d.textlength(L['address'], font=F(50, 1)); d.rounded_rectangle([960 - w / 2 - 50, 750, 960 + w / 2 + 50, 860], 55, outline=BLUE, width=3); text(d, (960, 805), L['address'], F(50, 1), BLUE, 'mm')
+    at = L.get('address') or (A['address'] if A.get('driver') else '')
+    if at: w = d.textlength(at, font=F(50, 1)); d.rounded_rectangle([960 - w / 2 - 50, 750, 960 + w / 2 + 50, 860], 55, outline=BLUE, width=3); text(d, (960, 805), at, F(50, 1), BLUE, 'mm')
     return im
 def last():   # the house's last card: people by name in the owner's own words, what it is built with, licence, guide, thanks
     im = Image.new('RGB', (VW, VH), BG); d = ImageDraw.Draw(im); track(d, 70, 'WITH THANKS', F(38, 1), CORAL, 8); y = 170
-    for h, rows in (('BIM ENGINEERS, SHARING VALUABLE PROJECT WORK EXPERIENCE', [('Adithya S', 'India'), ('Syafiee MR', 'Malaysia')]), ('LEARNED FROM', [('Bonsai, IfcOpenShell', 'Dion Moult and contributors: authoring straight on IFC'), ('buildingSMART', 'IFC; the sample house is its public Duplex')]),
-                    ('BUILT WITH', [('Open CASCADE', 'solid shapes · LGPL-2.1'), ('three.js · web-ifc · sql.js', '3D view · IFC reader · database · MIT, MPL-2.0, MIT')])):
+    for h, rows in (('BIM ENGINEERS, SHARING VALUABLE PROJECT WORK EXPERIENCE', [('Adithya S', 'India'), ('Syafiee MR', 'Malaysia')]), *A['thanks']):
         text(d, (110, y), h, F(28, 1), BLUE); y += 52
         for a, b in rows: text(d, (110, y), a, F(30, 1), OFFW, maxw=560); y = text(d, (690, y), wrap(d, b, F(30), 1110), F(30), OFFW, maxw=1130)[3] + 16
         y += 26
     text(d, (110, y), 'key sounds: eklee, qubodup, CC BY 3.0   ·   voices are synthetic   ·   waiting times are cut', F(24), GREY); y += 56; d.line([110, y, 1810, y], fill=LINE, width=2)
-    text(d, (110, y + 26), 'Guide: red1oon.github.io/BIMCompiler/ModellerGuide', F(32, 1), BLUE); text(d, (110, y + 82), 'BIM OOTB  ·  MIT licence  ·  red1org@gmail.com  ·  testers are welcome', F(32, 1), OFFW); return im
+    text(d, (110, y + 26), 'Guide: ' + A['guide']['url'].split('//')[1].rstrip('/') + ('   ·   filmed on version ' + T['build'] if T.get('build') else ''), F(32, 1), BLUE); text(d, (110, y + 82), 'BIM OOTB  ·  MIT licence  ·  red1org@gmail.com  ·  testers are welcome', F(32, 1), OFFW); return im
 CV = cover(); last().save(W + '/card_last.png')
 # ── time: the cover holds while its line is said, then the take's own clock ──
 t, voices, subs = .5, [], []

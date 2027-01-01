@@ -3,7 +3,7 @@
 # usage: ~/.local/share/film_narration/venv/bin/python voice.py <lesson.json> <work>
 import sys, os, json, hashlib, numpy as np, soundfile as sf
 L, W = json.load(open(sys.argv[1])), sys.argv[2] + '/voice'; os.makedirs(W, exist_ok=True); C = os.path.expanduser('~/.cache/film_factory/lines/'); os.makedirs(C, exist_ok=True)
-K = os.path.expanduser('~/.local/share/film_narration/kokoro/'); VOX = {'F': 'af_heart', 'M': 'am_michael'}; SR = 24000; SPEED = 1.05; PRON = {'IFC': 'I F C', 'SQLite': 'S Q Lite'}; k = None; idx = {}; new = 0
+K = os.path.expanduser('~/.local/share/film_narration/kokoro/'); VOX = {'F': 'af_heart', 'M': 'am_michael'}; SR = 24000; SPEED = 1.05; PRON = {'IFC': 'I F C', 'SQLite': 'S Q Lite', 'HQ': 'H Q'}; k = None; idx = {}; new = 0
 def trim(a):
     q = np.where(np.abs(a) >= .01)[0]; return a[max(0, q[0] - int(.02 * SR)):min(len(a), q[-1] + int(.06 * SR))]
 for s in L.get('cover', []) + [x for st in L['steps'] for x in st.get('say', [])] + L.get('end', []):

@@ -1,5 +1,5 @@
 {
- "what": "One row for each app that has a course. A lesson says \"app\": \"erp\"; without it the lesson is the Modeller's. What differs between the apps stands here and in the app's names table; the engine is one. Read by run.js today (view, dsf, near, names, driver, files, faults, offline). The rest (crop, name, series, lessons, course, film, intro, guide, address, thanks) waits for page.py, index.py, cut.py, checks.py and build.sh, which still hold the Modeller's own words.",
+ "what": "One row for each app that has a course. A lesson says \"app\": \"erp\"; without it the lesson is the Modeller's. What differs between the apps stands here and in the app's names table; the engine is one. Read by run.js, page.py, index.py, cut.py, checks.py and build.sh.",
  "modeller": {
   "names": "names.json", "view": [1280, 560], "dsf": 1.5, "near": { "min": 720, "w": 1.5, "h": 1.35 },
   "files": ["modeller/modeller.html", "modeller/tool_rail.js", "modeller/bonsai_itemdrag.js", "modeller/first_step.js", "modeller/project_browser.js", "modeller/bonsai_outliner.js"],

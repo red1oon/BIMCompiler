@@ -41,9 +41,9 @@ module.exports = ({ page, press, glide, key, type, until, sleep, shot, hold, pau
     },
     /** Choose from a closed list: a click on it, the first letters of the name, Enter. */
     async pick(s) {
-      const f = await field(s.field, true); if (f.kind !== 'list') throw new Error('"' + s.field + '" is a ' + f.kind + ', not a list'); const row = fact(s.row);
-      if (!same(f.text, row)) { await press(FIELD, s.field); await settle(250); await mend(s.type || row); await key('Enter'); await settle(500); } else if (!s.stands) { await press(FIELD, s.field); await settle(200); await key('Enter'); }
-      const t = await until(async () => { const t = await reads(s.field); return same(t, row) ? t : null; }, 5000); if (!t) throw new Error('"' + s.field + '" says "' + await reads(s.field) + '" and not "' + row + '"'); return s.field + ' says ' + t;
+      const f = await field(s.field, true); if (f.kind !== 'list') throw new Error('"' + s.field + '" is a ' + f.kind + ', not a list'); const row = fact(s.row), is = t => s.starts ? String(t || '').trim().startsWith(row) : same(t, row);   // "starts": the row goes on with a date or a sum
+      if (!is(f.text)) { await press(FIELD, s.field); await settle(250); await mend(fact(s.type || row)); await key('Enter'); await settle(500); } else if (!s.stands) { await press(FIELD, s.field); await settle(200); await key('Enter'); }
+      const t = await until(async () => { const t = await reads(s.field); return is(t) ? t : null; }, 5000); if (!t) throw new Error('"' + s.field + '" says "' + await reads(s.field) + '" and not "' + row + '"'); return s.field + ' says ' + t;
     },
     /** Type into a field; what stood there is marked first and replaced. Tab ends it. */
     async fill(s) {
