@@ -1554,3 +1554,70 @@ verifiable against the engineer's own 324 measured lengths. Not out-engineering 
 structurally cannot ship (§WHAT_REVIT_CANNOT_DO, and the four reasons in the same discussion: it becomes
 a contractual quantity, their schema has no cable object, slack is judgement, and real models are too
 fragmented for a global feature to look anything but broken).
+
+## FILM REHEARSAL 1 (scenes 1 to 4, live site, 2027-01-01)
+**Issue.** Which steps of the film's story run on the public site, what does each say, how long, and where would a first-time viewer be lost. Rehearsal without pictures (`FILM_NARRATION.md` point 15). No film, narration or card made; no app fault mended.
+**How.** `scripts/film_cabling/rehearse.js` against `https://red1oon.github.io/bim-ootb/`, live sha **50d80932f** (v1.99.5, PR #4495), one new browser profile through all four scenes, real clicks, headless, 1600×900, locale en-US. **37 steps, 0 stopped.** Log `~/.cache/jasad_2027c/film_cabling/logs/rehearse_1234_203358.log` (private folder).
+**Read the seconds with this in mind:** WebGL draw calls were off (software GL, no card), and each figure is press → next state read, with the script's own settle pauses of 0.3 to 8 s inside. A film take will not have these times. `window.showOpenFilePicker` was removed (a headless browser cancels the native dialog), as the Gap Map take does.
+**The file is the neutral copy:** all 44 text columns (292,498 distinct values) against 56,305 names and labels of the private sources and 13 words of their paths: 0 hits. Control: the named copy, 22,302 hits. The neutral copy still carries, and the screens show: cable type descriptions, the step names and the list's dates. Every request of the run was a read (0 requests that send).
+
+| scene | step | pressed | the page said | s | finding |
+|---|---|---|---|---|---|
+| 1 | open the Modeller | (address) | `ready — supported=true` | 5.7 | |
+| 1 | Open | the Open button (tooltip "Open a building … (O)"), then "📁 Open local .db / .ifc / .rvt…" | "OPEN A BUILDING": eight residents, two "FROM IFC", the local row | 1.3 | first screen is an empty Outliner |
+| 1 | the neutral file | `DataCentre.db` | Outliner "BOM Tree (21133)"; 21,009 trays drawn; status stays `ready — supported=true` | 11.0 | nothing says the file is open but the tree; the tree shows **element GUIDs** beside each panel, and the building is "DataCentre" from the file name |
+| 1 | the walk row | "▶" beside "Cabling · 325 cables in the list ▶ walk", under "In the model — walk it" | "21,008 trays in 1,944 separate networks. Shall I walk the joints?" | 1.7 | **no control is called "Walk list"**: the voice must say what the screen says |
+| 1 | walk the joints | "Yes, walk" | "669 joints found that the model does not state · largest network 6,695 of 21,008 trays" · 330 stand at one point, 31 face each other, 34 meet at a corner, 71 pushed into each other, 203 branch into a side | 16.8 | plays about 14 s, "Show the end" skips |
+| 2 | one cable | "Yes" to "Shall I walk cable 112, from Panel 60 to Panel 66?" | "59.9 m along the trays · 60.0 m the engineer · 0.1 m shorter than his. 1 joint on this way found by the walker. Slack for cutting, apart: 3.0 m. Is this right?" | 5.5 | |
+| 2 | accept | "Yes", then "Yes, all 325" | "Walk all the others with the same settings?" | 0.3 | |
+| 2 | all, question 1 | "Yes" | "The engineer's lengths are usually 7.7 m longer than the way along the trays. Shall I add 3.8 m at each panel?" | 2.4 + 1.9 | **a viewer is lost:** the cable just shown was 0.1 m shorter than his |
+| 2 | question 2 | "Yes" | "4 cables go a long way round. A tray stops here, 0.71 m from the next. Do the cables cross here?" | 2.3 | "yes" states a fact about the real building that nobody has checked |
+| 2 | question 3 | "Yes" | the same, 3 cables, 0.17 m | 2.3 | |
+| 2 | question 4 | "Yes" | the same, 3 cables, **1.01 m** | 2.3 | three near-equal questions in a row |
+| 2 | Keep | "Yes, keep" | "151 of 325 cables followed. 3 crossings confirmed by you. Not followed: 126 · the panel it starts at is not in the model · 48 · what it goes to is not in the model. Kept. Undo takes it back." | 1.5 | without one sentence in the voice, 174 not followed reads as the walker failing |
+| 2 | save | "Save for the Viewer" | "Saved DataCentre_cabled.db: open it in the Viewer, Find, Cable" (135,532,544 bytes) | 2.9 | 18.7 s in an earlier try on a busier machine |
+| 3 | open the Viewer | (the hub's Viewer tile, `viewer.html?blank=1`) | "Blank scene — press Ctrl+O (Open Building) to load a .db file" | 10.4 | the bare `viewer.html` loads the sample house instead |
+| 3 | the saved copy | Menu › "Open Building" | "DONE — Data Centre 21,235 elements (470 instanced groups). 1 building(s) rendered." | 34.1 | |
+| 3 | Find | Menu › Navigate › "Find / Navigate" | tree by Storey, "Level 01" … | 7.7 | three presses to reach Find (key F does it in one) |
+| 3 | by discipline | "Storey ⇄ Discipline" | "Mechanical & Electrical (21009) · Cabling (325) · Architecture (124)" | 1.3 | |
+| 3 | by cable | "Discipline ⇄ Cable", a panel's ▸, "Panel 1 → Panel 3" | "Route 61.7 m. Engineer 64.0 m. The route is 2.3 m shorter. This run is 3 cables: 192.0 m to order. The route counts 3.8 m left at each end. Slack is apart: 5 % = 3.1 m more." | 7.4 | good moment. Cables are named by their panels only: "cable 112" of the Modeller cannot be looked up by number. Three more presses (Phase, Storey, Discipline) lead back |
+| 3 | the cost | "Cabling (325)" | bar "Cabling · 1 disc — **rate not set**"; its tooltip: 325 elements · 1571 lines · 5 4D tasks · pack rsmeans2024_us | 3.6 | "1 disc" means nothing; nothing on the bar leads to where a rate is set |
+| 3 | Settings | Menu › "Settings" › "Edit Project JSON" | the list with "5D Rate Pack (rsmeans2024_us)" | 2.9 | |
+| 3 | the rate pack | folded "Pill Icons" shut, then "5D Rate Pack (rsmeans2024_us)" | six cable rows first, each `{"rate":null,…}` | 7.4 | **on a 900 px window the row is below the screen and no scroll reaches it** (panel to 1296 px); the editor shows raw JSON |
+| 3 | close | Escape twice | Settings and the editor stay open | 1.4 | Escape does not close them |
+| 4 | Cabling again | Find › "Cabling" | the same bar, "rate not set" | 8.8 | |
+| 4 | to the ERP | Menu (folded), "› ERP" | "Project Order: 1571 lines · contract USD 0 · rate not set for 325 elements (saved)" and the link "Data Centre · Cabling #990001 ↗" | 6.3 | **with the menu open "› ERP" lies under the Share button**; "USD 0" reads as free |
+| 4 | the link | "Data Centre · Cabling #990001 ↗" (new tab) | "Kernel-ERP — Sign In · Offline demo … Select a user · GardenWorld": SuperUser, GardenAdmin, GardenUser, WebService | 10.5 | a viewer cannot know whom to pick |
+| 4 | sign in | "SuperUser", "OK" | "Select Role": tenant GardenWorld, role, org, warehouse | 11.0 | the project sits in the demo company "GardenWorld" |
+| 4 | the Project Order | (opens on it) | "Project [ 1/1 ]", Name "BIM: Data Centre · Cabling", Line Level "Task"; below it the tab "BIM Document (Project)", 0 records | 3.0 | **the Note field is filled with 325 element ids**; the first grid under the project is empty; no line count anywhere |
+| 4 | phases | tab "Phase" | 5 records: 10 Cutting, 20 Pulling, 30 Termination, 40 Testing (internal), 50 Testing (IOW); Planned Amount 0.00 | 3.9 | from the list: Cutting has only an end date, later than Pulling's end; the last three have no dates |
+| 4 | into a phase | "Phase" again | Cutting opens; tab "Task": 1 record "Cutting — Cabling" | 6.6 | that a second press on the same tab opens it is not visible |
+| 4 | into the task | "Task" again | tab "Task Line": **324 records**, 10 drawn, "324 Records / 33"; Description "Cable 1"…, Planned Price 0.00 | 6.6 + 5.0 | **the window has no "Project Line" tab here**: the lines are four levels down, one phase at a time, and no ERP screen met on the way shows 1,571 |
+
+### Numbers the film may say (each from the log of this run)
+| number | read from |
+|---|---|
+| 21,008 trays and fittings in 1,944 separate networks; 325 cables in the list | `§CABLE-WALK open parts=21008 … stated=19142 networks=1944 cables=325` |
+| 669 joints found; networks 1,944 → 1,323; largest 2,134 → 6,695; 3,768 ends left open | `§CABLE-WALK joints open=4903 joined=669 … left=3768 networks=1944>1323 largest=2134>6695 reach_m=1` |
+| the trial: 59.9 m, the engineer 60.0 m, 1 joint found by the walker | `§CABLE-WALK cable run=112 metres=59.85 tray=48.41 drops=11.44 inferred=1 … engineer=60` |
+| 151 of 325 followed; 126 + 48 not (that panel is not in the model) | `§CABLE-WALK all followed=151 of=325 why={"from_not_in_model":126,"to_not_in_model":48}` |
+| his lengths are usually 7.7 m longer; 3.8 m at each panel | `§CABLE-WALK ask=ends runs=150 middle_m=7.66 each_end_m=3.8` |
+| three crossings, answered yes: 0.71, 0.17, 1.01 m; the ways of the 151, the ends not counted, 7,029.8 → 6,495.0 m | `§CABLE-WALK ask=cross … widest_m=…` · `all … metres=7029.8 confirmed=0` · `metres=6495.0 confirmed=3` |
+| 325 cables, 5 steps, 1,571 lines, rate not set | `§FIND_COST scope="DISC_SELECT:Cabling" elements=325 rateNotSet=325 cost=0 … lines=1571 cur=USD pack=rsmeans2024_us` |
+| a Project Order with 5 phases, 5 tasks, 1,571 lines | `§PROJ_PUSH project="Data Centre · Cabling" … phases=+5 tasks=+5 lines=+1571 products=+5 … plannedAmt=0` |
+| by step: Cutting 324 lines / 89,575 m · Pulling 324 / 89,575 m · Termination 317 / 3,044 · Testing (internal) 303 · Testing (IOW) 303 | read from the ERP page's own store (step "the numbers in the ERP store"); Cutting's 324 also `§DETAILPANE … selected=Task Line rows=324` |
+
+**Rates the owner would have to give** (none is set, none was typed): **Cutting** per M, **Pulling** per M, **Termination** per EA, **Testing (internal)** per EA, **Testing (IOW)** per EA, as rows `CABLE:<step>` of the active rate pack. The pack follows the browser's locale (`§RATE_LOCALE_MAP locale=en_US template=rsmeans2024_us`; a Malaysian locale gives `cidb2024_my`), so the take must fix the locale and the rates must go into that pack. The sixth row, `IfcCableSegment` per M, is for a cable without steps: no line of this order uses it.
+
+**For the owner or the directing session to say before filming:** does the film answer "yes" to the three crossings and to the 3.8 m, or show the question and leave it; which trial cable (this one hides the 7.7 m the next question speaks of); may GUIDs and the list's dates be on screen.
+
+### What must be mended before filming (faults of the app)
+1. Viewer Settings panel is taller than a 900 px window and does not scroll: "5D Rate Pack" is out of reach unless "Pill Icons" is folded (it shows at 1080 px).
+2. Viewer Find: the open menu rail covers "› ERP".
+3. ERP: the Project Order opened from the Viewer shows no line count and no way to its lines but Phase → Task → Task Line, one phase at a time (no "Project Line" tab at Line Level "Task").
+4. ERP: the project's Note is filled with the 325 element ids.
+5. Viewer: Escape closes neither Settings nor the JSON editor.
+6. Viewer: opening a local file asks for patches at `import://…` (5 console errors; a person sees nothing).
+
+### What scenes 5 and 6 still wait for
+Left to the directing session; not rehearsed. One fact met on the way: the site moved to 50d80932f (PR #4495, which names the Work Order Day Sheet) during this job; the day sheet was not tried.
