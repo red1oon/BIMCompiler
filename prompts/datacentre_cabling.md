@@ -419,10 +419,10 @@ Our ERP refused to reverse or void any vendor receipt. Ported: `MInOut.reverseMa
 |---|---|
 | pack: it holds each row of the overlay, by table and UU, and no other row | |
 | before: no menu item, process, view or customization there | |
-| after Pack In: every row there, same id, same UU; every column the overlay's row has is equal by value to the row our browser ERP boots, but the four audit columns | one value of our side changed: the comparison must name it |
-| every role that is not manual may run it | |
+| after Pack In: every row there, same id, same UU; every column the overlay's row has is equal by value to the row our browser ERP boots, but the four audit columns and the few values legacy writes itself, each named with its source line and counted as OPEN (our overlay is to take legacy's value); any other difference fails | one value of our side changed: the comparison must name it |
+| every role that is not manual and not of the System level may run it (`MRole.updateAccessRecords`: the report's level is 3) | |
 | the same pack taken in again changes nothing | |
-| the report run by legacy's own ReportEngine, for one contractor and one day, gives the headings and the cells our generic report gives for the same orders and Requests | the day left out on our side: the rows differ |
+| the report run by legacy's own ReportEngine, for one contractor and one day, gives the headings and the cells our generic report gives for the same orders and Requests (Suppress Repeats taken out on our side: the web service's table, `ReportEngineEx.java`, does not know it) | the day left out on our side: the rows differ |
 | a site WITHOUT the pack: the same call is refused | |
 
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
