@@ -4,8 +4,9 @@
 #   OO=<bim-ootb tree> bash build.sh <lesson name> all <version>   voice, take, cut, closer, page, checks, and the folder to hand over
 #   ... or one stage: voice | take | stills (one picture a step, for the page of a lesson with no film) | cut | page | film <version>
 #   A lesson of the ERP: erp/02
+#   CAPPED=1 when the whole build already runs inside one capped scope (a session's door): the stages then open none of their own, so the cap holds for all of them
 set -e
-E=$(cd "$(dirname "$0")" && pwd); F=$E/..; N=$1; LF=$(ls $F/lessons/$N*.json | head -1); P=; case $N in */*) P=$(dirname $N)_;; esac; W=~/.cache/film_factory/$P$(basename $LF .json); V=${3:-v1}; PY=~/.local/share/film_narration/venv/bin/python; Q="jobq systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=0"; Q2="jobq -w 2 systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=0"; export OMP_NUM_THREADS=4 PYTHONDONTWRITEBYTECODE=1; mkdir -p $W
+E=$(cd "$(dirname "$0")" && pwd); F=$E/..; N=$1; LF=$(ls $F/lessons/$N*.json | head -1); P=; case $N in */*) P=$(dirname $N)_;; esac; W=~/.cache/film_factory/$P$(basename $LF .json); V=${3:-v1}; PY=~/.local/share/film_narration/venv/bin/python; Q="jobq systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=0"; Q2="jobq -w 2 systemd-run --user --scope -q -p MemoryMax=5G -p MemorySwapMax=0"; [ -z "$CAPPED" ] || Q= Q2=; export OMP_NUM_THREADS=4 PYTHONDONTWRITEBYTECODE=1; mkdir -p $W
 say() { grep -hE "$1" $2 | cut -c1-300 || true; }
 tst() { $Q2 node $E/run.js $LF rehearse $W > $W/rehearse.log 2>&1 || true; say '§LESSON' $W/rehearse.log; }
 voice() { $Q $PY $E/voice.py $LF $W > $W/voice.log 2>&1; say '§VOICE' $W/voice.log; }
