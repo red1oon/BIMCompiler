@@ -1,0 +1,10 @@
+{ "app": "erp", "unit": 9, "slug": "see-it-in-the-books", "title": "See it in the books", "sub": "x", "open": "/erp/idempiere.html?lang=en_US", "from": "05",
+  "steps": [
+    { "do": "open", "window": "Sales Invoice and Credit/Debit Note", "type": "Sales Invoice", "near": "the whole page" },
+    { "do": "click", "on": "Posted", "wait": 2 },
+    { "do": "open", "window": "Trial Balance", "near": "the whole page" },
+    { "do": "pick", "field": "Accounting Schema", "row": "GardenWorld US/A/US Dollar" },
+    { "do": "click", "on": "OK", "wait": 6 },
+    { "do": "open", "window": "Aging", "near": "the whole page" },
+    { "do": "click", "on": "OK", "wait": 6 }
+  ] }

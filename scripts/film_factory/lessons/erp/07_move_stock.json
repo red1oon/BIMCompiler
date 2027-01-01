@@ -1,0 +1,13 @@
+{ "app": "erp", "unit": 7, "slug": "move-stock-between-shops", "title": "Move stock between shops", "sub": "x", "open": "/erp/idempiere.html?lang=en_US",
+  "before": [ { "do": "click", "on": "GardenWorld", "in": "the sign-in card" }, { "do": "click", "on": "GardenAdmin", "in": "the sign-in card" }, { "do": "click", "on": "OK", "wait": 2 } ],
+  "steps": [
+    { "do": "open", "window": "Document Type", "near": "the whole page" },
+    { "do": "fill", "field": "Name", "text": "Material Movement" },
+    { "do": "click", "on": "Find it", "wait": 1 },
+    { "do": "click", "on": "Copy Record" },
+    { "do": "fill", "field": "Name", "text": "Move between shops" },
+    { "do": "tick", "field": "In Transit" },
+    { "do": "click", "on": "Save", "check": { "is": "data", "what": "type", "sql": "SELECT name, isintransit, docbasetype FROM c_doctype WHERE name='Move between shops'", "rows": 1 } },
+    { "do": "open", "window": "Inventory Move", "near": "the whole page" },
+    { "do": "pick", "field": "Document Type", "row": "Move between shops" }
+  ] }

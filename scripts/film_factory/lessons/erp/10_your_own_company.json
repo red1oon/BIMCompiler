@@ -1,0 +1,11 @@
+{ "app": "erp", "unit": 10, "slug": "your-own-company", "title": "Your own company", "sub": "x", "open": "/erp/idempiere.html?lang=en_US",
+  "steps": [
+    { "do": "click", "on": "System", "in": "the sign-in card" }, { "do": "click", "on": "System", "in": "the users" }, { "do": "click", "on": "OK", "wait": 2 },
+    { "do": "open", "window": "Initial Tenant Setup", "near": "the whole page" },
+    { "do": "fill", "field": "Tenant (Client) name", "text": "Garden Two" },
+    { "do": "fill", "field": "Administrator user", "text": "owner" },
+    { "do": "click", "on": "Create tenant", "wait": 6 },
+    { "do": "click", "on": "Enter Garden Two", "wait": 1 },
+    { "do": "click", "on": "owner", "in": "the sign-in card" }, { "do": "click", "on": "OK", "wait": 2 },
+    { "do": "open", "window": "Business Partner", "near": "the whole page" }
+  ] }

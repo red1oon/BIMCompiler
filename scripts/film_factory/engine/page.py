@@ -14,6 +14,7 @@ for i, s in enumerate(L['steps'], 1):
     if not s.get('book'): continue
     n += 1; o += ['**%d.** %s' % (n, say(s['book'])), '']
     if s.get('see'): o += ['You should see: %s.' % say(s['see']).rstrip('.'), '']
+    if s.get('picture') is False: continue
     im = Image.open(TK + '/frames/' + ST[i]['picture']).convert('RGB'); m = [e for e in T['events'] if e['k'] != 'key' and ST[i]['t0'] - 1e-6 <= e['t'] <= ST[i]['t1'] + 1e-6]
     if A.get('crop'):
         z = T['dsf']; x, y, w = ST[i]['win']; b = ST[i].get('box')

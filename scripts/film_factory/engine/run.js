@@ -119,20 +119,21 @@ const CHECK = {
   async gone(c) { const s = NM.places[c.place] || NM.buttons[c.place]; return [!!await until(() => pg.evaluate(s => { const e = document.querySelector(s); return !e || !e.getBoundingClientRect().height; }, s), 8000), c.place + ' is gone']; }
 };
 /** The part of the page a close-up shows: a place by name, or a part of the model, with room around it; kept in the page's shape. */
-async function near(w) {
+async function near(w, min) {
   let b = null, N = APP.near; if (D && w !== 'the whole page') b = await D.where(w); else if (w !== 'the whole page') { if (NM.places[w] || NM.buttons[w]) b = await pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }, NM.places[w] || NM.buttons[w]); else { const p = await part(w); if (p) { const Q = []; for (const x of [p.min[0], p.max[0]]) for (const y of [p.min[1], p.max[1]]) for (const z of [p.min[2], p.max[2]]) Q.push(await px([x, y, z])); b = [Math.min(...Q.map(q => q[0])), Math.min(...Q.map(q => q[1])), Math.max(...Q.map(q => q[0])), Math.max(...Q.map(q => q[1]))]; } } if (!b) throw new Error('nothing to go near: ' + w); }
-  let win = [0, 0, VW]; if (b) { const wd = Math.min(VW, Math.max(N.min, (b[2] - b[0]) * N.w, (b[3] - b[1]) * N.h * VW / VH)), h = wd * VH / VW; win = [Math.max(0, Math.min(VW - wd, (b[0] + b[2] - wd) / 2)), Math.max(0, Math.min(VH - h, (b[1] + b[3] - h) / 2)), wd]; } R.near.push({ t: vt(), win: win.map(v => +v.toFixed(1)), what: w });
+  let win = [0, 0, VW]; if (b) { const wd = Math.min(VW, Math.max(min || N.min, (b[2] - b[0]) * N.w, (b[3] - b[1]) * N.h * VW / VH)), h = wd * VH / VW, K = N.keep && b[0] >= N.keep[0] - 4 && b[2] <= N.keep[1] + 4 && wd <= N.keep[1] - N.keep[0] ? N.keep : [0, VW];   // a close-up inside the form does not cut into the side panels
+    win = [Math.max(K[0], Math.min(K[1] - wd, (b[0] + b[2] - wd) / 2)), Math.max(0, Math.min(VH - h, (b[1] + b[3] - h) / 2)), wd]; } R.near.push({ t: vt(), win: win.map(v => +v.toFixed(1)), what: w });
 }
 
 /** One step: its words, its hand, its checks. -> [judged, right, what was read] */
 async function play(s) {
-  const m = log.length; let ok = true, why = [], did; if (s.near) await near(s.near);
+  const m = log.length; let ok = true, why = [], did; if (s.near) await near(s.near, s.min);
   for (const w of s.say || []) line(w); if (s.do !== 'look') await said();
   if (s.do) { did = await V[s.do](s); await quiet(); if (s.do !== 'hold') await hold(s.rest == null ? .35 : s.rest); }
   if (s.do === 'look') await said(); if (typeof did === 'string') why.push(did);
   if (s.expect) { const l = await until(() => log.slice(m).find(x => new RegExp(s.expect).test(x)), 20000); ok = !!l; why.push(l || 'the page never said ' + s.expect); }
   for (const c of [].concat(s.check || [])) { const [o, x] = await CHECK[c.is](c, m); ok = ok && o; why.push(x); }
-  if (s.then) await near(s.then);   // where the result stands
+  if (s.then) await near(s.then, s.min);   // where the result stands
   if (s.check || s.expect) await hold(s.rest == null ? .3 : s.rest); return [!!(s.expect || s.check || typeof did === 'string'), ok, why.join(' | ')];
 }
 const saying = s => (s.do || 'say') + ' ' + (s.on || s.part || s.press || s.at || s.field || s.window || '');
@@ -157,7 +158,7 @@ const ground = l => { const B = l.from ? JSON.parse(fs.readFileSync(path.join(pa
       const s = L.steps[i], t = vt(), w0 = Date.now(), [judged, ok, why] = await play(s); let gaps = [];
       if (D) { const W = (R.near[R.near.length - 1] || { win: [0, 0, VW] }).win; if (STILLS) await shot(false, true); gaps = await D.gaps(W); if (TAKE) R.steps.push({ i: i + 1, t0: t, t1: vt(), picture: R.frames[R.frames.length - 1].file, win: W, box: await D.mark(s) }); if (gaps.length) tell('§LESSON_SCREEN ' + (i + 1) + ' the picture holds ' + J(gaps)); }
       else if (TAKE) R.steps.push({ i: i + 1, t0: t, t1: vt(), picture: R.frames[R.frames.length - 1].file });
-      if (judged) { if (!judge(i + 1, ok && !gaps.length, saying(s) + ' | ' + why + ' | ' + ((Date.now() - w0) / 1000).toFixed(1) + ' s')) break; }
+      if (judged || gaps.length) { if (!judge(i + 1, ok && !gaps.length, saying(s) + ' | ' + why + ' | ' + ((Date.now() - w0) / 1000).toFixed(1) + ' s')) break; }
     }
     if (vt() < busy) n += Math.round((busy + .3 - vt()) * FPS); await hold(.8);
   } catch (e) { judge('error', false, e.stack); await pg.screenshot({ path: path.join(OUT, 'error.jpg'), type: 'jpeg' }).catch(() => {}); }

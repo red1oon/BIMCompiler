@@ -1,0 +1,10 @@
+{ "app": "erp", "unit": 4, "slug": "the-suppliers-bill", "title": "The supplier's bill", "sub": "a bill made from the receipt, and matched to it",
+  "open": "/erp/idempiere.html?lang=en_US", "from": "03",
+  "steps": [
+    { "do": "open", "window": "Purchase Invoice and Credit/Debit Note", "type": "Purchase Invoice", "near": "the whole page" },
+    { "do": "pick", "field": "Organization", "row": "HQ" },
+    { "do": "fill", "field": "Business Partner", "text": "Seed", "says": "Seed Farm Inc." },
+    { "do": "show", "field": "Target Document Type" },
+    { "do": "click", "on": "Save", "check": { "is": "data", "what": "the bill", "sql": "SELECT docstatus, documentno, issotrx FROM c_invoice WHERE c_invoice_id<0", "rows": 1 } },
+    { "do": "click", "on": "Create lines from", "check": { "is": "shows", "place": "the lines window" } }
+  ] }

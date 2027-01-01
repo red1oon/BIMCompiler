@@ -1,0 +1,10 @@
+{ "app": "erp", "unit": 6, "slug": "get-paid", "title": "Get paid", "sub": "x", "open": "/erp/idempiere.html?lang=en_US", "from": "05",
+  "steps": [
+    { "do": "open", "window": "Payment and Receipt", "near": "the whole page" },
+    { "do": "pick", "field": "Organization", "row": "HQ" },
+    { "do": "pick", "field": "Bank Account", "row": "1234", "starts": true },
+    { "do": "show", "field": "Document Type" },
+    { "do": "fill", "field": "Business Partner", "text": "Joe", "says": "Joe Block" },
+    { "do": "show", "field": "Invoice" },
+    { "do": "show", "field": "Payment amount" }
+  ] }

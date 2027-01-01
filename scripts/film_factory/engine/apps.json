@@ -12,7 +12,7 @@
              ["BUILT WITH", [["Open CASCADE", "solid shapes · LGPL-2.1"], ["three.js · web-ifc · sql.js", "3D view · IFC reader · database · MIT, MPL-2.0, MIT"]]]]
  },
  "erp": {
-  "names": "names_erp.json", "driver": "erp.js", "view": [1600, 700], "dsf": 1.8, "near": { "min": 800, "w": 1.06, "h": 1.06 }, "crop": true, "offline": true,
+  "names": "names_erp.json", "driver": "erp.js", "view": [1600, 700], "dsf": 1.8, "near": { "min": 900, "w": 1.06, "h": 1.06, "keep": [200, 1400] }, "crop": true, "offline": true,
   "files": ["erp/idempiere.html", "erp/crud_overlay.js", "erp/desktop_frame.js", "erp/ad_detailpane.js", "erp/ad_infowin.js", "erp/ad_process.js"],
   "faults": "REFUSE|FAIL|error|PAGEERR",
   "name": "the ERP", "series": "The ERP, step by step", "lessons": "lessons/erp", "course": "course/erp", "film": "ERP",
