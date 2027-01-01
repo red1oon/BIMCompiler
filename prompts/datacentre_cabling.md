@@ -264,6 +264,10 @@ Added to the contract of B5.1: `cable_runs` + `cables`, `od_mm`, `spec` · `cabl
 | Testing (internal) · Testing (IOW), EA | 1 a run (LV only; MV has no such column) | 1 where "Done" |
 An element's `Length` = **length × cables** (all its metres), with `Cables`, `Each`, `Diameter_mm`, `Spec` beside it in `BIMOOTB_Cable`; the number not stated (6 runs) = taken as one and named so. Its steps go into `element_steps (guid, step, seq, qty, unit, done_qty, start, finish)`: a table for any element, nothing in it says cable.
 
+**FOUND ON THE REAL FILE, 2027-01-01: the Viewer hid 8,315 of its 21,284 parts as duplicates; 45 are.** `viewer/dup_shell.js` put every mesh in the middle of `center_*`; that is the placement ORIGIN (§SUBSTRATE_LANDMINE), and 5,615 trays of this file share one. It now judges a mesh where it is drawn (W-DUP-SHELL U10, U11). A fault of today on `main`, for every building whose meshes are not centred.
+**And this is why the page stood still for 400 s:** it logged a line for each of 86,671 pairs, and `common/history_tap.js` read the whole log again at every line. It reads on from where it stopped (W-DRAIN-COST: 3,000 lines, 4,501,500 reads before, 3,000 now). After both the page answers and streams.
+**B6.2 / B6.3 reviewed, merged:** no cost in time on the real file (the whole model in chunks: 125 ms before, 113 ms now); 325 cables counted where the box counted 151.
+
 ### B7 — THE PROJECT ORDER WITH ITS PHASES, THE WORK ORDERS, THE DASHBOARD (pieces 5 and 6; studied 2027-01-01 by running fold, Generate PO and receipt in memory on our seed)
 **Issue.** B6 gives one line a class: metres of cable. The owner's story needs the phases, a line a run, and orders to contractors who can be told apart and measured.
 **What the study corrected in this file:**
@@ -280,6 +284,29 @@ An element's `Length` = **length × cables** (all its metres), with `Cables`, `E
 | **4 Asked once at the push** | Sales Representative, Warehouse, payment term (without them Generate PO refuses); the dialog's wrong sentence | push, then Generate PO works with only vendor and price added; each field blanked gives legacy's own refusal |
 | **5 The push to iDempiere** | the three fields; Description in the line's key; ids read once, not 4 reads a line (325 × 5 lines = some 8,000 calls today) | pilot: 2 cables, 1 product = 2 lines; again = 0 more |
 | **6 The Dashboard** | order lines as an entity; measures "Work received" (delivered × price) and its share of ordered, by phase through the project line. Committed and supply chain show right today; Actual, Physical and per-phase stay 0 after a part receipt | 40 of 100 at 4 = 160 and 40 %, the same on legacy; the reversal takes it back to 0 |
+#### B7.3 — THE PRODUCER (part 3; spec 2027-01-01, written before the code)
+**Issue.** A cable in Find is priced as one thing per metre. Its five steps, each with its own quantity, stand in `element_steps` and reach no order.
+**One owner:** `common/work_steps.js`, pure (a database handle in, no page, no clock). `WorkSteps.split(db, guids)` gives `{steps, rest}`; `WorkSteps.priced(db, guids, rates)` gives rows and a programme:
+- a row = one element and step: `cls`, `disc`, `storey` of the element · `count` 1 · `unit`, `qty` = the step's own, by value · `product` {value `<discipline>:<step>`, name = the step, type S} · `item` = the element's name · `taskId` = the step. Two elements of one name = the guid is added to the tag, so no line is lost.
+- the rate = `RATES['<discipline>:<step>']`, a row of the rate pack like any other. No row, no rate or another unit = not set (`unpriced`), cost 0, said. Never made up.
+- the programme = one task a step: phase = the step, in the list's order (`seq`), its days from the earliest stated start to the latest stated finish; nothing stated = no dates.
+- a file without `element_steps`, or a selection without such an element: `null`, and the caller does what it did, to the byte.
+**Its place:** `_pushBasis` of `viewer/find_erp_push.js`, the one place the bar and the push both read. The step's class and the word cable are named nowhere in the code.
+**Its own project:** a selection in which EVERY element states steps makes the project `<building> · <discipline's label>`, beside the building's, because a push replaces what stood there. In a mixed selection the elements with steps are left out of the building's project and named on the status line ("325 Cabling items have their own Project Order: pick Cabling"), so nothing is ordered twice.
+**The rate editor** (Settings > Edit Project JSON > 5D Rate Pack) lists the steps of the open file whose rate is not set, as it lists the cable's.
+| Claim (W-WORK-STEPS) | Red control |
+|---|---|
+| lines = the list's steps, by value: quantity, unit, tag, phase; a step not stated is not there | one step dropped |
+| phases in the list's order, sums by phase = the file's own, dates only where stated | `seq` ignored |
+| bar = what is posted; rate not set is said; a rate a person sets is used | the class's rate taken |
+| pushed again = 0 more; the building's own project untouched, by bytes of its rows | the building's key used |
+| mixed selection: the rest as without steps, the left-out ones counted and said | said nothing |
+| a building without steps (Duplex): rows and version tag as before | |
+
+**RESULT 2027-01-01 (bim-ootb `cabling/work-steps`):** W-WORK-STEPS 23 of 23, eight breakages caught. The real list, folded in memory: 325 cables, 5 phases, **1,571 lines, the sums of every phase = the list's** (Cutting 89,575 m, Pulling 89,575 m, Termination 3,044, Testing 303 and 303), 1.4 s; again = 0 more.
+**Until part 5, such a project is NOT sent to the real iDempiere, and the status says so:** the push there finds a line by phase, product and task and would drop the second cable of a step (correction 4).
+**The start-up weight of the Viewer stands at its limit** (4,336,345 of 4,336,441 bytes; `main` itself is at +0.75 %): the next boot code must be lazy, or the baseline is raised with a reason.
+
 **Not taken:** "Issue to Project" from a receipt as the road to Actual Cost: legacy takes the FIRST line of the same order and product, so with one product for many cables it marks the wrong cable.
 **Seen for the receipt:** "Create lines from" shows neither description nor line number, so 300 pulling lines look the same there. The day sheet (A3) writes the receipt; Line No made visible is the fallback (data only).
 **Decided by the session (details), said here:** cabling is its own project beside the building's, because a push replaces what stood there · one rate a step; a second product (medium / low voltage) is data, added when a contractor quotes it so · no supply of the cable itself until the list says who buys it.
