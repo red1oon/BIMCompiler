@@ -1,4 +1,4 @@
-{ "app": "erp", "unit": 7, "slug": "move-stock-between-shops", "title": "Move stock between shops", "sub": "ten bags leave head office, nine arrive at the store, and the books know it",
+{ "app": "erp", "draft": "set aside: steps 21 and 26 wait for two fixes of the app; prompts/ERP_COURSE.md section 5", "unit": 7, "slug": "move-stock-between-shops", "title": "Move stock between shops", "sub": "ten bags leave head office, nine arrive at the store, and the books know it",
   "tip": "Use a move with In Transit: completing it makes a Move Confirmation, and the stock moves when the store says what arrived.",
   "outcome": "You can send goods from one warehouse to another, confirm what arrived, and see the difference taken care of.",
   "open": "/erp/idempiere.html?lang=en_US",

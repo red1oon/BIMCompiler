@@ -30,7 +30,8 @@ Owner, 2027-01-01 (verbatim): *"Good and should we have also the step by step an
 | 7 | Move stock between shops | send, confirm, find what went missing | walk C |
 | 8 | Top up what is low | let the report write the orders, and not run it twice | walk D |
 | 9 | See it in the books | open a document's journal, the Trial Balance, who owes you | `ERP_FirstSetup.md` 10, 11, 11b |
-| 10 | Your own company | a new company, a customer, a product, a first sale, a backup | `ERP_FirstSetup.md` A, B, 13 |
+| 10 | Your own company | a new company with its own sign-in, and a customer with an address | `ERP_FirstSetup.md` A, B |
+| 11 | Your first sale | sell in your own company, and keep a backup (split from 10, 2027-01-01: two jobs) | `ERP_FirstSetup.md` 6b, 13 |
 
 - A lesson that does not pass on the page is dropped or waits for its fix, never reworded to fit. No "not yet" in a film or a page (FILM_FACTORY §4).
 - The Friendly plugin gets no lesson of its own in this round: the course teaches the standard way, which is legacy's.
@@ -52,21 +53,23 @@ the test (every step judged) · the page `docs/course/erp/<slug>/` with a pictur
 5. The other films, after his word on the pilot, one at a time.
 **Done for gate 8:** the guide generated, its PDF printed and checked, every exercise's answer from a log. **Done for gate 9:** each film's own checks pass on the live version named on its last card. Published only on his word.
 
-## 5. State — ▶ START HERE (2027-01-01; branch `course/erp`, local, tree `/tmp/wt-bc-erpcourse`)
-Owner, 2027-01-01, after the film of lesson 2: *"Film 02 is good.. proceed"*. Posted by him: https://youtu.be/n-XNumY2ULE (in `films.json`).
-Rows first, then pages; films of the other lessons only after the rows are reviewed.
-| # | lesson | steps passed of N (rehearsed) | left |
-|---|---|---|---|
-| 1 | Find your way | **11 of 11** | its pictures and page, its film |
-| 2 | **Order goods** | **13 of 13**, film checks 13 of 13, posted | nothing |
-| 3 | Receive what came | **15 of 15**: 3 of 5 received, on hand 50 to 53, 2 still due | its pictures and page, its film |
-| 4 | The supplier's bill | **15 of 15**: billed from the receipt, 3 × 2.70 = 8.10, matched to the receipt line | its pictures and page, its film |
-| 5 | Sell, ship, invoice | **16 of 16**: one On Credit Order makes shipment and invoice; on hand 50 to 48; 6.00 owed | its pictures and page, its film |
-| 6 | Get paid | **set aside: 4 of 12**, step 5 fails on a fault of the app (Invoice Info, below). In a scratch tree with that one mended: 12 of 12 (5.88 paid, 0.12 discount, the invoice paid) | the app's fix, one rehearsal |
-| 7 | Move stock between shops | **set aside: 20 of 35**, step 21 fails on a fault of the app, and a second one waits at step 26 (both below). In a scratch tree with the two mended: 34 steps and the closing words, every one right (10 sent, 9 arrived, 1 written off; 50 and 0 become 40 and 9) | the app's two fixes, one rehearsal; the film would be 133 s, over the 120 allowed: shorten its words |
-| 8 | Top up what is low | draft | |
-| 9 | See it in the books | **10 of 10** by number: the journal 6.00 = 6.00, the Trial Balance and Aging equal to sums over the tables. **Held:** the journal (Posted) and the report page do not look like legacy's (below), and the twin rule asks that they do | a decision: wait for the desk, or film as it is |
-| 10 | Your own company | stub | |
+## 5. State — ▶ START HERE (closed on the owner's word, 2027-01-01, 15:45; branch `course/erp`, local, never pushed; tree `/tmp/wt-bc-erpcourse`)
+Owner, 2027-01-01, after the film of lesson 2: *"Film 02 is good.. proceed"*, and later: *"publish only at session end the whole lot of films and guide together"*. Lesson 2 is posted: https://youtu.be/n-XNumY2ULE (in `films.json`).
+App under test: bim-ootb 19b59130b, `/tmp/wt-ootb-guide` (read only). Rows of lessons 1 and 3 were reviewed and accepted; 4 to 11 are NOT reviewed yet.
+**No film may be made before the rows are reviewed.** `W` = `~/.cache/film_factory/erp_<lesson file's name>/`; the log named lies in it. "Right of judged" = steps with a check; a step of words only has none.
+| # | lesson | right of judged | log | page | left |
+|---|---|---|---|---|---|
+| 1 | Find your way | **11 of 11** | `rehearse.log` | no | stills, page, film |
+| 2 | **Order goods** | **13 of 13**, film checks 13 of 13, posted | `take.log`, `checks.log` | made: `W/page` | nothing |
+| 3 | Receive what came | **15 of 15**: 3 of 5 received, on hand 50 to 53, 2 still due | `rehearse.log` (two texts reworded since; its rows with the new judging of the tick ran right as the ground of lesson 4) | no | stills, page, film |
+| 4 | The supplier's bill | **15 of 15**: billed from the receipt, 3 × 2.70 = 8.10, matched to the receipt's line | `rehearse.log` | no (its stills are of an older text) | stills, page, film |
+| 5 | Sell, ship, invoice | **16 of 16**: one On Credit Order makes shipment and invoice, on hand 50 to 48, 6.00 owed | `rehearse.log` (texts reworded since) | no | stills, page, film |
+| 6 | Get paid | **DRAFT, set aside: 4 of 12.** Step 5 fails on fault A. With A mended in a scratch tree: 12 of 12 (5.88 paid, 0.12 discount, the invoice paid) | `stills.log`; the scratch run `erp_06_get_paid_probe/stills.log` | no | the app's fix, one rehearsal |
+| 7 | Move stock between shops | **DRAFT, set aside: 19 of 33.** Step 21 fails on fault B, fault C waits at step 26. With both mended in scratch: 33 of 33 (10 sent, 9 arrived, 1 written off; 50 and 0 become 40 and 9) | `stills.log`; `erp_07_move_stock_probe/stills.log` | no | the two fixes, one rehearsal; the film would last 133 s, 120 is allowed: shorten its words |
+| 8 | Top up what is low | **7 of 7**: 3 draft orders, each line brings its product to its highest level | `stills.log` | made: `W/page` | its film |
+| 9 | See it in the books | **10 of 10** by number: the journal 6.00 = 6.00, the Trial Balance and Aging equal to sums over the tables. **HELD:** the journal and the report page do not look like legacy's (faults E, F) and the twin rule asks that they do | `stills.log` | made: `W/page`, for the review only | a decision: wait for the desk, or go on as it is |
+| 10 | Your own company | **23 of 23**: company, 311 accounts, 12 periods, its own sign-in, a customer with an address | `rehearse.log` | no (its stills are of an older text) | stills, page, film |
+| 11 | Your first sale (NEW: lesson 10 was two jobs, so it was split) | **DRAFT: 14 of 15** judged steps of the sale; step 15 fails on fault D. With D mended in scratch: 15 of 15. Steps 16 to 20 (the backup) are only tried out: step 18, "About / Run it yourself", would be missed by the hand | `stills.log`; `erp_11_your_first_sale_probe/stills.log` | no | the app's fix; the way to Backup written and given checks; its closing words |
 
 **Built (section 4, step 1):** `engine/apps.json` (a row for each app), `engine/names_erp.json` (buttons and places), `engine/erp.js` (the ERP's verbs and checks), `run.js` reads the row. A field is named by the label beside it, so no field stands in a table.
 - Verbs: `open` (Alt+G, the name, Enter) · `pick` · `fill` · `tick` · `row` · `cell` · `show` · `click` · `key`. Checks: `data` (SQL on the ERP's own tables, `equals`, `"=price+3"`, `rows`, `as` names a fact) · `field` · `tab` · `front` · `reads` · `shows` · `gone`.
@@ -82,10 +85,14 @@ Rows first, then pages; films of the other lessons only after the rows are revie
 - **A number that depends on the reader's own earlier work is worded so, once, where it first stands** ("here 800003; yours may have another number"; "goes up by 3, here from 50 to 53"). Holds for every lesson.
 - All engine files read the app's row. `page.py` ends the ERP's address at `.html` (it wrote `.html/`) and refuses a page that holds `.html/` (red control: the old text gives `§PAGE_FAIL`); the Modeller's four pages: the same bytes before and after.
 
-**Next, in order:**
-1. Each lesson to its end: `OO=/tmp/wt-ootb-guide jobq systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 -p CPUQuota=400% node scripts/film_factory/engine/run.js <lesson.json> rehearse <work folder>`; work folders `~/.cache/film_factory/erp_<nn>_<slug>/`. One at a time.
-2. `stills` and `page.py` of each that passes. 3. The rows reviewed, then the films. 4. Pages to `docs/course/erp/`, `index.py erp`, nav.
-5. The printed guide: `scripts/jasad_course/gen_course.js` `render()` can take the rows; its picture folder, template, films file and the title of Appendix B are fixed in it and must become arguments (control: `docs/JASADCourse.md` unchanged by `--render`).
+**Exact next commands, one at a time:**
+1. `cd /tmp/wt-bc-erpcourse && bash ~/.cache/film_factory/erp_wip_2027-01-01/r.sh 03 stills` (the run in its capped scope and the queue, 4 processors; prints the log), then `python3 scripts/film_factory/engine/page.py scripts/film_factory/lessons/erp/03_receive_what_came.json ~/.cache/film_factory/erp_03_receive_what_came`. The same for 01, 04, 05, 10. Look at the pictures: `bash ~/.cache/film_factory/erp_wip_2027-01-01/sheet.sh <W>` makes one sheet.
+2. The rows of 4 to 11 reviewed; then the films, `bash scripts/film_factory/engine/build.sh erp/<nn> all v1`; then pages to `docs/course/erp/`, `index.py erp`, nav. All published together at the end, on the owner's word.
+3. After an app fix: rehearse 6, 7, 11 on a fresh tree of bim-ootb (`OO=` in r.sh).
+4. The printed guide: `scripts/jasad_course/gen_course.js` `render()` can take the rows; its picture folder, template, films file and the title of Appendix B are fixed in it and must become arguments (control: `docs/JASADCourse.md` unchanged by `--render`).
+5. If these trees are gone: `git worktree add --no-checkout` a sparse one on `course/erp`, and `GIT_LFS_SKIP_SMUDGE=1 git -C ~/bim-ootb worktree add --detach /tmp/wt-ootb-guide origin/main`.
+
+**Kept outside git, `~/.cache/film_factory/erp_wip_2027-01-01/`:** `r.sh`, `sheet.sh`, `sha.js` (which log belongs to today's text), `row_control.js`, `pages.sh` (the Modeller's pages before and after), `lx/` (three probe lessons); and the probes: `app_faults_mended_scratch_only.patch`, `mkoo.sh` (a scratch tree with faults A, B, D mended), `mkpe.sh` (a scratch engine that gives fault C its rows), `pr.sh <nn>`. **A probe says what the rows would do, never that the app is right.**
 
 **App faults for the parity desk** (no `erp/` code touched):
 - Home draws five panels that say "Not ported yet": `§DASH-UNPORTED id=50002 name="Views"`, `50004 "Calendar"`, `200018 "KPI1"`, `200019 "KPI2"`, `200002 "Running Jobs"`.
@@ -94,15 +101,19 @@ Rows first, then pages; films of the other lessons only after the rows are revie
 - Purchase Invoice ▸ New: Document No shows `<800004>`, the PURCHASE ORDER's next number, also after AP Invoice is chosen; saved as 10000010, which is the invoice's own. Lesson 4: `§LESSON_STEP 1=PASS … in front: Purchase Invoice and Credit/Debit Note: <800004>` and `§LESSON_STEP 5=PASS … [["DR","10000010"]]`.
 - Purchase Invoice: Save with the mandatory Target Document Type empty is taken, and AP Invoice is filled in without a word: `§LESSON_STEP 4=PASS show Target Document Type | Target Document Type says  |` then `§LESSON_STEP 5=PASS click Save | the bill: [["DR","10000010","N"]]` (the draft of lesson 4, 2027-01-01). Not compared with a running iDempiere.
 - The result box of Create lines from shows both Close and OK, and the class name of the process.
-- **Invoice Info finds no invoice by its number, and says nothing (stops lesson 6).** Payment and Receipt ▸ Invoice: type 100001, Tab: the lookup window opens and stays empty. `§INFOWIN-COL-SKIP expr=i.DocumentNo (no such column: i.DocumentNo) → blank, named-deferred` (also i.DueDate, i.Description, i.POReference), and no `§INFOWIN refresh` line after it; `§LESSON_STEP error=FAIL Error: "Invoice" says "null" and not "100001"`.
+- **A. Invoice Info finds no invoice by its number, and says nothing (stops lesson 6).** Payment and Receipt ▸ Invoice: type 100001, Tab: the lookup window opens and stays empty. `§INFOWIN-COL-SKIP expr=i.DocumentNo (no such column: i.DocumentNo) → blank, named-deferred` (also i.DueDate, i.Description, i.POReference), and no `§INFOWIN refresh` line after it; `§LESSON_STEP error=FAIL Error: "Invoice" says "null" and not "100001"`.
   Cause: `erp/goal_engine.js:27` (the home page's measures) makes a TEMP view `c_invoice_v` with 20 columns, without documentno; it hides the whole one (`ad_report_views.js`, `callouts/views.js:25`) from every later reader, `ensureView` included. Proved by replacing that one view in a scratch run: the lookup then finds the invoice.
 - Payment and Receipt ▸ New: Document No shows 10000007 and the payment is saved as 400001 (the AR Receipt's own number): `§LESSON_STEP 1=PASS … in front: Payment and Receipt: 10000007`, `§LESSON_STEP 7=PASS … [["DR",5.88,"400001"]]`.
 - Payment and Receipt: the How To panel prints the mark `<br>` as text. Seen in the picture of lesson 6, step 1.
 - A new record opens with the form scrolled down, so its first fields are out of sight (Purchase Invoice, Material Receipt, Payment). Seen in the pictures of step 1 of lessons 3, 4 and 6.
-- **Inventory Move ▸ Move Line ▸ Locator To offers the places of the warehouse the goods LEAVE (stops lesson 7, step 21).** `§FDLG locator rows=1 warehouse=103` for both buttons, Warehouse To = Store Central (104); `§LESSON_STEP error=FAIL Error: "Locator" says "Default HQ Locator" and not "Default Store Locator"`. Cause: `erp/ad_field_dialogs.js` `locator(o)` reads M_Warehouse_ID for every column; legacy reads M_WarehouseTo_ID for Locator To (`WLocatorEditor.java:461-470`, IDEMPIERE-4882).
-- **A new Document Type gets no document actions (stops lesson 7 next, step 26).** Copy Record on Material Movement, Save, a move of that type: Document Action opens nothing and says nothing. `§DOCACTION_ACCESS table=M_Movement rec=-30 role=102 doctype=-27 offered=[CO,PR,VO] -> []`. Legacy's `MDocType.afterSave` writes AD_Document_Action_Access for every role of the tenant that is not manual; here nothing does.
-- **The Posted button opens a page of our own, not legacy's (lesson 9).** Dark, over the whole screen, "Accts Posted", with Share and Verify: `idempiere.html` `_showPosted`. Legacy opens the accounting viewer in a tab. The numbers are right (6.00 = 6.00).
-- **A report opens in a dark box over the window, not in legacy's report tab (lesson 9).** `#reportPanel`, titled "Trial Balance Report - Copy Record"; it stays over the next window until closed; the tab of the window opened before stays the lit one. The numbers are right.
+- **B. Inventory Move ▸ Move Line ▸ Locator To offers the places of the warehouse the goods LEAVE (stops lesson 7, step 21).** `§FDLG locator rows=1 warehouse=103` for both buttons, Warehouse To = Store Central (104); `§LESSON_STEP error=FAIL Error: "Locator" says "Default HQ Locator" and not "Default Store Locator"`. Cause: `erp/ad_field_dialogs.js` `locator(o)` reads M_Warehouse_ID for every column; legacy reads M_WarehouseTo_ID for Locator To (`WLocatorEditor.java:461-470`, IDEMPIERE-4882).
+- **C. A new Document Type gets no document actions (stops lesson 7 next, step 26).** Copy Record on Material Movement, Save, a move of that type: Document Action opens nothing and says nothing. `§DOCACTION_ACCESS table=M_Movement rec=-30 role=102 doctype=-27 offered=[CO,PR,VO] -> []`. Legacy's `MDocType.afterSave` writes AD_Document_Action_Access for every role of the tenant that is not manual; here nothing does.
+- **E. The Posted button opens a page of our own, not legacy's (lesson 9).** Dark, over the whole screen, "Accts Posted", with Share and Verify: `idempiere.html` `_showPosted`. Legacy opens the accounting viewer in a tab. The numbers are right (6.00 = 6.00).
+- **F. A report opens in a dark box over the window, not in legacy's report tab (lesson 9).** `#reportPanel`, titled "Trial Balance Report - Copy Record"; it stays over the next window until closed; the tab of the window opened before stays the lit one. The numbers are right.
 - Trial Balance ▸ parameters: the Product box runs out of the form to the right (picture of lesson 9, step 5).
 - Document Type: as GardenAdmin, the Name of a record of the System tenant (`** New **`, the first of 53) takes typing. Not tried: whether Save takes it.
-
+- **D. A new company taxes its sales at 9 percent (stops lesson 11).** `erp/genesis.js:388` makes the tax Standard with rate 9; legacy makes it with 0 (`MSetup.java:1252`, `new MTax(ctx, "Standard", Env.ZERO, …)`). 2 × 1.00 gives a Grand Total of 2.18: `§LESSON_STEP 15=FAIL click the tick | … the order's status: [["CO",2.18]] asked ["CO",2]`.
+- Save with a mandatory field empty (Move Line, Locator and Locator To): no row is made, and the line above the form went on saying "Inserted". `§LESSON_STEP 19=FAIL click Save | … rows=0 asked 1`; seen in its picture, 21 s after the press; not looked at sooner.
+- Initial Tenant Setup is a form of our own: name, quick setup, currency, country, administrator, chart of accounts, "Create tenant". Not compared field by field with legacy's process 53161. Lesson 10 stands on it as it is.
+- Replenish Report: after Document Type is chosen, the toolbar of the window opened before shows above the report (picture of lesson 8, step 4).
+- Demo data: 305 Oak Trees stand reserved at HQ with no open sales order behind them (`patches/ad_seed.db.sql:930`), so the Replenish Report orders 305.

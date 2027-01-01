@@ -8,7 +8,7 @@ module.exports = ({ page, press, glide, key, type, until, sleep, shot, hold, pau
   /** A field by its label, inside the front dialog when one is open; marked, so that a selector reaches it. */
   const mark = q(name => {
     document.querySelectorAll('[data-ff], [data-ff-row]').forEach(e => { e.removeAttribute('data-ff'); e.removeAttribute('data-ff-row'); }); const seen = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1; }, clean = t => t.replace(/[*:\u00a0]/g, ' ').replace(/\s+/g, ' ').trim();
-    const over = ['#idmp-docaction-ov .idmp-docaction', '#idmp-locator .idmp-dlg', '#idmp-procdlg > *', '#idmp-infowin .idmp-dlg', '#idmp-find-ov', '.idmp-dlg', '#idmp-content'].map(s => [...document.querySelectorAll(s)].filter(seen).pop()).find(Boolean) || document;
+    const over = ['#idmp-docaction-ov .idmp-docaction', '.idmp-dlg-root .idmp-dlg.popup', '#idmp-procdlg > *', '#idmp-infowin .idmp-dlg', '#idmp-find-ov', '.idmp-dlg', '#idmp-content'].map(s => [...document.querySelectorAll(s)].filter(seen).pop()).find(Boolean) || document;
     for (const r of [...over.querySelectorAll('.cfrow, .fld, .iwcrit > label, .dgrid > label')].filter(seen)) {
       const l = r.querySelector('.cfl, label') || r, at = r.matches('.iwcrit > label, .dgrid > label') && r.nextElementSibling || r, e = [at, ...at.querySelectorAll('*')].filter(x => x.matches('input[data-box-txt], select, textarea, input:not([type=hidden])')).find(seen); if (!e || clean(l.textContent) !== name) continue;
       e.setAttribute('data-ff', 'field'); r.setAttribute('data-ff-row', '1'); const kind = e.getAttribute('data-box-txt') ? 'search' : e.tagName === 'SELECT' ? 'list' : e.type === 'checkbox' ? 'tick' : 'text';
