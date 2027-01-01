@@ -1,0 +1,35 @@
+{
+ "what": "What the printed ERP guide needs beside the lessons' own rows. held: a lesson left out although its row has no draft field; take its line away and it comes in. ask: the review questions of a lesson. An answer holds no digit: {name} is a value the lesson read in its run, {name:2} the same with two decimals, filled from the log by erp_rows.js.",
+ "revision": "2027-01-01 (a)",
+ "revisions": [["2027-01-01 (a)", "First issue"]],
+ "example": ["2", 3],
+ "held": { "see-it-in-the-books": "waits for legacy's accounting viewer and report tab (prompts/ERP_COURSE.md section 5)" },
+ "ask": {
+  "find-your-way": [{ "q": "How many business partners have **farm** in their name, and where on the screen do you read it?", "a": "{found}. It is the second number of the path, on the right above the form." }],
+  "order-goods": [
+   { "q": "What does one bag cost, and who typed that price?", "a": "{price:2}. Nobody typed it: it comes from the supplier's price list." },
+   { "q": "What does the whole order come to?", "a": "{total:2}, for {ordered} bags." }],
+  "receive-what-came": [
+   { "q": "How many bags did you book as received, and how many are still due?", "a": "{came} came, and {due} are still due. The order remembers them." },
+   { "q": "What happened to your stock of mulch when you completed the receipt?", "a": "It went up by {came}, here from {before} to {after}." }],
+  "the-suppliers-bill": [
+   { "q": "You ordered five bags. How many do you pay for, and how much?", "a": "{came}, because that is what came. At {price:2} a bag you pay {topay:2}." }],
+  "sell-ship-invoice": [
+   { "q": "You completed one order. Which two other documents were made with it?", "a": "The shipment, here {shipment}, and the invoice, here {invoice}." },
+   { "q": "How much does the customer owe you?", "a": "{owed:2}: {sold} bags at {price:2}." }],
+  "get-paid": [
+   { "q": "How much did the customer pay, and why not the whole invoice?", "a": "{paid:2}. He paid early, so {off:2} was taken off as a discount." }],
+  "move-stock-between-shops": [
+   { "q": "How many bags were sent, and how many arrived?", "a": "{sent} were sent and {arrived} arrived." },
+   { "q": "What happened to the bag that did not arrive?", "a": "It was written off, {lost} in all, in an inventory document that the ERP made for you." }],
+  "top-up-what-is-low": [
+   { "q": "How many orders did the report write, and why that many?", "a": "Here {made}: one for each supplier. They are drafts until you complete them." }],
+  "see-it-in-the-books": [
+   { "q": "Which two amounts stand in the journal of the invoice, and what do you notice?", "a": "{owed:2} on the left and {owed:2} on the right. The two sides are always the same." },
+   { "q": "How much do all customers together owe you in US dollars?", "a": "Here {all:2}." }],
+  "your-own-company": [
+   { "q": "How many accounts did your new company get, and for how many months can you work in it?", "a": "{accounts} accounts, and the {periods} months of this year." }],
+  "your-first-sale": [
+   { "q": "What does your first sale come to?", "a": "{total:2}: {sold} at {price:2}." }]
+ }
+}

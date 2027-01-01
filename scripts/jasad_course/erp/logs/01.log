@@ -1,0 +1,13 @@
+§LESSON_STEP 0=PASS opened /erp/idempiere.html?lang=en_US in 16.7 s
+§LESSON_STEP 1=PASS click GardenWorld | the users: GardenAdmin | 2.2 s
+§LESSON_STEP 2=PASS click GardenAdmin | the role card is on the page | 2.0 s
+§LESSON_STEP 3=PASS click OK | the user line: GardenAdmin@GardenWorld | 2.4 s
+§LESSON_STEP 4=PASS open Business Partner | in front: Business Partner | 6.4 s
+§LESSON_STEP 5=PASS fill Name | Name says %Farm% | 2.9 s
+§LESSON_STEP 6=PASS click Find it | Name says "Seed Farm Inc." | the path: 1/2 | partners with Farm in the name: [[2]] asked [2] | 5.0 s
+§LESSON_STEP 7=PASS key Alt+ArrowRight | Name says "Tree Farm Inc." | the path: 2/2 | 1.2 s
+§LESSON_STEP 8=PASS click Grid Toggle | the list: Seed Farm Inc. Customer & Vendor Y N Credit OK -2,731.50 N N Vendors English (USA) N 0.00 0.00 0.00 0 0 0 01/22/2003 N N Y * TreeFarm N Tree Farm Inc. | 2.3 s
+§LESSON_STEP 9=PASS click Grid Toggle | Name says "Tree Farm Inc." | 2.2 s
+§LESSON_STEP 10=PASS key Alt+ArrowDown | the open tab is Contact (User) | Name says "Joe Sales" | 1.5 s
+§LESSON_STEP 11=PASS key Alt+ArrowUp | the open tab is Business Partner | Name says "Tree Farm Inc." | 1.9 s
+§LESSON 01_find_your_way.json mode=take judged=12 pass=12 fail=0 film_s=53.6 pictures=72 moving=0/150 page_errors=[] app=9b06ceef73be lesson=c75313413fc1 took_s=48 verdict=PASS

@@ -1,0 +1,25 @@
+{
+ "what": "One row for each app that has a course. A lesson says \"app\": \"erp\"; without it the lesson is the Modeller's. What differs between the apps stands here and in the app's names table; the engine is one. Read by run.js, page.py, index.py, cut.py, checks.py and build.sh.",
+ "modeller": {
+  "names": "names.json", "view": [1280, 560], "dsf": 1.5, "near": { "min": 720, "w": 1.5, "h": 1.35 },
+  "files": ["modeller/modeller.html", "modeller/tool_rail.js", "modeller/bonsai_itemdrag.js", "modeller/first_step.js", "modeller/project_browser.js", "modeller/bonsai_outliner.js"],
+  "faults": "REFUSE|FAIL|ITEMDRAG|SLIDE",
+  "name": "the Modeller", "series": "The Modeller, step by step", "lessons": "lessons", "course": "course", "film": "Modeller",
+  "intro": "Short lessons on a real house. Each is a page with every step in pictures, and a film of about a minute where a link stands beside it. Start at the first, or open the one you need.",
+  "guide": { "label": "The whole Modeller guide", "file": "ModellerGuide.md", "url": "https://red1oon.github.io/BIMCompiler/ModellerGuide/" },
+  "address": "red1oon.github.io/bim-ootb/modeller",
+  "thanks": [["LEARNED FROM", [["Bonsai, IfcOpenShell", "Dion Moult and contributors: authoring straight on IFC"], ["buildingSMART", "IFC; the sample house is its public Duplex"]]],
+             ["BUILT WITH", [["Open CASCADE", "solid shapes · LGPL-2.1"], ["three.js · web-ifc · sql.js", "3D view · IFC reader · database · MIT, MPL-2.0, MIT"]]]]
+ },
+ "erp": {
+  "names": "names_erp.json", "driver": "erp.js", "view": [1600, 700], "dsf": 1.8, "near": { "min": 900, "w": 1.06, "h": 1.06, "keep": [200, 1400] }, "crop": true, "offline": true,
+  "files": ["erp/idempiere.html", "erp/crud_overlay.js", "erp/desktop_frame.js", "erp/ad_detailpane.js", "erp/ad_infowin.js", "erp/ad_process.js"],
+  "faults": "REFUSE|FAIL|error|PAGEERR",
+  "name": "the ERP", "series": "The ERP, step by step", "lessons": "lessons/erp", "course": "course/erp", "film": "ERP",
+  "intro": "Short lessons on a demo company, GardenWorld. Each does one job, with every step in a picture. Start at the first, or open the one you need.",
+  "guide": { "label": "The whole ERP guide", "file": "ERPUserGuide.md", "url": "https://red1oon.github.io/BIMCompiler/ERPUserGuide/" },
+  "address": "red1oon.github.io/bim-ootb/erp/idempiere.html",
+  "thanks": [["LEARNED FROM", [["iDempiere", "the community ERP: its dictionary, windows, processes and demo company · GPL-2.0"], ["Compiere, ADempiere", "the projects it grew from"]]],
+             ["BUILT WITH", [["SQLite · sql.js", "the database in your browser · public domain, MIT"]]]]
+ }
+}

@@ -12,12 +12,15 @@
 // RUN:   node scripts/jasad_course/gen_course.js --root <bim-ootb checkout> [--write] [--worktree] [--dict <file>] [--only 1.1,2.3] [--json <file>] [--page <file>] [--no-shots]
 //        The checkout is found by --root, else $BIM_OOTB_ROOT, else the sibling folder ../bim-ootb. It needs node_modules (sql.js). `cf` in the book = node devtools/code-facts/code-facts.js.
 // RUNS:  needs "dictionary" and "building:<name>" in the checkout; needs "worktree" in a scratch worktree this script makes and removes (only with --worktree or --write);
+//        --render [--pics <pattern>] [--template <file>] [--films <file>]: another course's pictures ({id} {slug} {nn}), page text and films; without them the JASAD course's.
 //        --render writes the page from the rows without running anything.
 //        "vscode" steps by the editor script (only with --vsc); "hand" never.
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process'), os = require('os');
 const HERE = __dirname, REPO = path.join(HERE, '..', '..'), SHOTS = path.join(HERE, 'out', 'shots'), IMG = path.join(REPO, 'docs', 'img', 'jasad_course');
 const CF = 'node devtools/code-facts/code-facts.js', DICT_SHOWN = '~/.cache/bim_code_facts/code_facts.db';
+/** What belongs to one course and not to the generator; the JASAD course's values are the defaults. */
+const BOOK = { pics: '../img/jasad_course/{id}.png', template: path.join(HERE, 'book_template.md'), films: path.join(HERE, 'films.json') };
 const say = s => process.stdout.write(s + '\n');
 
 // ---- where things are ------------------------------------------------------------------------------------------------------------------------------
@@ -36,13 +39,15 @@ const dirty = root => { try { return cp.execFileSync('git', ['-C', root, 'status
 
 // ---- the shape --------------------------------------------------------------------------------------------------------------------------------------
 /** The films of the course: rows of films.json (its `address` stays empty until the owner gives it; an empty address prints plain text, never a guessed link). */
-const FILMROWS = () => JSON.parse(fs.readFileSync(path.join(HERE, 'films.json'), 'utf8')), FILMS = () => FILMROWS().films;
+const FILMROWS = () => JSON.parse(fs.readFileSync(BOOK.films, 'utf8')), FILMS = () => FILMROWS().films;
 const filmName = f => f.kind + ' ' + f.id + ', ' + f.title;
 const watch = (key, id) => { const l = FILMS().filter(f => f[key].includes(id)); return l.length ? '<p class="lab-watch"><strong>Watch first:</strong> ' + l.map(f => (f.address ? '<a href="' + esc(f.address) + '">' + esc(filmName(f)) + '</a>' : esc(filmName(f))) + ' (' + esc(f.length) + ')').join(' · ') + '</p>' : ''; };
 /** The picture id of step i (0-based) of an exercise: the same rule everywhere (page, shots, witness). */
 const sid = (ex, i) => 'ex' + String(ex.id).replace(/\./g, '-') + '-s' + (i + 1);
 /** The step whose measured values a step's {n} / {last0} tokens read: itself when it has checks, else the nearest earlier typed step that has. */
 const refOf = (ex, i) => { for (let k = i; k >= 0; k--) if (checksOf(ex.steps[k]).length) return ex.steps[k]; return ex.steps[i]; };
+/** Where step i's picture lies, as the page names it. */
+const picOf = (ex, i) => BOOK.pics.replace('{id}', sid(ex, i)).replace('{slug}', ex.slug || '').replace('{nn}', String(i + 1).padStart(2, '0'));
 const checksOf = st => (Array.isArray(st.check) ? st.check : st.check ? [st.check] : []);
 const isVsc = ex => ex.needs === 'vscode';
 
@@ -104,21 +109,27 @@ function tokens(text, st) {
 const NEEDS = { dictionary: 'the dictionary built (`cf dict`)', worktree: 'your own worktree and the dictionary (`cf dict`)', vscode: 'VS Code with the Code Facts add-on', hand: 'paper and a pencil' };
 const needsText = n => n && n.indexOf('building:') === 0 ? 'the dictionary built (`cf dict`) and the ' + n.slice(9) + ' building file (in your main checkout\'s `buildings` folder)' : (NEEDS[n] || '');
 let J_cur = null;
+/** A course's own words, from its rows' meta.words; the JASAD course's are the defaults. */
+const WORDS = { unit: 'Unit', size: 'Time', start: 'You start able to', finish: 'You finish able to', why: 'Why this matters', need: 'You need', values: 'The values every step measured:', value: 'What the run measured' };
+const word = k => ((J_cur && J_cur.meta.words) || {})[k] || WORDS[k];
+/** How long an exercise is: its minutes, or its steps when nobody measured minutes. */
+const sizeOf = e => e.minutes != null ? e.minutes + ' min' : e.steps.length + ' steps';
 
 function stepRow(ex, st, i, example) {
-  const id = sid(ex, i), n = i + 1, ref = refOf(ex, i), mark = tokens(st.mark, ref);
+  const n = i + 1, ref = refOf(ex, i), mark = tokens(st.mark, ref);
   const tipLabel = { note: 'Note', tip: 'Tip', why: 'Why', wrong: 'If it goes wrong' };
   const note = st.note ? '<div class="lab-note"><b>' + tipLabel[st.note.kind] + '.</b> ' + md(tokens(st.note.text, ref)) + '</div>' : '';
   const left = '<div class="lab-n"><span class="lab-box">☐</span>' + (example ? 'Step ' : '') + n + '.</div><p>' + md(tokens(st.do, ref)) + '</p>' +
     (st.type ? '<pre class="lab-type">' + esc(st.type) + '</pre>' : '') + (st.expect ? '<p class="lab-see"><strong>You should see:</strong> ' + md(tokens(st.expect, ref)) + '</p>' : '');
   const alt = 'Step ' + n + ' of exercise ' + ex.id + (mark ? ', boxed: ' + mark : '');
-  return '<tr><td class="lab-step">' + left + '</td><td class="lab-pic"><img src="../img/jasad_course/' + id + '.png" alt="' + esc(alt) + '"><p class="lab-cap">Step ' + n + '</p>' + note + '</td></tr>';
+  const pic = st.pic === false ? '' : '<img src="' + picOf(ex, i) + '" alt="' + esc(alt) + '"><p class="lab-cap">Step ' + n + '</p>';   // pic false = a step of words only, or one whose picture is not taken
+  return '<tr' + (pic ? '' : ' class="lab-words"') + '><td class="lab-step">' + left + '</td><td class="lab-pic">' + pic + note + '</td></tr>';
 }
 function exercisePage(ex, J) {
   const L = [], u = J.units.find(x => x.id === ex.unit);
   L.push('### Exercise ' + ex.id + ' — ' + ex.title + ' {#ex-' + ex.id.replace(/\./g, '-') + '}', '');
-  L.push('<p class="lab-strip"><strong>Time</strong> ' + ex.minutes + ' min · <strong>You need</strong> ' + md(needsText(ex.needs)) + ' · <strong>Outcome</strong> ' + md(ex.outcome) + '</p>', '', ...[watch('shows', ex.id)].filter(Boolean), '');
-  L.push('<p class="lab-why"><strong>Why this matters.</strong> ' + md(ex.why) + '</p>', '');
+  L.push('<p class="lab-strip"><strong>' + word('size') + '</strong> ' + sizeOf(ex) + ' · <strong>' + word('need') + '</strong> ' + md(ex.need || needsText(ex.needs)) + ' · <strong>Outcome</strong> ' + md(ex.outcome) + '</p>', '', ...[watch('shows', ex.id)].filter(Boolean), '');
+  L.push('<p class="lab-why"><strong>' + word('why') + '.</strong> ' + md(ex.why) + '</p>', '');
   L.push('<table class="lab-steps"><tbody>', ...ex.steps.map((st, i) => stepRow(ex, st, i)), '</tbody></table>', '');
   const foot = ['<div class="lab-foot">', '<div class="lab-check"><strong>Checkpoint.</strong> ' + md(ex.checkpoint) + '</div>'];
   foot.push('<p><strong>Review.</strong> Answer on paper first; the answers are in Appendix A.</p><ol>');
@@ -129,38 +140,39 @@ function exercisePage(ex, J) {
   L.push(...foot, '');
   void u; return L;
 }
-function render(J) {
-  J_cur = J;
-  const T = fs.readFileSync(path.join(HERE, 'book_template.md'), 'utf8'), M = J.meta;
+function render(J, book) {
+  J_cur = J; Object.assign(BOOK, book || {});
+  const T = fs.readFileSync(BOOK.template, 'utf8'), M = J.meta;
   const unitMin = u => J.exercises.filter(e => e.unit === u.id).reduce((a, e) => a + e.minutes, 0), total = J.units.reduce((a, u) => a + unitMin(u), 0);
+  const U = word('unit'), timed = J.exercises.every(e => e.minutes != null), sizeU = u => timed ? hm(unitMin(u)) : J.exercises.filter(e => e.unit === u.id).reduce((a, e) => a + e.steps.length, 0) + ' steps';
   const hm = m => m >= 90 ? (Math.round(m / 6) / 10) + ' hours' : m + ' minutes';
   const toc = ['- [About this course](#about)', '- [The films of this course](#films)', '- [How to read this book](#how-to-read)', '- [Progress sheet](#progress)'];
-  J.units.forEach(u => { toc.push('- [Unit ' + u.id + '. ' + u.title + '](#u' + u.id + ')'); J.exercises.filter(e => e.unit === u.id).forEach(e => toc.push('    - [Exercise ' + e.id + ' — ' + e.title + '](#ex-' + e.id.replace(/\./g, '-') + ')')); toc.push('    - [Unit ' + u.id + ' summary](#u' + u.id + '-summary)'); });
-  toc.push('- [Appendix A. Answer key](#appx-a)', '- [Appendix B. Command reference](#appx-b)', '- [Appendix C. Troubleshooting](#appx-c)', '- [Appendix D. Glossary](#appx-d)');
-  const path_ = ['| Unit | You start able to | You finish able to | Time | Then go to |', '|---|---|---|---|---|'].concat(J.units.map(u => '| ' + u.id + '. ' + u.title + ' | ' + u.start_able + ' | ' + u.finish_able + ' | ' + hm(unitMin(u)) + ' | ' + u.then + ' |'));
-  const sheet = ['| Unit | Exercise | Time | Done ☐ | Date | Without the answer key ☐ |', '|---|---|---|---|---|---|'].concat(J.exercises.map(e => '| ' + e.unit + ' | ' + e.id + ' ' + e.title + ' | ' + e.minutes + ' min | ☐ | | ☐ |'));
-  const inBook = f => [...f.shows_units.map(u => 'unit ' + u), ...f.shows.map(e => 'exercise [' + e + '](#ex-' + e.replace(/\./g, '-') + ')'), ...(f.used_in ? [f.used_in] : [])].join('; ');   // where the film helps: the units and exercises of this book, and the case study step that stands on it
+  J.units.forEach(u => { toc.push('- [' + U + ' ' + u.id + '. ' + u.title + '](#u' + u.id + ')'); J.exercises.filter(e => e.unit === u.id).forEach(e => toc.push('    - [Exercise ' + e.id + ' — ' + e.title + '](#ex-' + e.id.replace(/\./g, '-') + ')')); if (u.mistakes) toc.push('    - [' + U + ' ' + u.id + ' summary](#u' + u.id + '-summary)'); });
+  for (const m of T.matchAll(/^## (Appendix .+?) \{#(appx-\w+)\}$/gm)) toc.push('- [' + m[1] + '](#' + m[2] + ')');
+  const path_ = ['| ' + U + ' | ' + word('start') + ' | ' + word('finish') + ' | ' + word('size') + ' | Then go to |', '|---|---|---|---|---|'].concat(J.units.map(u => '| ' + u.id + '. ' + u.title + ' | ' + u.start_able + ' | ' + u.finish_able + ' | ' + sizeU(u) + ' | ' + u.then + ' |'));
+  const sheet = ['| ' + U + ' | Exercise | ' + word('size') + ' | Done ☐ | Date | Without the answer key ☐ |', '|---|---|---|---|---|---|'].concat(J.exercises.map(e => '| ' + e.unit + ' | ' + e.id + ' ' + e.title + ' | ' + sizeOf(e) + ' | ☐ | | ☐ |'));
+  const inBook = f => [...f.shows_units.map(u => U.toLowerCase() + ' ' + u), ...f.shows.map(e => 'exercise [' + e + '](#ex-' + e.replace(/\./g, '-') + ')'), ...(f.used_in ? [f.used_in] : [])].join('; ');   // where the film helps: the units and exercises of this book, and the case study step that stands on it
   const films = ['| Film | Title | What it shows | Length | Used in |', '|---|---|---|---|---|'].concat(FILMS().map(f => '| ' + f.kind + ' ' + f.id + ' | ' + (f.address ? '[' + f.title + '](' + f.address + ')' : f.title) + ' | ' + f.topic + ' | ' + f.length + ' | ' + inBook(f) + ' |'));
   const units = [];
   for (const u of J.units) {
-    units.push('## Unit ' + u.id + '. ' + u.title + ' {#u' + u.id + '}', '');
-    units.push('<p class="lab-strip"><strong>Time</strong> ' + hm(unitMin(u)) + ' · <strong>You need</strong> ' + md(u.needs.join(', ')) + '</p>', '', ...[watch('shows_units', u.id)].filter(Boolean), '');
-    units.push('**After this unit you can:**', '', ...u.objectives.map(o => '- ' + o), '', '**Where this sits on the path.** ' + u.path_note, '');
+    units.push('## ' + U + ' ' + u.id + '. ' + u.title + ' {#u' + u.id + '}', '');
+    units.push('<p class="lab-strip"><strong>' + word('size') + '</strong> ' + sizeU(u) + ' · <strong>' + word('need') + '</strong> ' + md(u.needs.join(', ')) + '</p>', '', ...[watch('shows_units', u.id)].filter(Boolean), '');
+    units.push('**After this ' + U.toLowerCase() + ' you can:**', '', ...u.objectives.map(o => '- ' + o), '', '**Where this sits on the path.** ' + u.path_note, '');
     for (const e of J.exercises.filter(x => x.unit === u.id)) units.push(...exercisePage(e, J));
-    units.push('### Unit ' + u.id + ' summary {#u' + u.id + '-summary}', '', '**What you can now do.**', '', ...u.did.map(o => '- ' + o), '', '**Three mistakes people make.**', '', ...u.mistakes.map((m, i) => (i + 1) + '. ' + m), '');
+    if (u.mistakes) units.push('### ' + U + ' ' + u.id + ' summary {#u' + u.id + '-summary}', '', '**What you can now do.**', '', ...u.did.map(o => '- ' + o), '', '**Three mistakes people make.**', '', ...u.mistakes.map((m, i) => (i + 1) + '. ' + m), '');
   }
   const ak = ['| Exercise | Review question | Answer |', '|---|---|---|'];
   J.exercises.forEach(e => (e.review || []).forEach(r => ak.push('| ' + e.id + ' | ' + r.q.replace(/\|/g, '\\|') + ' | ' + r.a.replace(/\|/g, '\\|') + ' |')));
-  const mv = ['| Exercise | Step | What the run measured |', '|---|---|---|'];
+  const mv = ['| Exercise | Step | ' + word('value') + ' |', '|---|---|---|'];
   J.exercises.forEach(e => e.steps.forEach((st, i) => checksOf(st).forEach(c => {
     if (c.kind === 'none') return;
-    const v = c.kind === 'rows' || c.kind === 'count' ? (c.tolerance ? 'about ' : '') + c.value + (c.kind === 'rows' ? ' rows' : '') : c.kind === 'last_row' ? 'last row: ' + c.value.join(' · ') : c.kind === 'exit' ? 'exit code ' + c.value : 'the output holds: ' + [].concat(c.value).join(' · ');
+    const v = c.kind === 'log' ? c.label + ': ' + c.value : c.kind === 'rows' || c.kind === 'count' ? (c.tolerance ? 'about ' : '') + c.value + (c.kind === 'rows' ? ' rows' : '') : c.kind === 'last_row' ? 'last row: ' + c.value.join(' · ') : c.kind === 'exit' ? 'exit code ' + c.value : 'the output holds: ' + [].concat(c.value).join(' · ');
     mv.push('| ' + e.id + ' | ' + (i + 1) + ' | ' + v.replace(/\|/g, '\\|') + ' |'); })));
-  const appxA = [...ak, '', 'The values every step measured:', '', ...mv];
-  const ap = J.appendix || {}, appxB = ['**`cf help`**', '', '<pre class="lab-ref">' + esc(ap.help || '') + '</pre>', '', '**`cf q @`**', '', '<pre class="lab-ref">' + esc(ap.saved || '') + '</pre>'];
+  const appxA = [...ak, '', word('values'), '', ...mv];
+  const ap = J.appendix || {}, appxB = ap.text ? [ap.text] : ['**`cf help`**', '', '<pre class="lab-ref">' + esc(ap.help || '') + '</pre>', '', '**`cf q @`**', '', '<pre class="lab-ref">' + esc(ap.saved || '') + '</pre>'];
   const tr = []; J.exercises.forEach(e => (e.trouble || []).forEach(t => tr.push([t.symptom, t.cause, t.fix, e.id]))); tr.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
   const appxC = ['| You see | Why | Do this | Exercise |', '|---|---|---|---|'].concat(tr.map(t => '| ' + t.map(x => String(x).replace(/\|/g, '\\|')).join(' | ') + ' |'));
-  const ex1 = J.exercises.find(e => e.id === '1.1'), exStep = ex1 ? ['<table class="lab-steps"><tbody>', stepRow(ex1, ex1.steps[1], 1, true), '</tbody></table>'].join('\n') : '';
+  const [exId, exAt] = M.example || ['1.1', 1], ex1 = J.exercises.find(e => e.id === exId), exStep = ex1 ? ['<table class="lab-steps"><tbody>', stepRow(ex1, ex1.steps[exAt], exAt, true), '</tbody></table>'].join('\n') : '';
   const revs = (M.revisions || []).map(r => '| ' + r[0] + ' | ' + r[1] + ' |').join('\n');
   const out = T.replace('{{REVISION}}', M.revision).replace('{{COMMIT}}', M.commit || 'not yet measured').replace('{{DATE}}', M.date || '').replace('{{REVISIONS}}', revs).replace('{{TOC}}', toc.join('\n'))
     .replace('{{TOTAL_TIME}}', hm(total)).replace('{{UNIT_TIMES}}', J.units.map(u => 'unit ' + u.id + ' ' + hm(unitMin(u))).join(', ')).replace('{{LEARNING_PATH}}', path_.join('\n'))
@@ -180,6 +192,7 @@ async function main() {
   const argv = process.argv.slice(2), opt = n => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; }, WRITE = argv.includes('--write');
   const jsonFile = path.resolve(opt('--json') || path.join(HERE, 'exercises.json')), pageFile = path.resolve(opt('--page') || path.join(REPO, 'docs', 'JASADCourse.md'));
   const only = opt('--only') ? new Set(opt('--only').split(',')) : null, J = JSON.parse(fs.readFileSync(jsonFile, 'utf8')), WT = WRITE || argv.includes('--worktree');
+  for (const k of ['pics', 'template', 'films']) if (opt('--' + k)) BOOK[k] = k === 'pics' ? opt('--pics') : path.resolve(opt('--' + k));
   if (argv.includes('--render')) { fs.writeFileSync(pageFile, render(J)); say('rendered ' + pageFile + ' from the rows (nothing was run)'); return; }
   const nSteps = J.exercises.reduce((a, e) => a + e.steps.length, 0), root = findRoot(opt('--root'));
   if (!root) { say('§JASAD_COURSE units=' + J.units.length + ' exercises=' + J.exercises.length + ' steps=' + nSteps + ' run=0 verdict=INCONCLUSIVE (no bim-ootb checkout: pass --root, or set BIM_OOTB_ROOT, or put it beside this repo)'); process.exit(2); }

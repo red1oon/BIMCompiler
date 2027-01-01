@@ -781,6 +781,151 @@ material for the plugin. This guide's walkthrough stays with the trade cycle.
 
 ---
 
+## Walk-throughs, step by step
+
+Four short jobs on the demo company, in the order a first-timer meets them: buy goods, the same with a shortcut, move
+stock between two shops, and top up what is low. Each was walked on the real page on 1 January 2027, and every number
+under *What you should see* is read from that run.
+
+> **Before you start.** Log in as tenant *GardenWorld*, user *GardenAdmin*. To open a window, type a few
+> letters of its name in the search box at the top (`Alt+G`) and pick it, or find it under **Menu** (`Alt+M`). Your
+> document numbers may differ from the pictures: they follow what was made before.
+
+**Three moves you will use all the time:**
+
+- **New** (`Alt+N`) and **Save Changes** (`Alt+S`) are in the toolbar.
+- The lines of a document are in the pane **under the form**. Press **Detail record** (`Alt+Down`) to open them and
+  **Parent Record** (`Alt+Up`) to come back.
+- To complete a document, press the **Document Action** button near the foot of its form, leave *Complete* chosen, and
+  press the tick.
+
+### A · Buy goods: order, then receipt
+
+1. **Open Purchase Order** (*Requisition-to-Invoice (Purchasing)*) and press **New**. Choose **Target Document Type**
+   *Purchase Order*, **Business Partner** *Seed Farm Inc.* and **Organization** *HQ*. Press **Save**.
+
+    ![A new purchase order: document type, supplier and organization chosen](figs/erp_pur_po_header.png)
+
+2. **Open the PO Line tab** in the pane under the form.
+
+    ![The saved order; its tabs, PO Line first, stand in the pane under the form](figs/erp_pur_po_tabs.png)
+
+3. **Press New**, choose **Product** *Mulch 10#*, type **Quantity** *5*, press **Save**.
+
+    ![The order line: Mulch 10#, quantity 5](figs/erp_pur_po_line.png)
+
+4. **Go back to the order and complete it** with **Document Action**. The supplier now has your order. Nothing has
+   arrived yet.
+
+    ![The Document Action dialog, Complete chosen](figs/erp_pur_po_complete.png)
+
+5. **Open Material Receipt** (same folder), press **New**, choose **Business Partner** *Seed Farm Inc.* and
+   **Organization** *HQ*, press **Save**. The **Create lines from** button can now be pressed.
+
+    ![A saved material receipt with its Create lines from button](figs/erp_pur_receipt_button.png)
+
+6. **Press Create lines from.** A window lists what is still to arrive. Choose your order in **Order**, press **ReQuery**,
+   tick the line, and type what **really arrived** in **Quantity**: here *3* of the 5.
+
+    ![Create lines from: the order chosen, its line ticked, quantity 3](figs/erp_pur_infowin.png)
+
+7. **Press Create lines from Shipment/Receipt** at the foot of that window, then **OK** on the result.
+8. **Complete the receipt** with **Document Action**.
+
+**What you should see.** The receipt has one line of 3, tied to the order line. The order still waits for 2, so a second
+receipt can take the rest. Mulch on hand goes from 50 to 53.
+
+### B · The same, with the Friendly operations plugin
+
+The plugin adds **Receive** and **Create Bill** to an order's **Process** menu. It is optional: walk-through A works
+without it.
+
+1. **Switch it on, once.** Only the System Administrator may. Log in as tenant *System*, user *System*, open
+   **Plugins & Releases**, find **Friendly operations** under *Available on this page*, and press **Install and start**.
+
+    ![The login page, with the Plugins & Releases link at its foot](figs/erp_pur_login.png)
+
+    ![Friendly operations, offered with Install and start](figs/erp_pur_plugin_offer.png)
+
+2. **Log in again as GardenAdmin**, then make and complete a purchase order (steps 1 to 4 of A).
+3. **Press Process** (the gear in the toolbar, `Alt+O`) and choose **Receive**. Press **OK** to start it, and **OK** on
+   the result.
+
+    ![The gear of a completed purchase order offers Receive](figs/erp_pur_gear_receive.png)
+
+4. **Press Process again and choose Create Bill.** Press **OK** twice, as before.
+
+**What you should see.** A completed receipt for all 5 bags, and a completed supplier invoice of 13.50. Each took 4
+clicks. In A it took 12 clicks, picks and typed fields to get the line onto the receipt. Once the order is received the
+menu no longer offers *Receive*, and once it is billed it no longer offers *Create Bill*.
+
+### C · Move stock between shops, in transit
+
+Use this when goods leave one shop today and are counted in at the other one later.
+
+> **One thing to set up first.** The move needs a document type with **In Transit** ticked (window *Document Type*). The
+> demo company has none, so for these pictures a copy of its *Material Movement* type was given that tick.
+
+1. **Open Inventory Move** (*Material Management and Pricing*) and press **New**. Choose the in-transit **Document Type**,
+   **Organization** *HQ*, **Warehouse** *HQ Warehouse* and **Warehouse To** *Store Central*. Press **Save**.
+
+    ![An in-transit move from HQ Warehouse to Store Central](figs/erp_stock_move_header.png)
+
+2. **Open the line tab**, press **New**, choose **Product** *Elm Tree*, the **Locator** it leaves and the **Locator To** it
+   goes to, type **Quantity** *10*, press **Save**.
+
+    ![The move line: Elm Tree, 10](figs/erp_stock_move_line.png)
+
+3. **Go back to the move and complete it.** It stops at *In Progress*, on purpose: the other shop has to confirm.
+   Nothing has moved yet.
+4. **Open Move Confirmation** (same folder). The system made one for the receiving shop.
+
+    ![The Move Confirmation, drafted](figs/erp_stock_confirm_header.png)
+
+5. **Open its Line tab** and type what the shop counted: **Confirmed Quantity** *8* and **Scrapped Quantity** *1*. Press
+   **Save**. **Difference** becomes *2*, worked out for you.
+
+    ![Target 10, confirmed 8, scrapped 1, difference 2](figs/erp_stock_confirm_line.png)
+
+6. **Go back to the confirmation and complete it.** The move completes with it.
+
+**What you should see.** Elm trees at head office go from 15 to 5, at the store from 0 to 7. The 3 missing trees are in
+two small *Physical Inventory* documents: the 2 that never arrived at head office, the 1 that was scrapped at the store.
+
+![One of the two inventory documents the confirmation made](figs/erp_stock_inventory_doc.png)
+
+> **While goods are in transit** they still count at the sending shop, and the month of the move must stay open until the
+> confirmation is completed. iDempiere does the same.
+
+### D · Top up stock with the Replenish Report
+
+Each product can have a lowest and a highest stock level for each warehouse. The report compares them with what is on
+the shelf and on order.
+
+1. **Open Replenish Report** (*Material Management and Pricing*) and choose **Warehouse** *HQ Warehouse*.
+2. **Set Create to Purchase Order.** A **Document Type** box appears; choose *Purchase Order*.
+
+    ![Replenish Report: once Create is chosen, the Document Type box appears](figs/erp_repl_params_after.png)
+
+3. **Press OK.** The result names the orders it made.
+
+    ![The result: three purchase orders](figs/erp_repl_result.png)
+
+4. **Open Purchase Order** and look at them. They are **drafts**: nothing is ordered until a person checks and completes
+   them.
+
+    ![One of the drafted purchase orders](figs/erp_repl_draft_po.png)
+
+**What you should see.** Three draft orders, one for each supplier. *Azalea Bush* has 5 on the shelf and a highest level of
+30, so the report asks for 25. *Oak Tree* asks for 305: its shelf is full at 20, but customers have 305 on order.
+
+> **Do not run it twice in a row.** Drafts do not count as "on order", so a second run orders the same goods again.
+> Complete the drafts, or void them, first. iDempiere does the same.
+
+> *Checked by* `scripts/erp_guide_shots.js`, which walks the four jobs and reads the results from the data (24 checks).
+
+---
+
 ## 7. POS — Point of Sale
 
 > **The in-ERP POS pill was removed on 2026-11-03.** Selling now happens on the standalone uniCenta-style till and

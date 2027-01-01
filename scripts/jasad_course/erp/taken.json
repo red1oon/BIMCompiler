@@ -1,0 +1,72 @@
+{
+ "find-your-way": {
+  "log": "erp_01_find_your_way/take.log",
+  "date": "2027-01-01",
+  "pictures_of": "c75313413fc1",
+  "version": "676220f0d",
+  "film": "1:12"
+ },
+ "order-goods": {
+  "log": "erp_02_order_goods/take.log",
+  "date": "2027-01-01",
+  "film": "1:27",
+  "pictures_of": "34e884ef499e",
+  "version": "19b59130b"
+ },
+ "receive-what-came": {
+  "log": "erp_03_receive_what_came/take.log",
+  "date": "2027-01-01",
+  "film": "1:19",
+  "pictures_of": "4d748563cfd9",
+  "version": "676220f0d"
+ },
+ "the-suppliers-bill": {
+  "log": "erp_04_the_suppliers_bill/take.log",
+  "date": "2027-01-02",
+  "pictures_of": "6fa03504a8f5",
+  "version": "d8c971224",
+  "film": "1:25"
+ },
+ "sell-ship-invoice": {
+  "log": "erp_05_sell_ship_invoice/take.log",
+  "date": "2027-01-01",
+  "film": "1:29",
+  "pictures_of": "05456511c3f0",
+  "version": "676220f0d"
+ },
+ "top-up-what-is-low": {
+  "log": "erp_08_top_up/take.log",
+  "date": "2027-01-02",
+  "pictures_of": "09649ba9d772",
+  "version": "d8c971224",
+  "film": "1:09"
+ },
+ "your-own-company": {
+  "log": "erp_10_your_own_company/take.log",
+  "date": "2027-01-02",
+  "pictures_of": "0d4b960ea69c",
+  "version": "d8c971224",
+  "film": "1:47"
+ },
+ "get-paid": {
+  "log": "erp_06_get_paid/take.log",
+  "date": "2027-01-02",
+  "pictures_of": "568a2daf03ed",
+  "version": "d8c971224",
+  "film": "1:11"
+ },
+ "move-stock-between-shops": {
+  "log": "erp_07_move_stock/take.log",
+  "date": "2027-01-02",
+  "pictures_of": "ac3be3bb2125",
+  "version": "d8c971224",
+  "film": "2:12"
+ },
+ "your-first-sale": {
+  "log": "erp_11_your_first_sale/take.log",
+  "date": "2027-01-02",
+  "pictures_of": "2e9a5991a9f5",
+  "version": "d8c971224",
+  "film": "1:31"
+ }
+}

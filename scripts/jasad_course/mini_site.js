@@ -8,17 +8,19 @@
 'use strict';
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const REPO = path.join(__dirname, '..', '..');
-function build(outDir, pageFile) {
+/** book: another course's page, the folders of docs/ its pictures lie in, and the pages it links to. */
+function build(outDir, pageFile, book) {
+  const B = Object.assign({ name: 'JASADCourse', folders: ['img/jasad_course'], pages: ['DeveloperGuide.md'] }, book || {});
   const docs = path.join(outDir, 'docs'), site = path.join(outDir, 'site');
   fs.rmSync(outDir, { recursive: true, force: true }); fs.mkdirSync(path.join(docs, 'stylesheets'), { recursive: true });
-  fs.copyFileSync(pageFile || path.join(REPO, 'docs', 'JASADCourse.md'), path.join(docs, 'JASADCourse.md'));
-  fs.cpSync(path.join(REPO, 'docs', 'img', 'jasad_course'), path.join(docs, 'img', 'jasad_course'), { recursive: true });
-  fs.copyFileSync(path.join(REPO, 'docs', 'DeveloperGuide.md'), path.join(docs, 'DeveloperGuide.md'));
+  fs.copyFileSync(pageFile || path.join(REPO, 'docs', B.name + '.md'), path.join(docs, B.name + '.md'));
+  for (const d of B.folders) fs.cpSync(path.join(REPO, 'docs', d), path.join(docs, d), { recursive: true });
+  for (const f of B.pages) fs.copyFileSync(path.join(REPO, 'docs', f), path.join(docs, f));
   fs.copyFileSync(path.join(REPO, 'docs', 'stylesheets', 'custom.css'), path.join(docs, 'stylesheets', 'custom.css'));
   fs.writeFileSync(path.join(outDir, 'mkdocs.yml'), [
     'site_name: BIM Intent Compiler', 'site_url: https://red1oon.github.io/BIMCompiler/', 'theme:', '  name: material', '  palette:', '    - scheme: default', '      primary: blue grey', '      accent: orange',
     'docs_dir: docs', 'markdown_extensions:', '  - tables', '  - footnotes', '  - admonition', '  - attr_list', '  - md_in_html', '  - pymdownx.details', '  - toc:', '      permalink: true',
-    'extra_css:', '  - stylesheets/custom.css', 'nav:', '  - JASADCourse.md', '  - DeveloperGuide.md', ''].join('\n'));
+    'extra_css:', '  - stylesheets/custom.css', 'nav:', ...[B.name + '.md', ...B.pages].map(f => '  - ' + f), ''].join('\n'));
   const r = cp.spawnSync('mkdocs', ['build', '-q', '-f', path.join(outDir, 'mkdocs.yml'), '-d', site], { encoding: 'utf8' });
   if (r.status !== 0) throw new Error('mkdocs build failed: ' + (r.stderr || r.stdout).slice(0, 400));
   return site;

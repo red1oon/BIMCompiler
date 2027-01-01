@@ -1,0 +1,18 @@
+§JOBQ waiting for 2 of 4 slots (jobq --status shows who holds them)
+§JOBQ run slots=2/4 waited=87s
+§LESSON_STEP 0=PASS opened /erp/idempiere.html?lang=en_US in 7.4 s
+§LESSON_BEFORE steps=6 judged=2 right=2 19 s
+§LESSON_STEP 1=PASS open Purchase Order | in front: Purchase Order: <800003> | 6.4 s
+§LESSON_STEP 2=PASS pick Organization | Organization says HQ | 2.8 s
+§LESSON_STEP 3=PASS fill Business Partner | Business Partner says Seed Farm Inc. | Partner Location says "Small Village" | 3.8 s
+§LESSON_STEP 4=PASS click Save | the order: [["DR","800003"]] asked ["DR","800003"] rows=1 asked 1 | 5.0 s
+§LESSON_STEP 5=PASS key Alt+ArrowDown | the open tab is PO Line | the path: Purchase Order > PO Line | 1.9 s
+§LESSON_STEP 6=PASS fill Product | Product says Mulch_Mulch 10# | 4.7 s
+§LESSON_STEP 7=PASS fill Quantity | Quantity says 5 | 2.8 s
+§LESSON_STEP 8=PASS click Save | the line: quantity, price, total: [[5,2.7,13.5]] rows=1 asked 1 | 2.7 s
+§LESSON_STEP 9=PASS show Price | Price says 2.70 | the price list's own price: [[2.7]] asked [2.7] | 1.4 s
+§LESSON_STEP 10=PASS key Alt+ArrowUp | the open tab is Purchase Order | 3.8 s
+§LESSON_STEP 11=PASS click Document Action | the action box is on the page | 2.7 s
+§LESSON_STEP 12=PASS click the tick | the order's status: [["CO"]] asked ["CO"] | Document Status says "Completed" | 2.8 s
+§LESSON_STEP 13=PASS show Document Status | Document Status says Completed | 1.0 s
+§LESSON 02_order_goods.json mode=take judged=14 pass=14 fail=0 film_s=68.7 pictures=83 moving=0/150 page_errors=[] app=6096d34dd63e lesson=34e884ef499e took_s=61 verdict=PASS

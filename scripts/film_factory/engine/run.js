@@ -1,41 +1,45 @@
 // ⚠ DO NOT REMOVE — FILM FACTORY (prompts/FILM_FACTORY.md §2, §3): plays ONE lesson file on the real Modeller. Read the log after every run; the exit code is not evidence.
 //   node run.js <lesson.json> rehearse <work>   every step done and judged, no pictures (the course's test)
 //   node run.js <lesson.json> take <work>       the same steps, shot picture by picture; the voice made before it sets the holds
+//   node run.js <lesson.json> stills <work>     the same steps, one picture at the end of each: for the page of a lesson that has no film
+// An app is a row of apps.json (its page, names, picture size); a lesson says "app": "erp", else it is the Modeller's. What only the ERP needs stands in erp.js. "before" and "from" = steps done before the lesson starts, judged but not shown.
 // Real page (OO = a bim-ootb tree, only served), real mouse and keys, software drawing: no graphics card, no window. The film's clock is the picture count (24 a second): every key, click, spoken line and
 // close-up is stamped on it in take.json, and the cut is drawn from that file alone. A step: its words are said first (or while the view turns), then the hand moves; so no word falls on a key.
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto'), puppeteer = require(path.join(process.env.HOME, 'bim-compiler/node_modules/puppeteer'));
-const [, , LF, MODE, WORK] = process.argv, L = JSON.parse(fs.readFileSync(LF)), NM = JSON.parse(fs.readFileSync(path.join(__dirname, 'names.json'))), OO = process.env.OO, TAKE = MODE === 'take', OUT = path.join(WORK, MODE);
-const VW = 1280, VH = 560, DSF = TAKE ? 1.5 : 1, FPS = 24, BUDGET = 150, sleep = ms => new Promise(r => setTimeout(r, ms)), ease = u => u * u * (3 - 2 * u), J = JSON.stringify;
+const [, , LF, MODE, WORK] = process.argv, L = JSON.parse(fs.readFileSync(LF)), APP = JSON.parse(fs.readFileSync(path.join(__dirname, 'apps.json')))[L.app || 'modeller'], NM = JSON.parse(fs.readFileSync(path.join(__dirname, APP.names))), OO = process.env.OO, STILLS = MODE === 'stills', TAKE = MODE === 'take' || STILLS, OUT = path.join(WORK, MODE);
+const [VW, VH] = APP.view, DSF = TAKE ? APP.dsf : 1, FPS = 24, BUDGET = 150, sleep = ms => new Promise(r => setTimeout(r, ms)), ease = u => u * u * (3 - 2 * u), J = JSON.stringify;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
-const VOICE = TAKE ? JSON.parse(fs.readFileSync(path.join(WORK, 'voice', 'index.json'))) : {}, durOf = s => TAKE ? VOICE[s].dur : s.split(' ').length / 2.6;
+const VOICE = TAKE && !STILLS ? JSON.parse(fs.readFileSync(path.join(WORK, 'voice', 'index.json'))) : {}, durOf = s => TAKE && !STILLS ? VOICE[s].dur : s.split(' ').length / 2.6;
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, 'frames'), { recursive: true });
-const R = { lesson: path.basename(LF), frames: [], events: [], mouse: [], say: [], near: [], steps: [], facts: {}, fps: FPS, view: [VW, VH], dsf: DSF }, log = []; let n = 0, moving = 0, at = [VW * .55, VH * .62], busy = 0, pass = 0, fail = 0, pg;
+const R = { lesson: path.basename(LF), frames: [], events: [], mouse: [], say: [], near: [], steps: [], facts: {}, fps: FPS, view: [VW, VH], dsf: DSF }, log = []; let n = 0, moving = 0, at = [VW * .55, VH * .62], busy = 0, pass = 0, fail = 0, off = 0, pg, D = null;
 const vt = () => n / FPS, tell = s => console.log(s), judge = (i, ok, x) => { ok ? pass++ : fail++; tell('§LESSON_STEP ' + i + '=' + (ok ? 'PASS' : 'FAIL') + ' ' + String(x).slice(0, 500)); return ok; };
 
 // ── pictures and time ──
 const drawn = () => pg.evaluate(() => { if (window.A && A.requestRender) A.requestRender(); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
-async function shot(live) { if (!TAKE) { if (live) n++; return; } await drawn(); const file = String(R.frames.length).padStart(4, '0') + '.jpg'; await pg.screenshot({ path: path.join(OUT, 'frames', file), type: 'jpeg', quality: 93 }); R.frames.push({ file, t: vt() }); if (live) { moving++; if (moving > BUDGET) throw new Error('over the picture budget: ' + moving); } }
+async function shot(live, last) { if (off || (STILLS && !last)) return; if (!TAKE) { if (live) n++; return; } await drawn(); const file = String(R.frames.length).padStart(4, '0') + '.jpg'; await pg.screenshot({ path: path.join(OUT, 'frames', file), type: 'jpeg', quality: 93 }); R.frames.push({ file, t: vt() }); if (live) { moving++; if (moving > BUDGET) throw new Error('over the picture budget: ' + moving); } }
 const hold = async s => { await shot(); n += Math.max(0, Math.round(s * FPS)); };
 const live = 2;   // a moving picture stands for two of the film's: 12 a second, doubled
 const until = async (f, ms) => { const t0 = Date.now(); while (Date.now() - t0 < (ms || 20000)) { const v = await f(); if (v) return v; await sleep(80); } return null; };
-const quiet = async () => { await pg.evaluate(() => window.Bonsai && Bonsai._pending).catch(() => {}); await until(() => pg.evaluate(() => !window.__flyLive), 8000); await sleep(TAKE ? 350 : 150); };
+const quiet = async () => { if (D) return D.settle(); await pg.evaluate(() => window.Bonsai && Bonsai._pending).catch(() => {}); await until(() => pg.evaluate(() => !window.__flyLive), 8000); await sleep(TAKE ? 350 : 150); };
 
 // ── the hand ──
 async function glide(x, y, s) { const [x0, y0] = at, N = Math.max(3, Math.round((s || .6) * FPS)); for (let i = 1; i <= N; i++) { const e = ease(i / N); at = [x0 + (x - x0) * e, y0 + (y - y0) * e]; R.mouse.push([vt(), at[0], at[1]]); n++; if (i === N || i % 6 === 0) await pg.mouse.move(at[0], at[1]); } await sleep(60); await shot(); }
 const down = async () => { R.events.push({ t: vt(), k: 'down', at: at.slice() }); await pg.mouse.down(); await sleep(60); }, up = async k => { await pg.mouse.up(); R.events.push({ t: vt(), k: k || 'up', at: at.slice() }); };
 async function press(sel, name) {
-  const o = await pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const h = e.closest('#bar') && e.classList.contains('folded') ? e.dataset.group : null; const r = e.getBoundingClientRect(), p = [r.x + r.width / 2, r.y + r.height / 2], q = document.elementFromPoint(p[0], p[1]); return { h, p, hit: q === e || e.contains(q), off: e.disabled }; }, sel);
+  const o = await pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const h = e.closest('#bar') && e.classList.contains('folded') ? e.dataset.group : null; let r = e.getBoundingClientRect(), p, q; const aim = () => { p = [r.x + r.width / 2, r.y + r.height / 2]; q = document.elementFromPoint(p[0], p[1]); return q === e || e.contains(q); }; let hit = aim(); const L = e.getClientRects(); if (!hit && L.length > 1) { r = [...L].sort((a, b) => b.width - a.width)[0]; hit = aim(); } return { h, p, hit, off: e.disabled }; }, sel);   // a link broken over two lines: its middle is empty, so the hand goes to its longest line
   if (!o) throw new Error(name + ' is not on the page'); if (o.h) { await press('#bar [data-head="' + o.h + '"]', o.h); await sleep(450); await shot(); return press(sel, name); }
   if (!o.hit || o.off) throw new Error('a click on ' + name + ' would ' + (o.off ? 'do nothing: it is off' : 'miss it'));
   await glide(o.p[0], o.p[1], .7); await down(); await shot(); n += 3; await up(); await sleep(120);
 }
-const CAP = { Control: 'Ctrl', Enter: '↵', Escape: 'Esc', ArrowDown: '↓', ArrowUp: '↑' };
+const CAP = { Control: 'Ctrl', Enter: '↵', Escape: 'Esc', ArrowDown: '↓', ArrowUp: '↑', ArrowRight: '→', ArrowLeft: '←' };
 async function key(combo) { const K = combo.split('+'); for (const k of K.slice(0, -1)) { R.events.push({ t: vt(), k: 'key', cap: CAP[k] || k }); await pg.keyboard.down(k); n += 5; } const z = K[K.length - 1]; R.events.push({ t: vt(), k: 'key', cap: CAP[z] || z.toUpperCase(), last: K.length > 1 || z === 'Enter' }); await pg.keyboard.press(z); for (const k of K.slice(0, -1).reverse()) await pg.keyboard.up(k); n += 6; }
+/** {name} in a row's text = a fact read earlier in this run. */
+const fact = t => String(t).replace(/\{(\w+)\}/g, (m, k) => { if (!(k in R.facts)) throw new Error('no fact ' + k); return R.facts[k]; });
 async function type(text) { for (const c of text) { R.events.push({ t: vt(), k: 'key', cap: c, typed: true }); await pg.keyboard.type(c); await shot(); n += 3; } }
 
-// ── the voice: a line starts here; the next thing waits for it ──
-const line = s => { const [who, text] = [s[0], s.slice(2).trim()]; if (vt() < busy) n += Math.round((busy - vt()) * FPS); R.say.push({ t: vt(), who, text, dur: durOf(s) }); busy = vt() + durOf(s) + .28; };
+// ── the voice: a line starts here; the next thing waits for it. Off stage (the lessons this one stands on) nothing is said ──
+const line = s => { if (off) return; const [who, text] = [s[0], s.slice(2).trim()]; if (vt() < busy) n += Math.round((busy - vt()) * FPS); R.say.push({ t: vt(), who, text, dur: durOf(s) }); busy = vt() + durOf(s) + .28; };
 const said = async extra => { await shot(); if (vt() < busy) n += Math.round((busy + (extra || 0) - vt()) * FPS); };
 
 // ── the model: a part by the number its row shows ──
@@ -72,9 +76,10 @@ const V = {
   },
   /** Choose a row of a list by the words on it, as a person does: the wheel turns until it is in sight, then a click. */
   async choose(s) {
-    const box = NM.places[s.in], find = () => pg.evaluate((b, t) => { const P = document.querySelector(b); if (!P) return null; const Q = [...P.querySelectorAll('.pal-row,[data-bnode],summary')].filter(x => x.title.includes(t) || x.textContent.includes(t)), e = Q.find(x => x.textContent.replace(/^[^\p{L}\p{N}]+/u, '').replace(/\s*open$/, '').trim() === t) || Q[0]; if (!e) return null; const r = e.getBoundingClientRect(), p = [r.x + Math.min(r.width / 2, 110), r.y + r.height / 2], q = document.elementFromPoint(p[0], p[1]), L = P.getBoundingClientRect(); return { p, hit: q === e || e.contains(q), d: r.y + r.height / 2 - (L.y + L.height * .55), l: [L.x + L.width / 2, L.y + L.height * .6], text: e.textContent.trim().slice(0, 60) }; }, box, s.row);
+    const box = NM.places[s.in], find = () => pg.evaluate((b, t) => { const P = document.querySelector(b); if (!P) return null; const Q = [...P.querySelectorAll('.pal-row,[data-bnode],summary')].filter(x => x.title.includes(t) || x.textContent.includes(t)), e = Q.find(x => x.textContent.replace(/^[^\p{L}\p{N}]+/u, '').replace(/\s*open$/, '').trim() === t) || Q[0]; if (!e) return null; const r = e.getBoundingClientRect(), p = [r.x + Math.min(r.width / 2, 110), r.y + r.height / 2], q = document.elementFromPoint(p[0], p[1]), L = P.getBoundingClientRect(); return { p, own: e.textContent.replace(/^[^\p{L}\p{N}]+/u, '').replace(/\s*open$/, '').trim() === t, hit: q === e || e.contains(q), d: r.y + r.height / 2 - (L.y + L.height * .55), l: [L.x + L.width / 2, L.y + L.height * .6], text: e.textContent.trim().slice(0, 60) }; }, box, s.row);
     let o = await until(find, 20000); if (!o) throw new Error('no row "' + s.row + '" in ' + s.in); if (!o.hit) { await glide(o.l[0], o.l[1], .6); for (let i = 0; i < 40 && !o.hit; i++) { await pg.mouse.wheel({ deltaY: Math.sign(o.d) * Math.min(120, Math.abs(o.d)) }); await sleep(120); await shot(true); if (TAKE) n += 1; o = await find(); } }
     if (!o.hit) throw new Error('row "' + s.row + '" stays out of sight'); R.facts.row = o.text; const rest = async () => { let a = await find(), same = 0; for (let i = 0; i < 60; i++) { await sleep(150); const b = await find(); same = a && b && Math.abs(a.p[1] - b.p[1]) < 1 ? same + 1 : 0; if (same > 2) return b; a = b; } throw new Error('the list never came to rest'); };
+    if (!o.own) { const z = await until(async () => { const z = await find(); return z && z.own ? z : null; }, 4000); if (z) { o = z; R.facts.row = z.text; } }   // only a longer name so far ("Level 1  (52)"): the list with the row itself may still be coming; pressed too early it took the wrong row, once in 7 (2027-01-01)
     let sure = false; for (let i = 0; i < 4 && !sure; i++) { o = await rest(); await glide(o.p[0], o.p[1], i ? .3 : .7); const z = await find(); sure = !!z && z.hit && Math.abs(z.p[1] - at[1]) < 3; }   // the row moved under the hand: follow it, as a person does
     if (!sure) throw new Error('row "' + s.row + '" would not stay under the hand'); await down(); await shot(); n += 3; await up(); await sleep(200);
   },
@@ -114,37 +119,51 @@ const CHECK = {
   async gone(c) { const s = NM.places[c.place] || NM.buttons[c.place]; return [!!await until(() => pg.evaluate(s => { const e = document.querySelector(s); return !e || !e.getBoundingClientRect().height; }, s), 8000), c.place + ' is gone']; }
 };
 /** The part of the page a close-up shows: a place by name, or a part of the model, with room around it; kept in the page's shape. */
-async function near(w) {
-  let b = null; if (w !== 'the whole page') { if (NM.places[w] || NM.buttons[w]) b = await pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }, NM.places[w] || NM.buttons[w]); else { const p = await part(w); if (p) { const Q = []; for (const x of [p.min[0], p.max[0]]) for (const y of [p.min[1], p.max[1]]) for (const z of [p.min[2], p.max[2]]) Q.push(await px([x, y, z])); b = [Math.min(...Q.map(q => q[0])), Math.min(...Q.map(q => q[1])), Math.max(...Q.map(q => q[0])), Math.max(...Q.map(q => q[1]))]; } } if (!b) throw new Error('nothing to go near: ' + w); }
-  let win = [0, 0, VW]; if (b) { const wd = Math.min(VW, Math.max(720, (b[2] - b[0]) * 1.5, (b[3] - b[1]) * 1.35 * VW / VH)), h = wd * VH / VW; win = [Math.max(0, Math.min(VW - wd, (b[0] + b[2] - wd) / 2)), Math.max(0, Math.min(VH - h, (b[1] + b[3] - h) / 2)), wd]; } R.near.push({ t: vt(), win: win.map(v => +v.toFixed(1)), what: w });
+async function near(w, min) {
+  let b = null, N = APP.near; if (D && w !== 'the whole page') b = await D.where(w); else if (w !== 'the whole page') { if (NM.places[w] || NM.buttons[w]) b = await pg.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }, NM.places[w] || NM.buttons[w]); else { const p = await part(w); if (p) { const Q = []; for (const x of [p.min[0], p.max[0]]) for (const y of [p.min[1], p.max[1]]) for (const z of [p.min[2], p.max[2]]) Q.push(await px([x, y, z])); b = [Math.min(...Q.map(q => q[0])), Math.min(...Q.map(q => q[1])), Math.max(...Q.map(q => q[0])), Math.max(...Q.map(q => q[1]))]; } } if (!b) throw new Error('nothing to go near: ' + w); }
+  let win = [0, 0, VW]; if (b) { const wd = Math.min(VW, Math.max(min || N.min, (b[2] - b[0]) * N.w, (b[3] - b[1]) * N.h * VW / VH)), h = wd * VH / VW, K = N.keep && b[0] >= N.keep[0] - 4 && b[2] <= N.keep[1] + 4 && wd <= N.keep[1] - N.keep[0] ? N.keep : [0, VW];   // a close-up inside the form does not cut into the side panels
+    win = [Math.max(K[0], Math.min(K[1] - wd, (b[0] + b[2] - wd) / 2)), Math.max(0, Math.min(VH - h, (b[1] + b[3] - h) / 2)), wd]; } R.near.push({ t: vt(), win: win.map(v => +v.toFixed(1)), what: w });
 }
+
+/** One step: its words, its hand, its checks. -> [judged, right, what was read] */
+async function play(s) {
+  const m = log.length; let ok = true, why = [], did; if (s.near) await near(s.near, s.min);
+  for (const w of s.say || []) line(w); if (s.do !== 'look') await said();
+  if (s.do) { did = await V[s.do](s); await quiet(); if (s.do !== 'hold') await hold(s.rest == null ? .35 : s.rest); }
+  if (s.do === 'look') await said(); if (typeof did === 'string') why.push(did);
+  if (s.expect) { const l = await until(() => log.slice(m).find(x => new RegExp(s.expect).test(x)), 20000); ok = !!l; why.push(l || 'the page never said ' + s.expect); }
+  for (const c of [].concat(s.check || [])) { const [o, x] = await CHECK[c.is](c, m); ok = ok && o; why.push(x); }
+  if (s.then) await near(s.then, s.min);   // where the result stands
+  if (s.check || s.expect) await hold(s.rest == null ? .3 : s.rest); return [!!(s.expect || s.check || typeof did === 'string'), ok, why.join(' | ')];
+}
+const saying = s => (s.do || 'say') + ' ' + (s.on || s.part || s.press || s.at || s.field || s.window || '');
+/** The steps a lesson stands on: the lesson named in "from" (and what that one stands on), then its own "before". Done by the same hand, judged, never shown. */
+const ground = l => { const B = l.from ? JSON.parse(fs.readFileSync(path.join(path.dirname(LF), fs.readdirSync(path.dirname(LF)).find(f => f.startsWith(l.from))))) : null; return [...(B ? [...ground(B), ...B.steps.filter(s => s.do || s.check)] : []), ...(l.before || [])]; };
 
 (async () => {
   const words = J(L).toLowerCase(), bad = NM.refused_words.filter(w => words.includes(w)); if (bad.length) { tell('§LESSON_REFUSED words=' + J(bad)); process.exit(1); }
   const srv = http.createServer((q, s) => { let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; fs.readFile(path.join(OO, p), (e, b) => { if (e) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); s.end(b); }); }); await new Promise(r => srv.listen(0, '127.0.0.1', r));
-  const base = 'http://127.0.0.1:' + srv.address().port, br = await puppeteer.launch({ headless: 'new', protocolTimeout: 300000, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars'] }), errs = [], t0 = Date.now(); pg = await br.newPage(); await pg.setViewport({ width: VW, height: VH, deviceScaleFactor: DSF });
+  const base = 'http://127.0.0.1:' + srv.address().port, br = await puppeteer.launch({ headless: 'new', protocolTimeout: 300000, args: [...(APP.offline ? ['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'] : []), '--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars'] }), errs = [], t0 = Date.now(); pg = await br.newPage(); await pg.setViewport({ width: VW, height: VH, deviceScaleFactor: DSF });
   pg.on('console', m => log.push(m.text())); pg.on('pageerror', e => errs.push(String(e).slice(0, 200)));
-  const app = ['modeller.html', 'tool_rail.js', 'bonsai_itemdrag.js', 'first_step.js', 'project_browser.js', 'bonsai_outliner.js'].reduce((h, f) => h.update(fs.readFileSync(path.join(OO, 'modeller', f))), crypto.createHash('sha1')).digest('hex').slice(0, 12); R.app = app; R.lesson_sha = crypto.createHash('sha1').update(J(L)).digest('hex').slice(0, 12);
+  const app = APP.files.reduce((h, f) => h.update(fs.readFileSync(path.join(OO, f))), crypto.createHash('sha1')).digest('hex').slice(0, 12); R.app = app; R.lesson_sha = crypto.createHash('sha1').update(J(L)).digest('hex').slice(0, 12);
+  if (APP.driver) { D = require('./' + APP.driver)({ page: () => pg, press, glide, key, type, until, sleep, shot, hold, pause: s => { n += Math.round(s * FPS); }, down, up, R, J, NM, log, fact }); Object.assign(V, D.V); Object.assign(CHECK, D.CHECK); pg.on('dialog', d => d.accept()); R.build = require('child_process').execFileSync('git', ['-C', OO, 'rev-parse', '--short=9', 'HEAD'], { encoding: 'utf8' }).trim(); }
   try {
     if (L.visited) await pg.evaluateOnNewDocument(() => { try { localStorage.setItem('mod_start_choice', 'house'); localStorage.setItem('mod_keep_offered', '1'); } catch (e) { } });   // a second visit: no welcome card
-    await pg.goto(base + L.open, { waitUntil: 'load', timeout: 60000 }); const ready = await until(async () => log.some(x => /^§OPEN-FIT (building=|skipped)/.test(x)) && await pg.evaluate(() => Bonsai.group().children.length > 100), 60000); await sleep(2500); await pg.mouse.move(...at); judge(0, !!ready, 'opened ' + L.open + ' in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s, parts=' + (R.facts.parts = await pg.evaluate(() => window.BOMTreeOutliner.parts().length)));
+    await pg.goto(base + L.open, { waitUntil: 'load', timeout: 60000 }); const ready = await until(D ? D.ready : async () => log.some(x => /^§OPEN-FIT (building=|skipped)/.test(x)) && await pg.evaluate(() => Bonsai.group().children.length > 100), 60000); await sleep(2500); await pg.mouse.move(...at); judge(0, !!ready, 'opened ' + L.open + ' in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s' + (D ? '' : ', parts=' + (R.facts.parts = await pg.evaluate(() => window.BOMTreeOutliner.parts().length))));
+    const G = ground(L); let nb = 0; off = 1; for (let i = 0; i < G.length; i++) { const [j, ok, why] = await play(G[i]); if (!ok) throw new Error('before the lesson, step ' + (i + 1) + ': ' + saying(G[i]) + ' | ' + why); nb += j ? 1 : 0; }
+    if (G.length) { tell('§LESSON_BEFORE steps=' + G.length + ' judged=' + nb + ' right=' + nb + ' ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s'); off = 0; n = busy = 0; ['events', 'mouse', 'say', 'near'].forEach(k => { R[k].length = 0; }); await pg.mouse.move(...(at = [VW * .55, VH * .62])); }
+    off = 0;
     R.mouse.push([0, at[0], at[1]]); await hold(.6);
     for (let i = 0; i < L.steps.length; i++) {
-      const s = L.steps[i], m = log.length, t = vt(), w0 = Date.now(); let ok = true, why = [];
-      if (s.near) await near(s.near);
-      for (const w of s.say || []) line(w); if (s.do !== 'look') await said();
-      if (s.do) { await V[s.do](s); await quiet(); if (s.do !== 'hold') await hold(s.rest == null ? .35 : s.rest); }
-      if (s.do === 'look') await said();
-      if (s.expect) { const l = await until(() => log.slice(m).find(x => new RegExp(s.expect).test(x)), 20000); ok = !!l; why.push(l || 'the page never said ' + s.expect); }
-      for (const c of [].concat(s.check || [])) { const [o, x] = await CHECK[c.is](c, m); ok = ok && o; why.push(x); }
-      if (s.check || s.expect) await hold(s.rest == null ? .3 : s.rest);
-      if (TAKE) R.steps.push({ i: i + 1, t0: t, t1: vt(), picture: R.frames[R.frames.length - 1].file });
-      if (s.expect || s.check) { if (!judge(i + 1, ok, (s.do || 'say') + ' ' + (s.on || s.part || s.press || s.at || '') + ' | ' + why.join(' | ') + ' | ' + ((Date.now() - w0) / 1000).toFixed(1) + ' s')) break; }
+      const s = L.steps[i], t = vt(), w0 = Date.now(), [judged, ok, why] = await play(s); let gaps = [];
+      if (D) { const W = (R.near[R.near.length - 1] || { win: [0, 0, VW] }).win; if (STILLS) await shot(false, true); gaps = await D.gaps(W); if (TAKE) R.steps.push({ i: i + 1, t0: t, t1: vt(), picture: R.frames[R.frames.length - 1].file, win: W, box: await D.mark(s) }); if (gaps.length) tell('§LESSON_SCREEN ' + (i + 1) + ' the picture holds ' + J(gaps)); }
+      else if (TAKE) R.steps.push({ i: i + 1, t0: t, t1: vt(), picture: R.frames[R.frames.length - 1].file });
+      if (judged || gaps.length) { if (!judge(i + 1, ok && !gaps.length, saying(s) + ' | ' + why + ' | ' + ((Date.now() - w0) / 1000).toFixed(1) + ' s')) break; }
     }
     if (vt() < busy) n += Math.round((busy + .3 - vt()) * FPS); await hold(.8);
   } catch (e) { judge('error', false, e.stack); await pg.screenshot({ path: path.join(OUT, 'error.jpg'), type: 'jpeg' }).catch(() => {}); }
   R.length = vt(); R.moving = moving; fs.writeFileSync(path.join(OUT, 'take.json'), J(R)); fs.writeFileSync(path.join(OUT, 'page.log'), log.join('\n'));
-  if (fail) log.filter(x => /REFUSE|FAIL|ITEMDRAG|SLIDE/i.test(x)).slice(-12).forEach(x => tell('  page: ' + x.slice(0, 260)));
+  if (fail) log.filter(x => new RegExp(APP.faults, 'i').test(x)).slice(-12).forEach(x => tell('  page: ' + x.slice(0, 260)));
   tell('§LESSON ' + path.basename(LF) + ' mode=' + MODE + ' judged=' + (pass + fail) + ' pass=' + pass + ' fail=' + fail + ' film_s=' + vt().toFixed(1) + ' pictures=' + R.frames.length + ' moving=' + moving + '/' + BUDGET + ' page_errors=' + J(errs) + ' app=' + app + ' lesson=' + R.lesson_sha + ' took_s=' + ((Date.now() - t0) / 1000).toFixed(0) + ' verdict=' + (fail || errs.length ? 'FAIL' : pass > 1 ? 'PASS' : 'INCONCLUSIVE'));
   await Promise.race([br.close(), sleep(5000)]); process.exit(fail || errs.length ? 1 : 0);
 })();

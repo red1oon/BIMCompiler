@@ -1,0 +1,18 @@
+§LESSON_STEP 0=PASS opened /erp/idempiere.html?lang=en_US in 7.0 s
+§LESSON_BEFORE steps=34 judged=30 right=30 57 s
+§LESSON_STEP 1=PASS open Purchase Invoice and Credit/Debit Note | in front: Purchase Invoice and Credit/Debit Note: <800004> | 8.1 s
+§LESSON_STEP 2=PASS pick Organization | Organization says HQ | 5.3 s
+§LESSON_STEP 3=PASS pick Target Document Type | Target Document Type says AP Invoice | 4.7 s
+§LESSON_STEP 4=PASS fill Business Partner | Business Partner says Seed Farm Inc. | 3.4 s
+§LESSON_STEP 5=PASS click Save | the bill: [["DR","10000010"]] asked ["DR","10000010"] rows=1 asked 1 | 2.7 s
+§LESSON_STEP 6=PASS click Create lines from | the lines window is on the page | the receipt's number: [["10000511"]] rows=1 asked 1 | 3.4 s
+§LESSON_STEP 7=PASS pick Shipment/Receipt | Shipment/Receipt says 10000511_01/02/2027 | the lines window: Mulch | 7.8 s
+§LESSON_STEP 8=PASS row  | ticked: 3 Each Mulch_Mulch 10# Mulch 10000511_01/02/2027 (1 of 1 rows) | 2.7 s
+§LESSON_STEP 9=PASS click Create lines from Invoice | the result is on the page | 3.0 s
+§LESSON_STEP 10=PASS click OK | the lines: 1 Records Organization Invoice Purchase Order Line Line No Receipt Line Product Charge 1099 Box Description Create Asset Capital/Expense Asset Asset Group Quantity UOM Quantity Invoiced Price Unit Price List Price Tax Tax Amount Project Activity Campaign Trx Organization User Element List 1 User Element List 2 Line Amount Line Total Description Only Printed Department Cost Center Employee HQ 10000010_01/02/2027_8.1 800003_01/02/2027_10_13.5 10 10_3_Mulch_Mulch 10#_10000511_
+§LESSON_STEP 11=PASS click Document Action | the action box is on the page | 2.8 s
+§LESSON_STEP 12=PASS click the tick | the bill: status, total: [["CO",8.1]] asked ["CO",8.1] | Document Status says "Completed" | 2.7 s
+§LESSON_STEP 13=PASS show Grand Total | Grand Total says 8.10 | Grand Total says "8.10" | 1.2 s
+§LESSON_STEP 14=PASS key Alt+ArrowDown | the open tab is Invoice Line | 1.9 s
+§LESSON_STEP 15=PASS click Matched Receipts | the lines: 10000511_01/02/2027 3 Mulch | the match: quantity of the bill's line tied to the receipt's line: [[3]] asked [3] rows=1 asked 1 | 2.7 s
+§LESSON 04_the_suppliers_bill.json mode=take judged=16 pass=16 fail=0 film_s=66.2 pictures=113 moving=0/150 page_errors=[] app=4f15583d1d17 lesson=6fa03504a8f5 took_s=114 verdict=PASS

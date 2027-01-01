@@ -1,0 +1,25 @@
+§LESSON_STEP 0=PASS opened /erp/idempiere.html?lang=en_US in 7.1 s
+§LESSON_STEP 1=PASS click System | the users is on the page | 2.6 s
+§LESSON_STEP 2=PASS click System | the role card is on the page | 2.3 s
+§LESSON_STEP 3=PASS click OK | the user line: System@System | 2.2 s
+§LESSON_STEP 4=PASS open Initial Tenant Setup | in front: Initial Tenant Setup | 5.9 s
+§LESSON_STEP 5=PASS fill Tenant (Client) name | Tenant (Client) name says Garden Two | 3.2 s
+§LESSON_STEP 6=PASS fill Administrator user | Administrator user says owner | 2.4 s
+§LESSON_STEP 7=PASS show Currency | Currency says USD — US Dollar | 0.6 s
+§LESSON_STEP 8=PASS click Create tenant | the company: accounts, months, all of this year, warehouses, price lists, taxes: [[311,12,1,1,1,1]] asked [311,12,1,1,1,1] rows=1 asked 1 | 1.9 s
+§LESSON_STEP 9=PASS click Enter Garden Two | the users: owner | 1.8 s
+§LESSON_STEP 10=PASS click owner | the role card is on the page | 2.4 s
+§LESSON_STEP 11=PASS click OK | the user line: owner@Garden Two | 2.1 s
+§LESSON_STEP 12=PASS open Business Partner | in front: Business Partner: owner  owner | Name says "owner" | 6.2 s
+§LESSON_STEP 13=PASS click New | the message: Inserted | 2.2 s
+§LESSON_STEP 14=PASS fill Search Key | Search Key says C-001 | 3.8 s
+§LESSON_STEP 15=PASS fill Name | Name says Rose Cafe | 3.6 s
+§LESSON_STEP 16=PASS tick Customer | Customer is ticked | 1.7 s
+§LESSON_STEP 17=PASS click Save | the customer: [["Y","Garden Two"]] asked ["Y","Garden Two"] rows=1 asked 1 | 2.5 s
+§LESSON_STEP 19=PASS key Alt+ArrowDown | the open tab is Location | 1.0 s
+§LESSON_STEP 20=PASS button Address | the address window is on the page | 2.2 s
+§LESSON_STEP 21=PASS fill Address 1 | Address 1 says 12 Garden Street | 4.4 s
+§LESSON_STEP 22=PASS fill City | City says Hartford | 3.1 s
+§LESSON_STEP 23=PASS click OK | the address: [["12 Garden Street","Hartford"]] rows=1 asked 1 | 1.7 s
+§LESSON_STEP 24=PASS click Save | the customer's place to deliver, named after its city: [["Hartford","Rose Cafe"]] asked ["Hartford","Rose Cafe"] rows=1 asked 1 | Name says "Hartford" | 2.1 s
+§LESSON 10_your_own_company.json mode=take judged=24 pass=24 fail=0 film_s=88.5 pictures=204 moving=0/150 page_errors=[] app=4f15583d1d17 lesson=0d4b960ea69c took_s=72 verdict=PASS

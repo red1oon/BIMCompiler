@@ -1,0 +1,19 @@
+§LESSON_STEP 0=PASS opened /erp/idempiere.html?lang=en_US in 13.2 s
+§LESSON_BEFORE steps=6 judged=2 right=2 24 s
+§LESSON_STEP 1=PASS open Sales Order | in front: Sales Order: IOT-HHS_Office_Federated-latest | on hand before: [[50]] | 5.6 s
+§LESSON_STEP 2=PASS click New | the message: Inserted | 2.3 s
+§LESSON_STEP 3=PASS pick Organization | Organization says HQ | 2.5 s
+§LESSON_STEP 4=PASS pick Target Document Type | Target Document Type says On Credit Order | 8.6 s
+§LESSON_STEP 5=PASS fill Business Partner | Business Partner says Joe Block | 2.9 s
+§LESSON_STEP 6=PASS click Save | the order: [["DR","60001"]] asked ["DR","60001"] rows=1 asked 1 | 2.3 s
+§LESSON_STEP 7=PASS key Alt+ArrowDown | the open tab is Order Line | 1.2 s
+§LESSON_STEP 8=PASS fill Product | Product says Mulch_Mulch 10# | 6.3 s
+§LESSON_STEP 9=PASS fill Quantity | Quantity says 2 | 2.0 s
+§LESSON_STEP 10=PASS click Save | the line: quantity, price, total: [[2,3,6]] asked [2,3,6] rows=1 asked 1 | 2.0 s
+§LESSON_STEP 11=PASS key Alt+ArrowUp | the open tab is Order | 2.7 s
+§LESSON_STEP 12=PASS click Document Action | the action box is on the page | 2.4 s
+§LESSON_STEP 13=PASS click the tick | Document Status says "Completed" | the shipment: status, quantity: [["CO",2,"600004"]] asked ["CO",2,"600004"] rows=1 asked 1 | the invoice: status, total: [["CO",6,"100001"]] asked ["CO",6,"100001"] rows=1 asked 1 | 2.5 s
+§LESSON_STEP 14=PASS open Shipment (Customer) | in front: Shipment (Customer): 600004 | in front: Shipment (Customer): 600004 | Business Partner says "Joe Block" | on hand after: [[48]] asked [48] | 8.5 s
+§LESSON_STEP 15=PASS open Sales Invoice and Credit/Debit Note | in front: Sales Invoice and Credit/Debit Note: 100001 | in front: Sales Invoice and Credit/Debit Note: 100001 | Business Partner says "Joe Block" | 6.8 s
+§LESSON_STEP 16=PASS show Grand Total | Grand Total says 6.00 | Grand Total says "6.00" | 1.3 s
+§LESSON 05_sell_ship_invoice.json mode=take judged=17 pass=17 fail=0 film_s=71.0 pictures=142 moving=0/150 page_errors=[] app=9b06ceef73be lesson=05456511c3f0 took_s=84 verdict=PASS
