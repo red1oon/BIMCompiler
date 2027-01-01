@@ -398,6 +398,32 @@ Our ERP refused to reverse or void any vendor receipt. Ported: `MInOut.reverseMa
 #### B7.10 — THE PLUGIN'S PACK 13.1.2, 2027-01-01
 `iDempiereOOTB/org.idempiere.bimootb/META-INF/2Pack_13.1.2.zip`, made by iDempiere's own Pack Out: 18 rows (2 update types, 6 parameters, 8 header columns, 2 accesses). W-PACK-HEADER 11 of 11 on throwaway copies, a site on 13.1.0 and an empty one; before the pack the same calls are refused. **Not run:** the Viewer's own push from a page against a site with it. Not released.
 
+#### B7.12 — THE DAY SHEET'S ROWS ON A REAL IDEMPIERE (pack 13.1.3; spec 2027-01-01, written before the code)
+**Issue.** The day sheet (B7.8) stands in the browser ERP only. On a real iDempiere the menu item, the report and the "Start Plan" field on the Request are not there, so the two differ (W-LF-SHELL M4).
+**The pack:** `iDempiereOOTB/org.idempiere.bimootb/META-INF/2Pack_13.1.3.zip`, made by iDempiere's own Pack Out (AD_Process 50004) on a throwaway copy of the pilot's database, never by hand.
+**One source of the rows:** `erp/ad_work_sheet_overlay.js` of bim-ootb. `tools/bimootb_daysheet_packout_poc.js` calls its `ensure()` on a recorder in place of a database and takes the statements it would run, with their values. It writes them as SQL for PostgreSQL; no id, UU or text is typed again.
+| Table | Rows | How it travels |
+|---|---|---|
+| AD_Menu | 1 | one line of type "Application or Module"; legacy's menu handler takes all below it along |
+| AD_TreeNodeMM | 1 | as Parent and SeqNo of the menu row (`MenuElementHandler.java`); legacy gives the node a UU of its own, one SQL line sets ours |
+| AD_Process, AD_Process_Para | 1, 2 | below the menu item |
+| AD_ReportView | 1 | below the process |
+| AD_Table, AD_Column, AD_Element | 1, 24, 1 | below the report view; the other 23 elements are stock |
+| AD_PrintFormat, AD_PrintFormatItem | 1, 13 | below the report view |
+| AD_UserDef_Win, _Tab, _Field | 1 each a client | three SQL lines. Pack Out takes rows of the login's own client only (`GenericPOElementHandler.java`) and legacy reads a customization of the login's client only, so a System pack cannot hold them as rows. A client with its own for window 232 keeps it |
+**The view** RV_WorkSheet: two lines of type "SQL Mandatory", DB type Postgres (drop if it is there, create), BEFORE the rows, with the overlay's own text. "Mandatory", because a failed plain "SQL Statement" is ignored by Pack In (`SQLStatementElementHandler.java`) and the rows would come in without their view.
+**Not in the pack:** AD_Process_Access (Pack In gives every role that is not manual its access itself) · translations · a client made after the pack came in gets no "Start Plan" · Requests, orders, any business row · Oracle · the view as AD_ViewComponent rows.
+**Witness W-PACK-DAYSHEET** (`tools/witness_pack_daysheet.js`), on two copies it makes and drops: the pilot's database as it stands, and an empty site (`pilot_snap`).
+| Claim | Red control |
+|---|---|
+| pack: it holds each row of the overlay, by table and UU, and no other row | |
+| before: no menu item, process, view or customization there | |
+| after Pack In: every row there, same id, same UU; every column the overlay's row has is equal by value to the row our browser ERP boots, but the four audit columns | one value of our side changed: the comparison must name it |
+| every role that is not manual may run it | |
+| the same pack taken in again changes nothing | |
+| the report run by legacy's own ReportEngine, for one contractor and one day, gives the headings and the cells our generic report gives for the same orders and Requests | the day left out on our side: the rows differ |
+| a site WITHOUT the pack: the same call is refused | |
+
 ### C — LAY A CONDUIT OR TRAY from here to there   (Modeller, Systems tab)
 Pick a panel, pick an end, choose conduit or tray and its size; the app shows the route, its length, bends and price, and asks; yes = one step in the edit log, joined end to end from birth. The Walker lays conduit mains today (`ELEC_DUPLEX_01`, 29.5 mm from 10 real pieces); tray sizes, bends and spacing are to be MINED from a real tray model first (`rule_routing`, `rule_joint_piece` hold none). It never decides what feeds what: that is the engineer's list.
 **Before it:** the owner's July condition, room paths clean first: check that the straighter router (1.04 / 1.22 times the straight line) is the one that is live.
