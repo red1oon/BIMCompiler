@@ -38,8 +38,8 @@ async function key(combo) { const K = combo.split('+'); for (const k of K.slice(
 const fact = t => String(t).replace(/\{(\w+)\}/g, (m, k) => { if (!(k in R.facts)) throw new Error('no fact ' + k); return R.facts[k]; });
 async function type(text) { for (const c of text) { R.events.push({ t: vt(), k: 'key', cap: c, typed: true }); await pg.keyboard.type(c); await shot(); n += 3; } }
 
-// ── the voice: a line starts here; the next thing waits for it ──
-const line = s => { const [who, text] = [s[0], s.slice(2).trim()]; if (vt() < busy) n += Math.round((busy - vt()) * FPS); R.say.push({ t: vt(), who, text, dur: durOf(s) }); busy = vt() + durOf(s) + .28; };
+// ── the voice: a line starts here; the next thing waits for it. Off stage (the lessons this one stands on) nothing is said ──
+const line = s => { if (off) return; const [who, text] = [s[0], s.slice(2).trim()]; if (vt() < busy) n += Math.round((busy - vt()) * FPS); R.say.push({ t: vt(), who, text, dur: durOf(s) }); busy = vt() + durOf(s) + .28; };
 const said = async extra => { await shot(); if (vt() < busy) n += Math.round((busy + (extra || 0) - vt()) * FPS); };
 
 // ── the model: a part by the number its row shows ──
