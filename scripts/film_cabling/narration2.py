@@ -9,18 +9,28 @@ Cap = lambda s: s[0].upper() + s[1:]
 
 def numbers(W):
     T = json.load(open(W + '/take/take_e.json')); M = {m['name']: m for m in T['marks']}; L = open(W + '/take/e_slog.txt').read(); N, src = {}, {}
+    P = json.load(open(W + '/take_p/take_p.json')); PM = {m['name']: m for m in P['marks']}; LOG = open(W + '/logs/take_e.log').read(); PLOG = open(W + '/logs/take_p.log').read()
     def put(k, v, why): N[k] = v; src[k] = why[:200]
+    def line(text, rx):
+        m = [l for l in text.split('\n') if re.search(rx, l)]
+        if not m: sys.exit('§NARR_FAIL no line: ' + rx)
+        return m[-1], re.search(rx, m[-1])
     push = [l for l in L.split('\n') if re.search(r'§PROJ_PUSH project=', l)][-1]
     put('lines', int(re.search(r'lines=\+(\d+)', push)[1]), push); put('phases', int(re.search(r'phases=\+(\d+)', push)[1]), push); put('amt', float(re.search(r'plannedAmt=([\d.]+)', push)[1]), push)
-    o = M['genresult']['gen']['orders'][0]; put('order', str(o['no']), 'the order row after Generate PO: ' + json.dumps(o)); put('order_lines', int(o['lines']), src['order']); put('order_total', float(o['total']), src['order'])
-    def cell(mark, head):
-        s = M[mark]['sheet']; i = [h['n'] for h in s['heads']].index(head); return s['rows'][0][i]
-    for k, head in (('ordered', 'Ordered'), ('done0', 'Done so far'), ('left0', 'Left'), ('noday', 'Lines without a day'), ('person', 'Person'), ('tag', 'Tag'), ('step', 'Step')): put(k, cell('before_sheet', head), 'day sheet before: ' + json.dumps(M['before_sheet']['sheet']['rows'][0]))
-    for k, head in (('done', 'Done so far'), ('left', 'Left'), ('pct', 'Percent')): put(k, cell('after_sheet', head), 'day sheet after: ' + json.dumps(M['after_sheet']['sheet']['rows'][0]))
-    put('received', M['clfqty']['info']['first'][1] if len(M['clfqty']['info']['first']) > 1 else '', 'the quantity typed on the first line'); put('received', '200' if any(x.startswith('200') for x in M['clfqty']['info']['first']) else N['received'], 'the quantity typed on the first line: ' + json.dumps(M['clfqty']['info']['first']))
-    cost = M['dashcost']['cost']; cut = [r for r in cost['rows'] if r[0] == 'Cutting'][0]; put('cut_received', cut[3], json.dumps(cut)); put('cut_share', cut[4], json.dumps(cut)); put('work_text', cost['text'], cost['text'])
-    val = {v.split('=', 1)[0]: v.split('=', 1)[1] for v in M['dashours']['dash']['values']}
-    put('dash_received', float(val['work_received'].split(':')[1]), 'work_received=' + val['work_received']); put('dash_ordered', float(val['work_ordered'].split(':')[1]), 'work_ordered=' + val['work_ordered']); put('dash_active', int(val['active_projects']), 'active_projects=' + val['active_projects'])
+    orders = M['genresult']['gen']['orders']; o = [x for x in orders if x['vendor'] == 'Tree Farm Inc.'][0]; o2 = [x for x in orders if x['vendor'] == 'Seed Farm Inc.'][0]
+    why = 'the order rows after Generate PO: ' + json.dumps(orders)
+    put('order', str(o['no']), why); put('order_lines', int(o['lines']), why); put('order_total', float(o['total']), why); put('test_order', str(o2['no']), why); put('test_lines', int(o2['lines']), why); put('test_total', float(o2['total']), why)
+    def cell(mark, head, tag):
+        s = M[mark]['sheet']; h = [x['n'] for x in s['heads']]; return [r for r in s['rows'] if r[h.index('Tag')] == tag][0][h.index(head)]
+    for k, head, tag in (('ordered', 'Ordered', 'Cable 1'), ('done0', 'Done so far', 'Cable 1'), ('left0', 'Left', 'Cable 1'), ('person', 'Person', 'Cable 1'), ('ordered2', 'Ordered', 'Cable 112'), ('noday', 'Lines without a day', 'Cable 1')): put(k, cell('before_sheet', head, tag), 'day sheet before: ' + json.dumps(M['before_sheet']['sheet']['rows']))
+    for k, head in (('done', 'Done so far'), ('left', 'Left'), ('pct', 'Percent')): put(k, cell('after_sheet', head, 'Cable 1'), 'day sheet after: ' + json.dumps(M['after_sheet']['sheet']['rows']))
+    l, m = line(LOG, r'§TAKE_SET where="Material Receipt before the day shown" lines=(\d+)'); put('earlier', int(m[1]), l.strip())
+    l, m = line(LOG, r'§TAKE_PDF links=(\d+) codes_read=(\d+)'); put('pdf_links', int(m[1]), l.strip()); put('pdf_codes', int(m[2]), l.strip())
+    l, m = line(PLOG, r'§TAKE_PHONE places=(\d+) metres=([\d.]+) card_route="Route ([\d.]+) m\. Engineer ([\d.]+) m\.'); put('places', int(m[1]), l.strip()); put('along', float(m[2]), l.strip()); put('route', float(m[3]), l.strip()); put('engineer', float(m[4]), l.strip())
+    put('named', PM['tapped']['card']['tap'], 'the card after the tap')
+    g = M['dashours']['dash']; num = lambda x: float(re.sub(r'[^\d.\-]', '', x.split(':')[-1]))
+    for k, i in (('w_done', 0), ('w_progress', 1), ('w_pending', 2)): put(k, num(g['parts'][i]), 'Dashboard State of the work: ' + json.dumps(g['parts']))
+    for k, i in (('r_closed', 0), ('r_open', 1), ('r_late', 2)): put(k, int(g['reqs'][i]), 'Dashboard Requests: ' + json.dumps(g['reqs']))
     return N, src, T
 
 def dollars(a):
@@ -28,45 +38,56 @@ def dollars(a):
     return words(d) + ' US dollars' + (' and ' + words(c) + ' cents' if c else '')
 
 def beats(W):
-    N, _, T = numbers(W); w = words
+    N, _, T = numbers(W); w = words; M = {m['name']: m for m in T['marks']}
     TOP, LOGIN, NAME, PHASE, MENU, DLG, LIST, ACT = (0, 0, 1600), (500, 240, 600), (208, 168, 430), (260, 428, 700), (0, 0, 760), (400, 100, 800), (400, 105, 800), (440, 240, 720)
-    ORDER, TOTALS, FORM, FULL, POP, SHEET, INFO, SMALL, GRID = (208, 180, 1000), (208, 225, 1130), (208, 150, 1190), (208, 84, 1180), (500, 84, 700), (386, 60, 1200), (150, 150, 1000), (480, 240, 640), (208, 196, 1190)
-    FILTER, DASH, PLIST, PHEAD, COST = (520, 60, 420), (220, 80, 1150), (220, 60, 640), (220, 0, 760), (220, 150, 1100)   # PLIST and PHEAD end above the project page's overdue sentence, which holds a list date
+    ORDER, TOTALS, FORM, FULL, SHEET, INFO, SMALL, GRID, FILTER = (208, 180, 1000), (208, 225, 1130), (208, 150, 1190), (208, 84, 1180), (386, 60, 1200), (150, 150, 1000), (480, 240, 640), (208, 196, 1190), (520, 60, 420)
+    # the printed page and the Dashboard's cards: windows from where they stood in the take
+    def win(x, y, ww): h = ww * 912 / 1920; return (max(0, min(1600 - ww, x)), max(0, min(760 - h, y)), ww)
+    px, py, pw_, ph = M['pdf']['paper']; qx, qy, qs, _ = M['pdf']['qr']; PAPER = win(px + pw_ / 2 - 560, py, 1120); QR = win(qx + qs - 620, qy - 120, 660)
+    def card(mark, key):
+        x, y, ww, hh = M[mark]['dash'][key]; big = max(ww + 30, (hh + 20) * 1920 / 912); return win(x + ww / 2 - big / 2, y - 10, min(1600, big))
+    WORK, REQ = card('dashours', 'work'), card('dashreq', 'req')
     pct = N['pct']; a_, b_ = pct.split('.'); pw = w(int(a_)) + ' point ' + ' '.join(w(int(c)) for c in b_)
     done, left, ordered = int(N['done']), int(N['left'].replace(',', '')), int(N['ordered'].replace(',', ''))
+    say1 = lambda v: (lambda a, b: w(int(a)) + (' point ' + w(int(b)) if int(b) else ''))(*('%.1f' % v).split('.'))
+    part = N['named'].split(' · ')[0].lower()
+    pc = lambda v: w(round(100 * v / (N['w_done'] + N['w_progress'] + N['w_pending'])))
     return N, [
      dict(id='cover', kind='card', card='cover2', voice=.5, say=['F: Part one ended at ERP. Where did it go?', f"M: Across, as {w(N['lines'])} lines."]),
-     dict(id='signin', shot=[('login', 'login+4.2', (400, 255, 800), 1.2, .6)], turns=['login+0.2'], say=['M: The ERP runs in the browser too. We sign in to its demo company.']),
-     dict(id='project', shot=[('project', 'project+3.4', NAME, 1.0, .4)], turns=['project+0.2'], say=['M: And here is the Project Order: Data Centre, Cabling.']),
-     dict(id='phases', shot=[('project+3.4', 'phases5+1.5', PHASE, 1.7, .6)], turns=['project+3.5', None], chip=('phases', f"{N['phases']} phases", 'one for each job on a cable'),
-          say=['F: And the phases?', f"M: {Cap(w(N['phases']))}, one for each job: cutting, pulling, termination, and two tests."]),
-     dict(id='genpo', shot=[('menu_402', 'genask-3.4', MENU, 1.6), ('genask-3.4', 'genask', DLG, 2.0), ('genask', 'genchosen+2.2', DLG, 1.4, 1.2)], turns=['menu_402+0.2', None, None],
-          say=['M: To give the work out, we run Generate PO from Project.', 'F: Who gets the order?', 'M: Tree Farm, a vendor in the demo data. We set that up before filming, with the same sample prices.']),
-     dict(id='genresult', shot=[('genresult', 'genresult+3.2', LIST, 1.0, 1.4)], turns=['genresult+0.2'], say=['M: The answer lists every line, with a link to the order it made.']),
-     dict(id='order', shot=[('genresult+3.2', 'order-5.6', LIST, 1.0), ('order-5.6', 'order', ORDER, 3.0), ('order', 'order+3.6', ORDER, 1.0, .8)], turns=['genresult+3.3', 'order-2.0'], chip=('order+0.4', f"{N['order_lines']:,} lines", f"one work order, {N['order']}"),
-          say=['M: We press one of the links.', f"M: It opens one work order, with all {w(N['order_lines'])} lines."]),
-     dict(id='complete', shot=[('order+3.6', 'docaction-0.3', ORDER, 1.8), ('docaction', 'completechosen+2.3', ACT, 1.3, .6), ('completed', 'completed+2.8', TOTALS, 1.0, 2.4)], turns=['docaction+0.2', None, 'completed+0.2'], chip=('completed+0.6', f"USD {N['order_total']:,.2f}", 'the order total, the same as in part one', 'foot'),
-          say=['M: It is still a draft. The system offers Prepare first.', 'M: We choose Complete.', f"M: The total is {dollars(N['order_total'])}. The same as part one."]),
-     dict(id='line', shot=[('completed+2.8', 'poline', FULL, 2.4), ('poline', 'reqpop+1.0', FULL, 1.8)], turns=['completed+3.0', None, None],
-          say=["F: How does the contractor know what to do today?", f"M: We open the first line: cutting, cable {w(int(N['tag'].split()[-1]))}.", 'M: And we raise a request on it, to plan it for a day.']),
-     dict(id='request', shot=[('reqpop+1.0', 'reqnew+0.2', FULL, 3.0), ('reqnew+0.2', 'reqfilled+0.3', FORM, 2.0), ('reqfilled+0.3', 'reqsaved+1.5', FULL, 2.6)], turns=['reqpop+1.1', None, 'reqsummary+2.0', 'reqsaved+0.1'],
-          say=['M: A new request: a site task, cut cable one.', 'F: When, and for whom?', f"M: Tomorrow, for {N['person']}, the vendor's contact.", 'M: Saved.']),
-     dict(id='sheet1', shot=[('menu_990101', 'before_ask-3.4', MENU, 3.0), ('before_ask-3.4', 'before_sheet-2.4', DLG, 2.5, .4), ('before_sheet', 'before_sheet+4.0', SHEET, 1.0, 1.0)], turns=['menu_990101+0.2', 'before_sheet+0.1', None], chip=('before_sheet+0.6', f"{ordered} m to cut", f"done so far: {int(N['done0'])}", 'foot'),
-          say=['M: Now the day sheet: one contractor, one day.', f"M: {Cap(w(ordered))} metres to cut, and nothing done yet.", 'M: The other lines have no day yet. The sheet says so.']),
-     dict(id='receipt', shot=[('menu_204', 'mrnew-5.0', MENU, 3.0), ('mrnew-5.0', 'mrsaved+0.8', FORM, 3.4), ('mrsaved+0.8', 'clf-2.8', FORM, 2.0), ('clf-2.8', 'clf+1.4', INFO, 1.6), ('clfrows', 'clfrows+3.2', INFO, 1.0, .6)], turns=['menu_204+0.2', 'mrnew-3.0', 'mrsaved+0.9', 'clfrows+0.1'],
-          say=['M: The crew has cut part of it. So we receive it.', 'M: A material receipt, against the work order.', 'M: The receipt asks which lines arrived.', 'M: The list of order lines shows no line number, so we take the first one.']),
-     dict(id='receipt2', shot=[('clfrows+3.2', 'clfqty+1.0', INFO, 1.8, .6), ('clfdlg', 'clfdlg+1.4', SMALL, 1.0), ('mrlines', 'mraction-0.2', GRID, 1.6), ('mraction', 'mraction+1.6', ACT, 1.0), ('mrdone', 'mrdone+2.4', FULL, 1.0)], turns=['clfrows+3.2', None, 'mraction+0.1', 'mrdone+0.3'], chip=('clfqty', f"{done} of {ordered} m", 'received against the first line', 'foot'),
-          say=[f"M: It offers the whole {w(ordered)} metres.", f"M: We change that to {w(done)}.", 'M: Then we complete the receipt.', 'M: Received, and completed.']),
-     dict(id='dash', shot=[('filterask', 'dashours-0.2', FILTER, 1.7), ('dashours', 'dashours+4.6', DASH, 1.0, 1.0)], turns=['filterask', 'dashours+0.2', None], chip=('dashours+0.8', f"USD {N['dash_received']:,.2f}", 'work received', 'foot'),
-          say=['M: Now the Dashboard, filtered to our project.', f"M: Work received: {dollars(N['dash_received'])}.", f"M: Out of {dollars(N['dash_ordered'])} ordered."]),
-     dict(id='cost', shot=[('dashlist', 'dashproject-2.35', PLIST, 1.0), ('dashproject', 'dashproject+1.2', PHEAD, 1.0), ('dashcost', 'dashcost+4.5', COST, 1.0)], turns=['dashlist+0.1', 'dashcost+0.1'],
-          say=['M: Open the project by its name, then its cost tab.', f"M: The {w(done)} metres stand under cutting: {dollars(float(N['cut_received'].replace(',', '')))} received."]),
-     dict(id='sheet2', shot=[('back', 'menu_990101b-0.2', MENU, 1.0), ('menu_990101b', 'after_ask-3.4', MENU, 3.0), ('after_ask-3.4', 'after_sheet-2.4', DLG, 2.5, .4), ('after_sheet', 'after_sheet+5.0', SHEET, 1.0, 2.0)], turns=['menu_990101b+0.2', 'after_sheet+0.2', None], chip=('after_sheet+0.6', f"done {done} · left {left} m", f"{pct} %", 'foot'),
-          say=["M: Back to the contractor's day sheet.", f"M: Done, {w(done)}. Left, {w(left)} metres.", f"M: {Cap(pw)} percent, from one receipt."]),
-     dict(id='notyet', kind='card', card='notyet2', voice=.6, hold=8.5, say=['F: And what was set up by hand?', 'M: The vendor, the prices and the Dashboard plugin, before filming.', 'M: The crossings were not checked on site, and the rates are samples.']),
+     dict(id='project', shot=[('e', 'login', 'login+3.0', (400, 255, 800), 1.4), ('e', 'project', 'project+3.0', NAME, 1.0, .4)], turns=['login+0.2', 'project+0.1'], say=['M: We sign in to the ERP, in the same browser.', 'M: Here is the Project Order: Data Centre, Cabling.']),
+     dict(id='phases', shot=[('e', 'project+3.0', 'phases5+1.0', PHASE, 2.0, .4)], turns=[None, 'phases5-0.8'], chip=('phases', f"{N['phases']} phases", 'one for each job on a cable'),
+          say=[f"M: It has {w(N['phases'])} phases: cutting, pulling, termination, and two tests.", 'M: Each is work we can give out.']),
+     dict(id='genpo', shot=[('e', 'menu_402', 'genask-3.4', MENU, 2.8), ('e', 'genask-3.4', 'genask', DLG, 2.2), ('e', 'genask', 'genchosen+2.0', DLG, 1.5, 1.2)], turns=[None, None, None],
+          say=['M: To give the work out, we run Generate PO from Project.', 'F: Who gets the orders?', 'M: Two demo vendors: one to install, one to test. We set them up before filming, with sample prices.']),
+     dict(id='genresult', shot=[('e', 'genresult', 'genresult+2.6', LIST, 1.0, .8)], turns=['genresult+0.2'], say=['M: Every line is listed, with links to the two orders.']),
+     dict(id='order', shot=[('e', 'genresult+2.6', 'order-5.0', LIST, 1.2), ('e', 'order-5.0', 'order', ORDER, 3.2), ('e', 'order', 'order+2.2', ORDER, 1.0, .6)], turns=[None, None], chip=('order+0.4', f"{N['order_lines']:,} lines", f"work order {N['order']}: installation"),
+          say=[f"M: This is the installation order, with {w(N['order_lines'])} lines.", 'M: The contractor on it is Tree Farm.']),
+     dict(id='complete', shot=[('e', 'order+2.2', 'docaction-0.3', ORDER, 2.0), ('e', 'docaction', 'completechosen+1.6', ACT, 1.4, .4), ('e', 'completed', 'completed+2.4', TOTALS, 1.0, 2.0)], turns=[None, 'completed-0.8'], chip=('completed+0.6', f"USD {N['order_total']:,.2f}", 'the installation order. The testing order stays a draft', 'foot'),
+          say=['M: We complete it. The testing order stays a draft for now.', f"M: The two together: {dollars(N['order_total'] + N['test_total'])}. The same as part one."]),
+     dict(id='line', shot=[('e', 'completed+2.4', 'poline', FULL, 2.8), ('e', 'poline', 'reqnew+0.2', FULL, 2.6), ('e', 'reqnew+0.2', 'reqfilled+0.3', FORM, 2.4), ('e', 'reqfilled+0.3', 'reqsaved+1.0', FULL, 2.6)], turns=['completed+2.6', None, 'reqnew+0.2', None],
+          say=["F: How does the contractor know what to do tomorrow?", 'M: We open the first line, cutting cable one, and raise a request on it for that day.', 'M: A site task: its summary, the day, and who is to do it.', f"M: And a second one, planned the same way: pull cable {w(112)}."]),
+     dict(id='sheet1', shot=[('e', 'menu_990101', 'before_ask-3.4', MENU, 3.4), ('e', 'before_ask-3.4', 'before_sheet-2.4', DLG, 2.8, .2), ('e', 'before_sheet', 'before_sheet+3.6', SHEET, 1.0, .6)], turns=['menu_990101+0.1', 'before_sheet+0.1'], chip=('before_sheet+0.6', 'two jobs', f"cut Cable 1: {ordered} m  ·  pull Cable 112: {N['ordered2']} m", 'foot'),
+          say=['M: Now the day sheet: one contractor, one day.', f"M: Two jobs on it, and nothing done yet."]),
+     dict(id='pdf', shot=[('e', 'pdf', 'pdf+2.6', PAPER, 1.0), ('e', 'pdf+2.6', 'pdfend', PAPER + QR, 1.0)], turns=['pdf+0.2', None], chip=('pdf+3.4', 'one code a row', f"the address of that very cable  ·  {N['pdf_links']} rows, {N['pdf_links']} links", 'foot'),
+          say=['M: Printed to PDF, every row carries a square code.', f"M: It holds the address of that very cable, here cable {w(112)}."]),
+     dict(id='phone', shot=[('p', 'lit', 'walking+0.4', 'PHONE', 1.0), ('p', 'walking+0.4', 'paused+1.2', 'PHONE', 1.3), ('p', 'paused+1.2', 'pinched+1.2', 'PHONE', 1.0), ('p', 'pinched+1.2', 'turned', 'PHONE', 1.4), ('p', 'turned', 'tapped+2.4', 'PHONE', 1.0), ('p', 'tapped+2.4', 'goon', 'PHONE', 1.4), ('p', 'nearend', 'end+1.0', 'PHONE', 1.0), ('p', 'end+1.0', 'backout+1.6', 'PHONE', 1.0)],
+          turns=['lit+0.2', 'lit+2.6', 'walking-0.6', 'paused+0.2', None, 'tapped-1.0', None, 'nearend-0.5', None, 'backout-0.4'], chip=None,
+          say=['F: And on site?', f"M: The contractor's phone opens that address: cable {w(112)}, lit from panel to panel, {say1(N['route'])} metres.", "M: Walk it, place by place, and each tray is named.",
+               'M: Two fingers to come closer, one to turn.', 'M: The card keeps the part, and the metres walked so far.', f"M: A tap names a part: here, a {part}, on the way.", 'M: And the walk goes on, as near as you left it.', f"M: On to the end: {w(N['places'])} places.", f"M: {Cap(say1(N['along']))} metres along the trays, and the second panel.", 'M: Two fingers together show where it arrives.']),
+     dict(id='receipt', shot=[('e', 'menu_204', 'mrnew-5.0', MENU, 3.4), ('e', 'mrnew-5.0', 'mrsaved+0.6', FORM, 3.8), ('e', 'mrsaved+0.6', 'clf-2.8', FORM, 2.2), ('e', 'clf-2.8', 'clf+1.0', INFO, 1.8), ('e', 'clfrows', 'clfrows+2.4', INFO, 1.0, .4)], turns=[None, None, 'clfrows+0.1'],
+          say=['M: Back in the office. The crew has cut part of cable one, so we receive it against the order.', 'M: We choose the work order, save, and ask for its lines.', "M: The list shows the order's open lines. We take the first."]),
+     dict(id='receipt2', shot=[('e', 'clfrows+2.4', 'clfqty+0.8', INFO, 2.0, .4), ('e', 'clfdlg', 'clfdlg+1.0', SMALL, 1.0), ('e', 'mrlines', 'mraction-0.2', GRID, 2.0), ('e', 'mraction', 'mraction+1.2', ACT, 1.0), ('e', 'mrdone', 'mrdone+1.8', FULL, 1.0)], turns=[None, None, None, 'mrdone+0.1'], chip=('clfqty', f"{done} of {ordered} m", 'received against the first line', 'foot'),
+          say=['M: Now the amount.', f"M: Not all {w(ordered)} metres: {w(done)}.", 'M: We confirm, check the line, and complete the receipt.', 'M: Received, and completed.']),
+     dict(id='dash', shot=[('e', 'filterask', 'dashours-0.2', FILTER, 2.0), ('e', 'dashours', 'dashheld', WORK, 0.65), ('e', 'dashreq', 'dashend', REQ, 0.65)], turns=['filterask', 'dashours+0.2', None, None, 'dashreq+0.2'],
+          say=['M: Now the Dashboard, filtered to our project.', f"M: The work in three parts. Done, {pc(N['w_done'])} percent. In progress, {pc(N['w_progress'])}. Pending, {pc(N['w_pending'])}: testing is not yet ordered out.",
+               'M: Done includes an earlier delivery we entered as a sample.', 'M: The bars show the same, job by job.',
+               f"M: And the requests: {w(N['r_open'])} open, {w(N['r_late'])} past its day. The crossings are still to be checked on site."]),
+     dict(id='sheet2', shot=[('e', 'back', 'menu_990101b-0.2', MENU, 1.4), ('e', 'menu_990101b', 'after_ask-3.4', MENU, 3.4), ('e', 'after_ask-3.4', 'after_sheet-2.4', DLG, 2.8, .2), ('e', 'after_sheet', 'after_sheet+4.4', SHEET, 1.0, 1.2)], turns=[None, None, 'after_sheet+0.2'], chip=('after_sheet+0.6', f"done {done} · left {left} m", f"{pct} %", 'foot'),
+          say=["M: Back to the contractor's day sheet.", 'M: The same contractor, the same day.', f"M: Cable one: {w(done)} metres done, {w(left)} left, {pw} percent."]),
+     dict(id='notyet', kind='card', card='notyet2', voice=.5, hold=8.0, say=['F: And what was set up by hand?', 'M: The vendors, the prices, an earlier delivery, one overdue request and the Dashboard plugin.', 'M: The crossings were not checked on site, and the rates are samples.']),
     ]
 
-PRON = {'BIM': 'bim', 'ERP': 'E. R. P.', ' PO ': ' P. O. ', 'US ': 'U. S. ', 'SQLite': 'S Q Lite'}
+PRON = {'PDF': 'P. D. F.', 'BIM': 'bim', 'ERP': 'E. R. P.', ' PO ': ' P. O. ', 'US ': 'U. S. ', 'SQLite': 'S Q Lite'}
 if __name__ == '__main__':
     W = sys.argv[1]; N, B = beats(W); _, src, _ = numbers(W)
     for k, v in sorted(N.items()): print('§NARR_NUMBER %s=%s | %s' % (k, v, src.get(k, '')[:170]))

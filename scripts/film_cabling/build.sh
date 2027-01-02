@@ -4,7 +4,7 @@
 #  3 this file: cues -> voice (Kokoro, local) -> cards -> cut -> the closer with the last card -> join -> phone copy -> checks. Heavy steps go through the shared door.
 #  usage: PRIVATE_SRC=<the private sources folder, for the name check> bash build.sh v1        (goes to ~/Videos/_drafts/Cabling_part_1_BIM_EN_v1/)
 set -e
-H=$(cd "$(dirname "$0")" && pwd); export FILM_DIR=${FILM_DIR:-$HOME/.cache/jasad_2027d/film_cabling}; W=$FILM_DIR; PY=$HOME/.local/share/film_narration/venv/bin/python; V=${1:-v1}; L=$W/logs; export PYTHONDONTWRITEBYTECODE=1
+H=$(cd "$(dirname "$0")" && pwd); export FILM_DIR=${FILM_DIR:-$HOME/.cache/jasad_2027e/film5}; W=$FILM_DIR; PY=$HOME/.local/share/film_narration/venv/bin/python; V=${1:-v5}; L=$W/logs; export PYTHONDONTWRITEBYTECODE=1
 C=${DOOR:-$HOME/.cache/jasad_2027c/one.sh}; DIR=$HOME/Videos/_drafts/Cabling_part_1_BIM_EN_$V; OUT=$DIR/film.mp4; [ -e "$OUT" ] && { echo "§BUILD_FAIL $OUT exists"; exit 1; }
 T=$W/out_$V.mp4; rm -f "$T"   # the film is joined here and moved to _drafts only when whole
 python3 $H/narration.py $W > $L/cues.log; python3 $H/cards.py $W > $L/cards.log; grep "VERDICT\|OVERFLOW" $L/cards.log

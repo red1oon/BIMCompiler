@@ -33,7 +33,7 @@ marked as a pre-release. People outside the project try it **during** Beta; what
 ### Viewer ([first steps](AskFirstSteps.md))
 | # | Do | Confirm | Live site |
 |:--|:--|:--|:--|
-| V1 | Open the Terminal building | status reads `48,384 elements` | not judged. It is run only when a change touches loading or drawing |
+| V1 | Open the Terminal building | status reads `48,388 elements` | not judged. It is run only when a change touches loading or drawing |
 | V2 | Press F, Ask, cost of materials for MEP | an answer card with a total | **pass**, on the HHS office building (6,996 elements) |
 | V3 | Ask for clashes, ARC against MEP | a card with the clash count | **pass** |
 | V4 | Ask for the path to exit | a route with length and doors | **pass**, on the HHS office building |

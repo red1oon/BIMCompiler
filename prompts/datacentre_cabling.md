@@ -1,53 +1,20 @@
 # ⚠ DO NOT REMOVE — SCOPE: data-centre cabling, from the engineer's cable list to worksheets, and from trays in the model to routes and lengths. The project's files are PRIVATE: counts only here, no names, no lists. Read the log after every run. Honour this block until every part is ✅ or ⛔.
 
-## ▶ START HERE, state at 2027-01-02 morning (rewrite this block in place at each close, never stack). "resume cabling" = "resume JASAD"
-**WHO:** the JASAD session has this lane and its film since 2027-01-01 18:50 (owner: *"yes, and see to the Cabling Film."*). There is no cabling session any more.
-**THE MAIN TASK** (owner, 2027-01-01: *"Set the Datacenter cabling walker to ERP as main task instead"*): one thread, joints → a run followed through the trays → route and length → a project line → the contractor's order, his day sheet, his receipt → the Dashboard. **Every piece of it is built.** Section per piece: B2 to B6 (walker, elements), B7.3 to B7.5 (ordering, the push), B7.6 (from a line back to the cable), B7.7 (Dashboard), B7.8 (day sheet), B7.9 (receipt taken back), B7.10 (the plugin's pack).
-
-**bim-ootb: every piece is on main AND live** (main 9a90e2c3a, each read back from the site):
-| Work | Pull request |
-|---|---|
-| walker, cables as elements · ordering step by step, the push to iDempiere · the panel's two mends · Zoom Across from an ERP line, Work Received | #4488 to #4491 |
-| the Cabling panel never stands over the tool tray (W-CABLE-WALKER W13); W12 green (its red was the test's own click) | #4493 |
-| Work Order Day Sheet; a vendor receipt reversed or voided | #4495 |
-| the Dashboard shows this browser's own ERP and says whose data it is (B7.11, the old point 1b) | #4499 |
-| the day sheet's rows carry legacy's own values; W-LF-SHELL M4 green again (B7.12) | #4505 |
-| Viewer: Settings and the rate editor scroll, a panel no longer covers the menu, Escape closes the panel used last, a local file asks the network for nothing (faults of film rehearsal 1) | #4507 |
-| The faults of film rehearsal 2: Generate PO's answer links to the order it made (every process) · the CAPEX Dashboard plugin is offered by name · the menu's Plugin Manager opens the console · a project's name in the Dashboard's lists opens its page · a report says its row count, 0 too · a cabling Project Order's Note holds no element ids. The Project Line tab at Line Level Task is NOT a fault: legacy's dictionary hides it (AD_Tab 797, `@ProjectLineLevel@=P`) | #4513 (issue #4512), live 2027-01-02, main 285e53312 |
-**The real iDempiere (the pilot) holds the day sheet now:** pack 13.1.3, taken in by iDempiere's own Pack In on 2027-01-01 22:58 (`§PACKIN_PILOT_VERDICT verdict=PASS roles=11`, the two test roles kept closed; snapshot before it: `idempiere_pilot_20270101_225719.dump`). The parity gate after it: `new=[]`. The pack and its script are on master with this file (`iDempiereOOTB/org.idempiere.bimootb/`); not released as a plugin version yet.
-
-**DO NEXT, in this order:**
-1. **The film is built, as TWO drafts, both with the owner** (below, FILM). Left: his word on each, then he posts them; their scripts are on the local branch `film/cabling-part-one` (bim-compiler, tree `/tmp/wt-bc-filmcabling`, commits ec7d7849c and dea37cba5), to be pushed and merged at the close.
-2. Planning many lines for a day at once (B7.8, last point): an Info Window and one class.
-3. The Viewer's push from a page against a site with pack 13.1.2 (B7.10), then the plugin's release with 13.1.2 and 13.1.3.
-4. A closed order leaves Committed and Work Received (Dashboard desk [15d25c5]) · a vendor invoice's reversal (parity desk [0b60ece]).
-5. Small: a whole step gone from the list leaves its lines in iDempiere without a word (`viewer/erp_rest_push.js`) · a browser that already holds the day sheet's first rows keeps them (the overlay only adds) · eight pilot witnesses may count another document's rows as W-COMMITMENT-PARITY did (B7 list of the close before: inventory_diff, costing_sweep, post_matchpo_diff, post_invoice_diff, post_matchinv_diff, post_creditmemo_diff, post_movement_diff, order_paysched_diff).
-6. Part C, laying a conduit or tray (not started). The owner has not tried the walker by hand.
-7. One look on a real graphics card (the owner's word first).
-
-**FILM. Two films, both built 2027-01-02 as drafts and sent to the owner's phone; nothing posted.** Owner that day, verbatim: *"At least do film in 2 parts. The BIM and ERP"* · on the rates and the contractor: *"Use std public rates by the locale you have set. This is a demo, so any sample will do"* (do not ask again) · asked whether scenes 1 to 4 may be taken on the graphics card: *"Yes"* (that take only).
-| Film | Cut | Length | Checks | Shows |
-|---|---|---|---|---|
-| Part 1, the BIM | `~/Videos/_drafts/Cabling_part_1_BIM_EN_v3/` | 174.7 s | `§FILM_CHECKS PASS not_passed=0`; private-name scan 0 hits over 175 frames, a planted name found | Modeller: about 21,000 trays and fittings, 1,944 networks, 669 joints · one trial cable 59.9 m (list 60), all 325, 151 followed, one crossing question · the Viewer's Cabling discipline · cost USD 836,062.50 · ends on the "› ERP" press, 1,571 lines. Taken on the graphics card, headless, one browser |
-| Part 2, the ERP | `~/Videos/_drafts/Cabling_part_2_ERP_EN_v3/` | 203.5 s | `§FILM_CHECKS PASS not_passed=0`; scan 0 hits over 204 frames | Project Order, 5 phases · Generate PO, its link, work order 800003 (1,571 lines, USD 836,062.50) · Complete chosen · a Request plans one line · day sheet 504 m, done 0 · receipt of 200 · Dashboard filtered to the project, Cost tab (USD 300.00 received) · ends on the day sheet: done 200, left 304, 39.68 %. No graphics card |
-- **Rates:** the locale's pack `rsmeans2024_us` holds NO rate for the five cabling steps. Samples, typed in the app's own rate editor off camera and set as the purchase prices of the five step products (vendor Tree Farm Inc., price list "Purchase 2003"): cutting 1.5 and pulling 6 per metre, termination 45, testing internal 30, testing IOW 60, USD. Both films say on a card that the rates are samples.
-- **Seen in the takes, not mended, each worth a look:** the cost and the order take the engineer's list quantities for all 325 cables, the 174 not followed too: the walked lengths do not feed them · the trial cable was accepted at 59.9 m and its saved route reads 49.7 m after the crossing answers; the app does not say an accepted route changed · the Project Order's "BIM Model" field shows an address that carries the model's file name (kept out of frame; any user of the window sees it) · the day sheet's report is titled "Work Order Day Sheet - Copy Record" · the Dashboard tile says "0% of ordered" after USD 300.00 received · the project is marked Red, "At risk", because the list's dates are past · each take logged page-load 404s, their addresses not captured.
-- **Weak for a first-time viewer (the builder's own reading):** the crossing close-up is busy; panel and ERP text is small on a phone; the rate editor shows raw JSON; the prices that make the order work are set off camera.
-**THE FILM'S STORY** (owner, 2027-01-01, verbatim): *"Probable narrative of film, 'In a data centre, we can plan out the missing joints and then the cabling thru these walkers... they can be checked how much the cost and linked to an ERP to get it's phases in a Project Order and issue work orders to contractors . All work can be monitored thru a Dashboard (based on CapexUAT)'"*. So six scenes: the joints walked · the cables walked · what it costs · the Project Order with its phases · work orders to the contractors · the Dashboard (the one of the CAPEX UAT).
-**Rehearsed on the LIVE site without pictures, in the film's order** (sections FILM REHEARSAL 1 and 2 at the end of this file; script `scripts/film_cabling/rehearse.js`; only the neutral copy of the model, 0 private words in it):
-| Scene | Rehearsal | What it said |
-|---|---|---|
-| 1 joints walked | ran | 669 joints found; the largest network 6,695 of 21,008 trays |
-| 2 cables walked | ran | 151 of 325 cables followed, kept, saved for the Viewer |
-| 3 the cost | ran | "rate not set": no rate is made up |
-| 4 Project Order | ran | 5 phases, 1,571 lines, "contract USD 0" |
-| 5 work orders, the day sheet | ran | Generate PO refuses a product without a purchase list price ("ProductNotOnPriceList", as iDempiere does); with one: ONE order of 1,571 lines, a draft. The day sheet is empty until the order is completed, then 504 m for cable 1 |
-| 6 the Dashboard | ran | 200 of 504 m received; the Dashboard says "This browser's own ERP data, as it was when this page opened.", Work Received 200.00 (of the REHEARSAL price 1.00); the day sheet after it: done 200, left 304, 39.68 % |
-All six in ONE browser profile, in order, on live 9a90e2c3a: 81 steps, 3 stopped (the Dashboard before its plugin was installed). The contractor and the price 1.00 of that run are REHEARSAL VALUES, never the film's.
-**Before the script, in this order (ALL DONE 2027-01-02; kept for what was decided):** (a) ✅ the Viewer faults of rehearsal 1 are mended and live (#4507); (b) ✅ **the seven app faults of rehearsal 2** (live, #4513; the day sheet's "no reason" stays as legacy has it: a row count only) (its list "What must be mended before filming"): the Project Order shows no line count and no Project Line tab, and its Note holds 325 element ids (look at legacy's Project window first: the twin rule decides) · the CAPEX Dashboard plugin is not offered and "Plugin Manager" answers "Not available" · Generate PO's result has no link to the order it made · a draft order gives an empty day sheet without a reason · the Dashboard's Projects list opens no project. The film agent's advice, taken: set-up (contractors, prices, the plugin) is off camera; the Dashboard's Project filter is tried first, so that the demo projects' millions do not stand beside the cabling project; the film ENDS on the day sheet (done, left, percent), not on the Dashboard; (c) **for a REHEARSAL nothing is asked of the owner** (owner, 2027-01-02, verbatim: *"Use standard defaults just for rehearsal for everything that is not specified."*): a vendor of the shipped data, the price 1.00, the shipped contact, each named in the rehearsal's section as a rehearsal value; ✅ **for the FILM he answered (above): the locale's public rates, any sample; it was: the rates of the five steps** (Cutting and Pulling per metre; Termination, Testing internal, Testing IOW each), and the contractor's name for the order, OR his word that the film says "rate not set" and shows no money; (d) decided here, details: the trial cable is one whose list length and walked length agree; the crossing questions are shown being asked, one is answered, and the last card says the crossings were not checked on site; element ids and the list's dates are kept out of frame.
-Then ONE agent builds it, `model: "sonnet"` (his word for this film), form of "The Gap Map" (`scripts/film_revit_gap_map/`, rules `prompts/FILM_NARRATION.md`), every number read from the run, a last card of what is not done. He watches it before it is posted.
-**Answered by the owner, 2027-01-01:** *"fill the gaps first, yes we can show the datacentre model without any specific label other than 'Data Centre'"* and *"If possible make the joints as a walker feature, and then the film can show it in action also"*. So: pieces 2 to 4 and the small part of 5 come first; the film may show the private model, its ONLY label "Data Centre" (no file name, project, panel tag or client on screen, in the voice or in the guide); the joint walker plays on the screen, joint by joint.
-**Owner on the sequence, 2027-01-01, verbatim:** *"The sequence can be to load DC in Modeller first to walk the gaps, then saved as copy DB to open in Viewer to look at the new Cabling discipline and issue Project Order."*
+## ▶ START HERE, state at 2027-01-02 evening (rewrite this block in place at each close, never stack). "resume cabling" = "resume JASAD"
+**PAUSED** for the stay in Revit (owner, 2027-01-02). The block of that morning, with the film's rehearsals and its story, word for word: `prompts/archive/datacentre_cabling_state_2027-01-02_morning.md`.
+**THE MAIN TASK is whole and live** (owner, 2027-01-01: *"Set the Datacenter cabling walker to ERP as main task instead"*): joints → a run through the trays → route and length → a project line → the contractor's order, his day sheet, his receipt → the Dashboard; and since 2027-01-02 (bim-ootb #4523) back from the sheet to the cable on any device. Section per piece: B2 to B6, B7.3 to B7.14, B8 (joints in Find), B11 (the phone), B7.13 addition (the link names its model).
+**THE FILMS ARE DONE (v5, one cut each, every request in it). Owner, 2027-01-02: *"The 2 films are nice."*** He posts them himself; nothing was posted from here.
+| Film | Where | Length | Checks |
+|---|---|---|---|
+| Part 1, the BIM | `~/Videos/_drafts/Cabling_part_1_BIM_EN_v5/` | 3:42 | `§FILM_CHECKS PASS not_passed=0`, every frame scanned for private names: 0 |
+| Part 2, the ERP | `~/Videos/_drafts/Cabling_part_2_ERP_EN_v5/` | 3:46 | the same |
+Scripts `scripts/film_cabling/`; take, build and scan commands: `~/.cache/jasad_2027e/film5/HANDOVER.md`. Samples in them, said on the cards: rates, two vendors, an earlier receipt, one overdue Request. The last card names Adithya S only.
+**DO NEXT, when the lane is taken up again:**
+1. **A project's name with a letter outside ASCII goes into the day sheet's QR as a raw byte** (`erp/report_overlay.js:883`, `erp/ad_bim_link_overlay.js:70`): "·" was read back by our reader as one byte, a letter above U+00FF would be lost. Code the whole address before the QR is drawn.
+2. Find: each cable's row ends in an empty "()" (`viewer/nf_trees.js:1113`) · the phone's walk ends inside the panel when the fingers have zoomed very near · the Dashboard asks for "<project>_extracted.db", 404.
+3. Planning many lines for a day at once (B7.8) · the Viewer's push from a page against a site with pack 13.1.2, then the plugin's release with 13.1.2 to 13.1.4 (what the pilot is owed: JASAD START HERE, 2).
+4. A discipline of which one element states no steps cannot be pushed by picking the discipline (B7.13, known limits) · a closed order leaves Committed and Work Received (Dashboard desk [15d25c5]) · a vendor invoice's reversal (parity desk [0b60ece]).
+5. Part C, laying a conduit or tray (not started). The model on another device, P5 and P6 (B10).
 
 **The private files** (`DataCentre.db`, `_named`, `_cabled`): made again 2027-01-01 with `tools/cabling/cabling_db.py`, every table equal to the good copy; the old ones in `~/.cache/cabling/2027-01-01_c/real/old/`. W-CABLE-READ on the real file: 46 of 46.
 **Folders:** this session's logs `~/.cache/jasad_2027c/` (`daypack/`, `daypack-pilot/`, `film_cabling/`, `dash/`, `sheet/`); the cabling session's `~/.cache/cabling/2027-01-01_c/`.
@@ -1872,7 +1839,7 @@ Not counted as faults, because iDempiere itself does them (read from the spec ab
 | K6 a device that holds the model the link names (same identity) lights the line's cable, asks nothing, fetches nothing; also after the Viewer has saved into that model, and after the address began to serve a newer one | |
 | K7 another version held, or none: nothing lit, nothing fetched, it says so and ASKS. By address: yes fetches, keeps it in the place of the old one, lights; no is no. Without an address: it asks for the file; another version is refused and not kept, the right one is kept under the model's own name whatever a chat app called it, and lit | the identity not compared (an old model lights the cable) · the ask skipped (it fetches without a yes) |
 K6 and K7: W-LINK-BASE, `viewer/tests/witness_link_base.js`, for any element's line, on any device.
-**The address, as `viewer/link_base.js` reads it (⚑ ASSUMED 2027-01-02: the ERP side's maker was not on a branch yet):** `viewer.html?find=<the line's key>&dbhash=<hex>&dbname=<the model's plain name>[&db=<web address>]`; no `db` = a local model. `dbhash` = SHA-256 of the model file's bytes, from `FileStore.sha256Hex` (`common/file_store.js`); when the one maker of a model's identity stands in `common/`, the three calls in `link_base.js` go to it.
+**The address, as `viewer/link_base.js` reads it (the ERP side writes this form since the same afternoon: B7.13, the addition):** `viewer.html?find=<the line's key>&dbhash=<hex>&dbname=<the model's plain name>[&db=<web address>]`; no `db` = a local model. `dbhash` = SHA-256 of the model file's bytes, from `FileStore.sha256Hex` (`common/file_store.js`).
 **How a device knows what it holds.** The identity a model ARRIVED with is kept in the record beside it (`revalidation`, field `base`), because the Viewer saves into the kept file itself (compiled rooms, a schedule) and its bytes then differ. A model that was saved into and was never seen arriving by such a link cannot be vouched for: the device asks. The check runs before the page opens any model (`viewer/main.js`), and a link without `dbhash` loads nothing more than before.
 **Not done:** B10's P5 and P6; a model given on the web as two files (`_meta`, `_geo`): the identity is of the one file at the address. The files of the walk are not kept for use without a network (`precache: false`, as `common/work_steps.js`). In the Viewer's walk mode (the person's own position) the steps are said and the camera is left alone.
 
@@ -1913,50 +1880,21 @@ Nothing judged = INCONCLUSIVE.
 
 **RESULT 2027-01-02 (bim-ootb `cabling/sheet-link-dash-status`, 203ed0501):** W-SHEET-LINK 12 of 12, 5 of 5 controls. Met on the way: the apps' SQLite takes 30 nested calls at the most (Node's hundreds), so the address codes each text in one pass, 18 deep · the rule of the line's key stands in `erp/ad_bim_link_overlay.js`, because a page must not name a report (W-WORK-SHEET S7) · a printed report was the visible part of the panel; it is the whole report now, on the paper of its format.
 
-**ADDITION 2027-01-02: THE LINK NAMES ITS MODEL (B10, P1 and P2). NOT BUILT: spec only, no line of code written.**
-**What exists, read before the code:** `common/file_store.js sha256Hex` = the SHA-256 of a file's bytes, in `common/` already; the ERP's base check for a team space (`erp/team_sync.js verifyBase`) compares a `sha256` of the database file · the Viewer hashes no model file (`viewer/clash_versions.js` hashes rows, another thing) · `DbResolve.persistTarget(APP)` says which stored file the open model came from (of a model in two halves, the `_meta` half) and `DbResolve.readCached` reads it without the network · `viewer/find_erp_push.js _viewerLink` writes page + `?db=` whatever the source, `import://` too.
-**Plan.** The identity = the SHA-256 of the file's bytes, by `FileStore.sha256Hex`, no second kind. One maker, `common/model_identity.js`: `of(bytes, url)`, `link(page, id, url)`, `read(link)`, and this browser's note of which stored file a hash stands for (`localStorage`).
-| Part | What | When |
-|---|---|---|
-| page | the Viewer's own address | always |
-| `db` | the model's web address as the Viewer opened it | only when opened from the web; never `import://` |
-| `model` | 64 hex digits, the hash | when the file's bytes are on this device |
-| `name` | the model's plain file name | with `model` |
-| `bld` `find` `within` | as above | the sheet's address, Zoom Across |
-**When:** at the push, once; kept in `C_Project.BIM_ViewerURL`, which the view copies, so a report hashes nothing. Never at page start. A model over 400 MB is not kept on the device (`scene.js _CACHE_MAX_BLOB_BYTES`): not fetched again for this, its link has `db` only and the log says so.
-**Pushed again:** today an existing link stays whatever is pushed (`§BIM_LINK_STORE kept=existing`), so the hash would go stale. Plan: the link follows the newest push when it is ours (it has a `model`, or the same `db`); one that somebody else wrote stays.
-| Claim (W-MODEL-IDENTITY) | Red control |
+**ADDITION 2027-01-02: THE LINK NAMES ITS MODEL (B10, P1 and P2). BUILT the same afternoon (bim-ootb `cabling/joints-links-status`, d42ff4b06).**
+**One form, both sides:** `<the Viewer's page>?[db=<web address>&]dbhash=<SHA-256 of the model's file>&dbname=<its plain name>` in `C_Project.BIM_ViewerURL`; the sheet and Zoom Across add `&bld= &find= [&within=]`. (The first plan said `model=` / `name=` and a file `common/model_identity.js`; the Viewer's side stood already with `dbhash=` / `dbname=`, so that is the form and `viewer/link_base.js` the one home.)
+- **Identity** = the SHA-256 of the bytes the file ARRIVED with (`FileStore.sha256Hex`), kept beside the model. A file that is opened gets it then, because the Viewer saves into the kept file itself. A model of the web gets it at the first push. A web model that was saved into and never vouched for, a model in two halves (`_meta`, `_geo`), one too large to keep: no identity; the link has the address alone and `§LINK_BASE of=none reason=` says why.
+- **No address of this browser's own store** (`import://`) goes into a link that has an identity. `localStorage bim_model_at` = where THIS browser keeps which model; the ERP page reads it, so its own Zoom Across opens without a question.
+- **Pushed again:** a link of ours follows the newest push, somebody else's stays (`_ourLink`, `viewer/find_erp_push.js`).
+- **A project pushed before this** with a link into a browser's store has no address on the sheet until it is pushed again (`LINE_URL`): on another device it opened nothing.
+| Claim (W-MODEL-IDENTITY, `viewer/tests/witness_model_identity.js`, 45 s) | Red control |
 |---|---|
-| M1 two rows of one project carry the same base; the hash is that of the file, worked out from its bytes by the test | the identity left out |
-| M2 a copy that differs by one byte: another hash | |
-| M3 from the web: `db` is that address; from a local file: no `db`, no `import://` on the page or in the PDF, the plain name is there | |
-| M4 the browser that pushed a local model still opens it from its line | |
-| M5 the hash is worked out once a push, never at page start, never by the report | |
-| M6 pushed again from another file: the link names the new one; somebody else's stays | |
+| M1 a model from a file: the link, and the sheet's address of its line, carry the identity and the plain name, no `import://` | the push writes no identity |
+| M2 another version pushed: the link names the new one; somebody else's stays | an existing link always stays |
+| M3 a web model: address and identity; saved into and not vouched for: the address alone | the saved-into mark not looked at |
+| M4 the browser that pushed the file opens the line from the ERP and the cable is lit, nothing asked | |
+| M5 a page start works out nothing, a second push nothing again | |
+| M7 a device that never saw the model asks for the file by its name; given it, the line's cable is lit | |
+**RESULT:** `§W_MODEL_IDENTITY pass=15 fail=0 unsure=0 verdict=PASS`, three controls caught · W-LINK-BASE 16 of 16 · W-SHEET-LINK 12 of 12, 5 of 5 controls.
+**Known limits:** a web model that its site replaces after the push: another device is refused in words ("another version than the one this link names"), it is not offered the newer one · a discipline of which ONE element states no steps cannot be pushed by picking the discipline ("Nothing costable in selection"; met in the test file, not mended) · pack 13.1.4's `rows_13.1.4.sql` holds the address rule of BEFORE this: make it again from `ad_bim_link_overlay.js LINE_URL` before the pack.
 
-#### B7.14 — §WORK-STATE (its home is bim-ootb `prompts/CAPEX_DASHBOARD.md`: move it there with the branch's pull request) (2027-01-02, cabling lane) — the work ordered from contractors at one glance: done, in progress, pending; and the project's Requests with the late ones named; spec, then `capex/tests/witness_work_state.js`
-**Issue (owner, 2027-01-02):** *"During dashboard, show similar to CapexUI where high level graphs clearly showing status of different conditions ie work done, vs IP, and pending, and Request issues."* ("IP" = in progress.) §WORK-RECEIVED gives one figure and its share; what is still to be ordered is shown nowhere, and the Requests (rule JOB = REQUEST) not at all.
-**Claim.** On a project's page, and on the front page when the Project filter holds one project, one graph shows the work in three parts that add up to the whole, by amount and by phase, and one graph shows the project's Requests. Every figure equals a sum the witness makes from the tables itself.
-| Part | What | Row |
-|---|---|---|
-| Done | received on completed purchase orders | 1000090 CAPEX Work Received (there) |
-| In progress | ordered on completed purchase orders, not yet received: SUM(`LineNetAmt`) less the done amount as it is shown (two places), so that done + in progress = ordered to the cent | 1000097, by phase 1000099 |
-| Pending | `PlannedAmt` of the project lines whose order is not there, or neither Completed nor Closed | 1000098, by phase 1000100 |
-| Requests open / closed | `R_Request` of the project; closed = its status is a closed one (`R_Status.IsClosed`) or it is processed (`MRequest.java:765-771`) | 1000101, 1000102 |
-| Past their planned day | open, and the planned day (`DateCompletePlan`, else `DateStartPlan`) is before today: named on the card as issues | 1000103 |
-A Request is the project's when it names the project, or its order, or stands on the project, one of its phases, lines, orders or order lines (`AD_Table_ID` + `Record_ID`, as the Requests button fills it in).
-**Shape.** Seven `PA_MeasureCalc` rows at System (`202701021000_CAPEX-WORK-STATE.sql`, pack 1.1.1), no formula in code; the page adds the three parts for the length of an arc, as it does for Project Health. Bound apart (`pa_tiles.js STATE`): a source without these rows keeps every other tile, Work Received too. Asked only when one project is chosen. The donut of Project Health is one function now, used three times; the phases use the page's own `meter`. Two entities more are read, both optional: `R_Request`, `R_Status`. The late Requests are listed from the row itself (`GoalEngine.queryKeys`, as every drill).
-**States:** order lines not served = "not available" · project lines read without order or amount = pending "not available", and no graph (the parts would not make the whole) · Requests not served = "not available" · rows not installed = "no data (CAPEX PA rows not installed)" · nothing ordered and nothing planned = "no data". Never 0 for what cannot be read.
-**To know:** pending is at the PLANNED price, done and in progress at the contractor's · an order on the project that no project line leads to is counted in done / in progress, under "no phase" · a CLOSED order leaves done (known limit of §WORK-RECEIVED) and is not pending either · amounts of two currencies are two graphs, never added · `DateNextAction` is not a planned day: the ERP fills it in by itself.
-**Source B:** read types `QueryRRequest`, `QueryRStatus` (`capex/legacy/ws/work/…/202701021010_CAPEX-WS-REQUESTS.sql`), not yet run on a server.
-| Claim (W-WORK-STATE) | Red control |
-|---|---|
-| S0 the seven rows stand at System, no script failed | |
-| S1 each part = its own sum from the raw rows, whole and by phase | pending taken without asking for the order |
-| S2 the three parts = ordered + pending, whole and by phase, to the cent; the phases add up to the whole | in progress = all that is ordered |
-| S3 a receipt moves its amount from in progress to done; completing an order moves its lines from pending to in progress | |
-| S4 Requests open, closed, past their day = a count by hand; one closed moves; the late ones are named; another project's are not counted | the day not asked; the status not asked |
-| S5 each state says what is missing, and no other tile moves | |
-| S6 the page, both themes, the project page and the front page with the filter: the strings are the computation's, each arc and bar as long as its share; without the filter the cards are not there | |
-
-**RESULT 2027-01-02 (bim-ootb `cabling/sheet-link-dash-status`, a32b6c661):** W-WORK-STATE 12 of 12, 4 of 4 controls. W-DASH-OWN O4 found that the Dashboard read 4 of the ERP's 9 Request statuses: it lays the ERP's Site Task overlay too now, or a Verified Request would stand as open. The seven statements run on PostgreSQL (read only, `pg_read_state.js`).
+#### B7.14 — §WORK-STATE: moved to its home, bim-ootb `prompts/CAPEX_DASHBOARD.md` §WORK-STATE (2027-01-02): the Dashboard's done / in progress / pending and the Requests; W-WORK-STATE 12 of 12.

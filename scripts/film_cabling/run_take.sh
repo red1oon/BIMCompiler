@@ -1,7 +1,7 @@
 #!/bin/bash
 # ⚠ DO NOT REMOVE — film "Data Centre cabling, part 1: the BIM": one segment of the take. dry = no graphics card. take = alone under the graphics card's lock and the browser lock, 8 GB at most, through the shared door.
-# usage: bash run_take.sh <dry|take> <m|v>      Read $FILM_DIR/logs/<mode>_<seg>.log to its last line; the exit code is not evidence.
-H=$(cd "$(dirname "$0")" && pwd); export FILM_DIR=${FILM_DIR:-$HOME/.cache/jasad_2027d/film_cabling} NODE_PATH=$HOME/bim-ootb/tests/node_modules
+# usage: [SITE=<app url>] bash run_take.sh <dry|take> <m|v>      (SITE unset = the public site)  Read $FILM_DIR/logs/<mode>_<seg>.log to its last line; the exit code is not evidence.
+H=$(cd "$(dirname "$0")" && pwd); export FILM_DIR=${FILM_DIR:-$HOME/.cache/jasad_2027e/film5} NODE_PATH=$HOME/bim-ootb/tests/node_modules
 mkdir -p /tmp/claude-1000 "$FILM_DIR/logs"; MODE=$1; SEG=$2; L=$FILM_DIR/logs/${MODE}_$SEG.log
 [ -e "$L" ] && mv "$L" "$L.$(date +%H%M%S)"
 DOOR=${DOOR:-$HOME/.cache/jasad_2027c/one.sh}
