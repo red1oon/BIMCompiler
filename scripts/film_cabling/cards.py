@@ -53,7 +53,7 @@ def last():
         text(d, (110, y), h, F(23, 1), BLUE); y += 36
         for a, b in rows: text(d, (110, y), a, F(25, 1), OFFW, maxw=520); q = text(d, (660, y), wrap(d, b, F(25), 1150), F(25), OFFW, maxw=1170, spacing=5); y = q[3] + 10
         y += 18
-    block('BIM ENGINEERS, SHARING VALUABLE PROJECT WORK EXPERIENCE', [('Adithya S', 'India'), ('Syafiee MR', 'Malaysia')])
+    block('BIM ENGINEER, SHARING VALUABLE PROJECT WORK EXPERIENCE', [('Adithya S', 'India')])   # owner, 2027-01-02: one name on the Cabling films' card (checked: CHK_NAME)
     block('THIS FILM, PART 1: THE BIM', [('Not checked', 'The crossings were not checked on site.'), ('Rates', 'The cabling rates are samples we typed in. They are not market prices.'), ('Part 2: the ERP', 'The Project Order and its phases, work orders to the contractors, the Dashboard.')])
     block('BUILT ON', [('iDempiere', 'the Project, Phase and Task model the order follows'), ('three.js  ·  SQLite, sql.js', "the canvas, and the model's database"), ('The work', 'bim-ootb pull requests #4488 to #4491, #4493, #4507')])
     block('SOUND', [('Keys', 'eklee, cut by qubodup, OpenGameArt, CC BY 3.0'), ('Mouse', "OpenGameArt 'mouse click', CC0"), ('Voices', 'synthetic, made with AI')])

@@ -89,5 +89,13 @@ ctl = scan(next((p for p in sorted(PRIV) if len(p.split()) == 1 and re.search(r'
 need = dict(m=['open', 'seen_drawn', 'parts', 'joints', 'seen_joined', 'trial', 'seen_shown', 'seen_cross', 'all', 'asked', 'seen_done', 'kept', 'saved', 'no_model_name_asked', 'nothing_sent'], v=['before_rates_not_set', 'samples_kept', 'viewer_open', 'seen_opened', 'discipline', 'cost', 'seen_cost', 'rate_pack', 'push', 'no_model_name_asked', 'nothing_sent'])
 lg = {t: open(f'{W}/logs/take_{t}.log', errors='replace').read() for t in need}; miss = [t + '_' + x for t in need for x in need[t] if f'§TAKE_VERDICT {t}_{x}=PASS' not in lg[t]]; tot = sum(map(len, need.values())); v('TRACE', not miss, f'{tot - len(miss)} of {tot} missing={miss}')
 cd = open(W + '/logs/cards.log').read(); lastw = ' '.join(cardt.split())
-v('SOURCES', '§CARDS_VERDICT PASS' in cd and '§NARR_NUMBER' in open(W + '/logs/cues.log').read() and 'text_overflow=0' in CL and all(s in lastw for s in ('The crossings were not checked on site.', 'rates are samples', 'Adithya S', 'Syafiee MR', 'Part 2: the ERP')), 'numbers from the take, cards, last card says not checked / samples / part 2 / the two engineers, no text cut')
+v('SOURCES', '§CARDS_VERDICT PASS' in cd and '§NARR_NUMBER' in open(W + '/logs/cues.log').read() and 'text_overflow=0' in CL and all(s in lastw for s in ('The crossings were not checked on site.', 'rates are samples', 'Adithya S', 'Part 2: the ERP')), 'numbers from the take, cards, last card says not checked / samples / part 2 / the thanks line, no text cut')
+# the name the owner asked to leave out of both films (2027-01-02), and its country beside it: on the last card as drawn, every card text, caption, voice line, heard line, screen second and file name
+OUT_ = re.compile(r'syaf|fiee|malaysia', re.I); read = lambda im: run(['tesseract', im, '-', '--psm', '11']).stdout
+card_ = read(W + '/card_last.png'); where = [('last card', card_), ('card texts', cardt), ('captions', '\n'.join(s_[3] for s_ in plan['subs'])), ('file names', ' '.join(os.listdir(os.path.dirname(os.path.abspath(F)))))] + S
+named = sorted({w_ for w_, t in where if OUT_.search(t)})
+from PIL import Image as I_, ImageDraw as D_, ImageFont as Fo_
+pl = I_.open(W + '/card_last.png').convert('RGB'); D_.Draw(pl).text((1200, 140), 'Syafiee MR', font=Fo_.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30), fill=(243, 238, 232)); pl.save(W + '/name_control.png')
+red = bool(OUT_.search(read(W + '/name_control.png')))
+v('NAME', None if 'Adithya' not in card_ or not plan['subs'] or not txt else not named and red, f'places_read={len(where)} name_found_in={named} last_card_reads_Adithya={"Adithya" in card_} red_control_planted_name_found={red}')
 print('§FILM_CHECKS ' + ('PASS' if not fails else 'FAIL') + f' not_passed={fails}')
