@@ -1,7 +1,7 @@
 #!/bin/bash
 # ⚠ DO NOT REMOVE — film "Data Centre cabling, part 2: the ERP": the take. No graphics card (software GL, 3D draw calls off). One browser, through the shared door.
 # usage: bash run_take2.sh <dry|take>      Read $FILM_DIR/logs/<mode>_e.log to its last line; the exit code is not evidence.
-H=$(cd "$(dirname "$0")" && pwd); export FILM_DIR=${FILM_DIR:-$HOME/.cache/jasad_2027d/film_cabling} NODE_PATH=$HOME/bim-ootb/tests/node_modules
+H=$(cd "$(dirname "$0")" && pwd); export FILM_DIR=${FILM_DIR:-$HOME/.cache/jasad_2027e/film5} NODE_PATH=$HOME/bim-ootb/tests/node_modules
 mkdir -p "$FILM_DIR/logs"; MODE=$1; L=$FILM_DIR/logs/${MODE}_e.log
 [ -e "$L" ] && mv "$L" "$L.$(date +%H%M%S)"
 DOOR=${DOOR:-$HOME/.cache/jasad_2027c/one.sh}

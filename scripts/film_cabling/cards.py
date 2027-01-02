@@ -46,19 +46,22 @@ def notyet(N, rates):
     y = row(y, 'PART 2', BLUE, 'The ERP', 'The Project Order and its phases, work orders to the contractors, the Dashboard')
     if y > VH - 90: bad.append('notyet too tall'); print('§CARD_OVERFLOW notyet height=%d' % y)
     return im   # the foot is left free: the spoken words stand there
+# prior art (the owner, 2027-01-02: "What do you think of our work? Is it really useful by Datacenter BIM projects? Prior art can be shown in last card"); the names are the ones he was given, nothing is claimed about them
+PRIOR = [('Routing and containment', 'Bentley Raceway and Cable Management  ·  Caneco BIM  ·  AutoCT  ·  CYPE Open BIM Cable Routing'), ('Open ends', "Revit's Show Disconnects"), ('This one', 'an aid for checking containment and for turning a cable list into orders, not a cable-design tool.')]
 def last():
-    im = Image.new('RGB', (VW, VH), BG); d = ImageDraw.Draw(im); track(d, 30, 'WITH THANKS', F(34, 1), CORAL, 8); y = 96
+    im = Image.new('RGB', (VW, VH), BG); d = ImageDraw.Draw(im); track(d, 24, 'WITH THANKS', F(32, 1), CORAL, 8); y = 78
     def block(h, rows):
         nonlocal y
-        text(d, (110, y), h, F(23, 1), BLUE); y += 36
-        for a, b in rows: text(d, (110, y), a, F(25, 1), OFFW, maxw=520); q = text(d, (660, y), wrap(d, b, F(25), 1150), F(25), OFFW, maxw=1170, spacing=5); y = q[3] + 10
-        y += 18
+        text(d, (110, y), h, F(21, 1), BLUE); y += 30
+        for a, b in rows: text(d, (110, y), a, F(22, 1), OFFW, maxw=520); q = text(d, (560, y), wrap(d, b, F(22), 1250), F(22), OFFW, maxw=1270, spacing=4); y = q[3] + 7
+        y += 10
     block('BIM ENGINEER, SHARING VALUABLE PROJECT WORK EXPERIENCE', [('Adithya S', 'India')])   # owner, 2027-01-02: one name on the Cabling films' card (checked: CHK_NAME)
-    block('THIS FILM, PART 1: THE BIM', [('Not checked', 'The crossings were not checked on site.'), ('Rates', 'The cabling rates are samples we typed in. They are not market prices.'), ('Part 2: the ERP', 'The Project Order and its phases, work orders to the contractors, the Dashboard.')])
-    block('BUILT ON', [('iDempiere', 'the Project, Phase and Task model the order follows'), ('three.js  ·  SQLite, sql.js', "the canvas, and the model's database"), ('The work', 'bim-ootb pull requests #4488 to #4491, #4493, #4507')])
-    block('SOUND', [('Keys', 'eklee, cut by qubodup, OpenGameArt, CC BY 3.0'), ('Mouse', "OpenGameArt 'mouse click', CC0"), ('Voices', 'synthetic, made with AI')])
-    q = text(d, (110, y), wrap(d, 'The waits are cut and some parts are sped up. Times vary: filmed on an HP Victus laptop, NVIDIA RTX 4060. The model is shown by the name Data Centre only.', F(22), 1700), F(22), GREY, spacing=6); y = q[3] + 18
-    d.line([110, y, 1810, y], fill=LINE, width=2); text(d, (110, y + 14), 'BIM OOTB  ·  MIT licence  ·  red1org@gmail.com  ·  red1oon.github.io/BIMCompiler/BIMUserGuide', F(26, 1), OFFW); return im
+    block('SIMILAR TOOLS (PRIOR ART)', PRIOR)
+    block('THIS FILM, PART 1: THE BIM', [('Not checked', 'The crossings were not checked on site.'), ('Rates', 'The cabling rates are samples we typed in. They are not market prices.'), ('Part 2: the ERP', 'The Project Order and its phases, work orders to the contractors, the day sheet on a phone, the Dashboard.')])
+    block('BUILT ON', [('iDempiere', 'the Project, Phase and Task model the order follows'), ('three.js  ·  SQLite, sql.js', "the canvas, and the model's database"), ('The work', 'bim-ootb pull requests #4488 to #4491, #4493, #4507, and later ones')])
+    block('SOUND', [('Keys  ·  Mouse', "eklee, cut by qubodup, OpenGameArt, CC BY 3.0  ·  OpenGameArt 'mouse click', CC0"), ('Voices', 'synthetic, made with AI')])
+    q = text(d, (110, y), wrap(d, 'The waits are cut and some parts are sped up. Times vary: filmed on an HP Victus laptop, NVIDIA RTX 4060. The model is shown by the name Data Centre only.', F(20), 1700), F(20), GREY, spacing=5); y = q[3] + 12
+    d.line([110, y, 1810, y], fill=LINE, width=2); text(d, (110, y + 10), 'BIM OOTB  ·  MIT licence  ·  red1org@gmail.com  ·  red1oon.github.io/BIMCompiler/BIMUserGuide', F(24, 1), OFFW); return im
 def rates_of(W):
     r = [(m[0].split(':')[1], m[2], 'metre' if m[1] == 'M' else 'each') for m in re.findall(r'§TAKE_SAMPLE_RATE row=(CABLE:.+?) unit=(\w+) was=null sample=([\d.]+)', open(W + '/logs/take_v.log').read())]
     return [(k, 'USD ' + v, 'metre' if u == 'metre' else 'item') for k, v, u in r]
