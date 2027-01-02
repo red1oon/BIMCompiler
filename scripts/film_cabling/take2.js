@@ -261,10 +261,11 @@ async function printed(sheet) {
   const links = cp.execFileSync('pdfinfo', ['-url', pdf], { encoding: 'utf8' }).split('\n').slice(1).map((l) => (/^\s*\d+\s+Annotation\s+(\S.*)$/.exec(l) || [])[1]).filter(Boolean).map((x) => x.trim());
   cp.execFileSync('pdftoppm', ['-r', '200', '-f', '1', '-l', '1', '-singlefile', '-png', pdf, path.join(OUT, 'daysheet')]); cp.execFileSync('pdftoppm', ['-r', '200', '-f', '1', '-l', '1', '-singlefile', pdf, path.join(OUT, 'daysheet')]);
   const img = ppm(path.join(OUT, 'daysheet.ppm')), jsQR = require(path.join(os.homedir(), 'bim-ootb/pdf/lib/jsqr/jsQR.js')), codes = [];
-  // two codes on one page confuse the reader: it is shown the page one window at a time. Its own text field stays empty for these addresses, so the bytes are read
+  // two codes on one page confuse the reader: it is shown the page one window at a time. The code holds the project's name with its middle dot as ONE byte (latin-1, the page's QR maker), so the reader's text field stays empty: the bytes are read as latin-1,
+  // and an address is compared as a browser would make it (new URL), which is what a phone does with it
   for (const size of [220, 300]) for (let y0 = 0; y0 + size <= img.h; y0 += 40) for (let x0 = Math.floor(img.w / 2); x0 + size <= img.w; x0 += 40) {
     const a = new Uint8ClampedArray(size * size * 4); for (let y = 0; y < size; y++) a.set(img.a.subarray(4 * ((y0 + y) * img.w + x0), 4 * ((y0 + y) * img.w + x0 + size)), 4 * y * size);
-    const q = jsQR(a, size, size, { inversionAttempts: 'dontInvert' }); if (!q || !q.binaryData.length) continue; const text = Buffer.from(q.binaryData).toString('utf8'); if (codes.some((c) => c.text === text)) continue;
+    const q = jsQR(a, size, size, { inversionAttempts: 'dontInvert' }); if (!q || !q.binaryData.length) continue; const text = Buffer.from(q.binaryData).toString('latin1'); if (codes.some((c) => c.text === text)) continue;
     const p = ['topLeftCorner', 'topRightCorner', 'bottomRightCorner', 'bottomLeftCorner'].map((n) => q.location[n]), xs = p.map((v) => v.x + x0), ys = p.map((v) => v.y + y0); codes.push({ text, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] }); }
   fs.rmSync(path.join(OUT, 'daysheet.ppm'), { force: true });
   const t = sheet.heads.findIndex((h) => h.n === 'Tag'), i2 = sheet.rows.findIndex((r) => r[t] === TAG2), mine = links.find((u) => { try { return decodeURIComponent(new URL(u).searchParams.get('find') || '').includes(TAG2 + '\u001f') || new URL(u).searchParams.get('find').includes(TAG2); } catch (e) { return false; } });

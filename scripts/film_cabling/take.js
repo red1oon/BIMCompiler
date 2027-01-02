@@ -171,11 +171,13 @@ async function modeller() {
   const z = await onScreen(row.pts), on = z.p.filter((q) => q[0] > 0 && q[0] < 1250 && q[1] > 0 && q[1] < H && q[2] < 1), xs = on.map((q) => q[0]), ys = on.map((q) => q[1]);
   await mark(page, 'zoomed', { away_m: +z.away.toFixed(1), row_px: [Math.round(Math.min(...xs)), Math.round(Math.min(...ys)), Math.round(Math.max(...xs)), Math.round(Math.max(...ys))] }, M_SEL);
   A('zoom_row', on.length >= Math.ceil(row.ids.length * 0.8) && z.away <= 40 && Math.max(...xs) - Math.min(...xs) + Math.max(...ys) - Math.min(...ys) > 250, 'camera ' + z.away.toFixed(1) + ' m from its target, ' + on.length + ' of ' + row.ids.length + ' joint places of the row on the picture, spread ' + Math.round(Math.max(...xs) - Math.min(...xs)) + ' x ' + Math.round(Math.max(...ys) - Math.min(...ys)) + ' px');
+  // was the walk drawn smoothly? long gaps between the page's own frames are written down (a stall would hide the row's making: seen once on the card, 2027-01-02)
+  await page.evaluate(() => { window.__gaps = []; let was = performance.now(); const t0 = was; (function tick() { const t = performance.now(); if (t - was > 500) window.__gaps.push([Math.round(was - t0), Math.round(t - was)]); was = t; if (t - t0 < 20000) requestAnimationFrame(tick); })(); });
   from = SLOG.length; await press(page, '#cw-yes'); await sleep(900); await mark(page, 'walking', { panel: await bodyOnly() }, M_SEL);
   const t0 = Date.now(), formed = []; let was = 0;
   while (Date.now() - t0 < 120000) { const d = await rowDots(row.ids).catch(() => null), ph = await page.evaluate(() => document.getElementById('cable-walk').dataset.phase); if (d && d.made !== was) { was = d.made; formed.push([+((Date.now() - t0) / 1000).toFixed(1), d.made, d.seen]); if (formed.length === 1) await mark(page, 'rowfirst', { made: d.made }, M_SEL); }
     if (d && d.made === row.ids.length && !MARKS.some((m) => m.name === 'rowlast')) { await mark(page, 'rowlast', { made: d.made, seen: d.seen }, M_SEL); await sleep(1200); await mark(page, 'rowrest', {}, M_SEL); break; } if (ph !== 'walking') break; await sleep(200); }
-  note('§TAKE_ROW_FORMED seconds,made,on_picture=' + JSON.stringify(formed).slice(0, 700));
+  note('§TAKE_ROW_FORMED seconds,made,on_picture=' + JSON.stringify(formed).slice(0, 700)); note('§TAKE_WALK_GAPS at_ms,gap_ms=' + JSON.stringify(await page.evaluate(() => window.__gaps)));
   A('row_forming', formed.length >= 3 && was === row.ids.length && formed[formed.length - 1][2] >= Math.ceil(row.ids.length * 0.8), 'the dots of the row were seen made in ' + formed.length + ' steps, ' + was + ' of ' + row.ids.length + ', on the picture ' + (formed.length ? formed[formed.length - 1][2] : 0));
   await still(page); await phase('offer|nolist'); const jl = await slog(/§CABLE-WALK joints /, from); await sleep(1500);
   await mark(page, 'joined', { panel: await bodyOnly() }, M_SEL); await seen(page, 'joined', 'm');

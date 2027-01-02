@@ -21,7 +21,6 @@ def notyet(N):
     y = row(y, 'RAN', GREEN, f"Day sheet printed to PDF: {N['pdf_links']} rows, {N['pdf_links']} links; the phone walked Cable 112 in {N['places']} places", f"Receipt: {N['done']} of {N['ordered']} m of Cable 1, {N['pct']} %. Dashboard: done USD {N['w_done']:,.2f}, in progress USD {N['w_progress']:,.2f}, pending USD {N['w_pending']:,.2f}")
     y = row(y, 'BY HAND', BLUE, 'Set before filming, or off camera, as samples', f"Vendors of the shipped demo data: Tree Farm Inc. installs, Seed Farm Inc. tests. Their prices are the sample rates of part 1 ({PRICES}). The second day-sheet job. An earlier receipt of {N['earlier']} lines. One request planned for yesterday. The CAPEX Dashboard plugin. Joe Sales is the demo vendor's contact. The phone was given the model's file before the walk.")
     y = row(y, 'NOT DONE', AMBER, f"{N['noday']} lines have no day yet. No invoice, no payment.", 'The crossings were not checked on site. The cost takes the quantities in the engineer\'s list, not the walked lengths.')
-    y = row(y, 'NOTE', AMBER, 'The Dashboard marks the project at risk', 'The dates in the cable list lie in the past, and no phase is ticked complete.')
     if y > VH - 80: K.bad.append('notyet too tall'); print('§CARD_OVERFLOW notyet height=%d' % y)
     return im
 def last():

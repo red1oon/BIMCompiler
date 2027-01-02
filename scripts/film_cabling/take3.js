@@ -2,7 +2,7 @@
 // ISSUE each §TAKE_VERDICT answers: does that very address light that cable on a phone, say its name and metres, walk it place by place with the parts named, take two fingers and a tap, and reach the end?
 // A phone is another device: its own browser profile, 390 x 844, touch, device scale 3. It must hold the model first: the link asks for the file and the file is opened OFF CAMERA (owner 2027-01-02: the scheme of devices is not for the film).
 // PRIVACY: the model is a private client's neutral copy; every output goes under $FILM_DIR. The model's only label in frame is the cable's number and the neutral panel numbers. Read the log to its last line.
-// usage: node take3.js <dry|take>      dry = software GL, draw calls off, a screenshot at every mark. take = headless on the graphics card, recorded as a CDP screencast.
+// usage: node take3.js <dry|take>      dry = software GL, draw calls off, a screenshot at every mark. take = headless on the graphics card, recorded as one screenshot after another (a screencast gives 390 pixels across, a screenshot the phone's own 1170).
 //   SITE must be the SITE of take2.js (the address carries it). FILM_DIR = the private film folder (default ~/.cache/jasad_2027e/film5)
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -16,7 +16,7 @@ fs.rmSync(OUT, { recursive: true, force: true }); for (const d of ['frames', 'sh
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), T0 = Date.now(), now = () => Date.now() / 1000;
 const say = (m) => console.log(m), note = (m) => say(((Date.now() - T0) / 1000).toFixed(1).padStart(7) + ' ' + m);
 let pass = 0, fail = 0; const A = (k, ok, x) => { if (ok) pass++; else fail++; say('§TAKE_VERDICT p_' + k + '=' + (ok ? 'PASS' : 'FAIL') + ' ' + String(x === undefined ? '' : x).slice(0, 500)); return !!ok; };
-const SLOG = [], NET = { sends: 0, errors: [] }, REC = { on: false, frames: [], n: 0 }, MARKS = [], TOUCH = [];
+const SLOG = [], NET = { sends: 0, errors: [] }, REC = { on: false, done: false, frames: [], n: 0 }, MARKS = [], TOUCH = [];
 let ctx, page, cdp;
 const NO_PICKER = () => { delete window.showOpenFilePicker; };
 const NO_DRAW = () => { [window.WebGLRenderingContext, window.WebGL2RenderingContext].forEach((C) => { if (!C) return; ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements'].forEach((k) => { if (C.prototype[k]) C.prototype[k] = function () {}; });
@@ -25,16 +25,14 @@ function watch(p) {
   p.on('console', (m) => { const t = m.text(), i = t.indexOf('§'); if (i >= 0) { SLOG.push(t.slice(i)); say('        | ' + t.slice(i, i + 400)); } else if (m.type() === 'error') { NET.errors.push(t.slice(0, 300)); say('        | [error] ' + t.slice(0, 300)); } });
   p.on('pageerror', (e) => { NET.errors.push('[pageerror] ' + e.message.slice(0, 300)); note('[pageerror] ' + e.message.slice(0, 300)); });
 }
-// ── recorder ──
-async function cast() {
-  if (MODE !== 'take' || cdp.casting) return; cdp.casting = true;
-  cdp.on('Page.screencastFrame', async (f) => { if (REC.on) { const file = 'p_' + String(REC.n++).padStart(5, '0') + '.jpg'; fs.writeFileSync(path.join(OUT, 'frames', file), Buffer.from(f.data, 'base64')); REC.frames.push({ file, ts: f.metadata.timestamp }); }
-    try { await cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }); } catch (e) { /* closed */ } });
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: W * DSF, maxHeight: H * DSF, everyNthFrame: 1 });
-}
-async function still() { if (MODE !== 'take' || !REC.on) return; const file = 'p_' + String(REC.n++).padStart(5, '0') + '.jpg', ts = now(); await page.screenshot({ path: path.join(OUT, 'frames', file), type: 'jpeg', quality: 92 }); REC.frames.push({ file, ts }); }
-async function recOn() { REC.on = true; await cast(); await sleep(250); await still(); }
-async function recOff() { await sleep(200); await still(); REC.on = false; }
+// ── recorder: screenshots one after another while REC.on, at the phone's own pixels (the card's small print must stay sharp when the cut magnifies it) ──
+async function shoot() { if (MODE !== 'take' || !REC.on) return; const file = 'p_' + String(REC.n++).padStart(5, '0') + '.jpg', ts = now();
+  try { await page.screenshot({ path: path.join(OUT, 'frames', file), type: 'jpeg', quality: 88, scale: 'device' }); REC.frames.push({ file, ts }); } catch (e) { /* the page is loading */ } }
+let busy = null;
+async function recorder() { while (!REC.done) { if (REC.on) { busy = shoot(); await busy; await sleep(15); } else await sleep(50); } }
+const still = async () => { if (MODE === 'take' && REC.on) await shoot(); };
+async function recOn() { REC.on = true; await sleep(450); }
+async function recOff() { await sleep(450); REC.on = false; await busy; }
 const rects = (sels) => page.evaluate((o) => { const out = {}; for (const k in o) { const e = document.querySelector(o[k]); if (!e) continue; const r = e.getBoundingClientRect(); if (r.width > 1 && r.height > 1) out[k] = [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]; } return out; }, sels).catch(() => ({}));
 const SEL = { card: '#cable-way', text: '#cable-way-text', tap: '#cable-way-tap', go: '#cable-way-go', next: '#cable-way-next' };
 async function mark(name, extra) {
@@ -79,7 +77,7 @@ async function phone(L) {
   A('walk', s6.length >= 6 && s6.every((s, i) => s.i === i + 1) && /place \d+ of \d+/.test(c6.lines[1] || ''), c6.lines.join(' / '));
   await sleep(2600);
   // two fingers apart: nearer
-  const h0 = SLOG.length; await gesture('two fingers', [line([175, 330], [120, 220], 14), line([215, 390], [270, 500], 14)]); const h1 = await slog(/§CABLE_WAY hand=/, h0); await sleep(700);
+  const h0 = SLOG.length; await gesture('two fingers', [line([175, 330], [153, 297], 14), line([215, 390], [237, 423], 14)]); const h1 = await slog(/§CABLE_WAY hand=/, h0); await sleep(700);
   await mark('pinched', { card: await cardText() }); const m = /away_m=([\d.]+)>([\d.]+)/.exec(h1) || [];
   A('pinch', Number(m[2]) < Number(m[1]) * 0.85, h1); await sleep(1600);
   const h2 = SLOG.length; await gesture('one finger', [line([110, 330], [250, 320], 14)]); const h3 = await slog(/§CABLE_WAY hand=/, h2); await sleep(700); await mark('turned');
@@ -96,7 +94,10 @@ async function phone(L) {
   const e = await cardText(), last = steps(from).pop(); await mark('end', { card: e, places: last.n, metres: last.m });
   A('end', last.i === last.n && new RegExp('place ' + last.n + ' of ' + last.n).test(e.lines[1] || ''), e.lines.join(' / '));
   note('§TAKE_PHONE places=' + last.n + ' metres=' + last.m.toFixed(1) + ' card_route="' + a.lines[1] + '" part_named=' + ((/said="([^"]*)"/.exec(named) || [])[1] || 'none'));
-  await sleep(4200); await mark('done'); await recOff();
+  await sleep(1200);
+  const h4 = SLOG.length; await gesture('two fingers', [line([110, 240], [175, 330], 16), line([280, 520], [215, 390], 16)]); const h5 = await slog(/§CABLE_WAY hand=/, h4); await sleep(900); await mark('backout');
+  const m2 = /away_m=([\d.]+)>([\d.]+)/.exec(h5) || []; A('back_out', Number(m2[2]) > Number(m2[1]) * 2, h5);
+  await sleep(2600); await mark('done'); await recOff();
 }
 
 (async () => {
@@ -113,8 +114,10 @@ async function phone(L) {
   await ctx.addInitScript(NO_PICKER); if (!gpu) await ctx.addInitScript(NO_DRAW);
   ctx.on('request', (r) => { if (r.method() !== 'GET' && r.method() !== 'HEAD') { NET.sends++; note('§TAKE_SEND method=' + r.method() + ' host=' + new URL(r.url()).host); } });
   page = ctx.pages()[0] || await ctx.newPage(); watch(page); page.setDefaultTimeout(90000); cdp = await ctx.newCDPSession(page);
+  const rec = recorder();
   try { if (!fs.existsSync(SAVED)) throw new Error('no saved copy from part 1: ' + SAVED); await phone(L); }
   catch (e) { A('run', false, String(e && e.stack || e)); await page.screenshot({ path: path.join(OUT, 'fail.png') }).catch(() => {}); }
+  REC.on = false; REC.done = true; await rec;
   fs.writeFileSync(path.join(OUT, 'take_p.json'), JSON.stringify({ frames: REC.frames, marks: MARKS, touch: TOUCH, keys: [], mouse: [], viewport: [W, H], dsf: DSF, res: { pass, fail }, net: NET, mode: MODE }));
   fs.writeFileSync(path.join(OUT, 'p_slog.txt'), SLOG.join('\n'));
   A('nothing_sent', NET.sends === 0, 'requests that send=' + NET.sends);
