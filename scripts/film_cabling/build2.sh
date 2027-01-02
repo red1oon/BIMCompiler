@@ -1,11 +1,11 @@
 #!/bin/bash
 # ⚠ DO NOT REMOVE — film "Data Centre cabling, part 2: the ERP": the whole route. READ each log; the exit code is not evidence. Films are never pushed, only their scripts.
-#  1 bash run_take2.sh dry ; bash run_take2.sh take   (no graphics card)     2 this file: cues -> voice (local) -> cards -> cut -> the closer with the last card -> join -> phone copy -> checks
+#  1 bash run_take2.sh take   (no graphics card), then bash run_take3.sh take   (the phone: graphics card)     2 this file: cues -> voice (local) -> cards -> cut -> the closer with the last card -> join -> phone copy -> checks
 #  usage: PRIVATE_SRC=<the private sources folder, for the name check> bash build2.sh v1        (goes to ~/Videos/_drafts/Cabling_part_2_ERP_EN_v1/)
 set -e
-H=$(cd "$(dirname "$0")" && pwd); F0=${FILM_DIR:-$HOME/.cache/jasad_2027d/film_cabling}; W=$F0/part2; PY=$HOME/.local/share/film_narration/venv/bin/python; V=${1:-v1}; L=$W/logs; export PYTHONDONTWRITEBYTECODE=1
+H=$(cd "$(dirname "$0")" && pwd); F0=${FILM_DIR:-$HOME/.cache/jasad_2027e/film5}; W=$F0/part2; PY=$HOME/.local/share/film_narration/venv/bin/python; V=${1:-v5}; L=$W/logs; export PYTHONDONTWRITEBYTECODE=1
 C=${DOOR:-$HOME/.cache/jasad_2027c/one.sh}; DIR=$HOME/Videos/_drafts/Cabling_part_2_ERP_EN_$V; OUT=$DIR/film.mp4; [ -e "$OUT" ] && { echo "§BUILD_FAIL $OUT exists"; exit 1; }
-mkdir -p $L; ln -sfn $F0/take2 $W/take; ln -sfn $F0/model $W/model; cp $F0/logs/take_e.log $L/take_e.log; cp $F0/private_allow.txt $W/private_allow.txt
+mkdir -p $L; ln -sfn $F0/take2 $W/take; ln -sfn $F0/take3 $W/take_p; ln -sfn $F0/model $W/model; cp $F0/logs/take_e.log $L/take_e.log; cp $F0/logs/take_p.log $L/take_p.log; [ -f $F0/private_allow.txt ] && cp $F0/private_allow.txt $W/private_allow.txt
 T=$W/out_$V.mp4; rm -f "$T"
 python3 $H/narration2.py $W > $L/cues.log; python3 $H/cards2.py $W > $L/cards.log; grep "VERDICT\|OVERFLOW" $L/cards.log
 $C taskset -c 0-2 env OMP_NUM_THREADS=3 SPEED_F=1.15 SPEED_M=1.12 $PY $H/../film_revit_gap_map/voice.py $W/cues.json $W/voice > $L/voice.log 2>&1; tail -1 $L/voice.log

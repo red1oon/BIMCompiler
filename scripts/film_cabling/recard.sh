@@ -2,7 +2,7 @@
 # ⚠ DO NOT REMOVE — films "Data Centre cabling, part 1 and 2": make the last card again and put the film together again, from the body already cut (no take, no new voice, no new cut).
 # usage: PRIVATE_SRC=<folder> bash recard.sh <1|2> <v4>     READ every §CHK line of logs/checks_<v>.log; the exit code is not evidence.
 set -e
-H=$(cd "$(dirname "$0")" && pwd); F0=${FILM_DIR:-$HOME/.cache/jasad_2027d/film_cabling}; PY=$HOME/.local/share/film_narration/venv/bin/python; P=$1; V=$2; export PYTHONDONTWRITEBYTECODE=1
+H=$(cd "$(dirname "$0")" && pwd); F0=${FILM_DIR:-$HOME/.cache/jasad_2027e/film5}; PY=$HOME/.local/share/film_narration/venv/bin/python; P=$1; V=$2; export PYTHONDONTWRITEBYTECODE=1
 C=${DOOR:-$HOME/.cache/jasad_2027c/one.sh}
 if [ "$P" = 1 ]; then W=$F0; CARDS=cards.py; CHECKS=checks.py; CARD=card_last.png; NAME=Cabling_part_1_BIM_EN_$V; else W=$F0/part2; CARDS=cards2.py; CHECKS=checks2.py; CARD=card_last2.png; NAME=Cabling_part_2_ERP_EN_$V; fi
 L=$W/logs; DIR=$HOME/Videos/_drafts/$NAME; OUT=$DIR/film.mp4; [ -e "$OUT" ] && { echo "§BUILD_FAIL $OUT exists"; exit 1; }

@@ -13,7 +13,7 @@ for s in 'mv':
     lg = open(f'{W}/logs/take_{s}.log').read()
     if f'§TAKE_RESULT {s} PASS' not in lg: sys.exit('§COMPOSE_FAIL the take did not pass: ' + s)
     t = json.load(open(f'{W}/take/take_{s}.json')); t['frames'].sort(key=lambda f: f['ts'])
-    if s == 'v':   # the take's own seen_cost check drew the canvas once without the app's selection glow: those pictures are left out, the still taken just before it stands until the next press
+    if s == 'v':   # the take's own seen_cost check drew the canvas once without the app's selection glow: those pictures are left out, the still taken just before it stands until the next press (jone and cabone are seen only after their scene)
         c_ = next(m['t'] for m in t['marks'] if m['name'] == 'cost'); d_ = next(m[0] for m in t['mouse'] if m[3] == 'd' and m[0] > c_) + .3; n_ = len(t['frames']); t['frames'] = [f for f in t['frames'] if not c_ < f['ts'] < d_]; print('§CUT_FRAMES take v: %d pictures left out after the seen_cost check (%.1f s)' % (n_ - len(t['frames']), d_ - c_))
     t['ts'] = [f['ts'] for f in t['frames']]; t['mt'] = [m[0] for m in t['mouse']]; t['mk'] = {m['name']: m['t'] for m in t['marks']}; TK[s] = t
 def cut(v):
@@ -32,7 +32,7 @@ for bi, b in enumerate(BEATS):
         for k in t['keys']:
             if a - 1e-3 <= k['t'] < z: x = L + (k['t'] - a) / rate; evs.append((x, k['k'], k['c'])); keys.append({'t': t0 + x, 'k': 'r' if k['c'] in ('Esc', 'Enter') else 'k'}); kt.append(x)
         for m in t['mouse']:
-            if m[3] in 'du' and a <= m[0] < z: x = L + (m[0] - a) / rate; evs.append((x, m[3], (m[1], m[2]))); m[3] == 'd' and clicks.append(t0 + x)
+            if m[3] in 'duw' and a <= m[0] < z: x = L + (m[0] - a) / rate; evs.append((x, m[3], (m[1], m[2]), m[4] if len(m) > 4 else '')); m[3] == 'd' and clicks.append(t0 + x)
         L += dur + hold
     MK = {}
     for sg in segs:
@@ -83,8 +83,8 @@ def strip(im, p, t):
             if e[1] in 'kr':
                 q = e[2]; f = C.F(38, 1); w = max(70, int(d.textlength(q, font=f)) + 40); d.rounded_rectangle([40, 62, 40 + w, 134], 12, fill=C.CORAL if hot else (30, 38, 54), outline=C.CORAL if hot else C.LINE, width=3); d.text((40 + w / 2, 98), q, font=f, fill=C.BG if hot else C.OFFW, anchor='mm'); STRIP.append((q, e[1]))
             else:
-                dn = [x for x in now if x[1] == 'd']; pull = (e[1] == 'd' and t - e[0] > .3) or (e[1] == 'u' and dn and np.hypot(e[2][0] - dn[-1][2][0], e[2][1] - dn[-1][2][1]) > 12); word = 'press and pull' if pull else 'click'; STRIP.append((word, e[1]))
-                d.rounded_rectangle([44, 60, 92, 134], 23, fill=(30, 38, 54), outline=C.OFFW, width=3); d.pieslice([46, 62, 90, 108], 180, 270, fill=C.CORAL if hot or e[1] == 'd' else C.LINE); d.text((116, 97), word, font=C.F(32), fill=C.OFFW, anchor='lm')
+                dn = [x for x in now if x[1] == 'd']; pull = (e[1] == 'd' and t - e[0] > .3) or (e[1] == 'u' and dn and np.hypot(e[2][0] - dn[-1][2][0], e[2][1] - dn[-1][2][1]) > 12); right = e[3] == 'R'; word = 'scroll' if e[1] == 'w' else ('right button, pull' if right else 'press and pull') if pull else 'right click' if right else 'click'; STRIP.append((word, e[1]))
+                d.rounded_rectangle([44, 60, 92, 134], 23, fill=(30, 38, 54), outline=C.OFFW, width=3); d.pieslice([46, 62, 90, 108], 270 if right else 180, 360 if right else 270, fill=C.CORAL if hot or e[1] == 'd' else C.LINE); d.text((116, 97), word, font=C.F(32 if len(word) < 12 else 26), fill=C.OFFW, anchor='lm')
     s = [s for s in subs if s[0] - .05 <= p['t0'] + t < s[1] + .25]
     if s:
         s = s[-1]; x0, wd = (470, 1400) if hand else (60, 1800); tx = C.wrap(d, s[3], C.F(38), wd); bb = d.multiline_textbbox((0, 0), tx, font=C.F(38), spacing=8)
