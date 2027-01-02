@@ -1,0 +1,44 @@
+<!-- The START HERE block of prompts/CODE_ARCHITECTURE_DESIGN.md as it stood at the tenth close (2027-01-01 night), word for word. Archived 2027-01-02. -->
+
+### ▶ 2027-01-01 night, tenth close: START HERE   (the block before it, word for word: `prompts/archive/CODE_ARCHITECTURE_DESIGN_state_2027-01-01_ninth_close.md`)
+**This session took the cabling lane and its film** (the cabling session closed at 18:50; its hand-over: `prompts/datacentre_cabling.md`, START HERE). "resume JASAD" is the one keyword for both now.
+Owner, during it, verbatim: *"Relax a bit the cap on agents and memory to speed up."* What was done with it: four to five builders at a time (Opus at high effort for new tasks, Sonnet for the film), heavy jobs three at a time at 7 GB through `~/.cache/jasad_2027c/one.sh`. Four at a time was tried for an hour: load 22 of 20 processors, page tests wait; three is the machine's size. My reading, not his words: it was said for this session; the next one starts at two builders and measures first.
+
+**LIVE, each read back from the site (bim-ootb main d8c971224; main's own CI green on 676220f0d, the later merges healed by `main-watch`):**
+| What a person gets | Pull request |
+|---|---|
+| Modeller: load-bearing, a typed opening, a door turned over, Measure, list and properties each with its switch; a panel never stands over the tool tray (`ToolRail.keepFree`, SPEC_REVIT_LENS §10.8) | #4493 |
+| ERP: Work Order Day Sheet; a reversed or voided vendor receipt takes its matches and postings back | #4495 |
+| Modeller: copy, paste and mirror of drawn floors, roofs and stairs; Row | #4497 |
+| Dashboard: this browser's own ERP work is shown, and the page says whose data it is (cabling DO NEXT 1b) | #4499 |
+| Modeller: a schedule for one category; the Schedule panel takes its place from the tray | #4501 |
+| ERP: the four faults that stopped the course (Invoice Info, Locator To, a new company's tax 0, a new Document Type's actions) | #4503 |
+| ERP: the day sheet's rows carry legacy's own values; W-LF-SHELL recorded again from the pilot, M4 green: the twin has no known red from this work | #4505 |
+| Viewer: Settings and the rate editor scroll, a panel no longer covers the menu, Escape closes the panel used last, a local file asks the network for nothing | #4507 |
+| Modeller: the library's doors know how they open; a placed door and a copy carry it (SPEC_REVIT_LENS §12) | #4509 |
+BIMCompiler #2283 (cabling's hand-over) merged first. Two ratchets were accepted with a written reason, each to come down again: `cross_app_files` 216 to 229 (capex takes the ERP's start-up modules; falls when the shared start moves to `common/`, roadmap J6-NEXT) and `code_dict_dynamic` 437 to 438 (one generic maker for 78 legacy views).
+
+**The work, in this order:**
+1. **W-PROPOSER-GUIDE is red on main, two rows, by time** (`node modeller/tests/witness_proposer_guide.js --local`, rows G5 and G6, the shift of gx39 on the Hospital: `Runtime.callFunctionOn timed out` after about 450 s under a cap of 5 processors; measured on main 9a90e2c3a and on the door-swing branch with the same times, the six other rows PASS on both; lane desk [3814283]). Nothing was judged in those rows. Run it with more processors, or raise its protocol time limit; then it has a verdict again. Door swing landed on that measurement (#4509).
+2. **The pilot iDempiere holds the day sheet's pack 13.1.3** (taken in 2027-01-01 22:58, snapshot before it `idempiere_pilot_20270101_225719.dump`; the parity gate after it `new=[]`). Nothing is owed there. The plugin's release with 13.1.2 and 13.1.3 is cabling's DO NEXT 3.
+3. **The ERP course** (`prompts/ERP_COURSE.md` section 5 on branch `course/erp`, pushed, not merged): every lesson but 9 passes on today's text with its page. **Films 1 "Find your way" (72 s), 3 "Receive what came" (79 s) and 5 "Sell, ship, invoice" (89 s) are APPROVED** (owner, 2027-01-02, verbatim: *"Three films ok, will send YouTube links in new session."*), each 13 of 13 film checks, under `~/Videos/_drafts/ERP_0*`; lesson 2 is posted. So: when he sends the three links, they go into `films.json` and the lessons' pages; the other lessons' films (4, 6, 7, 8, 10, 11) are built next in the same form, one builder, one at a time, each sent to his phone. Then ONE publish of films, course pages, printed guide and walk-throughs together (his word, lane desk [cb3e5fd]; closes BIMCompiler #238). Lesson 9 waits for legacy's own accounting viewer and report tab (parity desk [9f16435]).
+4. **The Cabling Film** (`prompts/datacentre_cabling.md`: FILM in START HERE, and the two FILM REHEARSAL sections at its end). All six scenes ran in order in one browser on the live site. Not started as a film on purpose. Before the script: the seven app faults of rehearsal 2 (rehearsal 1's Viewer faults are live, #4507) · ⛔ the owner's rates for the five steps (or his word that the film says "rate not set") · the look on a real graphics card needs his word. Then ONE agent, `model: "sonnet"` (his word for this film), form of "The Gap Map".
+5. **Paused, each commit says what is next:** `modeller/room-click` (the measure only) · `rvt/box-wall-angle`, `rvt/wall-length-once`, `rvt/wall-height-instrument` · `docs/modeller-guide-easy-gaps` (English only; the batch it describes is live now) · `prune/parity-file`.
+6. **Then** what the eighth close lists under "Left here, after those".
+
+**Learned this session (each cost time):**
+- `internal/APP_SURFACE.md` conflicts on EVERY second pull request, because it is generated and every branch regenerates it: six times tonight. Rule until a tool takes it (roadmap AB, to be written): take main's copy, run `gen_app_surface.js`, commit. Never read the conflict.
+- A branch that joined another branch BEFORE that one was squashed into main conflicts in every file of it. Do not merge main: set the branch's own files on a fresh branch from main (`git diff <the joined head> <branch head> | git apply --3way`), as was done for the schedule branch.
+- The CI bot merges a green pull request by itself, and a merge by the bot starts no deploy and no CI on main: `gh workflow run deploy-pages.yml --ref main`, read a changed file back (the site serves it without its comments, so compare by a word in it, not by its hash), then `gh workflow run main-watch.yml` once main's head is ten minutes old. A pull request opened as a draft is NOT taken by the bot after "ready": merge it by hand.
+- `impact --changed --gate` judges nothing under `capex/` (`changed_files=0 … NOT-JUDGED`): run its witnesses by name.
+- Run records are kept by witness name for the whole machine: the same witness run in another folder turns a PASS here STALE. Ask the gate just before the push.
+- A red at load above 14 was wrong three times of three tonight (W-COLUMN-PAGE, a course lesson, the Modeller control): run it again alone before it is believed, as the rule says.
+- Builders share one scratchpad folder: one overwrote another's helper script. A brief names the builder's own folder for helper scripts.
+- `flock <lock> <command>` hands the lock to every child: a script that restarted the pilot under the pilot lock left the SERVER holding it, and every bridge job waited for ever. `flock -o`; a script that starts a server closes the lock first.
+- W-PROPOSER-GUIDE without `--local` judges the LIVE site, not the branch; `code-facts run` sets the before-a-merge mode, a bare `node` does not. It also needs far more than the runner's 20 minutes.
+- A builder's report is its own word: each was checked here against the branch (the files, the verdict lines in the logs) before a pull request. Three were right where they warned (a ratchet, a role side effect of Pack In, a red that was main's).
+- **Open reds seen, not this session's:** `viewer/tests/witness_seam_w3_viewercache.js` on main (`A._erpParams is not a function`; lane desk [99a22cf]) · W-SCHEDULE-EDIT E6 red once in nine runs · ERP fault G, save then straight into the lines (parity desk [3a4f0e1]) · a leftover demo order opens first in Sales Order (seen in lesson 5's film).
+- **Upstream RvtIO merged our change** (their #571, 2026-12-31; the repository is `IOExtend/RvtIO` now; rvt desk [2373af1]): the maintainer asks that a pull request is left open or marked a draft next time, not closed. Nothing was sent from this session.
+- ⛔ **ONE question is with the owner:** the five cabling rates and a contractor's name for the FILM (or: the film shows no money); for a REHEARSAL nothing is asked, his word of 2027-01-02: *"Use standard defaults just for rehearsal for everything that is not specified."*
+- **Decided by the owner, 2027-01-02, do not ask again:** the private set's three-letter folder code, on master in ten prompt files and two bim-ootb paths since July 2026, STAYS (asked whether to sweep it from the public repos; his answer, verbatim: *"Leave it"*).
+

@@ -68,7 +68,7 @@ Owner, 2027-01-02, with the six last links: *"You may publish the whole list doc
 | 6 | 13 of 13 | 70.6 | d8c971224 | https://youtu.be/ZvVSiHCQCPw |
 | 7 | 13 of 13 (cut v3) | 132.4 | d8c971224 | https://youtu.be/PjFfev9cAWo |
 | 8 | 13 of 13 (cut v2) | 69.1 | d8c971224 | https://youtu.be/1WS7IQGtIlQ |
-| 10 | v3: 13 of 13, 107.3 s. **The one posted is v2 (106 s): one check red, 11 s without a word (75.3 to 86.5).** v3 was sent to the owner; the link changes only if he posts it | | d8c971224 | https://youtu.be/L9mPMKK98i8 |
+| 10 | v3: 13 of 13, 107.3 s. **The one posted is v2 (106 s): one check red, 11 s without a word (75.3 to 86.5).** v3 was sent to the owner; his word, 2027-01-02: *"Let the v2 stay"* | | d8c971224 | https://youtu.be/L9mPMKK98i8 |
 | 11 | 13 of 13 (cut v2) | 91.5 | d8c971224 | https://youtu.be/8UQXXFt27U4 |
 
 - **Pages:** `docs/course/erp/<slug>/` (page.py from each lesson's newest run, its film link from `films.json`), `docs/course/erp/index.md` (`index.py erp`: lessons=10 films=10), both in the docs menu. **Printed guide:** `docs/ERPCourse.md`, W-ERP-GUIDE `exercises=10 answers=14 values=28 judged=12 fails=0 open=[] verdict=PASS`, PDF 74 pages (the PDF itself is made at each publish). To make all of it again: `~/.cache/jasad_2027d/publish/assemble.sh`, then the witness.
