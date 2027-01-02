@@ -3810,7 +3810,7 @@
 <h1 id="beta-check-sheet-the-trilogy">Beta check sheet: the Trilogy<a class="headerlink" href="#beta-check-sheet-the-trilogy" title="Permanent link">&para;</a></h1>
 <p><strong>Viewer, Modeller and ERP</strong> are the main line, and the only apps being checked for <strong>Beta</strong>. Everything else in the suite
 (PDF, spreadsheet, CAPEX, e-Invois, readiness, HR, teams, standards, the Revit path and other tools) is <strong>Alpha</strong>.</p>
-<p><strong>Status today: none of the three is Beta yet.</strong> 18 of the 23 tasks below pass an automatic check on the live site. None has been run on a tagged version yet, and that is what counts.</p>
+<p><strong>Status today: none of the three is Beta yet.</strong> 19 of the 23 tasks below pass an automatic check on the live site. None has been run on a tagged version yet, and that is what counts.</p>
 <p><strong>What Beta means here,</strong> as in most open-source projects: the main tasks work on a <strong>tagged version</strong>, the known limits are written down, there is a place to report faults, and the release is
 marked as a pre-release. People outside the project try it <strong>during</strong> Beta; what they find decides when it leaves Beta. Only the owner declares it.</p>
 <h2 id="to-enter-beta">To enter Beta<a class="headerlink" href="#to-enter-beta" title="Permanent link">&para;</a></h2>
@@ -3826,7 +3826,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <tr>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">The 23 tasks pass, by their automatic check, on the tagged version</td>
-<td style="text-align: left;">18 pass on the live site; no tagged version has been checked</td>
+<td style="text-align: left;">19 pass on the live site; no tagged version has been checked</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
@@ -3873,7 +3873,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <tr>
 <td style="text-align: left;">8</td>
 <td style="text-align: left;">A course for each app: exercises in order, each with its expected result</td>
-<td style="text-align: left;">Modeller: <a href="https://red1oon.github.io/BIMCompiler/course/">four lessons</a>; Viewer and ERP: none</td>
+<td style="text-align: left;">Modeller: <a href="https://red1oon.github.io/BIMCompiler/course/">four lessons</a>; ERP: <a href="https://red1oon.github.io/BIMCompiler/course/erp/">ten lessons</a>; Viewer: none</td>
 </tr>
 <tr>
 <td style="text-align: left;">9</td>
@@ -3893,7 +3893,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 </tbody>
 </table>
 <h2 id="the-23-tasks">The 23 tasks<a class="headerlink" href="#the-23-tasks" title="Permanent link">&para;</a></h2>
-<p><strong>Do</strong> the task, <strong>confirm</strong> you see what is stated. The last column is what the automatic check found on the <strong>live site on 31 December 2026</strong> (commit <code>b8f90f923</code>; M1, M6, V2, V4 and the independent checks the same day at <code>07135a8ff</code>). <em>Partly</em> says what the check does not cover.</p>
+<p><strong>Do</strong> the task, <strong>confirm</strong> you see what is stated. The last column is what the automatic check found on the <strong>live site on 31 December 2026</strong> (commit <code>b8f90f923</code>; M1, M6, V2, V4 and the independent checks the same day at <code>07135a8ff</code>; E1 to E7 again that night at <code>fd903af19</code>). <em>Partly</em> says what the check does not cover.</p>
 <h3 id="viewer-first-steps">Viewer (<a href="../AskFirstSteps/">first steps</a>)<a class="headerlink" href="#viewer-first-steps" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4031,7 +4031,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 <td style="text-align: left;">E3</td>
 <td style="text-align: left;">Add a customer, a vendor and a product</td>
 <td style="text-align: left;">each shows once in its list</td>
-<td style="text-align: left;"><strong>not yet</strong>: customer and vendor pass. The product step found a fault: a record is lost when the page is left within about a second of Save. Mended 31 December, not live yet. Open: a second product with the same Search Key is accepted, where iDempiere refuses it</td>
+<td style="text-align: left;"><strong>pass</strong> (commit <code>fd903af19</code>): each shows once, also after a reload. A second product with the same Search Key is refused, as in iDempiere, and leaving the page right after Save asks first</td>
 </tr>
 <tr>
 <td style="text-align: left;">E4</td>
@@ -4059,7 +4059,7 @@ marked as a pre-release. People outside the project try it <strong>during</stron
 </tr>
 </tbody>
 </table>
-<p>The same run checks the whole <a href="../ERP_FirstSetup/">first setup</a>, 36 steps from an empty browser to a till order that makes its own shipment and invoice: 36 of 36 pass. The product step above is the 37th.</p>
+<p>The same run checks the whole <a href="../ERP_FirstSetup/">first setup</a>, 37 steps from an empty browser to a till order that makes its own shipment and invoice: 37 of 37 pass.</p>
 <h3 id="across-all-three">Across all three<a class="headerlink" href="#across-all-three" title="Permanent link">&para;</a></h3>
 <table>
 <thead>

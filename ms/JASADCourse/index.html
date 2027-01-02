@@ -4531,7 +4531,7 @@ details.lab-ans { margin: 2pt 0 4pt 12pt; }
 </tr>
 <tr>
 <td>Measured on</td>
-<td>bim-ootb commit <code>8b738e599</code> (2026-12-26)</td>
+<td>bim-ootb commit <code>d8c971224</code> (2027-01-01)</td>
 </tr>
 <tr>
 <td>The latest copy</td>
@@ -5001,7 +5001,7 @@ details.lab-ans { margin: 2pt 0 4pt 12pt; }
 <tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>1.</div><p>You are in a terminal window, in the root folder of your checkout (the folder that holds <code>devtools</code> and <code>viewer</code>). If you are not, open a terminal there.</p><p class="lab-see"><strong>You should see:</strong> A prompt that waits for you to type.</p></td><td class="lab-pic"><img src="../../img/jasad_course/ex1-1-s1.png" alt="Step 1 of exercise 1.1"><p class="lab-cap">Step 1</p><div class="lab-note"><b>Tip.</b> In VS Code, Terminal &gt; New Terminal opens one in the right folder.</div></td></tr>
 <tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>2.</div><p>List your saved questions.</p><pre class="lab-type">cf q @</pre><p class="lab-see"><strong>You should see:</strong> A list of saved questions, each line starting with <code>@</code>, with what it answers and an example.</p></td><td class="lab-pic"><img src="../../img/jasad_course/ex1-1-s2.png" alt="Step 2 of exercise 1.1, boxed: @writers"><p class="lab-cap">Step 2</p><div class="lab-note"><b>Why.</b> This list is your crib sheet. It is always there, so you never have to memorise the names.</div></td></tr>
 <tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>3.</div><p>Find the saved question that lists who changes a table.</p><p class="lab-see"><strong>You should see:</strong> The line <code>@writers</code>: every place that writes a table.</p></td><td class="lab-pic"><img src="../../img/jasad_course/ex1-1-s3.png" alt="Step 3 of exercise 1.1, boxed: every place that writes a table"><p class="lab-cap">Step 3</p></td></tr>
-<tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>4.</div><p>Ask which three tables the Viewer writes from the most places.</p><pre class="lab-type">cf q @most-written viewer --limit 3</pre><p class="lab-see"><strong>You should see:</strong> A table of three rows: <code>kernel_ops</code>, <code>tasks</code> and <code>task_sequences</code>, with the columns <code>Name</code>, <code>Apps</code>, <code>Writers</code> and <code>Readers</code>.</p></td><td class="lab-pic"><img src="../../img/jasad_course/ex1-1-s4.png" alt="Step 4 of exercise 1.1, boxed: kernel_ops"><p class="lab-cap">Step 4</p></td></tr>
+<tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>4.</div><p>Ask which three tables the Viewer writes from the most places.</p><pre class="lab-type">cf q @most-written viewer --limit 3</pre><p class="lab-see"><strong>You should see:</strong> A table of three rows, <code>kernel_ops</code> first and <code>tasks</code> second, with the columns <code>Name</code>, <code>Apps</code>, <code>Writers</code> and <code>Readers</code>. The third row changes as the code grows: two tables share that place today.</p></td><td class="lab-pic"><img src="../../img/jasad_course/ex1-1-s4.png" alt="Step 4 of exercise 1.1, boxed: kernel_ops"><p class="lab-cap">Step 4</p></td></tr>
 <tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>5.</div><p>Read the <code>Writers</code> column of the first row.</p><p class="lab-see"><strong>You should see:</strong> The number of places that write <code>kernel_ops</code>, the highest of the three.</p></td><td class="lab-pic"><img src="../../img/jasad_course/ex1-1-s5.png" alt="Step 5 of exercise 1.1, boxed: Writers"><p class="lab-cap">Step 5</p></td></tr>
 <tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>6.</div><p>List every place that writes the table <code>tasks</code>.</p><pre class="lab-type">cf q @writers tasks --limit 300</pre><p class="lab-see"><strong>You should see:</strong> A long table, one row per writing place, with <code>File</code>, <code>Line</code>, <code>FunctionName</code>, <code>Mode</code> and <code>Certainty</code>. The last line says about 37 rows.</p></td><td class="lab-pic"><img src="../../img/jasad_course/ex1-1-s6.png" alt="Step 6 of exercise 1.1, boxed: row(s)"><p class="lab-cap">Step 6</p><div class="lab-note"><b>Note.</b> The count moves as the code changes. Yours may differ by a little; the method is the answer.</div></td></tr>
 <tr><td class="lab-step"><div class="lab-n"><span class="lab-box">☐</span>7.</div><p>Read the file and the function in the last data row.</p><p class="lab-see"><strong>You should see:</strong> The file <code>viewer/tm_gantt_edit.js</code> and the function <code>undoLastGanttEdit</code>.</p></td><td class="lab-pic"><img src="../../img/jasad_course/ex1-1-s7.png" alt="Step 7 of exercise 1.1, boxed: undoLastGanttEdit"><p class="lab-cap">Step 7</p><div class="lab-note"><b>Tip.</b> Now open that file in your editor, find the function, and read the five lines around it. Say aloud what the UPDATE changes.</div></td></tr>
@@ -5806,7 +5806,7 @@ details.lab-ans { margin: 2pt 0 4pt 12pt; }
 <tr>
 <td>1.1</td>
 <td>4</td>
-<td>the output holds: kernel_ops · tasks · task_sequences</td>
+<td>the output holds: kernel_ops · tasks</td>
 </tr>
 <tr>
 <td>1.1</td>
