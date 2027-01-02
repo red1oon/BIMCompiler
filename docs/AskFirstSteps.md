@@ -14,7 +14,7 @@ live site and the numbers quoted are what the app itself reported.
 ### Step 1 — Open Terminal
 
 Go to the **[front door](https://red1oon.github.io/bim-ootb/)**, choose **Buildings / IFC**, and click
-**Terminal**. Wait until the status line reads `DONE — TerminalMerged 48,384 elements` (of 48,428: 44 duplicate shapes are hidden on purpose). On a first visit, answer the red / blue pill that appears.
+**Terminal**. Wait until the status line reads `DONE — TerminalMerged 48,388 elements` (of 48,428: 40 duplicate shapes are hidden on purpose). On a first visit, answer the red / blue pill that appears.
 
 ![Terminal loaded, status line DONE](img/viewer/ask-first-steps-1-terminal.png)
 
