@@ -55,7 +55,7 @@ def beats(W):
     return N, [
      dict(id='cover', kind='card', card='cover2', voice=.5, say=['F: Part one ended at ERP. Where did it go?', f"M: Across, as {w(N['lines'])} lines."]),
      dict(id='project', shot=[('e', 'login', 'login+3.0', (400, 255, 800), 1.4), ('e', 'project', 'project+3.0', NAME, 1.0, .4)], turns=['login+0.2', 'project+0.1'], say=['M: We sign in to the ERP, in the same browser.', 'M: Here is the Project Order: Data Centre, Cabling.']),
-     dict(id='phases', shot=[('e', 'project+3.0', 'phases5+1.0', PHASE, 2.0, .4)], turns=[None, 'phases5+0.4'], chip=('phases', f"{N['phases']} phases", 'one for each job on a cable'),
+     dict(id='phases', shot=[('e', 'project+3.0', 'phases5+1.0', PHASE, 2.0, .4)], turns=[None, 'phases5-0.8'], chip=('phases', f"{N['phases']} phases", 'one for each job on a cable'),
           say=[f"M: It has {w(N['phases'])} phases: cutting, pulling, termination, and two tests.", 'M: Each is work we can give out.']),
      dict(id='genpo', shot=[('e', 'menu_402', 'genask-3.4', MENU, 2.8), ('e', 'genask-3.4', 'genask', DLG, 2.2), ('e', 'genask', 'genchosen+2.0', DLG, 1.5, 1.2)], turns=[None, None, None],
           say=['M: To give the work out, we run Generate PO from Project.', 'F: Who gets the orders?', 'M: Two demo vendors: one to install, one to test. We set them up before filming, with sample prices.']),
