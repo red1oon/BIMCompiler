@@ -1836,3 +1836,127 @@ Not counted as faults, because iDempiere itself does them (read from the spec ab
 | P6 the task and its progress | a Request and a receipt reach the other device through the relay and are shown on the lit element | the ERP side yes; the Viewer hands no Request to the relay (B9) |
 **Order:** P1 and P2 with the day sheet's link · P3 and P4 with the cable on a phone (slice K of the Viewer builder) · P5 and P6 after those, each with a two-device witness (B9's "to be run" list is their red controls). NL law holds for P4: the app asks, the person answers yes or no.
 **Owner's question, 2027-01-02 (verbatim):** *"Internal question: A URL fetches again anew, and has to be online. Now that users can be offline or local DB op, the URL has to be dynamic and refers an internal DB. Is that viable?"* **Answer given, from the code read that hour (bim-ootb origin/main 93ef12351):** viable, and half built. The Viewer already treats an address as a NAME for a copy it keeps: `A.cachedFetch` looks the model up in the device's own store first, under a canonical key that folds several addresses of one building onto one (`viewer/scene.js:1897-1904`, `DbResolve.cacheKey`), and asks the network only whether that copy is still fresh; a file opened by hand gets an internal address that exists only on that device (`import://…`, `scene.js:1969`, "no network fallback"); the page asks the browser to keep its storage (`scene.js:575-578`) and its own cleaner never removes a hand-opened file (`:660`). What is missing is the last step, B10's P1, P2 and P4: the link names the model by its IDENTITY (one hash of the base file, with its plain name), and each device resolves that identity to the copy it holds, however that copy arrived; no copy or an older one = it asks (P4). To be measured or run, not assumed: the time to hash a 135 MB file once on a phone; that storage is per browser, so a link opened inside a chat app's own browser, or in a home-screen app on an iPhone, may see another store and ask again; what a phone does when its storage is full.
+
+## B8, B11, B7.13, B7.14 — built 2027-01-02 on two bim-ootb branches that are PUSHED and NOT MERGED (their closing checks were not run; hand-overs: `~/.cache/jasad_2027d/jointsfind/HANDOVER.md`, `~/.cache/jasad_2027d/sheetdash/HANDOVER.md`). The builders' own spec texts, as they left them:
+
+### B8 — THE JOINTS FOUND, KEPT AND SEEN (spec 2027-01-02, claims written before the code; bim-ootb `cabling/joints-in-find`)
+**Issue** (owner, 2027-01-02, verbatim): *"What are these joints actually? Part of cables or supporting connections."* and *"Under what type are they in Find Panel later?"* A joint is the place where the ENDS of two tray parts connect: no cable, no part of its own. They were in NO type of Find: "Save for the Viewer" threw them away.
+**What is saved and where.** `common/cabling_model.js write(db, model, routes, settings, walked)`, one more argument: the walk. Table `joints_found (seq, end_a, part_a, end_b, part_b, rule, distance_m, x, y, z)`, emptied and written again at every save, in the file's own frame, metres.
+- rule = `touch`, `straight`, `bend`, `overlap`, `side` (the walker's, B2), or `confirmed` (a crossing a person said yes to). `end_b` is empty for `side` and `confirmed`: the end meets the side of a part, not an end.
+- the place of a `confirmed` one is where its end stops (the walk gives it no other).
+- the joints the MODEL states stay in `port_connections` alone.
+**The Viewer.** An axis of its own beside Storey, Discipline, Room / Cable, Material, Phase, made the same way (`_probeLenses`, `_axes`, `buildTree`): "Joints found (n)", only where the file has such rows. Groups by rule, in the order and nearly the words of the Modeller's legend. A group or a joint is lit by `_drillSelect`, the one way everything in Find is lit; the camera by `_zoomToBoxFill`, given the joints' own places (never `center_*`: §SUBSTRATE_LANDMINE).
+| Claim (W-JOINT-FIND, `viewer/tests/witness_joint_find.js`) | Red control |
+|---|---|
+| J1 the saved copy holds one row for each joint the walk found (the count the Modeller showed), each with the two ends, their two parts, the rule, the distance and the place; saved again = replaced, nothing twice; stated joints are not copied | the write left out |
+| J2 the layer shows only when the file has such rows; named in plain words with its count, grouped by the rule, each group with its count; the counts equal the table's | a count one too many |
+| J3 a group lights its joints' two parts; one joint moves the camera's target to the joint's place (2 cm) and says its rule and distance | the target 1 m beside |
+| J4 a joint is no element: no row of `elements_meta`, no cost line, no Project Order line, the Cabling discipline's count unchanged | a joint written as an element |
+| J5 a file with no found joint = INCONCLUSIVE, never PASS | |
+**Not done:** the Modeller's own panel does not list them. The names are English only, as the cable view's are.
+
+### B11 — A CABLE'S LINE OPENED ON A PHONE (the builder wrote it as its B9; renumbered here, B9 and B10 above are the owner's scheme) (slice K; spec 2027-01-02, claims written before the code; same branch)
+**Issue** (owner, 2027-01-02, verbatim): *"Can show the mobile walk there, also linked from the work sheet order PDF, where the cable is highlighted along the way so contractor sees exactly where the cable is placed and runs thru. The mobile phone mock up frames showing enough detail for and of walk in action, so user can zoom by fingers on mobile screen to identify the parts waypoints."*
+**Measured first (390 x 844, touch):** the address of a line (B7.6) lit the cable already. But not all of it was on the screen, and nothing was said: name and metres stand in the Find panel's bar, and that panel is closed on a phone.
+**Shape.** `A.applyFindScope` asks for `APP.lazy('cableway')` on a phone, for one cable; never at page start, never on a desk.
+- `common/cable_way.js` `CableWay.of(db, run_id)`, pure: the route's own points (`cable_routes.points`), each place once, with the part the cable lies in there and the metres from the first panel. A saved route names no part, so the part is read from where its ends and its middle line stand in the same file (`port_elements`, `port_boxes`). The metres are added as the walk added them: an arc by its arc, a joint by its distance in `joints_found` (B8; an overlap adds nothing), from tray to panel square.
+- `viewer/cable_way_view.js`: the card. Line, zoom and words are Find's own (`A.showCable` = the pick of B5.5), lifted until the whole way stands above the card.
+- the walk is the Viewer's turn-by-turn walk, `viewer/navigate_engine.js`, with one new way in, `A.walkAlong({waypoints})`: same steps, same keys; the camera looks at the waypoint itself, from the side and as near as the person has turned and zoomed it. No second walker, no film or camera file touched.
+| Claim (W-CABLE-PHONE, `viewer/tests/witness_cable_phone.js`) | Red control |
+|---|---|
+| K1 that cable lit along its whole way, all of it on the screen above the card; its name, the engineer's and the walked metres said, 16 px and more | the route's points left out |
+| K2 "Walk it": first panel to last, through the route's own points in order, each with its part's name and the metres so far | the waypoints the other way round |
+| K3 two fingers zoom, one turns, the cable stays lit, the walk goes on from there; a tap on a part names it | the pinch does not reach the camera |
+| K4 not followed = says why, lights nothing; a class line, a phone without an address, a desk: as before, no file asked for | |
+| K5 no followed cable = INCONCLUSIVE, never PASS | |
+| K6 a device that holds the model the link names (same identity) lights the line's cable, asks nothing, fetches nothing; also after the Viewer has saved into that model, and after the address began to serve a newer one | |
+| K7 another version held, or none: nothing lit, nothing fetched, it says so and ASKS. By address: yes fetches, keeps it in the place of the old one, lights; no is no. Without an address: it asks for the file; another version is refused and not kept, the right one is kept under the model's own name whatever a chat app called it, and lit | the identity not compared (an old model lights the cable) · the ask skipped (it fetches without a yes) |
+K6 and K7: W-LINK-BASE, `viewer/tests/witness_link_base.js`, for any element's line, on any device.
+**The address, as `viewer/link_base.js` reads it (⚑ ASSUMED 2027-01-02: the ERP side's maker was not on a branch yet):** `viewer.html?find=<the line's key>&dbhash=<hex>&dbname=<the model's plain name>[&db=<web address>]`; no `db` = a local model. `dbhash` = SHA-256 of the model file's bytes, from `FileStore.sha256Hex` (`common/file_store.js`); when the one maker of a model's identity stands in `common/`, the three calls in `link_base.js` go to it.
+**How a device knows what it holds.** The identity a model ARRIVED with is kept in the record beside it (`revalidation`, field `base`), because the Viewer saves into the kept file itself (compiled rooms, a schedule) and its bytes then differ. A model that was saved into and was never seen arriving by such a link cannot be vouched for: the device asks. The check runs before the page opens any model (`viewer/main.js`), and a link without `dbhash` loads nothing more than before.
+**Not done:** B10's P5 and P6; a model given on the web as two files (`_meta`, `_geo`): the identity is of the one file at the address. The files of the walk are not kept for use without a network (`precache: false`, as `common/work_steps.js`). In the Viewer's walk mode (the person's own position) the steps are said and the camera is left alone.
+
+#### B7.13 — FROM A LINE OF THE DAY SHEET TO ITS CABLE IN THE MODEL (spec 2027-01-02, written before the code; bim-ootb `cabling/sheet-link-dash-status`)
+**Issue.** The contractor holds the Work Order Day Sheet on paper or as a PDF. It names his cable by its tag only. Nothing on it takes him to the place where the cable runs.
+**Claim.** Every row of the sheet that stands for a line of a BIM project's order carries the address that opens the Viewer with that line's element lit, on the screen and in the printed PDF, where it can be pressed. A row of an order that belongs to no BIM project carries none and says nothing.
+
+**Legacy first** (source read 2027-01-02, `~/idempiere-dev-setup/idempiere`):
+| Question | What legacy does | Where |
+|---|---|---|
+| a column of display type URL in a window | an address box with a button that opens it | `DefaultEditorFactory.java:176`, `WUrlEditor.java` |
+| the same column in a report, on the screen | its text, escaped; no link. The print engine never asks for display type URL; only a column whose name ends in `_ID` becomes a link, to its window | `HTMLReportRenderer.printColumn` (the `_ID` branch, then `Util.maskHTML(value)`) |
+| the same column in the PDF | its text; the PDF writer makes no link of any kind | `LayoutEngine.java:1468-1481`, `org/adempiere/pdf/Document.java` |
+| an item with Barcode Type QR Code | a QR of the column's value, as wide as the item's Max Width | `LayoutEngine.java:1822-1826`, `BarcodeElement.calculateSize`, `:1548-1574` |
+| the same item in the HTML report | the value as text (that renderer knows no barcode) | `HTMLReportRenderer.printColumn` |
+So on the real iDempiere an address on paper is a text or a QR. A text of 200 characters breaks over several lines and no reader takes it for one address. **Decision: the item is a QR Code (60 points = 21 mm).** A phone reads it from paper and from the PDF on another screen. Our page prints the same QR from the same rows, and because the column's display type is URL the picture is also a link: pressed on the screen, pressed in the PDF (our browser writes the link into it). That link is the one thing ours has and legacy's PDF has not.
+
+**Rows:** one column more in `RV_WorkSheet`, `URL` (the stock element 983, display type URL) = AD_Column 990125; one print format item more, "Model" = 990114, Barcode Type QRC, last on the line. New rows carry the date 2027-01-02, so a new pack takes them and not the old ones.
+**The address:** the project's own "BIM Model" link (`C_Project.BIM_ViewerURL`) + `&bld=` the project's key + `&find=` the line's key, and `&within=` the elements the project was made of when the line names a class and not one element.
+- The rule "what is a line's key" is written once, as SQL (`AdBimLinkOverlay.LINE_KEY`, `erp/ad_bim_link_overlay.js`); the view uses it and the ERP's Zoom Across uses it, in place of its own copy. SQL, because a real iDempiere runs no code of ours.
+- Zoom Across adds two things that belong to the person and not to the line: `home=` (the way back to the ERP) and `lang=`. They are not on paper.
+- A line that names one element needs no `within=`; Zoom Across does not send it any more for such lines (a Note typed by a person, one word, was taken for a list of elements and nothing was lit).
+- A class line of a project with more elements than an address may hold (1,500 characters, the limit Zoom Across has) gets NO address: on this browser Zoom Across hands the list over through the browser's own store, which paper cannot do, and without the list the whole class would be lit.
+- A project without the "BIM Model" link gets none.
+
+**Generic, in the report engine (no table named):** a cell whose column has display type URL and holds an http(s) address is a link; a QR item with a Max Width is drawn that wide.
+
+| Claim (W-SHEET-LINK) | Red control |
+|---|---|
+| K1 the sheet on the real page: one address a row, each equal to the address Zoom Across makes for that order line: page, db, bld, find, within | the address left out of the view |
+| K2 the PDF of that page, read back: one link annotation a row, the same addresses in the same order | the link left out of the page |
+| K3 a row of an order of no BIM project carries none, in the page and in the PDF | the project's link not asked for: such a row gets one |
+| K4 awkward tags (quote, backslash, `&`, `#`, `%`, `+`, a letter with an accent, an apostrophe) give the same key back | the tag not encoded |
+| K5 a class line: `within` = the project's elements; too many = no address | |
+| K6 the address opened in the real Viewer lights that element | the key taken off the address |
+| K7 the QR's own text is the address | |
+Nothing judged = INCONCLUSIVE.
+
+**RESULT 2027-01-02 (bim-ootb `cabling/sheet-link-dash-status`, 203ed0501):** W-SHEET-LINK 12 of 12, 5 of 5 controls. Met on the way: the apps' SQLite takes 30 nested calls at the most (Node's hundreds), so the address codes each text in one pass, 18 deep · the rule of the line's key stands in `erp/ad_bim_link_overlay.js`, because a page must not name a report (W-WORK-SHEET S7) · a printed report was the visible part of the panel; it is the whole report now, on the paper of its format.
+
+**ADDITION 2027-01-02: THE LINK NAMES ITS MODEL (B10, P1 and P2). NOT BUILT: spec only, no line of code written.**
+**What exists, read before the code:** `common/file_store.js sha256Hex` = the SHA-256 of a file's bytes, in `common/` already; the ERP's base check for a team space (`erp/team_sync.js verifyBase`) compares a `sha256` of the database file · the Viewer hashes no model file (`viewer/clash_versions.js` hashes rows, another thing) · `DbResolve.persistTarget(APP)` says which stored file the open model came from (of a model in two halves, the `_meta` half) and `DbResolve.readCached` reads it without the network · `viewer/find_erp_push.js _viewerLink` writes page + `?db=` whatever the source, `import://` too.
+**Plan.** The identity = the SHA-256 of the file's bytes, by `FileStore.sha256Hex`, no second kind. One maker, `common/model_identity.js`: `of(bytes, url)`, `link(page, id, url)`, `read(link)`, and this browser's note of which stored file a hash stands for (`localStorage`).
+| Part | What | When |
+|---|---|---|
+| page | the Viewer's own address | always |
+| `db` | the model's web address as the Viewer opened it | only when opened from the web; never `import://` |
+| `model` | 64 hex digits, the hash | when the file's bytes are on this device |
+| `name` | the model's plain file name | with `model` |
+| `bld` `find` `within` | as above | the sheet's address, Zoom Across |
+**When:** at the push, once; kept in `C_Project.BIM_ViewerURL`, which the view copies, so a report hashes nothing. Never at page start. A model over 400 MB is not kept on the device (`scene.js _CACHE_MAX_BLOB_BYTES`): not fetched again for this, its link has `db` only and the log says so.
+**Pushed again:** today an existing link stays whatever is pushed (`§BIM_LINK_STORE kept=existing`), so the hash would go stale. Plan: the link follows the newest push when it is ours (it has a `model`, or the same `db`); one that somebody else wrote stays.
+| Claim (W-MODEL-IDENTITY) | Red control |
+|---|---|
+| M1 two rows of one project carry the same base; the hash is that of the file, worked out from its bytes by the test | the identity left out |
+| M2 a copy that differs by one byte: another hash | |
+| M3 from the web: `db` is that address; from a local file: no `db`, no `import://` on the page or in the PDF, the plain name is there | |
+| M4 the browser that pushed a local model still opens it from its line | |
+| M5 the hash is worked out once a push, never at page start, never by the report | |
+| M6 pushed again from another file: the link names the new one; somebody else's stays | |
+
+#### B7.14 — §WORK-STATE (its home is bim-ootb `prompts/CAPEX_DASHBOARD.md`: move it there with the branch's pull request) (2027-01-02, cabling lane) — the work ordered from contractors at one glance: done, in progress, pending; and the project's Requests with the late ones named; spec, then `capex/tests/witness_work_state.js`
+**Issue (owner, 2027-01-02):** *"During dashboard, show similar to CapexUI where high level graphs clearly showing status of different conditions ie work done, vs IP, and pending, and Request issues."* ("IP" = in progress.) §WORK-RECEIVED gives one figure and its share; what is still to be ordered is shown nowhere, and the Requests (rule JOB = REQUEST) not at all.
+**Claim.** On a project's page, and on the front page when the Project filter holds one project, one graph shows the work in three parts that add up to the whole, by amount and by phase, and one graph shows the project's Requests. Every figure equals a sum the witness makes from the tables itself.
+| Part | What | Row |
+|---|---|---|
+| Done | received on completed purchase orders | 1000090 CAPEX Work Received (there) |
+| In progress | ordered on completed purchase orders, not yet received: SUM(`LineNetAmt`) less the done amount as it is shown (two places), so that done + in progress = ordered to the cent | 1000097, by phase 1000099 |
+| Pending | `PlannedAmt` of the project lines whose order is not there, or neither Completed nor Closed | 1000098, by phase 1000100 |
+| Requests open / closed | `R_Request` of the project; closed = its status is a closed one (`R_Status.IsClosed`) or it is processed (`MRequest.java:765-771`) | 1000101, 1000102 |
+| Past their planned day | open, and the planned day (`DateCompletePlan`, else `DateStartPlan`) is before today: named on the card as issues | 1000103 |
+A Request is the project's when it names the project, or its order, or stands on the project, one of its phases, lines, orders or order lines (`AD_Table_ID` + `Record_ID`, as the Requests button fills it in).
+**Shape.** Seven `PA_MeasureCalc` rows at System (`202701021000_CAPEX-WORK-STATE.sql`, pack 1.1.1), no formula in code; the page adds the three parts for the length of an arc, as it does for Project Health. Bound apart (`pa_tiles.js STATE`): a source without these rows keeps every other tile, Work Received too. Asked only when one project is chosen. The donut of Project Health is one function now, used three times; the phases use the page's own `meter`. Two entities more are read, both optional: `R_Request`, `R_Status`. The late Requests are listed from the row itself (`GoalEngine.queryKeys`, as every drill).
+**States:** order lines not served = "not available" · project lines read without order or amount = pending "not available", and no graph (the parts would not make the whole) · Requests not served = "not available" · rows not installed = "no data (CAPEX PA rows not installed)" · nothing ordered and nothing planned = "no data". Never 0 for what cannot be read.
+**To know:** pending is at the PLANNED price, done and in progress at the contractor's · an order on the project that no project line leads to is counted in done / in progress, under "no phase" · a CLOSED order leaves done (known limit of §WORK-RECEIVED) and is not pending either · amounts of two currencies are two graphs, never added · `DateNextAction` is not a planned day: the ERP fills it in by itself.
+**Source B:** read types `QueryRRequest`, `QueryRStatus` (`capex/legacy/ws/work/…/202701021010_CAPEX-WS-REQUESTS.sql`), not yet run on a server.
+| Claim (W-WORK-STATE) | Red control |
+|---|---|
+| S0 the seven rows stand at System, no script failed | |
+| S1 each part = its own sum from the raw rows, whole and by phase | pending taken without asking for the order |
+| S2 the three parts = ordered + pending, whole and by phase, to the cent; the phases add up to the whole | in progress = all that is ordered |
+| S3 a receipt moves its amount from in progress to done; completing an order moves its lines from pending to in progress | |
+| S4 Requests open, closed, past their day = a count by hand; one closed moves; the late ones are named; another project's are not counted | the day not asked; the status not asked |
+| S5 each state says what is missing, and no other tile moves | |
+| S6 the page, both themes, the project page and the front page with the filter: the strings are the computation's, each arc and bar as long as its share; without the filter the cards are not there | |
+
+**RESULT 2027-01-02 (bim-ootb `cabling/sheet-link-dash-status`, a32b6c661):** W-WORK-STATE 12 of 12, 4 of 4 controls. W-DASH-OWN O4 found that the Dashboard read 4 of the ERP's 9 Request statuses: it lays the ERP's Site Task overlay too now, or a Verified Request would stand as open. The seven statements run on PostgreSQL (read only, `pg_read_state.js`).
