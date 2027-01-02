@@ -192,3 +192,36 @@ Treat this file's earlier "PLAN/BLOCKED" framing as historical, not current.
 4. Not urgent, but worth a look while in this area: `TRILOGY_STALE_CODE_AUDIT.md` flags `erp/idempiere_agent.zip`
    as a tracked BINARY duplicating the tracked SOURCE dir `erp/idempiere_agent/` (same pattern as `odoo_agent.zip`)
    — a DB/binary-distribution-policy flag already on record there, not new, just adjacent to this area.
+
+### §TENANT-COMPANY (2027-01-02, owner: "Make the iDempiere tenant a full working company") — W-TENANT-COMPANY
+
+**Issue.** A migrated tenant offers New on a document it cannot complete. Tenant 13 "iDempiere" had 0 warehouses, price lists, document types, calendars, units; the Sales Order offered no Warehouse for 0 of 8 Organizations.
+
+**How tenant 13 was made (read, cited).**
+- `build/erp/gen_ad_idmp.sh` (bim-compiler, 2026-06-11/12): extract client 11 of the PostgreSQL database `idempiere_test` with `migrate_pg_to_sqlite.js` (:28-34), set AD_Client_ID 11 to 13 and the name "iDempiere" (:36-43), move the tenant's ids up by 13*100000 (:45-127). Its table list (:28-31) has 24 tables: orders, invoices, partners, products, taxes, accounts, postings, client, orgs, roles, users.
+- The result `erp/13-idempiere.db` was merged into `erp/ad_seed.db` by `erp/tests/bake_all_erps_seed.js` (bim-ootb #420, 2026-06-19), column by column, INSERT OR IGNORE.
+- So the tenant IS GardenWorld of `idempiere_test` under a free client id. That is the lane's own ruling, not a choice made here: header of `gen_ad_idmp.sh`, and `prompts/archive/MIGRATE_FULL_MODEL_FRAME.md` :31-32.
+- Left undone then: the masters were never in the list; the documents kept pointing at GardenWorld's masters (`C_Order.M_Warehouse_ID` 103); the references still led to GardenWorld in 1,929 cells of the tenant's rows (M3R, the seed as it was); `C_AcctSchema_Default` was extracted, but its key (the schema's id) was not moved, so its 2 rows met GardenWorld's and were dropped at the bake.
+
+**Source.** `idempiere_test`, client 11, in the docker container `postgres`, SELECT only. Its last change to an order is 2020-10-03; its counts for the 23 tables that did land equal the tenant's.
+
+**Id rule (unchanged, `gen_ad_idmp.sh` 2b).** An id goes up by 1300000 when, and only when, the row it names belongs to the source client; an id of the System stays. Which row a column names is read from the source's foreign keys, then AD_Column's reference; AD_TreeNode by its tree's type; Fact_Acct.Record_ID / Line_ID by AD_Table_ID. A UU is salted with the tenant (`odoo_migrate_form.mjs` saltUUValue, §RECOVER): legacy's `<table>_uu_idx` is global. The rows of 2026 keep the source's UU.
+
+**Which tables.** The document windows of the trade cycle and the books, what Initial Client Setup makes (MSetup.java), every table their rows point to, the tabs of those masters' own windows; plus what trade reads and no window shows (stock on hand, reservations, cost history, trees, document action access, rates, print formats, the company's own window defaults in AD_Preference). 160 tables, 16,875 rows. The list is written out in `erp/patches/build_tenant_company.mjs` with its rule. Not carried: manufacturing orders and planning, assets, requests, web store, web services, replication, logs (not core, AD-LAYER LAW 6).
+
+**How it reaches a browser.** `erp/patches/tenant_13.sql` (generated, text) applied by the boot overlay `erp/ad_tenant_company_overlay.js`, one line in `boot_overlays.js`. Not a line of `patches/ad_seed.db.sql`: that file is hashed into the Team base. The mark of an unfinished company is a client without an AD_ClientInfo row (legacy writes it with the client: MSetup.java:195, MClient.java:489). Once, all or nothing. No database file changes.
+
+**Claims.** M1 every Organization of the order offers a Warehouse. M2 the trade cycle runs to its end on the tenant's own partner and product. M3 every added row equals its source row, cell by cell, read from the source by the witness. M3R no reference leads to another tenant. M4 GardenWorld is unchanged, count and content. M5 New and Save on every document window of the trade cycle, X of N, N from the dictionary. Red control: the same page without the file.
+
+**Result (2027-01-02).** `§TCO_VERDICT PASS pass=10 fail=0 judged=574`. M1 8 of 8 (the seed as it was: 0 of 8). M2 9 of 9. M3 160 of 160 tables, 16,875 rows, 0 mismatches. M3R 0 of 97,120 references (was 1,929). M4 386 of 386 tables. M5 10 of 10 windows. Breaks: norows, cell, garden each FAIL on their own claim. The same run on GardenWorld (main) gives the same 10 of 10 and the same document numbers.
+
+**What the source does not hold:** nothing that a core document needs; every table of the task's list had rows there. Seen beside it: some System rows (client 0) the source has and the shipped seed has not, the same for GardenWorld: GL_Category 0 (13 document types name it), two payment processors, the menu tree 10. Not this tenant's rows, left as they are.
+
+**Open.**
+- Two numbers of the code dictionary were accepted with a reason (`devtools/code-facts/ratchets.json`): code_dict_dynamic 438 to 442, cross_app_files 229 to 230.
+- The `?v=` codes of `boot_overlays.js`, `ad_tenant_company_overlay.js` (and `capex/dash.js`, which lists the first) wait for the press: `node scripts/bump.js <file> --write` runs the parity gate against the pilot.
+- Tenants 12, 14, 15, 16 have no AD_ClientInfo either; the overlay names them at every start: `§TENANT_COMPANY not a full company, no file for it: clients=12,14,15,16`. A file for one of them is one more line of FILES.
+- The Dashboard (capex/) lays the same file when it reads the browser's own ERP; `impact --changed` did not name its witness (W-DASH-OWN), which was run by hand and found it.
+- A start applies the file on the loaded database each time until that database is stored (about 0.1 s, 2.6 MB of text, 0.6 MB on the wire), as every overlay does.
+- `gen_ad_idmp.sh` (bim-compiler) still has the short table list; a shard made anew from it is completed by the same overlay when it carries client 13.
+- Signed in as SuperUser, a new Purchase Invoice is refused on Save without a word (`salesrep_id valrule:not-admitted`: SuperUser is no sales representative). The same in GardenWorld on main; not of this change.
