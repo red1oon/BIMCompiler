@@ -3,7 +3,7 @@
 **Viewer, Modeller and ERP** are the main line, and the only apps being checked for **Beta**. Everything else in the suite
 (PDF, spreadsheet, CAPEX, e-Invois, readiness, HR, teams, standards, the Revit path and other tools) is **Alpha**.
 
-**Status today: none of the three is Beta yet.** 18 of the 23 tasks below pass an automatic check on the live site. None has been run on a tagged version yet, and that is what counts.
+**Status today: none of the three is Beta yet.** 19 of the 23 tasks below pass an automatic check on the live site. None has been run on a tagged version yet, and that is what counts.
 
 **What Beta means here,** as in most open-source projects: the main tasks work on a **tagged version**, the known limits are written down, there is a place to report faults, and the release is
 marked as a pre-release. People outside the project try it **during** Beta; what they find decides when it leaves Beta. Only the owner declares it.
@@ -11,7 +11,7 @@ marked as a pre-release. People outside the project try it **during** Beta; what
 ## To enter Beta
 | # | Gate | State, 31 December 2026 |
 |:--|:--|:--|
-| 1 | The 23 tasks pass, by their automatic check, on the tagged version | 18 pass on the live site; no tagged version has been checked |
+| 1 | The 23 tasks pass, by their automatic check, on the tagged version | 19 pass on the live site; no tagged version has been checked |
 | 2 | Work saved on the release before opens unchanged (T2) | passes: from 1.99.5 to the live site of 31 December, in all three apps |
 | 3 | Supported, not supported and known limits are listed for each app | not written as one list; the [ERP guide](ERPUserGuide.md) has its limits in section 12, the [Modeller guide](ModellerGuide.md) beside each tool, the Viewer none |
 | 4 | A place to report a fault, linked from each app | the [issues page](https://github.com/red1oon/bim-ootb/issues); links inside the apps not checked |
@@ -22,13 +22,13 @@ marked as a pre-release. People outside the project try it **during** Beta; what
 | # | Gate | State, 31 December 2026 |
 |:--|:--|:--|
 | 7 | Someone who did not build the app does its tasks with the guide alone. The [CAPEX acceptance test](CapexUATGuide.md), once signed, is the first such evidence | in progress |
-| 8 | A course for each app: exercises in order, each with its expected result | Modeller: [four lessons](https://red1oon.github.io/BIMCompiler/course/); Viewer and ERP: none |
+| 8 | A course for each app: exercises in order, each with its expected result | Modeller: [four lessons](https://red1oon.github.io/BIMCompiler/course/); ERP: [ten lessons](https://red1oon.github.io/BIMCompiler/course/erp/); Viewer: none |
 | 9 | The films of the main tasks match today's screens | not confirmed |
 | 10 | The blackout drill: the owner makes one small change to each app with the guides and tools only, no AI and no network | not run |
 | 11 | No open fault that loses work or shows a wrong figure | – |
 
 ## The 23 tasks
-**Do** the task, **confirm** you see what is stated. The last column is what the automatic check found on the **live site on 31 December 2026** (commit `b8f90f923`; M1, M6, V2, V4 and the independent checks the same day at `07135a8ff`). *Partly* says what the check does not cover.
+**Do** the task, **confirm** you see what is stated. The last column is what the automatic check found on the **live site on 31 December 2026** (commit `b8f90f923`; M1, M6, V2, V4 and the independent checks the same day at `07135a8ff`; E1 to E7 again that night at `fd903af19`). *Partly* says what the check does not cover.
 
 ### Viewer ([first steps](AskFirstSteps.md))
 | # | Do | Confirm | Live site |
@@ -57,13 +57,13 @@ marked as a pre-release. People outside the project try it **during** Beta; what
 |:--|:--|:--|:--|
 | E1 | Open and sign in | tenant, user, role and organisation | **pass** |
 | E2 | Create a company | it has a calendar, accounts and document types | **pass** |
-| E3 | Add a customer, a vendor and a product | each shows once in its list | **not yet**: customer and vendor pass. The product step found a fault: a record is lost when the page is left within about a second of Save. Mended 31 December, not live yet. Open: a second product with the same Search Key is accepted, where iDempiere refuses it |
+| E3 | Add a customer, a vendor and a product | each shows once in its list | **pass** (commit `fd903af19`): each shows once, also after a reload. A second product with the same Search Key is refused, as in iDempiere, and leaving the page right after Save asks first |
 | E4 | Complete a sales order | status `CO`, and it survives a reload | **pass** |
 | E5 | Complete a purchase order | status `CO` | **pass** |
 | E6 | Open an invoice's journal and the Trial Balance | debits equal credits | **pass**: the Trial Balance equals the ledger, row for row |
 | E7 | Back up, clear the browser, restore | your changes return, including a company you created | **pass** |
 
-The same run checks the whole [first setup](ERP_FirstSetup.md), 36 steps from an empty browser to a till order that makes its own shipment and invoice: 36 of 36 pass. The product step above is the 37th.
+The same run checks the whole [first setup](ERP_FirstSetup.md), 37 steps from an empty browser to a till order that makes its own shipment and invoice: 37 of 37 pass.
 
 ### Across all three
 | # | Do | Confirm | Live site |
